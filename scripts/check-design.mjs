@@ -41,7 +41,7 @@ const RULES = [
 	},
 	{
 		name: "pixel spacing literal",
-		test: /\b(?:margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?\s*:\s*[^;]*?\b(?:[2-9]|\d{2,})px/,
+		test: /(?<![\w-])(?:margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?\s*:\s*[^;]*?\b(?:[2-9]|\d{2,})px/,
 	},
 ];
 
