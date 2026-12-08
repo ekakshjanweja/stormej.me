@@ -7,6 +7,10 @@
    on <html> when the visitor has chosen (next-themes in web, THEME_GATE in
    the lab). */
 
+/* cascade order for the shared css: an app's resets, then base.css's
+   pieces; anything unlayered (an app's own rules) wins over both */
+@layer reset, components;
+
 :root {
 	--color-paper: light-dark(#f1f3ee, #0d100c);
 	--color-paper-2: light-dark(#e6e9e2, #161b15);
