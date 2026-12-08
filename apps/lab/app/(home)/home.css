@@ -34,9 +34,12 @@ body {
 	background: var(--paper);
 }
 
-a {
-	color: inherit;
-	text-decoration: none;
+/* element defaults sit in the reset layer too, under the shared pieces */
+@layer reset {
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
 }
 
 :focus-visible {
