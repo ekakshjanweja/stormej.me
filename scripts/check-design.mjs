@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* fails when a changed file sets a style value the design tokens should own:
    a literal colour, a font family, a font size that isn't a --text-* token,
-   a tailwind arbitrary pixel size, a raw tailwind palette colour or a pixel
+   a tailwind arbitrary pixel size, a raw tailwind palette colour or a px or rem
    spacing literal. packages/design/tokens.css is the one place those live.
 
    node scripts/check-design.mjs [base]       files changed since base
@@ -24,7 +24,7 @@ const IGNORED = /(^|\/)(archive|node_modules|\.next|scripts|tests|public)\//;
 const RULES = [
 	{
 		name: "colour literal",
-		test: /#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(\s*[\d.]/,
+		test: /#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(\s*[\d.]|(?:color|background(?:-color)?|fill|stroke|border(?:-[a-z]+)?-color)\s*:\s*(?:white|black)\b/,
 	},
 	{
 		name: "font-family literal",
@@ -40,8 +40,8 @@ const RULES = [
 		test: /\b(?:bg|text|border|from|to|via|fill|stroke|ring|outline|decoration|shadow|accent|caret|divide)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/,
 	},
 	{
-		name: "pixel spacing literal",
-		test: /(?<![\w-])(?:margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?\s*:\s*[^;]*?\b(?:[2-9]|\d{2,})px/,
+		name: "spacing literal (px or rem)",
+		test: /(?<![\w-])(?:margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?\s*:\s*[^;]*?(?:\b(?:[2-9]|\d{2,})px|(?<![\w.-])\d*\.?\d+rem\b)/,
 	},
 ];
 
