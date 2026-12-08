@@ -51,23 +51,23 @@ export const COLOR_PRESETS: {
 	{
 		colors: {
 			dark: mode(
-				"#111311",
-				"#e7ebe6",
-				"#1b1e1b",
-				"#949b93",
-				"#262a26",
-				"#8fc09d"
+				"#0d100c",
+				"#eaeee6",
+				"#161b15",
+				"#8d9689",
+				"#252c23",
+				"#39d353"
 			),
 			light: mode(
-				"#f5f6f2",
-				"#1a1d1a",
-				"#ebede7",
-				"#646c63",
-				"#e0e3dc",
-				"#3d6a4c"
+				"#f1f3ee",
+				"#11150f",
+				"#e6e9e2",
+				"#5c6559",
+				"#d6dbd1",
+				"#0f7f35"
 			),
 		},
-		hint: "pale green-grey paper, forest green",
+		hint: "sage-tinted paper, contribution green",
 		id: "sage",
 		label: "sage",
 	},
@@ -188,7 +188,7 @@ export const COLOR_PRESETS: {
 	},
 ];
 
-/** sage; app/globals.css carries the same values as the built-in palette */
+/** sage; packages/design/tokens.css carries the same values */
 export const DEFAULT_COLORS: SiteColors = (
 	COLOR_PRESETS[0] as (typeof COLOR_PRESETS)[number]
 ).colors;
@@ -236,42 +236,30 @@ export const sameColors = (a: SiteColors, b: SiteColors) =>
 const mix = (colour: string, share: number, base: string) =>
 	`color-mix(in oklab, ${colour} ${share}%, ${base})`;
 
-function modeVariables(colors: ModeColors) {
-	const { accent, background, border, foreground, muted, surface } = colors;
-	return [
-		`--background:${background}`,
-		`--foreground:${foreground}`,
-		`--card:${surface}`,
-		`--card-foreground:${foreground}`,
-		`--popover:${background}`,
-		`--popover-foreground:${foreground}`,
-		`--primary:${foreground}`,
-		`--primary-foreground:${background}`,
-		`--secondary:${surface}`,
-		`--secondary-foreground:${foreground}`,
-		`--muted:${surface}`,
-		`--muted-foreground:${muted}`,
-		`--accent:${surface}`,
-		`--accent-foreground:${foreground}`,
-		`--border:${border}`,
-		`--input:${border}`,
-		`--ring:${accent}`,
-		`--highlight:${accent}`,
-		`--text-highlight:${accent}`,
-		`--contribution-0:${surface}`,
-		`--contribution-1:${mix(accent, 30, background)}`,
-		`--contribution-2:${mix(accent, 55, background)}`,
-		`--contribution-3:${mix(accent, 80, background)}`,
-		`--contribution-4:${accent}`,
-	].join(";");
-}
+/* one light-dark() pair per token, so the override follows whichever mode
+   is showing, chosen or the system's */
+const pair = (light: string, dark: string) => `light-dark(${light},${dark})`;
 
 /**
- * Overrides for app/globals.css. Scoped with :not(.dark) / .dark so a
- * light override never leaks into dark mode, whatever order they load in.
+ * Overrides for packages/design/tokens.css: the six picked colours per mode,
+ * and the tokens derived from them.
  */
-export const colorsCss = (colors: SiteColors) =>
-	[
-		`:root:not(.dark){${modeVariables(colors.light)}}`,
-		`:root.dark{${modeVariables(colors.dark)}}`,
-	].join("\n");
+export function colorsCss({ dark, light }: SiteColors) {
+	const both = (pick: (colors: ModeColors) => string) =>
+		pair(pick(light), pick(dark));
+	return `:root{${[
+		`--color-paper:${both((c) => c.background)}`,
+		`--color-paper-2:${both((c) => c.surface)}`,
+		`--color-ink:${both((c) => c.foreground)}`,
+		`--color-ink-2:${both((c) => mix(c.foreground, 70, c.muted))}`,
+		`--color-ink-3:${both((c) => c.muted)}`,
+		`--color-rule:${both((c) => c.border)}`,
+		`--color-rule-strong:${both((c) => mix(c.foreground, 18, c.border))}`,
+		`--color-accent:${both((c) => c.accent)}`,
+		`--color-accent-ink:${both((c) => c.background)}`,
+		`--color-sq-0:${both((c) => c.surface)}`,
+		`--color-sq-1:${both((c) => mix(c.accent, 30, c.background))}`,
+		`--color-sq-2:${both((c) => mix(c.accent, 55, c.background))}`,
+		`--color-sq-3:${both((c) => mix(c.accent, 80, c.background))}`,
+	].join(";")}}`;
+}

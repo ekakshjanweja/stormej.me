@@ -23,11 +23,8 @@ export function FooterClock() {
 	}, []);
 
 	return (
-		<time
-			className="inline-block font-mono text-[12px] text-muted-foreground tabular-nums tracking-tight"
-			suppressHydrationWarning
-		>
-			{time ?? "--:--:--"} IST
+		<time className="font-mono tabular-nums" suppressHydrationWarning>
+			{time ?? "--:--:--"} ist
 		</time>
 	);
 }

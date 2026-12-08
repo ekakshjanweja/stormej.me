@@ -1,0 +1,149 @@
+/* stormej design tokens: the only file in the site that may hold a literal
+   colour, font stack, size, space, radius, duration or easing. apps/web and
+   the lab both import it; see DESIGN.md at the repo root.
+
+   colours are light-dark() pairs, so one declaration serves both modes.
+   the mode is `color-scheme`: the system's by default, `.light` or `.dark`
+   on <html> when the visitor has chosen (next-themes in web, THEME_GATE in
+   the lab). */
+
+:root {
+	--color-paper: light-dark(#f1f3ee, #0d100c);
+	--color-paper-2: light-dark(#e6e9e2, #161b15);
+	--color-ink: light-dark(#11150f, #eaeee6);
+	--color-ink-2: light-dark(#464e43, #b3bbae);
+	--color-ink-3: light-dark(#5c6559, #8d9689);
+	--color-rule: light-dark(#d6dbd1, #252c23);
+	--color-rule-strong: light-dark(#b9c0b4, #3a4337);
+
+	/* the one loud thing: contribution green. AA on paper in both modes.
+	   --color-signal is its bright form, for green on a night band */
+	--color-signal: #39d353;
+	--color-accent: light-dark(#0f7f35, var(--color-signal));
+	--color-accent-ink: light-dark(#ffffff, #07130a);
+	--color-focus: var(--color-accent);
+	--color-danger: light-dark(#b42318, #f97066);
+
+	/* the square, by level: 0 is an empty day, 4 is the accent */
+	--color-sq-0: light-dark(#e1e5dc, #1a2019);
+	--color-sq-1: light-dark(#a8e6b5, #0e4429);
+	--color-sq-2: light-dark(#52cc74, #006d32);
+	--color-sq-3: light-dark(#21a347, #26a641);
+	--color-sq-4: var(--color-accent);
+
+	/* other accents a lab experiment may offer in place of the green (strip's
+	   picker). paper, ink and night never change with them */
+	--color-alt-cobalt: light-dark(#2b50e4, #94a5f0);
+	--color-alt-cobalt-signal: #a1b1f2;
+	--color-alt-cobalt-glow: #cbd4f8;
+	--color-alt-cobalt-deep: #0e132e;
+	--color-alt-dusk: light-dark(#cc6141, #e6a392);
+	--color-alt-dusk-signal: #e4b7ed;
+	--color-alt-dusk-glow: #e4b8ee;
+	--color-alt-dusk-deep: #531711;
+	--color-alt-violet: light-dark(#7a3fc0, #bf9fe8);
+	--color-alt-violet-signal: #cdb4f0;
+	--color-alt-violet-glow: #e3d6f5;
+	--color-alt-violet-deep: #2c1545;
+
+	/* over photographs and video, whatever the mode */
+	--color-on-media: #ffffff;
+	--color-scrim: #000000;
+
+	/* night: the dark bands a page can drop into, darker than paper in both
+	   modes. text on night is --color-night-ink */
+	--color-night: light-dark(#11150f, #060805);
+	--color-night-2: light-dark(#1a2019, #10140f);
+	--color-night-ink: #eaeee6;
+
+	/* ─── type ────────────────────────────────────────────────────────── */
+	/* each app loads the faces with next/font under these variable names */
+	--font-display:
+		var(--font-inter-tight), var(--font-geist), ui-sans-serif, system-ui,
+		sans-serif;
+	--font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+	--font-mono:
+		var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+	/* the written voice: whole section labels and ledes, never one word */
+	--font-written: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+	--text-micro: 0.6875rem;
+	--text-caption: 0.75rem;
+	--text-meta: 0.8125rem;
+	--text-small: 0.875rem;
+	--text-body: 1rem;
+	--text-prose: 1.0625rem;
+	--text-large: 1.25rem;
+	--text-lead: clamp(1.375rem, 1rem + 1.4vw, 2rem);
+	--text-label: 1.75rem;
+	--text-title: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+	--text-head: clamp(2.75rem, 1.2rem + 5vw, 4.5rem);
+	--text-display: clamp(4.5rem, 20vw, 10.5rem);
+
+	--weight-body: 400;
+	--weight-strong: 550;
+	--weight-head: 800;
+	--weight-display: 900;
+
+	--leading-display: 0.86;
+	--leading-tight: 1.12;
+	--leading-body: 1.6;
+
+	--tracking-display: -0.062em;
+	--tracking-head: -0.045em;
+	--tracking-body: -0.006em;
+
+	/* ─── space: one 4px rhythm ───────────────────────────────────────── */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+	--space-9: 6rem;
+	--space-10: 8rem;
+
+	/* the column text reads in, the frame pictures may open to, the edge */
+	--measure: 43rem;
+	--container: 65rem;
+	--gutter: var(--space-4);
+
+	/* ─── the cell: a github contribution square, the system's unit ───── */
+	--cell: 0.6875rem;
+	--cell-gap: 0.1875rem;
+
+	--radius-cell: 0.125rem;
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.625rem;
+	--radius-full: 999px;
+
+	/* ─── motion: quick, eased out, transform and opacity only ────────── */
+	--dur-1: 120ms;
+	--dur-2: 220ms;
+	--dur-3: 480ms;
+	--dur-loop: 1200ms;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+	--shadow-pop: 0 0.75rem 1.5rem -1rem
+		color-mix(in oklab, var(--color-ink) 45%, transparent);
+	color-scheme: light dark;
+}
+
+:root.light {
+	color-scheme: light;
+}
+
+:root.dark {
+	color-scheme: dark;
+}
+
+@media (min-width: 45rem) {
+	:root {
+		--text-body: 1.0625rem;
+		--gutter: var(--space-6);
+	}
+}

@@ -1,192 +1,104 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+@import "@stormej/design/tokens.css";
+@import "@stormej/design/base.css";
 @source "../node_modules/fumadocs-ui/dist/**/*.js";
 
-@theme {
-	--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-	--font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-	--font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-	--font-garamond: var(--font-garamond), ui-serif, Georgia, serif;
-	--font-handjet: var(--font-handjet), ui-monospace, monospace;
-	--font-space-mono: var(--font-space-mono), ui-monospace, monospace;
+/* every value comes from packages/design/tokens.css (see DESIGN.md). this
+   file only points the names tailwind, shadcn and fumadocs read at them */
+
+@theme inline {
+	--font-sans: var(--font-body);
+	--font-serif: var(--font-written);
+
+	--text-xs: var(--text-meta);
+	--text-sm: var(--text-small);
+	--text-base: var(--text-body);
+	--text-lg: var(--text-prose);
+	--text-xl: var(--text-title);
+	--text-2xl: var(--text-title);
+	--text-3xl: var(--text-head);
+
+	--color-background: var(--color-paper);
+	--color-foreground: var(--color-ink);
+	--color-card: var(--color-paper-2);
+	--color-card-foreground: var(--color-ink);
+	--color-popover: var(--color-paper);
+	--color-popover-foreground: var(--color-ink);
+	--color-primary: var(--color-ink);
+	--color-primary-foreground: var(--color-paper);
+	--color-secondary: var(--color-paper-2);
+	--color-secondary-foreground: var(--color-ink);
+	--color-muted: var(--color-paper-2);
+	--color-muted-foreground: var(--color-ink-3);
+	--color-accent: var(--color-paper-2);
+	--color-accent-foreground: var(--color-ink);
+	--color-destructive: var(--color-danger);
+	--color-border: var(--color-rule);
+	--color-input: var(--color-rule);
+	--color-ring: var(--color-focus);
+	--color-highlight: var(--color-accent);
 }
 
 :root {
 	/* width of the overview panel on detail pages (StoryLayout) */
 	--story-panel: clamp(26rem, 40vw, 38rem);
-	/* sage; the vault can override these six per mode (lib/site-colors.ts) */
-	--background: #f5f6f2;
-	--foreground: #1a1d1a;
-	--card: #ebede7;
-	--card-foreground: #1a1d1a;
-	--popover: #f5f6f2;
-	--popover-foreground: #1a1d1a;
-	--primary: #1a1d1a;
-	--primary-foreground: #f5f6f2;
-	--secondary: #ebede7;
-	--secondary-foreground: #1a1d1a;
-	--muted: #ebede7;
-	--muted-foreground: #646c63;
-	--accent: #ebede7;
-	--accent-foreground: #1a1d1a;
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: #e0e3dc;
-	--input: #e0e3dc;
-	--ring: #3d6a4c;
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
-	--radius: 0.5rem;
-	--sidebar: oklch(0.96 0.01 250);
-	--sidebar-foreground: oklch(0.3 0.015 250);
-	--sidebar-primary: oklch(0.45 0.02 250);
-	--sidebar-primary-foreground: oklch(0.99 0.005 250);
-	--sidebar-accent: oklch(0.92 0.012 250);
-	--sidebar-accent-foreground: oklch(0.35 0.015 250);
-	--sidebar-border: oklch(0.88 0.015 250);
-	--sidebar-ring: oklch(0.6 0.02 250);
-	--highlight: #3d6a4c;
-	--text-highlight: #3d6a4c;
+
+	/* the shadcn names, for components that read the variables directly */
+	--background: var(--color-paper);
+	--foreground: var(--color-ink);
+	--card: var(--color-paper-2);
+	--card-foreground: var(--color-ink);
+	--popover: var(--color-paper);
+	--popover-foreground: var(--color-ink);
+	--primary: var(--color-ink);
+	--primary-foreground: var(--color-paper);
+	--secondary: var(--color-paper-2);
+	--secondary-foreground: var(--color-ink);
+	--muted: var(--color-paper-2);
+	--muted-foreground: var(--color-ink-3);
+	--border: var(--color-rule);
+	--input: var(--color-rule);
+	--ring: var(--color-focus);
+	--highlight: var(--color-accent);
+	--text-highlight: var(--color-accent);
+	--radius: var(--radius-md);
 
 	/* font roles */
-	--font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
-	--font-label: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-	--font-lede: var(--font-display);
-	--display-weight: 400;
-	--display-tracking: -0.01em;
+	--font-label: var(--font-body);
+	--font-lede: var(--font-written);
+	--display-weight: var(--weight-display);
+	--display-tracking: var(--tracking-head);
 	--lede-weight: 400;
-	--lede-tracking: -0.005em;
+	--lede-tracking: -0.01em;
 
-	/* quiet and quick: short fades, eased out */
-	--motion-duration: 160ms;
-	--motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	--motion-duration: var(--dur-1);
+	--motion-ease: var(--ease);
 
-	--contribution-0: #ebede7;
-	--contribution-1: color-mix(in oklab, #3d6a4c 30%, #f5f6f2);
-	--contribution-2: color-mix(in oklab, #3d6a4c 55%, #f5f6f2);
-	--contribution-3: color-mix(in oklab, #3d6a4c 80%, #f5f6f2);
-	--contribution-4: #3d6a4c;
+	--contribution-0: var(--color-sq-0);
+	--contribution-1: var(--color-sq-1);
+	--contribution-2: var(--color-sq-2);
+	--contribution-3: var(--color-sq-3);
+	--contribution-4: var(--color-sq-4);
 
-	/* Map Fumadocs UI tokens onto our existing palette so its components
-     inherit the editorial colors. */
-	--color-fd-background: var(--background);
-	--color-fd-foreground: var(--foreground);
-	--color-fd-card: var(--card);
-	--color-fd-card-foreground: var(--card-foreground);
-	--color-fd-popover: var(--popover);
-	--color-fd-popover-foreground: var(--popover-foreground);
-	--color-fd-primary: var(--primary);
-	--color-fd-primary-foreground: var(--primary-foreground);
-	--color-fd-secondary: var(--secondary);
-	--color-fd-secondary-foreground: var(--secondary-foreground);
-	--color-fd-muted: var(--muted);
-	--color-fd-muted-foreground: var(--muted-foreground);
-	--color-fd-accent: var(--accent);
-	--color-fd-accent-foreground: var(--accent-foreground);
-	--color-fd-border: var(--border);
-	--color-fd-ring: var(--ring);
-}
-
-.dark {
-	--background: #111311;
-	--foreground: #e7ebe6;
-	--card: #1b1e1b;
-	--card-foreground: #e7ebe6;
-	--popover: #111311;
-	--popover-foreground: #e7ebe6;
-	--primary: #e7ebe6;
-	--primary-foreground: #111311;
-	--secondary: #1b1e1b;
-	--secondary-foreground: #e7ebe6;
-	--muted: #1b1e1b;
-	--muted-foreground: #949b93;
-	--accent: #1b1e1b;
-	--accent-foreground: #e7ebe6;
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: #262a26;
-	--input: #262a26;
-	--ring: #8fc09d;
-	--chart-1: oklch(0.488 0.243 264.376);
-	--chart-2: oklch(0.696 0.17 162.48);
-	--chart-3: oklch(0.769 0.188 70.08);
-	--chart-4: oklch(0.627 0.265 303.9);
-	--chart-5: oklch(0.645 0.246 16.439);
-	--sidebar: oklch(0.18 0.01 250);
-	--sidebar-foreground: oklch(0.9 0.008 250);
-	--sidebar-primary: oklch(0.65 0.025 250);
-	--sidebar-primary-foreground: oklch(0.9 0.008 250);
-	--sidebar-accent: oklch(0.3 0.015 250);
-	--sidebar-accent-foreground: oklch(0.9 0.008 250);
-	--sidebar-border: oklch(0.35 0.015 250);
-	--sidebar-ring: oklch(0.5 0.02 250);
-	--highlight: #8fc09d;
-	--text-highlight: #8fc09d;
-
-	--contribution-0: #1b1e1b;
-	--contribution-1: color-mix(in oklab, #8fc09d 30%, #111311);
-	--contribution-2: color-mix(in oklab, #8fc09d 55%, #111311);
-	--contribution-3: color-mix(in oklab, #8fc09d 80%, #111311);
-	--contribution-4: #8fc09d;
-
-	/* Fumadocs token mapping (dark) — inherit dark variants. */
-	--color-fd-background: var(--background);
-	--color-fd-foreground: var(--foreground);
-	--color-fd-card: var(--card);
-	--color-fd-card-foreground: var(--card-foreground);
-	--color-fd-popover: var(--popover);
-	--color-fd-popover-foreground: var(--popover-foreground);
-	--color-fd-primary: var(--primary);
-	--color-fd-primary-foreground: var(--primary-foreground);
-	--color-fd-secondary: var(--secondary);
-	--color-fd-secondary-foreground: var(--secondary-foreground);
-	--color-fd-muted: var(--muted);
-	--color-fd-muted-foreground: var(--muted-foreground);
-	--color-fd-accent: var(--accent);
-	--color-fd-accent-foreground: var(--accent-foreground);
-	--color-fd-border: var(--border);
-	--color-fd-ring: var(--ring);
-}
-
-@theme inline {
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-primary: var(--primary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-secondary: var(--secondary);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-destructive: var(--destructive);
-	--color-border: var(--border);
-	--color-input: var(--input);
-	--color-ring: var(--ring);
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
-	--color-sidebar: var(--sidebar);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-highlight: var(--highlight);
+	/* fumadocs reads its own names */
+	--color-fd-background: var(--color-paper);
+	--color-fd-foreground: var(--color-ink);
+	--color-fd-card: var(--color-paper-2);
+	--color-fd-card-foreground: var(--color-ink);
+	--color-fd-popover: var(--color-paper);
+	--color-fd-popover-foreground: var(--color-ink);
+	--color-fd-primary: var(--color-ink);
+	--color-fd-primary-foreground: var(--color-paper);
+	--color-fd-secondary: var(--color-paper-2);
+	--color-fd-secondary-foreground: var(--color-ink);
+	--color-fd-muted: var(--color-paper-2);
+	--color-fd-muted-foreground: var(--color-ink-3);
+	--color-fd-accent: var(--color-paper-2);
+	--color-fd-accent-foreground: var(--color-ink);
+	--color-fd-border: var(--color-rule);
+	--color-fd-ring: var(--color-focus);
 }
 
 /* Smooth scrolling */
@@ -207,7 +119,7 @@ html {
 /* Section heading — a quiet line of text above each list. */
 .section-label {
 	font-family: var(--font-sans);
-	font-size: 0.875rem;
+	font-size: var(--text-small);
 	font-weight: 500;
 	color: var(--foreground);
 	letter-spacing: -0.005em;
@@ -216,7 +128,7 @@ html {
 /* Small caption — dates, tags, "view all" and other quiet details. */
 .meta-tag {
 	font-family: var(--font-sans);
-	font-size: 0.75rem;
+	font-size: var(--text-caption);
 	font-weight: 400;
 	font-variant-numeric: tabular-nums;
 	color: var(--muted-foreground);
@@ -256,7 +168,7 @@ html {
 /* Long-form prose — Garamond for blog body. */
 .prose-serif {
 	font-family: var(--font-garamond), ui-serif, Georgia, serif;
-	font-size: 1.0625rem;
+	font-size: var(--text-prose);
 	line-height: 1.7;
 	color: var(--foreground);
 }
@@ -265,7 +177,7 @@ html {
    Code blocks defer to Fumadocs <CodeBlock> styling. */
 .prose-fuma {
 	font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-	font-size: 1rem;
+	font-size: var(--text-body);
 	line-height: 1.75;
 	color: var(--foreground);
 }
@@ -313,20 +225,20 @@ html {
 	text-decoration: none;
 }
 .prose-fuma h1 {
-	font-size: clamp(22px, 2.4vw, 30px);
+	font-size: var(--text-title);
 }
 .prose-fuma h2 {
-	font-size: clamp(20px, 2vw, 24px);
+	font-size: var(--text-large);
 }
 .prose-fuma h3 {
-	font-size: clamp(17px, 1.6vw, 20px);
+	font-size: var(--text-prose);
 }
 .prose-fuma h4 {
-	font-size: 1rem;
+	font-size: var(--text-body);
 	font-weight: 600;
 }
 .prose-fuma p {
-	font-size: 1rem;
+	font-size: var(--text-body);
 	line-height: 1.75;
 }
 .prose-fuma strong {
@@ -367,7 +279,7 @@ html {
 .prose-fuma :not(pre) > code {
 	padding: 0.15em 0.35em;
 	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 0.875em;
+	font-size: var(--text-small);
 	color: var(--foreground);
 	background: var(--muted);
 	border-radius: 4px;
@@ -386,7 +298,7 @@ html {
 	height: 2.25rem;
 	/* Title bar — small mono uppercase. */
 	font-family: var(--font-space-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
+	font-size: var(--text-micro);
 	color: var(--muted-foreground);
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
@@ -395,7 +307,7 @@ html {
 .prose-fuma figure.shiki pre {
 	margin: 0;
 	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 0.8125rem;
+	font-size: var(--text-meta);
 	line-height: 1.65;
 	background: transparent !important;
 }
@@ -417,7 +329,7 @@ html {
 .prose-fuma figcaption {
 	margin-top: 0.5em;
 	font-family: var(--font-space-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
+	font-size: var(--text-micro);
 	color: var(--muted-foreground);
 	text-align: center;
 	text-transform: uppercase;
@@ -425,7 +337,7 @@ html {
 }
 .prose-fuma table {
 	width: 100%;
-	font-size: 0.95rem;
+	font-size: var(--text-body);
 	border-collapse: collapse;
 }
 .prose-fuma th,
@@ -436,7 +348,7 @@ html {
 }
 .prose-fuma th {
 	font-family: var(--font-space-mono), ui-monospace, monospace;
-	font-size: 0.75rem;
+	font-size: var(--text-caption);
 	font-weight: 400;
 	color: var(--muted-foreground);
 	text-transform: uppercase;
@@ -661,7 +573,7 @@ html {
 	border-radius: 9% / 4.2%;
 	box-shadow:
 		0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
-		0 18px 36px -18px rgb(0 0 0 / 0.35);
+		0 18px 36px -18px color-mix(in oklab, var(--color-scrim) 35%, transparent);
 	opacity: 0;
 	transform: translate(calc(-50% + var(--rx)), 8%);
 	transition:
@@ -813,8 +725,10 @@ html {
 	height: 3px;
 	background: linear-gradient(
 		to right,
-		rgb(255 255 255 / 0.95) var(--progress, 0%),
-		rgb(255 255 255 / 0.25) var(--progress, 0%)
+		color-mix(in oklab, var(--color-on-media) 95%, transparent)
+			var(--progress, 0%),
+		color-mix(in oklab, var(--color-on-media) 25%, transparent)
+			var(--progress, 0%)
 	);
 	border-radius: 999px;
 	transition: height 150ms ease-out;
@@ -822,24 +736,24 @@ html {
 
 .video-scrubber::-moz-range-track {
 	height: 3px;
-	background: rgb(255 255 255 / 0.25);
+	background: color-mix(in oklab, var(--color-on-media) 25%, transparent);
 	border-radius: 999px;
 }
 
 .video-scrubber::-moz-range-progress {
 	height: 3px;
-	background: rgb(255 255 255 / 0.95);
+	background: color-mix(in oklab, var(--color-on-media) 95%, transparent);
 	border-radius: 999px;
 }
 
 .video-scrubber::-webkit-slider-thumb {
 	width: 12px;
 	height: 12px;
-	margin-top: -4.5px;
+	margin-top: calc(var(--space-1) * -1.125);
 	appearance: none;
 	background: white;
 	border-radius: 999px;
-	box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+	box-shadow: 0 1px 4px color-mix(in oklab, var(--color-scrim) 40%, transparent);
 }
 
 .video-scrubber::-moz-range-thumb {
@@ -855,7 +769,7 @@ html {
 }
 
 .video-scrubber:hover::-webkit-slider-thumb {
-	margin-top: -3.5px;
+	margin-top: calc(var(--space-1) * -0.875);
 }
 
 .video-scrubber:focus-visible {
@@ -864,8 +778,8 @@ html {
 
 .video-scrubber:focus-visible::-webkit-slider-thumb {
 	box-shadow:
-		0 0 0 3px rgb(255 255 255 / 0.5),
-		0 1px 4px rgb(0 0 0 / 0.4);
+		0 0 0 3px color-mix(in oklab, var(--color-on-media) 50%, transparent),
+		0 1px 4px color-mix(in oklab, var(--color-scrim) 40%, transparent);
 }
 
 /* Lenis (components/smooth-scroll.tsx): the bits of its stylesheet the site

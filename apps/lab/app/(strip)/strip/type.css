@@ -10,25 +10,23 @@
 
 :root[data-type="grotesk"] {
 	/* a neo-grotesk, after the reference's neue montreal */
-	--font-serif:
-		var(--font-inter-tight), var(--font-geist), ui-sans-serif, system-ui,
-		sans-serif;
-	--font-shout: var(--font-anton), Impact, "Arial Narrow", sans-serif;
-	--big-weight: 700;
+	--font-serif: var(--font-display);
+	--font-shout: var(--font-display);
+	--big-weight: var(--weight-display);
 	--big-tracking: -0.045em;
 	--mid-weight: 600;
 	--mid-tracking: -0.03em;
 	--small-weight: 500;
 	--small-tracking: -0.015em;
 	--em-style: normal;
-	--shout-weight: 400;
+	--shout-weight: var(--weight-display);
 	--shout-tracking: -0.01em;
 	--leading: 1;
 }
 
 :root,
 :root[data-type="serif"] {
-	--font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+	--font-serif: var(--font-written);
 }
 
 /* the big words */

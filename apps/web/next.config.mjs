@@ -69,6 +69,8 @@ const nextConfig = {
 			},
 		];
 	},
+	/* the shared design package ships tsx and css source */
+	transpilePackages: ["@stormej/design"],
 };
 
 const withMDX = createMDX();

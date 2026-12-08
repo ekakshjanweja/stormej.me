@@ -1,46 +1,63 @@
+import { SiteFooter } from "@stormej/design/chrome";
+import { SITE_BRAND } from "@stormej/design/nav";
 import { Lock } from "lucide-react";
 import Link from "next/link";
+import { getGithubContributions } from "@/lib/contributions";
 import { FooterClock } from "./footer-clock";
 
-export default function Footer() {
+/** how many of the latest days the strip above the footer shows */
+const STRIP_DAYS = 56;
+
+/* the last weeks of github activity, oldest first; none when github is
+   down, and the footer simply goes without its strip */
+async function recentDays(): Promise<number[]> {
+	try {
+		const { contributions } = await getGithubContributions();
+		const today = new Date().toISOString().slice(0, 10);
+		return contributions
+			.filter((day) => day.date <= today)
+			.slice(-STRIP_DAYS)
+			.map((day) => day.level);
+	} catch {
+		return [];
+	}
+}
+
+export default async function Footer() {
+	const days = await recentDays();
+
 	return (
-		<footer className="mt-24 flex items-center justify-between px-4 py-8">
-			<span className="display-accent font-medium text-[18px] text-foreground">
-				stormej
-			</span>
-			<span className="meta-tag inline-flex flex-wrap items-center justify-end gap-2">
-				<span>© {new Date().getFullYear()} · new delhi</span>
-				<span aria-hidden className="opacity-40">
-					·
-				</span>
-				<FooterClock />
-				{/* the experiments only open on a desktop (a wide screen and a
-				    mouse), so anywhere else there's no link to them */}
-				<span
-					aria-hidden
-					className="hidden opacity-40 min-[1200px]:pointer-fine:inline"
-				>
-					·
-				</span>
-				{/* the lab is a separate app behind the /experiments/* rewrite, so
-				    a plain link and a full page load, not next/link */}
-				<a
-					className="hidden text-muted-foreground transition-colors hover:text-foreground min-[1200px]:pointer-fine:inline"
-					href="/experiments/lab"
-				>
-					experiments
-				</a>
-				<span aria-hidden className="opacity-40">
-					·
-				</span>
-				<Link
-					aria-label="Open vault"
-					className="inline-flex items-center text-muted-foreground transition-colors hover:text-foreground"
-					href="/vault"
-				>
-					<Lock className="size-3.5" />
-				</Link>
-			</span>
-		</footer>
+		<SiteFooter
+			brand={SITE_BRAND}
+			days={days}
+			end={
+				<ul className="sj-slashes">
+					<li>© {new Date().getFullYear()}</li>
+					<li>
+						<Link aria-label="Open vault" className="sj-quiet" href="/vault">
+							<Lock aria-hidden className="inline size-3.5" />
+						</Link>
+					</li>
+					{/* the experiments only open on a desktop (a wide screen and a
+					    mouse), so anywhere else there's no link to them. the lab is a
+					    separate app behind the /experiments/* rewrite, so a plain
+					    link and a full page load, not next/link */}
+					<li className="hidden min-[1200px]:pointer-fine:list-item">
+						<a className="sj-quiet" href="/experiments/lab">
+							experiments
+						</a>
+					</li>
+				</ul>
+			}
+			linkAs={Link}
+			middle={
+				<ul className="sj-slashes">
+					<li>new delhi</li>
+					<li>
+						<FooterClock />
+					</li>
+				</ul>
+			}
+		/>
 	);
 }

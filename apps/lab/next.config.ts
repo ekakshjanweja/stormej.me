@@ -93,6 +93,8 @@ const nextConfig: NextConfig = {
 			{ destination: `${WORKER_URL}/spotify`, source: "/api/spotify" },
 		]);
 	},
+	/* the shared design package ships tsx and css source */
+	transpilePackages: ["@stormej/design"],
 };
 
 export default nextConfig;

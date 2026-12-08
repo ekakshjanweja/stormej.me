@@ -14,12 +14,10 @@ const HEADLINE =
 const WORDS = HEADLINE.split(" ");
 /** every face the site already ships, so the roulette costs no downloads */
 const FONTS = [
-	"var(--font-instrument-serif)",
-	"var(--font-geist-sans)",
-	"var(--font-geist-mono)",
-	"var(--font-garamond)",
-	"var(--font-space-mono)",
-	"var(--font-handjet)",
+	"var(--font-written)",
+	"var(--font-body)",
+	"var(--font-mono)",
+	"var(--font-display)",
 ];
 /** seconds between font flips while the roulette runs */
 const FLIP_EVERY = 0.07;

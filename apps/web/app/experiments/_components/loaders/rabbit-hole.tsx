@@ -129,7 +129,7 @@ export function RabbitHole({ onDone }: LoaderProps) {
 							letterSpacing={0.6}
 							style={{
 								fill: ink,
-								fontFamily: "var(--font-geist-mono)",
+								fontFamily: "var(--font-mono)",
 								textTransform: "uppercase",
 							}}
 						>

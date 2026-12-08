@@ -25,10 +25,10 @@ export function StoryLayout({
 	return (
 		// on wide screens the grid reaches out to the window's left edge; its
 		// first column only holds the panel's place
-		<div className="lg:-mt-10 lg:ml-[calc(50%-50vw)] lg:grid lg:grid-cols-[var(--story-panel)_minmax(0,1fr)]">
+		<div className="lg:ml-[calc(50%-50vw)] lg:grid lg:grid-cols-[var(--story-panel)_minmax(0,1fr)]">
 			{/* on short windows a long panel scrolls on its own; lenis leaves it be */}
 			<aside
-				className="-mx-4 mb-12 space-y-10 bg-card px-4 py-8 lg:fixed lg:top-0 lg:bottom-0 lg:left-0 lg:m-0 lg:w-(--story-panel) lg:overflow-y-auto lg:border-border lg:border-r lg:px-12 lg:py-8 lg:[scrollbar-width:none]"
+				className="-mx-4 mb-12 space-y-10 border-border border-b px-4 py-8 lg:fixed lg:top-18 lg:bottom-0 lg:left-0 lg:m-0 lg:w-(--story-panel) lg:overflow-y-auto lg:border-border lg:border-r lg:border-b-0 lg:px-12 lg:py-8 lg:[scrollbar-width:none]"
 				data-lenis-prevent
 			>
 				{intro}

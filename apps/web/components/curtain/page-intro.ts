@@ -29,7 +29,7 @@ export function pageIntro({
 	const all = (selector: string) => [
 		...document.querySelectorAll<HTMLElement>(selector),
 	];
-	const nav = document.querySelector<HTMLElement>(".site-nav");
+	const nav = document.querySelector<HTMLElement>("[data-site-header]");
 	const eyebrow = document.querySelector<HTMLElement>(".hero-eyebrow");
 	const ledes = all(".home-hero .hero-lede").filter(
 		(el) => heading || el.id !== "hero-heading"

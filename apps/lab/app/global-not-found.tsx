@@ -1,6 +1,9 @@
+import { THEME_GATE } from "@stormej/design/nav";
 import type { Metadata } from "next";
 import { LAB_INDEX, withBase } from "@/lib/base";
 import { fontVariables } from "@/lib/fonts";
+import "@stormej/design/tokens.css";
+import "@stormej/design/base.css";
 import "./(home)/home.css";
 
 export const metadata: Metadata = {
@@ -10,7 +13,13 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
 	return (
-		<html className={fontVariables} lang="en">
+		<html className={fontVariables} lang="en" suppressHydrationWarning>
+			<head>
+				<script
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed inline gate from packages/design/nav.ts that has to run before paint
+					dangerouslySetInnerHTML={{ __html: THEME_GATE }}
+				/>
+			</head>
 			<body>
 				<main className="lab">
 					<section aria-labelledby="lost" className="lab-intro">

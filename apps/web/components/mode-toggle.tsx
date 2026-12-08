@@ -1,10 +1,9 @@
 "use client";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
 
+/* a square, half filled: the same toggle on every page of both apps */
 export function ModeToggle() {
 	const { resolvedTheme, setTheme } = useTheme();
 	const [mounted, setMounted] = useState(false);
@@ -29,41 +28,12 @@ export function ModeToggle() {
 					? "Switch to light mode"
 					: "Switch to dark mode"
 			}
-			className={cn(
-				"group relative",
-				"h-8 w-8 rounded-lg",
-				"flex items-center justify-center",
-				"transition-all duration-200 ease-out",
-				"focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2",
-				"border border-transparent",
-				"text-muted-foreground hover:border-border/20 hover:bg-accent/10 hover:text-foreground"
-			)}
+			className="sj-icon-btn"
 			disabled={!mounted}
 			onClick={toggleTheme}
 			type="button"
 		>
-			{mounted ? (
-				<>
-					<Sun
-						className={cn(
-							"absolute h-4 w-4 transition-all duration-300",
-							resolvedTheme === "dark"
-								? "rotate-0 scale-100 opacity-100"
-								: "rotate-90 scale-0 opacity-0"
-						)}
-					/>
-					<Moon
-						className={cn(
-							"absolute h-4 w-4 transition-all duration-300",
-							resolvedTheme === "dark"
-								? "-rotate-90 scale-0 opacity-0"
-								: "rotate-0 scale-100 opacity-100"
-						)}
-					/>
-				</>
-			) : (
-				<Sun className="h-4 w-4" />
-			)}
+			<span aria-hidden="true" className="sj-mode-glyph" />
 		</button>
 	);
 }

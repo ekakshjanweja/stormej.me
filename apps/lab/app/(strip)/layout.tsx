@@ -1,8 +1,11 @@
+import { THEME_GATE as MODE_GATE } from "@stormej/design/nav";
 import type { Metadata, Viewport } from "next";
 import { SoundEffects } from "@/components/sfx";
-import { stripFontVariables } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import { Shell } from "./strip/_components/shell";
 import { THEME_GATE } from "./strip/_lib/themes";
+import "@stormej/design/tokens.css";
+import "@stormej/design/base.css";
 import "./strip/strip.css";
 import "./strip/blend.css";
 import "./strip/pages.css";
@@ -23,7 +26,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-	themeColor: "#f7f2ef",
+	themeColor: [
+		{ color: "#f1f3ee", media: "(prefers-color-scheme: light)" }, // check-design-ignore: the theme-color meta can't read css variables; matches --color-paper
+		{ color: "#0d100c", media: "(prefers-color-scheme: dark)" }, // check-design-ignore: the theme-color meta can't read css variables; matches --color-paper
+	],
 };
 
 /* runs before first paint, so a repeat visit (or reduced motion) never
@@ -34,7 +40,7 @@ export default function StripLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html className={stripFontVariables} lang="en" suppressHydrationWarning>
+		<html className={fontVariables} lang="en" suppressHydrationWarning>
 			<head>
 				<noscript>
 					<style>
@@ -45,7 +51,9 @@ export default function StripLayout({
 				</noscript>
 				<script
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed, inline gate that has to run before paint
-					dangerouslySetInnerHTML={{ __html: `${THEME_GATE}${PRELOADER_GATE}` }}
+					dangerouslySetInnerHTML={{
+						__html: `${MODE_GATE}${THEME_GATE}${PRELOADER_GATE}`,
+					}}
 				/>
 			</head>
 			<body>

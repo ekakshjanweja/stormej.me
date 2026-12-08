@@ -1,6 +1,8 @@
 // biome-ignore-all lint/suspicious/noUnnecessaryConditions: biome reports the switch cases below as unreachable; they are not
 "use client";
 
+import { SiteHeader } from "@stormej/design/chrome";
+import { type NavItem, SITE_BRAND, SITE_NAV } from "@stormej/design/nav";
 import { X as CloseIcon, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,18 +13,10 @@ import { ModeToggle } from "@/components/mode-toggle";
 import { track } from "@/lib/analytics";
 import { resume } from "@/lib/constants/links";
 import { TROVE_ENABLED } from "@/lib/trove-config";
-import { cn } from "@/lib/utils";
 
-const navItems = [
-	{ href: "/work", label: "work" },
-	{ href: "/projects", label: "projects" },
-	{ href: "/blog", label: "blog" },
-	...(TROVE_ENABLED ? [{ href: "/trove", label: "trove" }] : []),
-	{ href: "/about", label: "about" },
-];
-
-const focusRing =
-	"rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2";
+const navItems = SITE_NAV.filter(
+	(item) => TROVE_ENABLED || item.href !== "/trove"
+);
 
 /** Single-key shortcuts. A key missing here is simply not a shortcut. */
 const SHORTCUT_ACTIONS: Record<string, string> = {
@@ -48,43 +42,6 @@ const SHORTCUT_PATHS: Record<string, string> = {
 	...(TROVE_ENABLED ? { v: "/trove" } : {}),
 };
 
-type NavItem = (typeof navItems)[number];
-
-function DesktopNavLink({
-	item,
-	isActive,
-}: {
-	item: NavItem;
-	isActive: boolean;
-}) {
-	const onClick = useCallback(
-		() =>
-			track("nav_link_clicked", {
-				href: item.href,
-				label: item.label,
-				surface: "desktop",
-			}),
-		[item.href, item.label]
-	);
-
-	return (
-		<Link
-			aria-current={isActive ? "page" : undefined}
-			className={cn(
-				"nav-link text-[14px] transition-colors duration-150",
-				isActive
-					? "text-foreground"
-					: "text-muted-foreground hover:text-foreground",
-				focusRing
-			)}
-			href={item.href}
-			onClick={onClick}
-		>
-			{item.label}
-		</Link>
-	);
-}
-
 function MobileNavLink({
 	item,
 	isActive,
@@ -106,12 +63,7 @@ function MobileNavLink({
 	return (
 		<Link
 			aria-current={isActive ? "page" : undefined}
-			className={cn(
-				"nav-overlay-link text-base transition-colors duration-150",
-				isActive
-					? "text-foreground"
-					: "text-muted-foreground hover:text-foreground"
-			)}
+			className="sj-sheet-link"
 			href={item.href}
 			onClick={onClick}
 		>
@@ -223,81 +175,65 @@ export function Navbar() {
 		return () => window.removeEventListener("keydown", handleKeyDown);
 	}, [isMobileMenuOpen, inVault, closeMobileMenu, runShortcut]);
 
+	const trackNav = useCallback(
+		(item: NavItem) =>
+			track("nav_link_clicked", {
+				href: item.href,
+				label: item.label,
+				surface: "desktop",
+			}),
+		[]
+	);
+
 	return (
 		<>
-			<nav
-				className={cn(
-					"site-nav sticky top-0 z-50 mb-10 px-4 py-5",
-					"flex items-center justify-between",
-					"bg-background/85 backdrop-blur-md"
-				)}
-			>
-				<Link
-					aria-label="ekaksh janweja, home"
-					className={cn(
-						"nav-brand font-normal text-[15px] text-foreground tracking-tight",
-						"hover-dim",
-						focusRing
-					)}
-					href="/"
-				>
-					ekaksh janweja
-				</Link>
-
-				<div className="nav-links hidden items-center gap-6 md:ml-auto md:flex">
-					{navItems.map((item) => (
-						<DesktopNavLink
-							isActive={pathname === item.href}
-							item={item}
-							key={item.href}
-						/>
-					))}
-				</div>
-
-				<div className="nav-actions flex items-center gap-3 md:ml-6">
-					{inVault ? null : <ModeToggle />}
-					<button
-						aria-expanded={isMobileMenuOpen}
-						aria-label="Toggle menu"
-						className="nav-menu-button hover-dim -mr-2 inline-flex rounded p-2 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 md:hidden"
-						id="mobile-menu-button"
-						onClick={toggleMobileMenu}
-						type="button"
-					>
-						{isMobileMenuOpen ? (
-							<CloseIcon className="h-5 w-5" />
-						) : (
-							<Menu className="h-5 w-5" />
-						)}
-					</button>
-				</div>
-			</nav>
+			<SiteHeader
+				actions={
+					<>
+						{inVault ? null : <ModeToggle />}
+						<button
+							aria-expanded={isMobileMenuOpen}
+							aria-label="Toggle menu"
+							className="sj-icon-btn sj-menu-btn"
+							id="mobile-menu-button"
+							onClick={toggleMobileMenu}
+							type="button"
+						>
+							{isMobileMenuOpen ? <CloseIcon /> : <Menu />}
+						</button>
+					</>
+				}
+				brand={SITE_BRAND}
+				current={pathname ?? undefined}
+				items={navItems}
+				linkAs={Link}
+				onNavigate={trackNav}
+			/>
 
 			{isMobileMenuOpen && (
-				<div
-					className="nav-overlay fixed inset-0 z-50 bg-background/95 backdrop-blur-md"
-					id="mobile-menu"
-				>
-					<div className="flex justify-end p-4">
+				<div className="sj-sheet" id="mobile-menu">
+					<div className="sj-frame sj-header-row">
+						<span aria-hidden="true" />
 						<button
 							aria-label="Close mobile menu"
-							className="nav-overlay-close hover-dim p-2 text-foreground"
+							className="sj-icon-btn"
 							onClick={closeMobileMenu}
 							type="button"
 						>
-							<CloseIcon className="h-5 w-5" />
+							<CloseIcon />
 						</button>
 					</div>
-					<div className="nav-overlay-list mx-auto flex max-w-sm flex-col gap-5 p-6 pt-4">
+					<ul className="sj-frame sj-sheet-list">
 						{navItems.map((item) => (
-							<MobileNavLink
-								isActive={pathname === item.href}
-								item={item}
-								key={item.href}
-								onNavigate={closeMobileMenu}
-							/>
+							<li key={item.href}>
+								<MobileNavLink
+									isActive={pathname === item.href}
+									item={item}
+									onNavigate={closeMobileMenu}
+								/>
+							</li>
 						))}
-					</div>
+					</ul>
 				</div>
 			)}
 		</>

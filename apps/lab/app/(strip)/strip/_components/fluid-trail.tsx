@@ -279,27 +279,30 @@ const FALLBACK_TINTS: Rgb[] = [
 	[0.89, 0.38, 0.18],
 ];
 
-const HEX = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
+const RGB = /rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/;
 
-const rgbOf = (value: string, fallback: Rgb): Rgb => {
-	const match = HEX.exec(value.trim());
+/* the tokens are light-dark() pairs and var() chains, so a colour is read
+   the way the page paints it: set as a probe's colour, read back as rgb */
+const rgbOf = (probe: HTMLElement, name: string, fallback: Rgb): Rgb => {
+	probe.style.color = `var(${name})`;
+	const match = RGB.exec(getComputedStyle(probe).color);
 	if (!match) {
 		return fallback;
 	}
 	const [, r = "0", g = "0", b = "0"] = match;
-	return [
-		Number.parseInt(r, 16) / 255,
-		Number.parseInt(g, 16) / 255,
-		Number.parseInt(b, 16) / 255,
-	];
+	return [Number(r) / 255, Number(g) / 255, Number(b) / 255];
 };
 
 /** the palette's light glow, mid glow and accent, as the shader wants them */
 const readTints = (): Rgb[] => {
-	const style = getComputedStyle(document.documentElement);
-	return ["--glow-1", "--glow-2", "--sage"].map((name, index) =>
-		rgbOf(style.getPropertyValue(name), FALLBACK_TINTS[index] ?? [1, 1, 1])
+	const probe = document.createElement("span");
+	probe.hidden = true;
+	document.body.append(probe);
+	const tints = ["--glow-1", "--glow-2", "--sage"].map((name, index) =>
+		rgbOf(probe, name, FALLBACK_TINTS[index] ?? [1, 1, 1])
 	);
+	probe.remove();
+	return tints;
 };
 
 const startFluid = (canvas: HTMLCanvasElement) => {
@@ -464,13 +467,14 @@ const startFluid = (canvas: HTMLCanvasElement) => {
 		velocity.swap();
 	};
 
-	/* the trail follows the colour theme, and changes when it does */
+	/* the trail follows the colour theme and the mode, and changes when
+	   either does */
 	let tints = readTints();
 	const themeWatch = new MutationObserver(() => {
 		tints = readTints();
 	});
 	themeWatch.observe(document.documentElement, {
-		attributeFilter: ["data-theme"],
+		attributeFilter: ["data-theme", "class"],
 		attributes: true,
 	});
 

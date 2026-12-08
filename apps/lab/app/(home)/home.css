@@ -1,31 +1,18 @@
-/* the lab index: stormej.me's sage paper, one column, quiet motion */
+/* the lab index: one column, quiet motion, on packages/design's tokens */
 
 :root {
-	--paper: #f5f6f2;
-	--paper-deep: #ebede7;
-	--ink: #1a1d1a;
-	--ink-soft: #646c63;
-	--line: #e0e3dc;
-	--sage: #3d6a4c;
+	/* the lab index's names for packages/design/tokens.css */
+	--paper: var(--color-paper);
+	--paper-deep: var(--color-paper-2);
+	--ink: var(--color-ink);
+	--ink-soft: var(--color-ink-3);
+	--line: var(--color-rule);
+	--sage: var(--color-accent);
 
-	--font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-	--font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-	--font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+	--font-sans: var(--font-body);
+	--font-serif: var(--font-written);
 
-	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-
-	color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--paper: #111311;
-		--paper-deep: #1b1e1b;
-		--ink: #e7ebe6;
-		--ink-soft: #949b93;
-		--line: #262a26;
-		--sage: #8fc09d;
-	}
+	--ease-out: var(--ease);
 }
 
 *,
@@ -58,18 +45,18 @@ a {
 .lab {
 	display: flex;
 	flex-direction: column;
-	gap: 64px;
-	width: min(100% - 48px, 680px);
+	gap: var(--space-8);
+	width: min(100% - 2 * var(--gutter), var(--measure));
 	min-height: 100dvh;
-	padding: 40px 0 32px;
+	padding: var(--space-6) 0 var(--space-6);
 	margin-inline: auto;
 }
 
 .lab-head {
 	display: flex;
-	gap: 8px;
-	font-family: var(--font-mono);
-	font-size: 12px;
+	gap: var(--space-2);
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
 	color: var(--ink-soft);
 }
 
@@ -78,21 +65,17 @@ a {
 }
 
 .lab-intro h1 {
-	margin-bottom: 16px;
-	font-family: var(--font-serif);
-	font-size: clamp(56px, 12vw, 96px);
-	font-weight: 400;
-	line-height: 0.9;
-	letter-spacing: -0.02em;
-}
-
-.lab-intro em {
-	color: var(--sage);
+	margin: 0 0 var(--space-5) -0.04em;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
 }
 
 .lab-intro p {
 	max-width: 52ch;
-	font-size: 15px;
+	font-size: var(--text-body);
 	line-height: 1.6;
 	color: var(--ink-soft);
 	text-wrap: pretty;
@@ -105,44 +88,46 @@ a {
 
 .lab-row {
 	position: relative;
-	padding: 20px 0;
+	padding: var(--space-4) 0;
 	border-bottom: 1px solid var(--line);
 }
 
 .lab-link {
 	display: grid;
 	grid-template-columns: 32px 1fr auto;
-	row-gap: 6px;
-	column-gap: 16px;
+	row-gap: var(--space-1);
+	column-gap: var(--space-4);
 	align-items: baseline;
 }
 
 .lab-index {
-	font-family: var(--font-mono);
-	font-size: 12px;
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
 	color: var(--ink-soft);
 }
 
 .lab-title {
-	font-family: var(--font-serif);
-	font-size: 36px;
+	font-family: var(--font-display);
+	font-size: var(--text-title);
+	font-weight: var(--weight-head);
 	line-height: 1;
-	transition: color 160ms var(--ease-out);
+	letter-spacing: var(--tracking-head);
+	transition: color var(--dur-1) var(--ease-out);
 }
 
 .lab-arrow {
-	font-family: var(--font-mono);
-	font-size: 14px;
+	font-family: var(--font-body);
+	font-size: var(--text-small);
 	color: var(--ink-soft);
 	transition:
-		transform 160ms var(--ease-out),
-		color 160ms var(--ease-out);
+		transform var(--dur-1) var(--ease-out),
+		color var(--dur-1) var(--ease-out);
 }
 
 .lab-summary {
 	grid-column: 2 / 4;
 	max-width: 46ch;
-	font-size: 14px;
+	font-size: var(--text-small);
 	line-height: 1.55;
 	color: var(--ink-soft);
 }
@@ -151,32 +136,32 @@ a {
 .lab-meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px 24px;
+	gap: var(--space-2) var(--space-5);
 	align-items: baseline;
 	justify-content: space-between;
-	padding-left: 48px;
-	margin-top: 12px;
+	padding-left: var(--space-7);
+	margin-top: var(--space-3);
 }
 
 .lab-pages ul {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px 14px;
+	gap: var(--space-1) var(--space-3);
 	list-style: none;
 }
 
 .lab-pages a {
 	position: relative;
 	z-index: 1;
-	font-family: var(--font-mono);
-	font-size: 12px;
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
 	color: var(--ink);
 	text-decoration: underline;
 	text-decoration-color: var(--line);
 	text-underline-offset: 4px;
 	transition:
-		color 160ms var(--ease-out),
-		text-decoration-color 160ms var(--ease-out);
+		color var(--dur-1) var(--ease-out),
+		text-decoration-color var(--dur-1) var(--ease-out);
 }
 
 .lab-pages a:hover {
@@ -185,8 +170,8 @@ a {
 }
 
 .lab-after {
-	font-family: var(--font-mono);
-	font-size: 11px;
+	font-family: var(--font-body);
+	font-size: var(--text-micro);
 	color: var(--ink-soft);
 }
 
@@ -204,7 +189,7 @@ a {
 .lab-cover {
 	position: absolute;
 	top: 50%;
-	right: -220px;
+	right: calc(var(--space-10) * -1.75);
 	width: 150px;
 	aspect-ratio: 3 / 4;
 	overflow: hidden;
@@ -243,9 +228,9 @@ a {
 
 /* experiments that were tried and set aside: same rows, no links, quieter */
 .lab-archive-title {
-	margin-bottom: 12px;
-	font-family: var(--font-mono);
-	font-size: 12px;
+	margin-bottom: var(--space-3);
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
 	font-weight: 400;
 	color: var(--ink-soft);
 }
@@ -256,8 +241,8 @@ a {
 }
 
 .lab-status {
-	font-family: var(--font-mono);
-	font-size: 11px;
+	font-family: var(--font-body);
+	font-size: var(--text-micro);
 	color: var(--ink-soft);
 }
 
@@ -269,8 +254,8 @@ a {
 	display: flex;
 	justify-content: space-between;
 	margin-top: auto;
-	font-family: var(--font-mono);
-	font-size: 12px;
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
 	color: var(--ink-soft);
 }
 
