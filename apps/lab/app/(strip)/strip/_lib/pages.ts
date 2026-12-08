@@ -1,14 +1,14 @@
+import { SITE_NAV } from "@stormej/design/nav";
 import { SITE } from "@/lib/profile";
 
 /* the strip's pages. only the home lives in the strip now: what the about
-   page said, the home's faces open as cards. work, projects and writing are
-   stormej.me's own, and contact lives in the outro. strip paths are bare:
+   page said, the home's faces open as cards. the site's nav (packages/design) is
+   stormej.me's own pages, and contact lives in the outro. strip paths are bare:
    next/link and the curtain's router.push add the base path themselves */
-export const PAGES = [
-	{ href: `${SITE}/work`, label: "work" },
-	{ href: `${SITE}/projects`, label: "projects" },
-	{ href: `${SITE}/blog`, label: "writing" },
-] as const;
+export const PAGES = SITE_NAV.map((item) => ({
+	href: `${SITE}${item.href}`,
+	label: item.label,
+}));
 
 /** "page" on the page itself, "true" anywhere under it */
 export const currentFor = (pathname: string, href: string) => {

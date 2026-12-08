@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LocalContext } from "@/components/local-context";
-import { ModeToggle } from "@/components/mode-toggle";
 import {
 	github,
 	instagram,
@@ -24,14 +23,14 @@ export const metadata: Metadata = {
 function Ext({ children, href }: { children: ReactNode; href: string }) {
 	if (href.startsWith("mailto:")) {
 		return (
-			<a className="letter-link" href={href}>
+			<a className="sj-link" href={href}>
 				{children}
 			</a>
 		);
 	}
 	return (
 		<a
-			className="letter-link"
+			className="sj-link"
 			href={href}
 			rel="noopener noreferrer"
 			target="_blank"
@@ -53,30 +52,29 @@ const contactLinks = [
 /** links within the site */
 function Int({ children, href }: { children: ReactNode; href: string }) {
 	return (
-		<Link className="letter-link" href={href}>
+		<Link className="sj-link" href={href}>
 			{children}
 		</Link>
 	);
 }
 
 /**
- * A one-page letter: who i am, what i've built, how to reach me. Stands
- * alone without the navbar or footer (components/site-chrome.tsx). Header,
- * body and footer share one reading column so their edges line up.
+ * A one-page letter: who i am, what i've built, how to reach me, in the
+ * site's chrome and its reading column.
  */
 export default function AboutPage() {
 	return (
-		<div className="letter mx-auto flex min-h-svh w-full max-w-[40rem] flex-col justify-center px-6 py-10">
-			<header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-				<h1 className="headline text-[30px] leading-none">ekaksh janweja</h1>
-				<div className="flex items-center gap-3 sm:-mr-2">
-					<LocalContext />
-					<ModeToggle />
-				</div>
+		<div className="letter sj-wrap">
+			<header className="sj-page-head">
+				<h1 className="sj-head">
+					about
+					<span aria-hidden="true" className="sj-stop" />
+				</h1>
+				<LocalContext />
 			</header>
 
-			<section aria-label="about" className="mt-8 space-y-5">
-				<p className="hero-lede text-[22px] leading-snug">
+			<section aria-label="about" className="space-y-5">
+				<p className="sj-lede">
 					early-stage engineer taking products from idea to production, simple
 					and fast. currently a mobile engineer at{" "}
 					<Ext href="https://bullzeyegolf.com/">bullzeye</Ext>.
@@ -149,21 +147,18 @@ export default function AboutPage() {
 				</p>
 			</section>
 
-			<footer className="mt-8">
-				<nav
-					aria-label="contact and links"
-					className="flex flex-col gap-3 border-border border-t pt-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-				>
-					<ul className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-						{contactLinks.map(({ href, label }) => (
-							<li key={label}>
-								<Ext href={href}>{label}</Ext>
-							</li>
-						))}
-					</ul>
-					<Int href="/">the rest of the site</Int>
-				</nav>
-			</footer>
+			<nav
+				aria-label="contact and links"
+				className="mt-10 border-border border-t pt-5"
+			>
+				<ul className="sj-slashes">
+					{contactLinks.map(({ href, label }) => (
+						<li key={label}>
+							<Ext href={href}>{label}</Ext>
+						</li>
+					))}
+				</ul>
+			</nav>
 		</div>
 	);
 }

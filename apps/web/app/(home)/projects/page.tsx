@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-head";
 import { listProjects } from "@/lib/projects";
 import { ProjectGrid } from "../_components/projects";
 import { ArchivedProjects } from "./archived-projects";
@@ -36,10 +37,15 @@ export default function Projects() {
 	const archived = projects.filter((project) => project.archived);
 
 	return (
-		<main>
-			<h1 className="sr-only">projects</h1>
+		<div>
+			<PageHead
+				meta={`${active.length} live, ${archived.length} archived`}
+				title="projects"
+			>
+				{description}
+			</PageHead>
 			<ProjectGrid projects={active} />
 			<ArchivedProjects projects={archived} />
-		</main>
+		</div>
 	);
 }

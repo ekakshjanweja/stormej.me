@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHead } from "@/components/page-head";
 import { TrovePreview } from "@/components/trove/trove-preview";
 import { listTrove } from "@/lib/trove";
 import { TROVE_ENABLED } from "@/lib/trove-config";
@@ -40,37 +41,30 @@ export default function Trove() {
 	const items = listTrove();
 
 	return (
-		<main>
-			<h1 className="sr-only">trove</h1>
-			<p className="mb-8 text-pretty font-light text-[13px] text-muted-foreground leading-[1.6]">
+		<div className="sj-column">
+			<PageHead meta={`${items.length} pieces`} title="trove">
 				{description}
-			</p>
-			<ul className="flex flex-col gap-5">
+			</PageHead>
+			<ul className="sj-rows">
 				{items.map((item) => (
 					<li key={item.slug}>
 						<TrovePreview demo={item.demo} surface="trove" title={item.title}>
-							<Link
-								className="group flex flex-col gap-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-								href={item.url}
-							>
-								<div className="flex min-w-0 flex-col gap-0.5">
-									<span className="link-underline-hover font-medium text-[14px] text-foreground sm:truncate">
-										{item.title}
-									</span>
-									{(item.description ?? item.subtitle) && (
-										<span className="font-light text-[12px] text-muted-foreground leading-snug sm:line-clamp-1">
-											{item.description ?? item.subtitle}
-										</span>
-									)}
-								</div>
-								<span className="meta-tag shrink-0 whitespace-nowrap tabular-nums">
-									{item.sourceFile ?? item.tech.join(" · ")}
+							<Link className="sj-row" href={item.url}>
+								<span aria-hidden="true" className="sj-sq" />
+								<span className="sj-row-title">{item.title}</span>
+								<span className="sj-row-meta">
+									{item.sourceFile ?? item.tech.join(" / ")}
 								</span>
+								{(item.description ?? item.subtitle) && (
+									<span className="sj-row-desc">
+										{item.description ?? item.subtitle}
+									</span>
+								)}
 							</Link>
 						</TrovePreview>
 					</li>
 				))}
 			</ul>
-		</main>
+		</div>
 	);
 }

@@ -51,6 +51,11 @@ body {
 	margin-inline: auto;
 }
 
+/* the reading column, at the frame's left edge */
+.sj-column {
+	max-width: var(--measure);
+}
+
 .sj-frame {
 	width: min(var(--container), 100% - 2 * var(--gutter));
 	margin-inline: auto;
@@ -153,43 +158,45 @@ body {
 
 /* ─── type roles ─────────────────────────────────────────────────────── */
 
+/* titles are set in the written face, upright, and end on a square. the
+   heavy grotesk is the wordmark's and a lab experiment's poster type */
 .sj-display {
 	min-width: 0;
-	margin: 0 0 0 -0.04em;
-	font-family: var(--font-display);
+	margin: 0 0 0 -0.03em;
+	font-family: var(--font-written);
 	font-size: var(--text-display);
-	font-weight: var(--weight-display);
+	font-weight: var(--weight-body);
 	line-height: var(--leading-display);
-	letter-spacing: var(--tracking-display);
+	letter-spacing: var(--tracking-written);
 	overflow-wrap: break-word;
 }
 
 .sj-head {
 	min-width: 0;
 	margin: 0;
-	font-family: var(--font-display);
+	font-family: var(--font-written);
 	font-size: var(--text-head);
-	font-weight: var(--weight-display);
-	line-height: 0.95;
-	letter-spacing: var(--tracking-head);
+	font-weight: var(--weight-body);
+	line-height: 1;
+	letter-spacing: var(--tracking-written);
 	overflow-wrap: break-word;
 }
 
 .sj-title {
 	margin: 0;
-	font-family: var(--font-display);
+	font-family: var(--font-written);
 	font-size: var(--text-title);
-	font-weight: var(--weight-head);
+	font-weight: var(--weight-body);
 	line-height: var(--leading-tight);
-	letter-spacing: var(--tracking-head);
+	letter-spacing: var(--tracking-written);
 }
 
 /* the period is a square, and it fills in on arrival */
 .sj-stop {
 	display: inline-block;
-	width: 0.17em;
-	height: 0.17em;
-	margin-left: 0.07em;
+	width: 0.15em;
+	height: 0.15em;
+	margin-left: 0.06em;
 	vertical-align: baseline;
 	background: var(--color-accent);
 	border-radius: calc(var(--radius-cell) * 2);
@@ -532,8 +539,10 @@ body {
 
 .sj-page-head {
 	display: grid;
-	gap: var(--space-5);
-	padding-block: var(--space-7) var(--space-8);
+	gap: var(--space-4);
+	justify-items: start;
+	max-width: var(--measure);
+	padding-block: var(--space-8) var(--space-7);
 }
 
 /* ─── sections and rows ──────────────────────────────────────────────── */

@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 
 /**
- * Every long page shares one shape: an overview panel fixed to the left edge
- * of the window, top to bottom (the heading, what the project is, the facts,
- * the demo film), and the story on the right, read top to bottom with screens
- * right where the text needs them. The navbar and the footer sit on the right
- * too (see SiteChrome), so the panel is never cut. On phones the panel
- * becomes a band across the top, then the story.
+ * Every long page shares one shape, inside the same frame as the header: an
+ * overview column that stays in view (the heading, what the project is, the
+ * facts, the demo film), and the story beside it, read top to bottom with
+ * screens right where the text needs them. On phones the overview comes
+ * first, then the story.
  */
 export function StoryLayout({
 	intro,
@@ -23,19 +22,17 @@ export function StoryLayout({
 	children: ReactNode;
 }) {
 	return (
-		// on wide screens the grid reaches out to the window's left edge; its
-		// first column only holds the panel's place
-		<div className="lg:ml-[calc(50%-50vw)] lg:grid lg:grid-cols-[var(--story-panel)_minmax(0,1fr)]">
-			{/* on short windows a long panel scrolls on its own; lenis leaves it be */}
+		<div className="pt-8 lg:grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
+			{/* on short windows a long overview scrolls on its own; lenis leaves it be */}
 			<aside
-				className="-mx-4 mb-12 space-y-10 border-border border-b px-4 py-8 lg:fixed lg:top-18 lg:bottom-0 lg:left-0 lg:m-0 lg:w-(--story-panel) lg:overflow-y-auto lg:border-border lg:border-r lg:border-b-0 lg:px-12 lg:py-8 lg:[scrollbar-width:none]"
+				className="mb-12 space-y-10 border-border border-b pb-10 lg:sticky lg:top-24 lg:mb-0 lg:max-h-[calc(100svh-7rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:pb-8 lg:[scrollbar-width:none]"
 				data-lenis-prevent
 			>
 				{intro}
 				{aside}
 			</aside>
-			<div className="min-w-0 lg:col-start-2 lg:pt-10 lg:pb-24 lg:pl-16 xl:pl-24">
-				<div className="lg:max-w-[46rem]">
+			<div className="min-w-0 lg:pb-24">
+				<div className="max-w-[46rem]">
 					{header && <div className="mb-16">{header}</div>}
 					{children}
 				</div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/page-head";
 import { listBlogs } from "@/lib/blog";
 
 const description = "writing on mobile development, side projects, and life";
@@ -33,32 +34,24 @@ export default function Blog() {
 	const blogs = listBlogs();
 
 	return (
-		<main>
-			<h1 className="sr-only">writing</h1>
-			<ul className="flex flex-col gap-5">
+		<div className="sj-column">
+			<PageHead meta={`${blogs.length} posts`} title="writing">
+				{description}
+			</PageHead>
+			<ul className="sj-rows">
 				{blogs.map((blog) => (
 					<li key={blog.slug}>
-						<Link
-							className="group flex flex-col gap-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-							href={blog.url}
-						>
-							<div className="flex min-w-0 flex-col gap-0.5">
-								<span className="link-underline-hover font-medium text-[14px] text-foreground sm:truncate">
-									{blog.title}
-								</span>
-								{blog.description && (
-									<span className="font-light text-[12px] text-muted-foreground leading-snug sm:line-clamp-1">
-										{blog.description}
-									</span>
-								)}
-							</div>
-							<span className="meta-tag shrink-0 whitespace-nowrap">
-								{blog.formattedDate}
-							</span>
+						<Link className="sj-row" href={blog.url}>
+							<span aria-hidden="true" className="sj-sq" />
+							<span className="sj-row-title">{blog.title}</span>
+							<span className="sj-row-meta">{blog.formattedDate}</span>
+							{blog.description && (
+								<span className="sj-row-desc">{blog.description}</span>
+							)}
 						</Link>
 					</li>
 				))}
 			</ul>
-		</main>
+		</div>
 	);
 }

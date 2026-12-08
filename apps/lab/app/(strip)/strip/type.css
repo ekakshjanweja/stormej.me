@@ -62,7 +62,6 @@
 /* small display: names, titles in lists */
 :root[data-type="grotesk"]
 	:is(
-		.nav-logo,
 		.email-address,
 		.rec-heading,
 		.rec-title,
@@ -75,10 +74,6 @@
 	) {
 	font-weight: var(--small-weight);
 	letter-spacing: var(--small-tracking);
-}
-
-:root[data-type="grotesk"] .nav-pages a[aria-current="page"] {
-	font-weight: var(--mid-weight);
 }
 
 /* emphasis: italic or upright, as the style says */

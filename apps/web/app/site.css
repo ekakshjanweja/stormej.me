@@ -4,10 +4,13 @@
 
 /* ─── font roles ─────────────────────────────────────────────────────── */
 
-.headline,
-.prose-fuma :is(h1, h2, h3) {
+.headline {
 	font-weight: var(--display-weight);
 	letter-spacing: var(--display-tracking);
+}
+.prose-fuma :is(h1, h2, h3) {
+	font-weight: var(--weight-body);
+	letter-spacing: var(--tracking-written);
 }
 .hero-lede {
 	font-weight: var(--lede-weight);
@@ -79,24 +82,11 @@ html[data-curtain="intro"] body::after {
 
 /* ─── about (app/about/page.tsx) ─────────────────────────────────────── */
 
-/* a short letter in the site's own type: the display serif for the name
-   and the opening line, the body sans for the rest, links in the accent */
+/* a short letter in the site's own type */
 .letter {
-	font-family: var(--font-sans);
-	font-size: 0.9375rem;
-	line-height: 1.6;
-	color: var(--foreground);
-}
-.letter-link {
-	color: var(--text-highlight);
-	text-decoration-line: underline;
-	text-decoration-thickness: 1px;
-	text-decoration-color: transparent;
-	text-underline-offset: 3px;
-	transition: text-decoration-color var(--motion-duration) var(--motion-ease);
-}
-.letter-link:hover {
-	text-decoration-color: currentColor;
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+	color: var(--color-ink);
 }
 
 /* "1:15 AM · new delhi [flag] · [cloud] 21°C" (components/local-context.tsx) */
@@ -104,7 +94,7 @@ html[data-curtain="intro"] body::after {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	font-size: 0.875rem;
+	font-size: var(--text-small);
 	font-variant-numeric: tabular-nums;
 	line-height: 1.2;
 	color: var(--muted-foreground);

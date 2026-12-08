@@ -29,9 +29,9 @@ export function DesktopOnly({ children }: { children: ReactNode }) {
 		<div className="desktop-only">
 			<div className="desktop-only-gate">
 				<div className="desktop-only-note">
-					<p className="desktop-only-mark">ekaksh janweja · lab</p>
-					<h1 className="desktop-only-title">
-						made for a <em>desktop</em>
+					<h1 className="desktop-only-title sj-head">
+						made for a desktop
+						<span aria-hidden="true" className="sj-stop" />
 					</h1>
 					{/* css shows the reason that fits the screen */}
 					<p className="desktop-only-why" data-why="touch">
@@ -44,8 +44,8 @@ export function DesktopOnly({ children }: { children: ReactNode }) {
 						sideways. make this one bigger and it opens, or see the portfolio
 						meanwhile.
 					</p>
-					<a className="desktop-only-link" href={SITE}>
-						see the portfolio <span aria-hidden="true">→</span>
+					<a className="desktop-only-link sj-btn sj-btn-go" href={SITE}>
+						see the portfolio
 					</a>
 				</div>
 			</div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-head";
 import { listWork } from "@/lib/work";
 import { WorkCard } from "../_components/work";
 
@@ -32,13 +33,15 @@ export const metadata: Metadata = {
 export default function Work() {
 	const work = listWork();
 	return (
-		<main>
-			<h1 className="sr-only">work</h1>
+		<div>
+			<PageHead meta={`${work.length} teams`} title="work">
+				{description}
+			</PageHead>
 			<ul className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
 				{work.map((item) => (
 					<WorkCard item={item} key={item.slug} />
 				))}
 			</ul>
-		</main>
+		</div>
 	);
 }

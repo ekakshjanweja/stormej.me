@@ -1,7 +1,10 @@
-import { THEME_GATE } from "@stormej/design/nav";
+import { SiteFooter, SiteHeader } from "@stormej/design/chrome";
+import { SITE_BRAND, SITE_NAV, THEME_GATE } from "@stormej/design/nav";
 import type { Metadata, Viewport } from "next";
 import { DesktopOnly } from "@/components/desktop-only";
+import { ModeToggle } from "@/components/mode-toggle";
 import { fontVariables } from "@/lib/fonts";
+import { LINKS, PERSON, SITE } from "@/lib/profile";
 import "@stormej/design/tokens.css";
 import "@stormej/design/base.css";
 import "./home.css";
@@ -20,6 +23,10 @@ export const viewport: Viewport = {
 	],
 };
 
+/* the lab sits under stormej.me/experiments; the nav's pages are the main
+   site's */
+const onSite = (href: string) => `${SITE}${href === "/" ? "" : href}`;
+
 export default function HomeLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -32,8 +39,41 @@ export default function HomeLayout({
 				/>
 			</head>
 			<body>
+				<SiteHeader
+					actions={<ModeToggle />}
+					brand={SITE_BRAND}
+					items={SITE_NAV}
+					resolve={onSite}
+				/>
 				{/* every experiment it lists is desktop only, so the index is too */}
 				<DesktopOnly>{children}</DesktopOnly>
+				<SiteFooter
+					brand={SITE_BRAND}
+					end={
+						<ul className="sj-slashes">
+							<li>
+								<a
+									href={LINKS.instagram}
+									rel="noopener noreferrer"
+									target="_blank"
+								>
+									@stormej.studio
+									<span className="sj-sr">
+										{" "}
+										on instagram (opens in a new tab)
+									</span>
+								</a>
+							</li>
+						</ul>
+					}
+					middle={
+						<ul className="sj-slashes">
+							<li>{PERSON.location}</li>
+							<li>lab</li>
+						</ul>
+					}
+					resolve={onSite}
+				/>
 			</body>
 		</html>
 	);

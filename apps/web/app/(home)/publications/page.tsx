@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-head";
 import { listPublications } from "@/lib/publication";
 import { PublicationsList } from "./publications-list";
 
@@ -24,9 +25,9 @@ export default function Publications() {
 	const publications = listPublications();
 
 	return (
-		<main>
-			<h1 className="sr-only">publications</h1>
+		<div className="sj-column">
+			<PageHead title="publications">{description}</PageHead>
 			<PublicationsList publications={publications} />
-		</main>
+		</div>
 	);
 }

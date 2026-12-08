@@ -1,17 +1,18 @@
 "use client";
 
+import { Mark } from "@stormej/design/chrome";
+import { SITE_BRAND } from "@stormej/design/nav";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect } from "react";
+import { ModeToggle } from "@/components/mode-toggle";
 import { SfxControl } from "@/components/sfx";
-import { LINKS, PERSON } from "@/lib/profile";
+import { LINKS, SITE } from "@/lib/profile";
 import { gsap, reducedMotion, SIDEWAYS } from "../_lib/gsap";
 import { currentFor, PAGES } from "../_lib/pages";
-import { letters } from "../_lib/split";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { MobileMenu } from "./mobile-menu";
 import { PageLink } from "./page-link";
-import { StripLink } from "./strip-link";
 
 /* one turbulence filter, shared: whichever link is hovered borrows it while
    its displacement settles from 40 to 0 */
@@ -100,7 +101,6 @@ const useChromeAway = () => {
 export function Nav() {
 	useChromeAway();
 	const pathname = usePathname();
-	const surnameRef = useRef<HTMLSpanElement>(null);
 
 	const onPageEnter = useCallback(
 		(event: React.PointerEvent<HTMLAnchorElement>) => {
@@ -109,59 +109,35 @@ export function Nav() {
 		[]
 	);
 
-	const showSurname = useCallback((show: boolean) => {
-		const chars = surnameRef.current?.querySelectorAll("span");
-		if (!chars || reducedMotion()) {
-			return;
-		}
-		gsap.to(chars, {
-			duration: 0.55,
-			ease: show ? "power3.out" : "power3.in",
-			overwrite: true,
-			stagger: { each: 0.04, from: show ? "start" : "end" },
-			y: 0,
-			yPercent: show ? 0 : 120,
-		});
-	}, []);
-	const onLogoEnter = useCallback(() => showSurname(true), [showSurname]);
-	const onLogoLeave = useCallback(() => showSurname(false), [showSurname]);
-
 	return (
-		<header className="nav">
+		<header className="nav" data-site-header="">
 			<Wobble />
-			<StripLink
-				aria-label={`${PERSON.name}, home`}
-				className="nav-logo"
+			{/* the site's brand: home is the main site, strip is one of its
+			    experiments */}
+			<a
+				aria-label={`${SITE_BRAND.label}, home`}
+				className="nav-logo sj-brand"
 				data-cursor="nav"
-				href="/strip"
-				label="home"
-				onBlur={onLogoLeave}
-				onFocus={onLogoEnter}
-				onPointerEnter={onLogoEnter}
-				onPointerLeave={onLogoLeave}
+				data-site-brand=""
+				href={SITE}
 			>
-				<span>{PERSON.first}</span>
-				<span aria-hidden="true" className="nav-surname" ref={surnameRef}>
-					{letters(PERSON.last).map(({ char, key }) => (
-						<span key={key}>{char}</span>
-					))}
-				</span>
-			</StripLink>
+				<Mark />
+				{SITE_BRAND.label}
+			</a>
 
 			<nav aria-label="pages" className="nav-pages">
-				{PAGES.map((page, index) => (
-					<span key={page.href}>
-						<PageLink
-							aria-current={currentFor(pathname, page.href)}
-							data-cursor="nav"
-							href={page.href}
-							label={page.label}
-							onPointerEnter={onPageEnter}
-						>
-							{page.label}
-						</PageLink>
-						{index < PAGES.length - 1 ? ", " : null}
-					</span>
+				{PAGES.map((page) => (
+					<PageLink
+						aria-current={currentFor(pathname, page.href)}
+						className="sj-nav-link"
+						data-cursor="nav"
+						href={page.href}
+						key={page.href}
+						label={page.label}
+						onPointerEnter={onPageEnter}
+					>
+						{page.label}
+					</PageLink>
 				))}
 			</nav>
 
@@ -176,6 +152,7 @@ export function Nav() {
 					</ExternalLink>
 					<EmailPopover />
 				</nav>
+				<ModeToggle />
 				<MobileMenu pathname={pathname} />
 			</div>
 		</header>

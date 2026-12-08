@@ -42,9 +42,6 @@
 }
 
 :root {
-	/* width of the overview panel on detail pages (StoryLayout) */
-	--story-panel: clamp(26rem, 40vw, 38rem);
-
 	/* the shadcn names, for components that read the variables directly */
 	--background: var(--color-paper);
 	--foreground: var(--color-ink);
@@ -68,8 +65,8 @@
 	/* font roles */
 	--font-label: var(--font-body);
 	--font-lede: var(--font-written);
-	--display-weight: var(--weight-display);
-	--display-tracking: var(--tracking-head);
+	--display-weight: var(--weight-body);
+	--display-tracking: var(--tracking-written);
 	--lede-weight: 400;
 	--lede-tracking: -0.01em;
 
@@ -134,14 +131,13 @@ html {
 	color: var(--muted-foreground);
 }
 
-/* Editorial headline — serif display.
-   Used for hero, blog titles, page-level statements. */
+/* titles: the written face, upright (packages/design .sj-head) */
 .headline {
-	font-family: var(--font-display);
-	font-weight: 400;
-	line-height: 1.25;
+	font-family: var(--font-written);
+	font-weight: var(--weight-body);
+	line-height: 1.15;
 	color: var(--foreground);
-	letter-spacing: -0.01em;
+	letter-spacing: var(--tracking-written);
 }
 
 .headline em,
@@ -160,17 +156,9 @@ html {
 }
 .hero-lede em,
 .hero-lede i {
-	font-family: var(--font-display);
+	font-family: var(--font-written);
 	font-style: italic;
 	font-weight: 300;
-}
-
-/* Long-form prose — Garamond for blog body. */
-.prose-serif {
-	font-family: var(--font-garamond), ui-serif, Georgia, serif;
-	font-size: var(--text-prose);
-	line-height: 1.7;
-	color: var(--foreground);
 }
 
 /* Editorial MDX article body — sans body, Instrument Serif headings.
@@ -198,12 +186,12 @@ html {
 .prose-fuma h6 {
 	margin-top: 2em;
 	margin-bottom: 0.6em;
-	font-family: var(--font-display);
-	font-weight: 500;
-	line-height: 1.25;
+	font-family: var(--font-written);
+	font-weight: var(--weight-body);
+	line-height: 1.2;
 	color: var(--foreground);
-	letter-spacing: -0.01em;
-	scroll-margin-top: 5rem;
+	letter-spacing: var(--tracking-written);
+	scroll-margin-top: 6rem;
 }
 .prose-fuma a {
 	color: var(--text-highlight);

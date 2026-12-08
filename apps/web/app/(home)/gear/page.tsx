@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-head";
 
 const description = "the hardware i use day-to-day";
 
@@ -42,21 +43,16 @@ const gear = [
 
 export default function Gear() {
 	return (
-		<main>
-			<h1 className="section-label mb-8">gear</h1>
-			<ul className="flex flex-col gap-3">
+		<div className="sj-column">
+			<PageHead title="gear">{description}</PageHead>
+			<dl className="sj-rows">
 				{gear.map(({ label, value }) => (
-					<li
-						className="flex items-baseline justify-between gap-4 border-border/40 border-b pb-3 last:border-0"
-						key={label}
-					>
-						<span className="meta-tag">{label}</span>
-						<span className="text-right font-light text-[13px] text-foreground">
-							{value}
-						</span>
-					</li>
+					<div className="sj-row" key={label}>
+						<dt className="sj-row-meta">{label}</dt>
+						<dd className="sj-row-title m-0 font-normal">{value}</dd>
+					</div>
 				))}
-			</ul>
-		</main>
+			</dl>
+		</div>
 	);
 }

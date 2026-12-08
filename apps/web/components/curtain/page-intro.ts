@@ -31,7 +31,7 @@ export function pageIntro({
 	];
 	const nav = document.querySelector<HTMLElement>("[data-site-header]");
 	const eyebrow = document.querySelector<HTMLElement>(".hero-eyebrow");
-	const ledes = all(".home-hero .hero-lede").filter(
+	const ledes = all(".home-hero h1").filter(
 		(el) => heading || el.id !== "hero-heading"
 	);
 	const actions = all(".home-hero > div:last-child > *");

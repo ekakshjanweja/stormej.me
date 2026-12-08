@@ -14,8 +14,10 @@ async function recentDays(): Promise<number[]> {
 	try {
 		const { contributions } = await getGithubContributions();
 		const today = new Date().toISOString().slice(0, 10);
+		/* the api lists years newest first, days oldest first within one */
 		return contributions
 			.filter((day) => day.date <= today)
+			.sort((a, b) => a.date.localeCompare(b.date))
 			.slice(-STRIP_DAYS)
 			.map((day) => day.level);
 	} catch {

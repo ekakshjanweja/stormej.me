@@ -46,31 +46,18 @@ a {
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-8);
-	width: min(100% - 2 * var(--gutter), var(--measure));
-	min-height: 100dvh;
-	padding: var(--space-6) 0 var(--space-6);
+	width: min(100% - 2 * var(--gutter), var(--container));
+	padding: var(--space-7) 0 0;
 	margin-inline: auto;
 }
 
-.lab-head {
-	display: flex;
-	gap: var(--space-2);
-	font-family: var(--font-body);
-	font-size: var(--text-caption);
-	color: var(--ink-soft);
-}
-
-.lab-mark {
-	color: var(--ink);
-}
-
 .lab-intro h1 {
-	margin: 0 0 var(--space-5) -0.04em;
-	font-family: var(--font-display);
+	margin: 0 0 var(--space-5) -0.03em;
+	font-family: var(--font-written);
 	font-size: var(--text-display);
-	font-weight: var(--weight-display);
+	font-weight: var(--weight-body);
 	line-height: var(--leading-display);
-	letter-spacing: var(--tracking-display);
+	letter-spacing: var(--tracking-written);
 }
 
 .lab-intro p {
@@ -107,11 +94,11 @@ a {
 }
 
 .lab-title {
-	font-family: var(--font-display);
+	font-family: var(--font-written);
 	font-size: var(--text-title);
-	font-weight: var(--weight-head);
+	font-weight: var(--weight-body);
 	line-height: 1;
-	letter-spacing: var(--tracking-head);
+	letter-spacing: var(--tracking-written);
 	transition: color var(--dur-1) var(--ease-out);
 }
 
@@ -248,19 +235,6 @@ a {
 
 .lab-row-archived .lab-meta {
 	justify-content: flex-start;
-}
-
-.lab-foot {
-	display: flex;
-	justify-content: space-between;
-	margin-top: auto;
-	font-family: var(--font-body);
-	font-size: var(--text-caption);
-	color: var(--ink-soft);
-}
-
-.lab-foot a:hover {
-	color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

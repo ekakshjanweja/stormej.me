@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/page-head";
 import { mailTo } from "@/lib/constants/links";
 
 const description =
@@ -50,40 +51,35 @@ const sections = [
 
 export default function PrivacyPage() {
 	return (
-		<main className="flex flex-col gap-10">
-			<section>
-				<p className="section-label">privacy</p>
-				<h1 className="hero-lede mt-5 max-w-[58ch] text-[clamp(26px,4vw,34px)]">
-					what gets collected, what stays private, and what i ignore on purpose.
-				</h1>
-				<p className="mt-6 max-w-[58ch] text-[14px] text-muted-foreground leading-6">
-					last updated august 2026. written for humans, not for a compliance
-					team with a word count quota.
-				</p>
-			</section>
+		<div className="sj-column flex flex-col gap-10">
+			<PageHead
+				meta="last updated august 2026. written for humans, not for a compliance team with a word count quota."
+				title="privacy"
+			>
+				what gets collected, what stays private, and what i ignore on purpose.
+			</PageHead>
 
-			<ul className="flex max-w-[62ch] flex-col gap-8">
+			<ul className="flex flex-col gap-8">
 				{sections.map(({ title, body }) => (
 					<li className="flex flex-col gap-2" key={title}>
-						<h2 className="section-label">{title}</h2>
-						<p className="text-[14px] text-muted-foreground leading-6">
-							{body}
-						</p>
+						<h2 className="font-medium">{title}</h2>
+						<p className="text-muted-foreground">{body}</p>
 					</li>
 				))}
 			</ul>
 
-			<p className="meta-tag normal-case tracking-[0.08em]">
-				<Link className="hover-dim" href={mailTo}>
-					jekaksh@gmail.com
-				</Link>
-				<span aria-hidden className="mx-2 opacity-40">
-					·
-				</span>
-				<Link className="hover-dim" href="/terms">
-					terms
-				</Link>
-			</p>
-		</main>
+			<ul className="sj-slashes sj-meta">
+				<li>
+					<Link className="sj-quiet" href={mailTo}>
+						jekaksh@gmail.com
+					</Link>
+				</li>
+				<li>
+					<Link className="sj-quiet" href="/terms">
+						terms
+					</Link>
+				</li>
+			</ul>
+		</div>
 	);
 }
