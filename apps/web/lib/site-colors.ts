@@ -236,30 +236,34 @@ export const sameColors = (a: SiteColors, b: SiteColors) =>
 const mix = (colour: string, share: number, base: string) =>
 	`color-mix(in oklab, ${colour} ${share}%, ${base})`;
 
-/* one light-dark() pair per token, so the override follows whichever mode
-   is showing, chosen or the system's */
-const pair = (light: string, dark: string) => `light-dark(${light},${dark})`;
+/* the six picked colours of one mode, and the tokens derived from them.
+   plain values per mode, not light-dark(): code that reads a token with
+   getPropertyValue (mermaid, the loaders) needs a colour it can parse */
+function modeTokens(c: ModeColors) {
+	return [
+		`--color-paper:${c.background}`,
+		`--color-paper-2:${c.surface}`,
+		`--color-ink:${c.foreground}`,
+		`--color-ink-2:${mix(c.foreground, 70, c.muted)}`,
+		`--color-ink-3:${c.muted}`,
+		`--color-rule:${c.border}`,
+		`--color-rule-strong:${mix(c.foreground, 18, c.border)}`,
+		`--color-accent:${c.accent}`,
+		`--color-accent-ink:${c.background}`,
+		`--color-sq-0:${c.surface}`,
+		`--color-sq-1:${mix(c.accent, 30, c.background)}`,
+		`--color-sq-2:${mix(c.accent, 55, c.background)}`,
+		`--color-sq-3:${mix(c.accent, 80, c.background)}`,
+	].join(";");
+}
 
 /**
- * Overrides for packages/design/tokens.css: the six picked colours per mode,
- * and the tokens derived from them.
+ * Overrides for packages/design/tokens.css. Scoped with :not(.dark) / .dark
+ * so a light override never leaks into dark mode, whatever order they load
+ * in (next-themes always sets one of the two classes).
  */
-export function colorsCss({ dark, light }: SiteColors) {
-	const both = (pick: (colors: ModeColors) => string) =>
-		pair(pick(light), pick(dark));
-	return `:root{${[
-		`--color-paper:${both((c) => c.background)}`,
-		`--color-paper-2:${both((c) => c.surface)}`,
-		`--color-ink:${both((c) => c.foreground)}`,
-		`--color-ink-2:${both((c) => mix(c.foreground, 70, c.muted))}`,
-		`--color-ink-3:${both((c) => c.muted)}`,
-		`--color-rule:${both((c) => c.border)}`,
-		`--color-rule-strong:${both((c) => mix(c.foreground, 18, c.border))}`,
-		`--color-accent:${both((c) => c.accent)}`,
-		`--color-accent-ink:${both((c) => c.background)}`,
-		`--color-sq-0:${both((c) => c.surface)}`,
-		`--color-sq-1:${both((c) => mix(c.accent, 30, c.background))}`,
-		`--color-sq-2:${both((c) => mix(c.accent, 55, c.background))}`,
-		`--color-sq-3:${both((c) => mix(c.accent, 80, c.background))}`,
-	].join(";")}}`;
-}
+export const colorsCss = ({ dark, light }: SiteColors) =>
+	[
+		`:root:not(.dark){${modeTokens(light)}}`,
+		`:root.dark{${modeTokens(dark)}}`,
+	].join("\n");
