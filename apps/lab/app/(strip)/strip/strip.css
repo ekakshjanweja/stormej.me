@@ -55,17 +55,22 @@ html.lenis body {
 	overflow: clip;
 }
 
-a {
-	color: inherit;
-	text-decoration: none;
+/* element defaults sit in the reset layer too, under the shared pieces */
+@layer reset {
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
 }
 
-button {
-	font: inherit;
-	color: inherit;
-	cursor: pointer;
-	background: none;
-	border: 0;
+@layer reset {
+	button {
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+		background: none;
+		border: 0;
+	}
 }
 
 img {
@@ -105,10 +110,10 @@ em {
 
 .skip {
 	position: fixed;
-	top: 0.75rem;
-	left: 0.75rem;
+	top: var(--space-3);
+	left: var(--space-3);
 	z-index: 100;
-	padding: 0.5rem 0.875rem;
+	padding: var(--space-2) var(--space-3);
 	font-family: var(--font-mono);
 	font-size: var(--text-caption);
 	color: var(--paper);
@@ -153,7 +158,7 @@ em {
 
 .nav-tools {
 	display: flex;
-	gap: 1rem;
+	gap: var(--space-4);
 	align-items: center;
 	justify-self: end;
 }
@@ -205,8 +210,8 @@ em {
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
-	padding: 6rem var(--pad) 2.5rem;
-	color: var(--paper);
+	padding: var(--space-9) var(--pad) var(--space-6);
+	color: var(--color-night-ink);
 	background: var(--night);
 }
 
@@ -233,16 +238,16 @@ em {
 
 .menu-layer li a[aria-current="page"] {
 	font-style: italic;
-	color: var(--paper);
+	color: var(--color-night-ink);
 }
 
 .menu-foot {
 	display: flex;
-	gap: 1.25rem;
-	margin-top: 2rem;
+	gap: var(--space-4);
+	margin-top: var(--space-6);
 	font-family: var(--font-mono);
 	font-size: var(--text-meta);
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: color-mix(in oklab, var(--color-night-ink) 70%, transparent);
 }
 
 /* stacked, scrolling down sends the chrome off the edges and scrolling up
@@ -283,7 +288,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 
 .email-panel {
 	position: fixed;
-	top: 4.5rem;
+	top: var(--space-8);
 	right: var(--pad);
 	z-index: 45;
 	display: grid;
@@ -307,9 +312,9 @@ body:has(.menu-layer[data-open="true"]) .nav {
 	display: flex;
 	flex-direction: column;
 	grid-area: 1 / 1;
-	gap: 0.75rem;
+	gap: var(--space-3);
 	justify-content: center;
-	padding: 1.25rem 1.5rem;
+	padding: var(--space-4) var(--space-5);
 	color: var(--paper);
 }
 
@@ -321,7 +326,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 
 .email-actions {
 	display: flex;
-	gap: 1rem;
+	gap: var(--space-4);
 	font-family: var(--font-mono);
 	font-size: var(--text-caption);
 }
@@ -343,7 +348,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 	z-index: 40;
 	display: flex;
 	justify-content: space-between;
-	padding: 2rem var(--pad);
+	padding: var(--space-6) var(--pad);
 	font-size: var(--text-small);
 	color: var(--color-on-media);
 	pointer-events: none;
@@ -368,7 +373,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 }
 
 .progress[data-axis="x"] {
-	bottom: 2.25rem;
+	bottom: var(--space-6);
 	left: 50%;
 	width: 160px;
 	height: 1px;
@@ -378,7 +383,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 
 .progress[data-axis="y"] {
 	top: 50%;
-	right: 1rem;
+	right: var(--space-4);
 	width: 1px;
 	height: 30vh;
 	background: color-mix(in oklab, var(--color-on-media) 25%, transparent);
@@ -472,9 +477,9 @@ body:has(.menu-layer[data-open="true"]) .nav {
 /* the word pill: crisp, small, a dot of the palette's accent */
 .cursor-pill {
 	display: inline-flex;
-	gap: 0.4rem;
+	gap: var(--space-2);
 	align-items: center;
-	padding: 0.4rem 0.7rem 0.4rem 0.55rem;
+	padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
 	font-family: var(--font-mono);
 	font-size: var(--text-micro);
 	font-weight: 500;
@@ -515,7 +520,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 	z-index: 80;
 	display: grid;
 	place-items: center;
-	color: var(--paper);
+	color: var(--color-night-ink);
 	background: var(--night);
 }
 
@@ -556,7 +561,7 @@ html[data-preloader-seen] .preloader {
 	display: flex;
 	visibility: hidden;
 	flex-direction: column;
-	gap: 1.25rem;
+	gap: var(--space-4);
 	align-items: center;
 }
 
@@ -580,7 +585,7 @@ html[data-preloader-seen] .preloader {
 .preloader-rule {
 	width: min(60vw, 28rem);
 	height: 1px;
-	background: color-mix(in oklab, var(--paper) 40%, transparent);
+	background: color-mix(in oklab, var(--color-night-ink) 40%, transparent);
 	transform-origin: left;
 }
 
@@ -592,31 +597,31 @@ html[data-preloader-seen] .preloader {
 	display: block;
 	font-family: var(--font-mono);
 	font-size: var(--text-caption);
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: color-mix(in oklab, var(--color-night-ink) 70%, transparent);
 	letter-spacing: 0.2em;
 }
 
 .preloader-skip {
 	position: absolute;
 	right: var(--pad);
-	bottom: 2rem;
+	bottom: var(--space-6);
 	display: flex;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	align-items: center;
 	font-family: var(--font-mono);
 	font-size: var(--text-caption);
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: color-mix(in oklab, var(--color-night-ink) 70%, transparent);
 }
 
 .preloader-skip kbd {
-	padding: 0.1rem 0.4rem;
+	padding: var(--space-1) var(--space-2);
 	font-family: inherit;
-	border: 1px solid color-mix(in oklab, var(--paper) 30%, transparent);
+	border: 1px solid color-mix(in oklab, var(--color-night-ink) 30%, transparent);
 	border-radius: 4px;
 }
 
 .preloader-skip:focus-visible {
-	outline-color: var(--paper);
+	outline-color: var(--color-night-ink);
 }
 
 /* ─── curtain ────────────────────────────────────────────── */
@@ -644,7 +649,7 @@ html[data-preloader-seen] .preloader {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: var(--space-4);
 	align-items: flex-start;
 	color: var(--paper);
 }
@@ -713,13 +718,13 @@ html[data-preloader-seen] .preloader {
 	display: grid;
 	grid-template-columns: 40% 60%;
 	width: 100vw;
-	padding: 7rem var(--pad) 5.5rem;
+	padding: var(--space-9) var(--pad) var(--space-9);
 }
 
 .s-intro-left {
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
+	gap: var(--space-3);
 }
 
 .s-note {
@@ -757,7 +762,7 @@ html[data-preloader-seen] .preloader {
 /* the based-in note and the reel share the bottom of the column */
 .s-intro-row {
 	display: flex;
-	gap: 3rem;
+	gap: var(--space-7);
 	align-items: flex-end;
 	justify-content: flex-end;
 	margin-top: auto;
@@ -766,7 +771,7 @@ html[data-preloader-seen] .preloader {
 .drag {
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
+	gap: var(--space-3);
 }
 
 /* a little vertical: 4:5, sized off the screen height */
@@ -778,7 +783,7 @@ html[data-preloader-seen] .preloader {
 
 .drag-caption {
 	display: flex;
-	gap: 1rem;
+	gap: var(--space-4);
 	align-items: center;
 	justify-content: space-between;
 	font-size: var(--text-meta);
@@ -794,7 +799,7 @@ html[data-preloader-seen] .preloader {
 
 .drag-label {
 	position: absolute;
-	top: -1.25rem;
+	top: calc(var(--space-4) * -1);
 	left: 0;
 	font-family: var(--font-mono);
 	font-size: var(--text-micro);
@@ -878,9 +883,9 @@ html[data-preloader-seen] .preloader {
 /* sound on / off, with bars that dance while it's audible */
 .sound {
 	display: inline-flex;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	align-items: center;
-	padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+	padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
 	font-family: var(--font-mono);
 	font-size: var(--text-caption);
 	white-space: nowrap;
@@ -899,8 +904,8 @@ html[data-preloader-seen] .preloader {
 }
 
 .sound[data-tone="paper"] {
-	color: var(--paper);
-	border-color: color-mix(in oklab, var(--paper) 30%, transparent);
+	color: var(--color-night-ink);
+	border-color: color-mix(in oklab, var(--color-night-ink) 30%, transparent);
 }
 
 .sound[data-tone="paper"][aria-pressed="true"] {
@@ -958,7 +963,7 @@ html[data-preloader-seen] .preloader {
 
 .s-based {
 	display: flex;
-	gap: 2rem;
+	gap: var(--space-6);
 	align-items: flex-start;
 }
 
@@ -976,15 +981,15 @@ html[data-preloader-seen] .preloader {
 .s-expert {
 	display: grid;
 	grid-template-columns: 52% 48%;
-	gap: 3rem;
+	gap: var(--space-7);
 	width: 105vw;
-	padding: 6rem 7rem 5.5rem;
+	padding: var(--space-9) var(--space-9) var(--space-9);
 }
 
 .s-expert-left {
 	display: flex;
 	flex-direction: column;
-	gap: 1.5rem;
+	gap: var(--space-5);
 }
 
 .s-small-title {
@@ -996,7 +1001,7 @@ html[data-preloader-seen] .preloader {
 .s-expert-right {
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
+	gap: var(--space-6);
 	align-items: flex-start;
 	justify-content: center;
 }
@@ -1025,7 +1030,7 @@ html[data-preloader-seen] .preloader {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
-	padding: 0.9rem 1.6rem;
+	padding: var(--space-4) var(--space-5);
 	overflow: hidden;
 	font-size: var(--text-small);
 	border: 1px solid var(--ink);
@@ -1065,15 +1070,15 @@ html[data-preloader-seen] .preloader {
 .s-process {
 	display: grid;
 	grid-template-columns: auto auto;
-	gap: 5rem;
+	gap: var(--space-8);
 	align-items: center;
 	width: max-content;
-	padding: 7rem 10vw 5.5rem 8vw;
+	padding: var(--space-9) 10vw var(--space-9) 8vw;
 }
 
 .s-process-body {
 	display: flex;
-	gap: 4rem;
+	gap: var(--space-8);
 	align-items: center;
 }
 
@@ -1085,13 +1090,13 @@ html[data-preloader-seen] .preloader {
 .s-process-meta {
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
+	gap: var(--space-4);
 	max-width: 19rem;
 }
 
 .s-caption {
 	display: flex;
-	gap: 1.5rem;
+	gap: var(--space-5);
 	font-size: var(--text-small);
 }
 
@@ -1132,12 +1137,12 @@ html[data-preloader-seen] .preloader {
 .s-contact {
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
+	gap: var(--space-4);
 	/* as wide as its words (the giant name sets it), not the whole screen,
 	   so the music follows close behind */
 	width: max-content;
 	min-width: min(100vw, 52rem);
-	padding: 7rem var(--pad) 5.5rem;
+	padding: var(--space-9) var(--pad) var(--space-9);
 }
 
 .s-role-line {
@@ -1173,11 +1178,11 @@ html[data-preloader-seen] .preloader {
 .s-outro {
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
+	gap: var(--space-6);
 	justify-content: center;
 	width: 100vw;
-	padding: 7rem var(--pad) 6rem;
-	color: var(--paper);
+	padding: var(--space-9) var(--pad) var(--space-9);
+	color: var(--color-night-ink);
 	background: var(--night);
 }
 
@@ -1202,7 +1207,7 @@ html[data-preloader-seen] .preloader {
 .s-pills {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1rem;
+	gap: var(--space-4);
 }
 
 .magnetic {
@@ -1212,10 +1217,10 @@ html[data-preloader-seen] .preloader {
 .pill {
 	position: relative;
 	display: inline-flex;
-	padding: 1.5rem 2.25rem;
+	padding: var(--space-5) var(--space-6);
 	overflow: hidden;
 	font-size: var(--text-body);
-	color: var(--paper);
+	color: var(--color-night-ink);
 	background: var(--night-deep);
 	border-radius: 999px;
 	isolation: isolate;
@@ -1271,8 +1276,8 @@ html[data-preloader-seen] .preloader {
 	.s-expert,
 	.s-process {
 		grid-template-columns: 1fr;
-		gap: 2.5rem;
-		padding: 6rem var(--pad) 4rem;
+		gap: var(--space-6);
+		padding: var(--space-9) var(--pad) var(--space-8);
 	}
 
 	.s-intro {
@@ -1280,7 +1285,7 @@ html[data-preloader-seen] .preloader {
 	}
 
 	.s-name {
-		margin-top: 2rem;
+		margin-top: var(--space-6);
 	}
 
 	.s-intro-right {
@@ -1293,9 +1298,9 @@ html[data-preloader-seen] .preloader {
 
 	.s-intro-row {
 		flex-direction: column-reverse;
-		gap: 2.5rem;
+		gap: var(--space-6);
 		align-items: stretch;
-		margin-top: 2.5rem;
+		margin-top: var(--space-6);
 	}
 
 	.drag-area {
@@ -1305,7 +1310,7 @@ html[data-preloader-seen] .preloader {
 
 	.s-process-body {
 		flex-direction: column;
-		gap: 2rem;
+		gap: var(--space-6);
 		align-items: flex-start;
 	}
 
@@ -1314,15 +1319,15 @@ html[data-preloader-seen] .preloader {
 	}
 
 	.s-contact {
-		padding: 4rem var(--pad);
+		padding: var(--space-8) var(--pad);
 	}
 
 	.s-slogan {
-		margin-top: 3rem;
+		margin-top: var(--space-7);
 	}
 
 	.s-outro {
 		min-height: 100svh;
-		padding: 5rem var(--pad);
+		padding: var(--space-8) var(--pad);
 	}
 }

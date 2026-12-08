@@ -214,7 +214,9 @@
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.sj-stop {
-			animation: sj-fill 640ms steps(1, end) 200ms both;
+			/* backwards: once it has filled, the square reads the live accent again,
+			   so a mode switch or a vault palette repaints it */
+			animation: sj-fill 640ms steps(1, end) 200ms backwards;
 		}
 	}
 
@@ -439,8 +441,8 @@
 	}
 	.sj-nav-link::before {
 		position: absolute;
-		top: calc(50% - 0.21875rem);
-		left: -0.75rem;
+		top: calc(50% - var(--space-1));
+		left: calc(var(--space-3) * -1);
 		width: 0.4375rem;
 		height: 0.4375rem;
 		content: "";

@@ -101,14 +101,14 @@ html[data-curtain="intro"] body::after {
 	white-space: nowrap;
 }
 .local-context-sep {
-	margin-inline: 0.42rem;
+	margin-inline: var(--space-2);
 	font-weight: 700;
 	color: var(--foreground);
 }
 .local-context-place,
 .local-context-weather {
 	display: inline-flex;
-	gap: 0.3rem;
+	gap: var(--space-1);
 	align-items: center;
 }
 .local-context-flag {

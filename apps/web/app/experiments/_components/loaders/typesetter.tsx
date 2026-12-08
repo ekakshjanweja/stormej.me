@@ -238,7 +238,7 @@ export function Typesetter({ onDone }: LoaderProps) {
 			<div className="absolute inset-0 bg-background" data-paper />
 			<div className="absolute inset-0 flex items-center justify-center px-6">
 				<p
-					className="max-w-[11em] text-center text-[clamp(44px,8vw,120px)] text-foreground"
+					className="text-(length:--text-poster-3) max-w-[11em] text-center text-foreground"
 					data-line
 				>
 					{WORDS.map((word, i) => (
