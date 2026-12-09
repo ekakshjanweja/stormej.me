@@ -19,10 +19,28 @@ const NATURAL_WIDTH = /max-width:\s*([\d.]+)px/;
  */
 const MIN_SCALE = 0.85;
 
+/** mermaid only reads hex and rgb, and the tokens are oklch, so each one
+    is painted once on a 1px canvas and read back as rgb */
+function toRgb(colour: string, context: CanvasRenderingContext2D | null) {
+	if (!(context && colour)) {
+		return colour;
+	}
+	context.clearRect(0, 0, 1, 1);
+	context.fillStyle = colour;
+	context.fillRect(0, 0, 1, 1);
+	const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+	return `rgb(${r}, ${g}, ${b})`;
+}
+
 /** the diagram's colours come from the site's own tokens, light or dark */
 function siteThemeVariables() {
 	const tokens = getComputedStyle(document.documentElement);
-	const token = (name: string) => tokens.getPropertyValue(name).trim();
+	const canvas = document.createElement("canvas");
+	canvas.width = 1;
+	canvas.height = 1;
+	const context = canvas.getContext("2d", { willReadFrequently: true });
+	const token = (name: string) =>
+		toRgb(tokens.getPropertyValue(name).trim(), context);
 	const background = token("--background");
 	const card = token("--card");
 	const foreground = token("--foreground");
@@ -51,8 +69,15 @@ export function Mermaid({ chart }: { chart: string }) {
 	const [svg, setSvg] = useState<string>("");
 	const bindRef = useRef<((el: Element) => void) | null>(null);
 
+	const renders = useRef(0);
+
 	useEffect(() => {
 		let cancelled = false;
+		/* a theme change can start a render while one is still measuring;
+		   mermaid measures in a scratch element named after the id, so each
+		   render gets its own */
+		renders.current += 1;
+		const renderId = `${id}-${renders.current}`;
 		(async () => {
 			const { default: mermaid } = await import("mermaid");
 			mermaid.initialize({
@@ -66,7 +91,10 @@ export function Mermaid({ chart }: { chart: string }) {
 				themeCSS: DIAGRAM_CSS,
 				themeVariables: siteThemeVariables(),
 			});
-			const result = await mermaid.render(id, chart.replaceAll("\\n", "\n"));
+			const result = await mermaid.render(
+				renderId,
+				chart.replaceAll("\\n", "\n")
+			);
 			if (cancelled) {
 				return;
 			}
