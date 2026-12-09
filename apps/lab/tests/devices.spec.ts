@@ -7,7 +7,7 @@ import type { Gate } from "../playwright.config";
    playwright.config.ts lists the screens, the note each should get and
    whether strip runs sideways; a tour attaches a screenshot of every stop */
 
-const STRIP = "/experiments/strip?spotify=demo";
+const STRIP = "/experiments/strip?spotify=demo&lead=0";
 const LAB = "/experiments/lab";
 /* the main site, as a same-origin path: both apps are one origin */
 const PORTFOLIO = "/";
