@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from "react";
 import type { YearTotal } from "@/lib/github-activity";
-import { LINKS, PERSON, PORTRAITS, PROJECTS, SITE } from "@/lib/profile";
+import { LINKS, PERSON, PORTRAITS, SITE } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import {
 	gsap,
@@ -14,7 +14,6 @@ import {
 import { type Along, at } from "../_lib/reveals";
 import { PRACTICE_CARD, STACK_CARD } from "./about-cards";
 import { StripArea } from "./area";
-import { DragPhoto } from "./drag-photo";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { type FacePhoto, Faces, type Spot } from "./faces";
@@ -40,15 +39,6 @@ const END_SPOTS: Spot[] = [
 ];
 
 const WORDS = ["mobile", "ai", "native", "full stack"] as const;
-
-/* the hero's picture, the one you can drag: a real clip of a current
-   build, on the site's plate. the first of the home's featured projects
-   that has a clip of its current look: umber once its launch film is in,
-   aarthiq until then. a desktop clip keeps its own landscape shape */
-const HERO = ["umber", "aarthiqai"]
-	.map((slug) => PROJECTS.find((project) => project.slug === slug))
-	.find((project) => project?.video && project.image);
-const HERO_RATIO = 16 / 9;
 
 /* the hero, once the preloader or curtain lifts: masked lines rise and
    un-squash, the clip springs up */
@@ -252,22 +242,11 @@ export function Home({ github }: { github: YearTotal | null }) {
 							</ExternalLink>
 						</div>
 					</div>
-					{HERO?.video && HERO.image ? (
-						<DragPhoto
-							alt={`${HERO.title}, ${HERO.summary}`}
-							caption={
-								<>
-									<a className="ln a-projects" href={HERO.href}>
-										{HERO.title}
-									</a>{" "}
-									/ {HERO.summary}
-								</>
-							}
-							poster={HERO.image}
-							ratio={HERO_RATIO}
-							video={HERO.video}
-						/>
-					) : null}
+					{/* the first screen plays the reels and the projects' films,
+					    leading with a different one each visit (reel-cycle.tsx) */}
+					<div className="s-hero-figure s-hero-reels" data-hero-photo="">
+						<ReelCycle />
+					</div>
 				</section>
 
 				<StripArea
@@ -286,7 +265,6 @@ export function Home({ github }: { github: YearTotal | null }) {
 							</li>
 						))}
 					</ul>
-					<ReelCycle />
 				</StripArea>
 
 				<WorkTabs github={github} />

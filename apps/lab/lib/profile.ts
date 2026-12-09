@@ -348,8 +348,8 @@ export interface Reel {
 	cover: string;
 	date: string;
 	href: string;
-	/** 9:16 reel or 4:5 carousel */
-	kind: "reel" | "carousel";
+	/** 9:16 reel, 4:5 carousel, or a project's film loop */
+	kind: "reel" | "carousel" | "film";
 	/** the caption's first line, cleaned up */
 	title: string;
 	/** the reel itself, with its audio, 540px wide */
@@ -415,6 +415,24 @@ export const REELS: Reel[] = [
 export const PLAYABLE_REELS = REELS.filter(
 	(item): item is Reel & { video: string } => item.video !== undefined
 );
+
+/* the current projects' film loops, the home's three, beside the reels */
+const film = (slug: string, title: string): Reel & { video: string } => ({
+	cover: withBase(`/media/${slug === "aarthiqai" ? "aarthiq" : slug}.webp`),
+	date: "",
+	href: `${SITE}/projects/${slug}`,
+	kind: "film",
+	title,
+	video: withBase(`/media/${slug === "aarthiqai" ? "aarthiq" : slug}.mp4`),
+});
+
+/** what strip's first screen plays: the reels, then the project films */
+export const HERO_POOL = [
+	...PLAYABLE_REELS,
+	film("umber", "umber, the launch film"),
+	film("burrow", "burrow"),
+	film("aarthiqai", "aarthiq"),
+];
 
 export const STACK = [
 	"flutter",

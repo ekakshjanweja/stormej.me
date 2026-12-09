@@ -66,6 +66,12 @@ dialog.film:not([open]) {
 	margin: 0;
 }
 
+/* the hero's reels: the pair of tiles, wider than one clip */
+.s-hero-reels {
+	align-self: end;
+	max-width: none;
+}
+
 /* the clip you can drag (drag-photo.tsx): a plate that lifts off the
    page, leaving fading stills behind it */
 .drag-area {

@@ -1,19 +1,50 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PLAYABLE_REELS } from "@/lib/profile";
+import { HERO_POOL } from "@/lib/profile";
 import { reducedMotion } from "../_lib/gsap";
 import { playingFlags } from "../_lib/playing";
 import { ProgressiveImage } from "./progressive-image";
 import { ReelPlayer, type ReelPlayerHandle } from "./reel-player";
 
-/* the reels in the space of two: two squares play, silently, and every few
-   seconds the pair slides on to the next reel. reach for the row and it
-   opens out to all of them; a click plays one with sound */
+/* the reels (and the projects' films) in the space of two: two squares
+   play, silently, and every few seconds the pair slides on. reach for the
+   row and it opens out to all of them; a click plays one with sound.
+
+   it opens strip's first screen, and each visit leads with a different
+   one: picked after mount (the server renders the first, so nothing
+   mismatches or moves), never the same as the last visit's lead
+   (sessionStorage), the first one under reduced motion or without
+   storage, and pinned with ?lead=N for tests and captures */
 
 const SHOWN = 2;
 const EVERY_MS = 4200;
-const COUNT = PLAYABLE_REELS.length;
+const COUNT = HERO_POOL.length;
+const LEAD_KEY = "strip:lead";
+
+function pickLead(): number {
+	const pinned = Number.parseInt(
+		new URLSearchParams(window.location.search).get("lead") ?? "",
+		10
+	);
+	if (Number.isInteger(pinned) && pinned >= 0 && pinned < COUNT) {
+		return pinned;
+	}
+	if (reducedMotion()) {
+		return 0;
+	}
+	try {
+		const last = Number.parseInt(sessionStorage.getItem(LEAD_KEY) ?? "", 10);
+		let next = Math.floor(Math.random() * COUNT);
+		if (next === last) {
+			next = (next + 1) % COUNT;
+		}
+		sessionStorage.setItem(LEAD_KEY, String(next));
+		return next;
+	} catch {
+		return 0;
+	}
+}
 
 function Tile({
 	index,
@@ -25,7 +56,7 @@ function Tile({
 	/** on screen and allowed to play */
 	live: boolean;
 	onOpen: (index: number) => void;
-	reel: (typeof PLAYABLE_REELS)[number];
+	reel: (typeof HERO_POOL)[number];
 }) {
 	const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -79,6 +110,7 @@ export function ReelCycle() {
 	const [still, setStill] = useState(true);
 
 	useEffect(() => {
+		setFirst(pickLead());
 		setStill(reducedMotion());
 		const root = rootRef.current;
 		if (!root) {
@@ -137,8 +169,8 @@ export function ReelCycle() {
 	return (
 		<>
 			<div className="rc" data-open={open ? "" : undefined} ref={rootRef}>
-				<ul aria-label="reels from stormej.studio" className="rc-row">
-					{PLAYABLE_REELS.map((reel, index) => (
+				<ul aria-label="reels and project films" className="rc-row">
+					{HERO_POOL.map((reel, index) => (
 						<li
 							className="rc-item"
 							data-shown={inPair(index) ? "" : undefined}
@@ -156,14 +188,14 @@ export function ReelCycle() {
 				<p aria-hidden="true" className="rc-hint">
 					{/* touch has no hover to open the row: css shows its own words */}
 					<span className="rc-hint-mouse">
-						{open ? "click one for sound" : `${COUNT} reels · hover for all`}
+						{open ? "click one for sound" : `${COUNT} films · hover for all`}
 					</span>
 					<span className="rc-hint-touch">
-						{COUNT} reels · tap one for sound
+						{COUNT} films · tap one for sound
 					</span>
 				</p>
 			</div>
-			<ReelPlayer reels={PLAYABLE_REELS} ref={playerRef} />
+			<ReelPlayer reels={HERO_POOL} ref={playerRef} />
 		</>
 	);
 }
