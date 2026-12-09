@@ -173,12 +173,15 @@ a:focus-visible > .ln {
 	text-underline-offset: 0.16em;
 }
 
-/* headings: the marker laid behind the lower half of the words, line by
-   line, in the area's ink. it draws on (thickens up from under the words)
-   as the heading arrives; with less motion, or before scripts, it is
-   simply there. the hero's statement has no area, so it stays plain */
-:is(.area-title, .page-title, .post-title),
-.lab-title:not(:has(.lab-swipe)) {
+/* the marker on a heading: only short text, a word or a few, that can't
+   wrap (ekaksh: "try not to highlight long lines of text"). it goes on an
+   element marked .hl, which never wraps; long titles and the section
+   statements carry none, and their area shows through their tag. laid
+   behind the lower half of the words, in the area's ink, drawn on as it
+   arrives; with less motion, or before scripts, it is simply there.
+   scripts/check-design.mjs fails a stroke on anything that may wrap */
+.hl {
+	white-space: nowrap;
 	text-decoration-line: underline;
 	text-decoration-thickness: 0.34em;
 	text-decoration-color: var(--c, var(--ink-pencil));
@@ -187,13 +190,13 @@ a:focus-visible > .ln {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.js :is(.area-title, .page-title, .post-title) {
+	.js .hl {
 		transition:
 			text-decoration-thickness 620ms var(--ease-out),
 			text-decoration-color 380ms var(--ease-out);
 	}
 
-	.js :is(.area-title, .page-title, .post-title):not(.in) {
+	.js .hl:not(.in) {
 		text-decoration-thickness: 0.02em;
 		text-decoration-color: transparent;
 	}
@@ -1438,6 +1441,7 @@ a.post-slip:is(:hover, :focus-visible) .ln {
 /* an entry's name is its heading, so it keeps the marker: laid behind the
    words at rest, flooding them while its tiles are lit */
 .wall-name .ln {
+	white-space: nowrap;
 	text-decoration-color: var(--c);
 	text-decoration-thickness: 0.34em;
 	text-decoration-skip-ink: none;
@@ -1448,6 +1452,7 @@ a.post-slip:is(:hover, :focus-visible) .ln {
 }
 
 .wall-entry:is(:hover, :focus-within) .wall-name .ln {
+	white-space: nowrap;
 	text-decoration-color: var(--c);
 	text-underline-offset: -0.24em;
 	box-shadow: inset 0 -1.35em 0 var(--c);

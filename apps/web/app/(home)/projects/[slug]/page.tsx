@@ -219,6 +219,7 @@ export default async function Page({ params }: PageProps) {
 				notes={fm.highlights}
 				notesTitle="in short"
 				title={fm.title}
+				titleIsName
 				toc={hasBody ? tocFrom(page.data.toc) : []}
 			>
 				{hasBody ? <MDX components={getMDXComponents()} /> : null}

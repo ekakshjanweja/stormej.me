@@ -242,6 +242,7 @@ export default async function Page({ params }: PageProps) {
 				lede={fm.challenge ?? fm.overview ?? fm.description}
 				meta={[fm.subtitle ?? null].filter(Boolean)}
 				title={name}
+				titleIsName
 				toc={toc}
 			>
 				<MDX components={components} />

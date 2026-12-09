@@ -34,7 +34,7 @@ export function DesktopOnly({ children }: { children: ReactNode }) {
 					</div>
 					<div className="lab-head-body">
 						<h1 className="lab-title">
-							made for a <span className="lab-swipe">desktop</span>
+							made for a <span className="hl">desktop</span>
 						</h1>
 						{/* css shows the reason that fits the screen */}
 						<p className="lede desktop-only-why" data-why="touch">

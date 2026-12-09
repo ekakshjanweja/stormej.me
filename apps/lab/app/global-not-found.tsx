@@ -36,7 +36,7 @@ export default function GlobalNotFound() {
 						</div>
 						<div className="lab-head-body">
 							<h1 className="lab-title">
-								not <span className="lab-swipe">here</span>
+								not <span className="hl">here</span>
 							</h1>
 							<p className="lede">
 								that experiment doesn't exist, or got deleted.{" "}

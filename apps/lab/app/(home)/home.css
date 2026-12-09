@@ -30,23 +30,6 @@
 	text-wrap: balance;
 }
 
-/* the word the title leans on, on a wide swipe of the page's ink */
-.lab-swipe {
-	position: relative;
-	display: inline-block;
-	isolation: isolate;
-}
-
-.lab-swipe::before {
-	position: absolute;
-	inset: 38% -0.08em 6% -0.06em;
-	z-index: -1;
-	content: "";
-	background: var(--c, var(--ink-pencil));
-	border-radius: var(--radius-swipe);
-	transform: rotate(-1.4deg) skewX(-8deg);
-}
-
 /* the live experiment: its name opens it, its cover sits in the margin */
 .lab-rows .row {
 	grid-template-columns: 150px minmax(0, 1fr) 200px;

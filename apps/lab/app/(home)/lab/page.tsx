@@ -13,7 +13,7 @@ export default function Lab() {
 				</div>
 				<div className="lab-head-body">
 					<h1 className="lab-title">
-						the <span className="lab-swipe">lab</span>
+						the <span className="hl">lab</span>
 					</h1>
 					<p className="lede">
 						experiments in how this portfolio could feel. each one borrows the

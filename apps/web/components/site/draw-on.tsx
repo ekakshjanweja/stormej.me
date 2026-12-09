@@ -3,11 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** the marker beside each area, and the one under each heading, draws on
+/** the marker beside each area, and the one under each short name, draws on
     once as it arrives. the css only hides the stroke on scripted pages
     under no-preference motion, so without this (or with reduced motion)
     every stroke is simply there */
-const STROKES = ":is(.draw, .area-title, .page-title, .post-title):not(.in)";
+const STROKES = ":is(.draw, .hl):not(.in)";
 
 export function DrawOn() {
 	const pathname = usePathname();

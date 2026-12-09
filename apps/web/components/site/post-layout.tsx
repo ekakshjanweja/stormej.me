@@ -31,6 +31,7 @@ export function PostLayout({
 	notes,
 	notesTitle = "notes",
 	title,
+	titleIsName = false,
 	toc = [],
 }: {
 	area: Area;
@@ -48,6 +49,9 @@ export function PostLayout({
 	notes?: ReactNode[];
 	notesTitle?: string;
 	title: ReactNode;
+	/** the title is a short name (a project, a company), so it takes the
+	    marker; a sentence of a title never does */
+	titleIsName?: boolean;
 	toc?: TocItem[];
 }) {
 	return (
@@ -78,7 +82,9 @@ export function PostLayout({
 			</aside>
 
 			<article className="post-main">
-				<h1 className="post-title">{title}</h1>
+				<h1 className="post-title">
+					{titleIsName ? <span className="hl">{title}</span> : title}
+				</h1>
 				{lede ? <p className="post-lede">{lede}</p> : null}
 				{head ? <div className="post-head">{head}</div> : null}
 				{children ? <div className="prose-hl">{children}</div> : null}

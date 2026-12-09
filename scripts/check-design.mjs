@@ -5,8 +5,12 @@
    spacing literal. packages/design/tokens.css is the one place those live.
 
    it also keeps the highlighter language clean: no face, colour or class
-   from the old look, and no area ink used as a text colour (inks are
-   strokes behind ink text, see tokens.css).
+   from the old look, no area ink used as a text colour (inks are strokes
+   behind ink text, see tokens.css), and no marker stroke on text that can
+   wrap: a css rule that lays one (the heading band's skip-ink: none, or an
+   inset ink box-shadow in em) must also say white-space: nowrap, so the
+   marker only ever sits on a word or a few (ekaksh: "try not to highlight
+   long lines of text").
 
    node scripts/check-design.mjs [base]       files changed since base
    node scripts/check-design.mjs --all        every scanned file
@@ -148,6 +152,26 @@ function strip(text, path) {
 	return noBlock.replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
 }
 
+/* a marker stroke and no nowrap in the same css rule. blocks are matched
+   innermost-first, so a rule inside @media is read on its own */
+const STROKE =
+	/text-decoration-skip-ink:\s*none|box-shadow:\s*inset\s+0\s+-[\d.]+em/;
+const NOWRAP = /white-space:\s*nowrap/;
+const BLOCK = /([^{}]*)\{([^{}]*)\}/g;
+function strokesThatWrap(css) {
+	const found = [];
+	for (const match of css.matchAll(BLOCK)) {
+		const [, selector, body] = match;
+		if (STROKE.test(body) && !NOWRAP.test(body)) {
+			const line = css
+				.slice(0, match.index + selector.length)
+				.split("\n").length;
+			found.push({ line, selector: selector.trim().replace(/\s+/g, " ") });
+		}
+	}
+	return found;
+}
+
 const args = process.argv.slice(2);
 const allowed = allowlist();
 const problems = [];
@@ -169,7 +193,15 @@ for (const path of files(args)) {
 	scanned += 1;
 	const text = readFileSync(join(ROOT, path), "utf8");
 	const raw = text.split("\n");
-	const lines = strip(text, path).split("\n");
+	const stripped = strip(text, path);
+	const lines = stripped.split("\n");
+	if (path.endsWith(".css")) {
+		for (const { line, selector } of strokesThatWrap(stripped)) {
+			problems.push(
+				`${path}:${line}  marker on text that can wrap  ${selector.slice(0, 100)}`
+			);
+		}
+	}
 	lines.forEach((line, index) => {
 		/* a same-line `check-design-ignore: <reason>` excuses one line */
 		if (IGNORE.test(raw[index] ?? "")) {
