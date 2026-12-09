@@ -57,10 +57,13 @@ const fetchStatus = async (): Promise<SpotifyStatus | null | undefined> => {
 	}
 };
 
-/** what's playing, refreshed every 30s while the tab is visible. null until
- *  the first answer, and stays null if spotify isn't set up */
-export const useSpotify = () => {
+/** what's playing, refreshed every 30s while the tab is visible, and
+ *  whether the first ask has finished. status is null until the first
+ *  answer, and stays null when spotify isn't set up or doesn't answer;
+ *  `settled` tells that apart from still asking */
+export const useSpotifyState = () => {
 	const [status, setStatus] = useState<SpotifyStatus | null>(null);
+	const [settled, setSettled] = useState(false);
 
 	useEffect(() => {
 		let alive = true;
@@ -70,10 +73,15 @@ export const useSpotify = () => {
 			}
 			if (wantsDemo()) {
 				setStatus(demo());
+				setSettled(true);
 				return;
 			}
 			const next = await fetchStatus();
-			if (!alive || next === undefined) {
+			if (!alive) {
+				return;
+			}
+			setSettled(true);
+			if (next === undefined) {
 				return;
 			}
 			setStatus(next);
@@ -96,8 +104,11 @@ export const useSpotify = () => {
 		};
 	}, []);
 
-	return status;
+	return { settled, status };
 };
+
+/** what's playing; null until spotify answers, and while it doesn't */
+export const useSpotify = () => useSpotifyState().status;
 
 /** "2026-10-26T04:12:00Z" → "2h ago" */
 export const playedAgo = (iso: string, now = Date.now()) => {

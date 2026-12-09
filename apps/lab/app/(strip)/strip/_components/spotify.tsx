@@ -16,7 +16,7 @@ import {
 	playedAgo,
 	type SpotifyStatus,
 	type SpotifyTrack,
-	useSpotify,
+	useSpotifyState,
 } from "@/lib/use-spotify";
 import { stopClip, toggleClip, useClip } from "../_lib/clip";
 import { getLenis, gsap, reducedMotion, ScrollTrigger } from "../_lib/gsap";
@@ -29,13 +29,20 @@ import { ExternalLink } from "./external-link";
    set up) it renders nothing */
 
 const SpotifyContext = createContext<SpotifyStatus | null>(null);
+/* whether the first ask to spotify has finished, answered or not */
+const SettledContext = createContext(false);
 
 export function SpotifyProvider({ children }: { children: ReactNode }) {
-	const status = useSpotify();
-	return <SpotifyContext value={status}>{children}</SpotifyContext>;
+	const { settled, status } = useSpotifyState();
+	return (
+		<SettledContext value={settled}>
+			<SpotifyContext value={status}>{children}</SpotifyContext>
+		</SettledContext>
+	);
 }
 
 const useStatus = () => use(SpotifyContext);
+const useSettled = () => use(SettledContext);
 
 /* four bars that dance while something plays (still with reduced motion,
    via .sound-bars) */
@@ -483,23 +490,49 @@ function NowPlaying({
     as a crate of records, each with a bit of itself to play */
 export function SpotifyPanel() {
 	const status = useStatus();
+	const settled = useSettled();
 	const top = status?.top ?? [];
 	const shown = top.length > 0;
 	/* four in the crate, two by two */
 	const crate = top.slice(0, CRATE);
 
-	/* the panel arrives after the strip was measured */
+	/* the panel (or its empty state) arrives after the strip was measured */
 	useEffect(() => {
-		if (shown) {
+		if (shown || settled) {
 			ScrollTrigger.refresh();
 		}
-	}, [shown]);
+	}, [shown, settled]);
 
 	/* a clip doesn't follow you to another page */
 	useEffect(() => stopClip, []);
 
-	if (!shown) {
+	/* still asking: nothing yet, so the strip doesn't jump twice */
+	if (!(shown || settled)) {
 		return null;
+	}
+	/* spotify isn't set up or didn't answer: say so, in the site's empty
+	   state, rather than leave a hole or show made-up songs */
+	if (!shown) {
+		return (
+			<StripArea
+				area="pencil"
+				aria-labelledby="speakers"
+				className="ab-spin"
+				label="on rotation"
+				note="what's been on while i build, straight from spotify."
+			>
+				<h2 className="area-title rec-heading" id="speakers">
+					most played, the last four weeks
+				</h2>
+				<div className="empty a-pencil">
+					<span aria-hidden="true" className="empty-stroke" />
+					<p>nothing on the speakers right now.</p>
+					<span className="label">
+						spotify didn't answer; the records come back when it does.
+					</span>
+				</div>
+			</StripArea>
+		);
 	}
 	return (
 		<StripArea
