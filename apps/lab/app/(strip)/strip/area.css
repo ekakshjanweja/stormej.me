@@ -831,6 +831,11 @@ dialog.film:not([open]) {
 
 	.sw-track .s-builds .hm-list {
 		width: 15rem;
+	.sw-track .s-builds .hm-feature-film {
+		width: 100%;
+		height: auto;
+	}
+
 	}
 
 	.sw-track .s-contact .area-body {

@@ -27,6 +27,7 @@ const CLOSE_SECONDS = 0.55;
 export function FeatureFilm({ project }: { project: Project }) {
 	const previewRef = useRef<HTMLVideoElement>(null);
 	const thumbRef = useRef<HTMLButtonElement>(null);
+	const mediaRef = useRef<HTMLSpanElement>(null);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const frameRef = useRef<HTMLDivElement>(null);
 	const filmRef = useRef<HTMLVideoElement>(null);
@@ -54,7 +55,7 @@ export function FeatureFilm({ project }: { project: Project }) {
 
 	/* the frame's offset from the card, as a transform that puts it back */
 	const fromCard = useCallback(() => {
-		const thumb = thumbRef.current?.getBoundingClientRect();
+		const thumb = mediaRef.current?.getBoundingClientRect();
 		const frame = frameRef.current?.getBoundingClientRect();
 		if (!(thumb && frame)) {
 			return { scaleX: 1, scaleY: 1, x: 0, y: 0 };
@@ -206,30 +207,32 @@ export function FeatureFilm({ project }: { project: Project }) {
 			<button
 				aria-haspopup="dialog"
 				aria-label={`play the ${project.title} film${project.film ? ", with sound" : ""}`}
-				className="hm-feature-frame"
+				className="hm-feature-frame hm-feature-film"
 				data-cursor="view"
 				data-cursor-label="play"
 				onClick={open}
 				ref={thumbRef}
 				type="button"
 			>
-				{project.image ? (
-					<ProgressiveImage alt="" fill sizes="40vw" src={project.image} />
-				) : null}
-				{project.video ? (
-					<video
-						aria-hidden="true"
-						className="hm-build-video"
-						{...playingFlags}
-						loop
-						muted
-						playsInline
-						preload="none"
-						ref={previewRef}
-						src={project.video}
-						tabIndex={-1}
-					/>
-				) : null}
+				<span className="hm-feature-media" ref={mediaRef}>
+					{project.image ? (
+						<ProgressiveImage alt="" fill sizes="40vw" src={project.image} />
+					) : null}
+					{project.video ? (
+						<video
+							aria-hidden="true"
+							className="hm-build-video"
+							{...playingFlags}
+							loop
+							muted
+							playsInline
+							preload="none"
+							ref={previewRef}
+							src={project.video}
+							tabIndex={-1}
+						/>
+					) : null}
+				</span>
 				<span aria-hidden="true" className="hm-feature-play">
 					<span className="hm-feature-play-icon" />
 					{project.film ? "play with sound" : "play"}

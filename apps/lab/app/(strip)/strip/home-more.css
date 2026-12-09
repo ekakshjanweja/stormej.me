@@ -154,6 +154,59 @@
 	}
 }
 
+/* the film's frame holds the clip and, under it, what a click does. the
+   label sits on the paper, not over the clip, so it never covers what the
+   film is showing (its frames are mostly text) */
+.hm-feature-film {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	align-items: flex-start;
+	aspect-ratio: auto;
+	overflow: visible;
+	background: none;
+	border-radius: 0;
+}
+
+.hm-feature-media {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--paper-deep);
+	border-radius: 16px;
+	transition:
+		transform 500ms var(--ease-out),
+		box-shadow 500ms var(--ease-out);
+}
+
+.hm-feature-film .hm-feature-play {
+	position: static;
+	padding: 0;
+	color: var(--ink);
+	background: none;
+	backdrop-filter: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	button.hm-feature-film:hover {
+		box-shadow: none;
+		transform: none;
+	}
+
+	button.hm-feature-film:hover .hm-feature-media {
+		box-shadow: 0 22px 44px -24px
+			color-mix(in oklab, var(--night) 50%, transparent);
+		transform: scale(1.03);
+	}
+
+	button.hm-feature-film:hover .hm-feature-play {
+		background: none;
+		transform: translateX(0.2rem);
+	}
+}
+
 /* the film, opened out of its card. the frame grows from where the card
    sat (see feature-film.tsx); the backdrop fades as it folds back */
 .film {
