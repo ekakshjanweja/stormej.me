@@ -4,7 +4,9 @@
  * the value is painted onto one pixel and read back; it follows the theme
  * that is on the page right now.
  */
-export function tokenRgb(name: string, fallback = "rgb(0, 0, 0)"): string {
+const BLACK = "rgb(0, 0, 0)"; // check-design-ignore: what an unreadable token falls back to, never painted on its own
+
+export function tokenRgb(name: string, fallback = BLACK): string {
 	const value = getComputedStyle(document.documentElement)
 		.getPropertyValue(name)
 		.trim();

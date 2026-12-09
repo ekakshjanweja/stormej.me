@@ -561,7 +561,7 @@
 .swatch {
 	width: 36px;
 	height: 36px;
-	padding: 3px;
+	padding: var(--space-3xs);
 	cursor: pointer;
 	background: var(--paper);
 	border: 1px solid var(--rule-2);
@@ -756,7 +756,7 @@
 
 .lab-item .label {
 	align-self: start;
-	padding-top: 2px;
+	padding-top: var(--space-3xs);
 }
 
 .lab-item svg {
@@ -767,7 +767,7 @@
 
 .lab-item-blurb {
 	display: block;
-	font-size: 0.8125rem;
+	font-size: var(--text-caption);
 	line-height: 1.4;
 	color: var(--ink-3);
 }
