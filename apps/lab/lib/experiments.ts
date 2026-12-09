@@ -22,7 +22,7 @@ export const EXPERIMENTS: Experiment[] = [
 	{
 		after: { href: "https://douglus.site/", label: "douglus.site" },
 		href: "/strip",
-		image: "/media/ig/DejyibXiKjs.webp",
+		image: "/media/ig/De695u9iGL5.webp",
 		ink: "work",
 		slug: "strip",
 		summary:
