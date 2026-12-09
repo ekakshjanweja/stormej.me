@@ -1,0 +1,188 @@
+{
+ "note": "experiments, six keys per mode in the order of apps/web/lib/site-colors.ts, plus a shared set of marker chips. every text pair checked against WCAG AA by check.py",
+ "chips": {
+  "sky": "#9bd3ff",
+  "lilac": "#dcb8f2",
+  "lime": "#d2f470",
+  "sun": "#f6d53c",
+  "tangerine": "#ff9147"
+ },
+ "chipInk": "#1b1a17",
+ "palettes": [
+  {
+   "id": "marker",
+   "label": "marker",
+   "hint": "cream paper, violet, the five marker chips do the talking",
+   "light": {
+    "background": "#fffdf4",
+    "foreground": "#1b1a17",
+    "surface": "#f7f4e8",
+    "muted": "#6a665d",
+    "border": "#e7e3d5",
+    "accent": "#6a35e8"
+   },
+   "dark": {
+    "background": "#100f0d",
+    "foreground": "#efede6",
+    "surface": "#1a1917",
+    "muted": "#a09b90",
+    "border": "#2a2825",
+    "accent": "#b39dff"
+   }
+  },
+  {
+   "id": "bottle",
+   "label": "bottle",
+   "hint": "bone paper, deep bottle green, mint at night",
+   "light": {
+    "background": "#f7f5ec",
+    "foreground": "#17191a",
+    "surface": "#eeebdf",
+    "muted": "#5f6059",
+    "border": "#dedbcd",
+    "accent": "#0a5c3f"
+   },
+   "dark": {
+    "background": "#0c1210",
+    "foreground": "#e9eee9",
+    "surface": "#141c19",
+    "muted": "#93a09a",
+    "border": "#22302b",
+    "accent": "#6fdcae"
+   }
+  },
+  {
+   "id": "tangerine",
+   "label": "tangerine",
+   "hint": "warm cream, burnt orange, the bolt as a spark",
+   "light": {
+    "background": "#fffaf0",
+    "foreground": "#1d1a16",
+    "surface": "#f8f0e0",
+    "muted": "#6e675c",
+    "border": "#eadfca",
+    "accent": "#b04408"
+   },
+   "dark": {
+    "background": "#12100d",
+    "foreground": "#f1ece3",
+    "surface": "#1d1a15",
+    "muted": "#a39a8b",
+    "border": "#2e2922",
+    "accent": "#ff9147"
+   }
+  },
+  {
+   "id": "cobalt",
+   "label": "cobalt",
+   "hint": "cream paper, electric blue, storm sky at night",
+   "light": {
+    "background": "#fdfcf5",
+    "foreground": "#15171c",
+    "surface": "#f3f2e9",
+    "muted": "#62646b",
+    "border": "#e2e1d6",
+    "accent": "#1f4fe0"
+   },
+   "dark": {
+    "background": "#0c0e13",
+    "foreground": "#eceef2",
+    "surface": "#161920",
+    "muted": "#989ca8",
+    "border": "#252933",
+    "accent": "#8fb0ff"
+   }
+  },
+  {
+   "id": "volt",
+   "label": "volt",
+   "hint": "night first: near black, lightning lime; olive on paper",
+   "light": {
+    "background": "#fbfbf2",
+    "foreground": "#181a12",
+    "surface": "#f1f2e4",
+    "muted": "#63665a",
+    "border": "#e0e2d0",
+    "accent": "#4c6500"
+   },
+   "dark": {
+    "background": "#0d0e0a",
+    "foreground": "#eef0e6",
+    "surface": "#171912",
+    "muted": "#9a9d8e",
+    "border": "#282b20",
+    "accent": "#cdf24b"
+   }
+  },
+  {
+   "id": "neutral",
+   "label": "neutral",
+   "hint": "pure grey, no accent of its own; the five tab colours are the colour",
+   "light": {
+    "background": "#fafafa",
+    "foreground": "#161616",
+    "surface": "#f0f0f0",
+    "muted": "#6b6b6b",
+    "border": "#e4e4e4",
+    "accent": "#161616"
+   },
+   "dark": {
+    "background": "#0c0c0c",
+    "foreground": "#ededed",
+    "surface": "#171717",
+    "muted": "#9c9c9c",
+    "border": "#272727",
+    "accent": "#ededed"
+   }
+  },
+  {
+   "id": "neutral-warm",
+   "label": "neutral, warm",
+   "hint": "the same idea on off-white paper, a little closer to the reference",
+   "light": {
+    "background": "#fbfaf7",
+    "foreground": "#191816",
+    "surface": "#f2f0eb",
+    "muted": "#6c6962",
+    "border": "#e6e3dc",
+    "accent": "#191816"
+   },
+   "dark": {
+    "background": "#0e0d0c",
+    "foreground": "#eeece8",
+    "surface": "#191817",
+    "muted": "#9f9b94",
+    "border": "#292725",
+    "accent": "#eeece8"
+   }
+  },
+  {
+   "id": "neutral-cool",
+   "label": "neutral, cool",
+   "hint": "a tint of blue in the greys: paper like a screen, slate ink",
+   "light": {
+    "background": "#f8f9fb",
+    "foreground": "#15171a",
+    "surface": "#eef0f3",
+    "muted": "#646971",
+    "border": "#e1e4e9",
+    "accent": "#15171a"
+   },
+   "dark": {
+    "background": "#0c0d0f",
+    "foreground": "#eceef1",
+    "surface": "#16181b",
+    "muted": "#989da6",
+    "border": "#25282d",
+    "accent": "#eceef1"
+   }
+  }
+ ],
+ "tabs": {
+  "work": "sky",
+  "lab": "lilac",
+  "writing": "lime",
+  "about": "sun",
+  "contact": "tangerine"
+ }
+}

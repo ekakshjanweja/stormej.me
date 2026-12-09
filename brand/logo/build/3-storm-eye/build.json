@@ -1,0 +1,51 @@
+{
+ "name": "stormej",
+ "grid": 48,
+ "mark_box": [
+  4.0,
+  7.0,
+  44.0,
+  42.0
+ ],
+ "guides": {
+  "x": [
+   4.0,
+   14.0,
+   19.0,
+   24.0,
+   34.0,
+   44.0
+  ],
+  "y": [
+   2.0,
+   7.0,
+   12.0,
+   17.0,
+   22.0,
+   27.0,
+   32.0,
+   37.0,
+   42.0
+  ]
+ },
+ "wordmark": {
+  "text": "stormej",
+  "font": "Instrument Serif",
+  "weight": 400,
+  "cap": 720,
+  "licence": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/instrumentserif/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Instrument Serif": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/instrumentserif/OFL.txt"
+ },
+ "title": "Eye of the storm",
+ "idea": "A storm seen from above, wound from half circles round a calm centre.",
+ "palette": {
+  "ink": "#20261f",
+  "paper": "#f3f1ea",
+  "accent": "#b4532a",
+  "neutral": "#76796f",
+  "tint": "#e6e3d8"
+ }
+}

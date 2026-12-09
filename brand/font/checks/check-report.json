@@ -1,0 +1,566 @@
+[
+ {
+  "group": "--- StormejSans-Medium.ttf (Medium)",
+  "gate": "",
+  "state": "",
+  "detail": ""
+ },
+ {
+  "group": "metrics",
+  "gate": "n stem",
+  "state": "INFO",
+  "detail": "99.3, no target for this style (the fit log has the one it used)"
+ },
+ {
+  "group": "metrics",
+  "gate": "x-height",
+  "state": "PASS",
+  "detail": "524.8 vs 524.3, ±6 (cap 700)"
+ },
+ {
+  "group": "metrics",
+  "gate": "contrast o thin / o side",
+  "state": "PASS",
+  "detail": "0.857 vs 0.9, ±0.05"
+ },
+ {
+  "group": "metrics",
+  "gate": "asc",
+  "state": "INFO",
+  "detail": "700.0 vs 700.0"
+ },
+ {
+  "group": "metrics",
+  "gate": "desc",
+  "state": "INFO",
+  "detail": "-196.7 vs -180.2"
+ },
+ {
+  "group": "metrics",
+  "gate": "H_bar",
+  "state": "INFO",
+  "detail": "91.5 vs 77.7"
+ },
+ {
+  "group": "metrics",
+  "gate": "bar_stem",
+  "state": "INFO",
+  "detail": "0.887 vs 0.918"
+ },
+ {
+  "group": "metrics",
+  "gate": "serif_ext",
+  "state": "INFO",
+  "detail": "0.0 vs 0.0"
+ },
+ {
+  "group": "metrics",
+  "gate": "serif_tip",
+  "state": "INFO",
+  "detail": "0.0 vs 0.0"
+ },
+ {
+  "group": "metrics",
+  "gate": "overshoot_lc",
+  "state": "INFO",
+  "detail": "6.8 vs 8.3"
+ },
+ {
+  "group": "widths",
+  "gate": "figures",
+  "state": "PASS",
+  "detail": "541.0 vs 541.4, -0.07%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_bowl",
+  "state": "PASS",
+  "detail": "549.6 vs 548.7, +0.16%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_diagonal",
+  "state": "PASS",
+  "detail": "546.8 vs 546.9, -0.02%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_narrow",
+  "state": "FAIL",
+  "detail": "274.2 vs 269.3, +1.82%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_round",
+  "state": "PASS",
+  "detail": "514.5 vs 513.2, +0.25%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_straight",
+  "state": "PASS",
+  "detail": "613.6 vs 606.2, +1.22%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_diagonal",
+  "state": "FAIL",
+  "detail": "618.4 vs 593.4, +4.21%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_narrow",
+  "state": "PASS",
+  "detail": "488.1 vs 486.2, +0.39%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_round",
+  "state": "PASS",
+  "detail": "667.1 vs 666.9, +0.03%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_straight",
+  "state": "PASS",
+  "detail": "644.2 vs 644.2, +0.00%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_wide",
+  "state": "PASS",
+  "detail": "868.4 vs 862.4, +0.70%"
+ },
+ {
+  "group": "widths",
+  "gate": "paragraph, shaped",
+  "state": "PASS",
+  "detail": "+0.61%, ±1.5%"
+ },
+ {
+  "group": "spacing",
+  "gate": "lc_round side mean",
+  "state": "PASS",
+  "detail": "32.1 vs 32.0, ±4"
+ },
+ {
+  "group": "spacing",
+  "gate": "lc_straight side mean",
+  "state": "PASS",
+  "detail": "58.5 vs 58.2, ±4"
+ },
+ {
+  "group": "spacing",
+  "gate": "uc_round side mean",
+  "state": "PASS",
+  "detail": "37.8 vs 37.8, ±4"
+ },
+ {
+  "group": "spacing",
+  "gate": "uc_straight side mean",
+  "state": "PASS",
+  "detail": "70.6 vs 71.0, ±4"
+ },
+ {
+  "group": "kerning",
+  "gate": "collisions",
+  "state": "PASS",
+  "detail": "0 pairs under 6 units; closest &A 6, &X 9, kA 15, (j 15, &x 17, &/ 18"
+ },
+ {
+  "group": "coverage",
+  "gate": "latin",
+  "state": "PASS",
+  "detail": "185 of 185"
+ },
+ {
+  "group": "provenance",
+  "gate": "glyph order equals the base's",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "provenance",
+  "gate": "character map equals the base's",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "provenance",
+  "gate": "every glyph traceable to its base glyph",
+  "state": "PASS",
+  "detail": "0 outside 3 % height, 40 % width of the base at {'wght': 505.47}"
+ },
+ {
+  "group": "provenance",
+  "gate": "no outline matches a reference",
+  "state": "FAIL",
+  "detail": "InterTight[wght].ttf: 77 match: N~Nsmallcap, o~o.sups, w~w.sups, x~x.sups, z~z.sups, i.sups~i.sups, ordmasculine~ordmasculine, uni0428~uni0448. If the reference is itself built on this open base, matches are expected; otherwise stop and find out why"
+ },
+ {
+  "group": "provenance",
+  "gate": "no outline matches a reference",
+  "state": "FAIL",
+  "detail": "Geist[wght].ttf: 5 match: bullet~bullet, circleblack~uni25CF, circleblack~blackCircled, openbullet~degree, ring.uc~uni030A. If the reference is itself built on this open base, matches are expected; otherwise stop and find out why"
+ },
+ {
+  "group": "validity",
+  "gate": "ttx round trip",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "validity",
+  "gate": "win metrics cover every glyph",
+  "state": "PASS",
+  "detail": "win 1092/315, glyphs reach 1085/-315"
+ },
+ {
+  "group": "validity",
+  "gate": "no variation data left",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "validity",
+  "gate": "fontbakery",
+  "state": "INFO",
+  "detail": "not installed, not run (pip install fontbakery)"
+ },
+ {
+  "group": "licence",
+  "gate": "OFL notice in name 13",
+  "state": "PASS",
+  "detail": "This Font Software is licensed under the SIL Open Font Licen"
+ },
+ {
+  "group": "licence",
+  "gate": "OFL URL in name 14",
+  "state": "PASS",
+  "detail": "https://openfontlicense.org"
+ },
+ {
+  "group": "licence",
+  "gate": "no trademark record (name 7)",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "licence",
+  "gate": "family renamed",
+  "state": "PASS",
+  "detail": "'Stormej Sans', want 'Stormej Sans'"
+ },
+ {
+  "group": "licence",
+  "gate": "base's name only in the copyright line",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "licence",
+  "gate": "new name avoids the base's name",
+  "state": "PASS",
+  "detail": "'Stormej Sans' vs base 'Inter Tight'"
+ },
+ {
+  "group": "licence",
+  "gate": "OFL.txt in the package",
+  "state": "PASS",
+  "detail": "dist/"
+ },
+ {
+  "group": "licence",
+  "gate": "FONTLOG.txt in the package",
+  "state": "PASS",
+  "detail": "dist/"
+ },
+ {
+  "group": "licence",
+  "gate": "new name avoids every Reserved Font Name",
+  "state": "PASS",
+  "detail": "RFN none"
+ },
+ {
+  "group": "--- StormejSans-Regular.ttf (Regular)",
+  "gate": "",
+  "state": "",
+  "detail": ""
+ },
+ {
+  "group": "metrics",
+  "gate": "n stem",
+  "state": "PASS",
+  "detail": "78.9 vs 80.9, ±3"
+ },
+ {
+  "group": "metrics",
+  "gate": "x-height",
+  "state": "PASS",
+  "detail": "524.8 vs 524.3, ±6 (cap 700)"
+ },
+ {
+  "group": "metrics",
+  "gate": "contrast o thin / o side",
+  "state": "PASS",
+  "detail": "0.915 vs 0.9, ±0.05"
+ },
+ {
+  "group": "metrics",
+  "gate": "asc",
+  "state": "INFO",
+  "detail": "700.0 vs 700.0"
+ },
+ {
+  "group": "metrics",
+  "gate": "desc",
+  "state": "INFO",
+  "detail": "-196.7 vs -180.2"
+ },
+ {
+  "group": "metrics",
+  "gate": "H_bar",
+  "state": "INFO",
+  "detail": "75.9 vs 77.7"
+ },
+ {
+  "group": "metrics",
+  "gate": "bar_stem",
+  "state": "INFO",
+  "detail": "0.917 vs 0.918"
+ },
+ {
+  "group": "metrics",
+  "gate": "serif_ext",
+  "state": "INFO",
+  "detail": "0.0 vs 0.0"
+ },
+ {
+  "group": "metrics",
+  "gate": "serif_tip",
+  "state": "INFO",
+  "detail": "0.0 vs 0.0"
+ },
+ {
+  "group": "metrics",
+  "gate": "overshoot_lc",
+  "state": "INFO",
+  "detail": "6.8 vs 8.3"
+ },
+ {
+  "group": "widths",
+  "gate": "figures",
+  "state": "PASS",
+  "detail": "540.6 vs 541.4, -0.15%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_bowl",
+  "state": "PASS",
+  "detail": "548.9 vs 548.7, +0.04%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_diagonal",
+  "state": "PASS",
+  "detail": "546.7 vs 546.9, -0.04%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_narrow",
+  "state": "PASS",
+  "detail": "265.3 vs 269.3, -1.49%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_round",
+  "state": "PASS",
+  "detail": "513.1 vs 513.2, -0.02%"
+ },
+ {
+  "group": "widths",
+  "gate": "lc_straight",
+  "state": "PASS",
+  "detail": "607.0 vs 606.2, +0.13%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_diagonal",
+  "state": "PASS",
+  "detail": "593.6 vs 593.4, +0.03%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_narrow",
+  "state": "PASS",
+  "detail": "486.0 vs 486.2, -0.04%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_round",
+  "state": "PASS",
+  "detail": "666.9 vs 666.9, +0.00%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_straight",
+  "state": "PASS",
+  "detail": "644.1 vs 644.2, -0.02%"
+ },
+ {
+  "group": "widths",
+  "gate": "uc_wide",
+  "state": "PASS",
+  "detail": "862.1 vs 862.4, -0.03%"
+ },
+ {
+  "group": "widths",
+  "gate": "paragraph, shaped",
+  "state": "PASS",
+  "detail": "+0.38%, ±1.5%"
+ },
+ {
+  "group": "spacing",
+  "gate": "lc_round side mean",
+  "state": "PASS",
+  "detail": "32.1 vs 32.0, ±4"
+ },
+ {
+  "group": "spacing",
+  "gate": "lc_straight side mean",
+  "state": "PASS",
+  "detail": "58.4 vs 58.2, ±4"
+ },
+ {
+  "group": "spacing",
+  "gate": "uc_round side mean",
+  "state": "PASS",
+  "detail": "38.0 vs 37.8, ±4"
+ },
+ {
+  "group": "spacing",
+  "gate": "uc_straight side mean",
+  "state": "PASS",
+  "detail": "70.9 vs 71.0, ±4"
+ },
+ {
+  "group": "kerning",
+  "gate": "collisions",
+  "state": "PASS",
+  "detail": "0 pairs under 6 units; closest kA 6, &A 6, &X 6, kX 7, WW 13, WV 15"
+ },
+ {
+  "group": "coverage",
+  "gate": "latin",
+  "state": "PASS",
+  "detail": "185 of 185"
+ },
+ {
+  "group": "provenance",
+  "gate": "glyph order equals the base's",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "provenance",
+  "gate": "character map equals the base's",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "provenance",
+  "gate": "every glyph traceable to its base glyph",
+  "state": "PASS",
+  "detail": "0 outside 3 % height, 40 % width of the base at {'wght': 405.47}"
+ },
+ {
+  "group": "provenance",
+  "gate": "no outline matches a reference",
+  "state": "FAIL",
+  "detail": "InterTight[wght].ttf: 452 match: B~B, uni0182~uni0182, uni0182~uni0411, C~C, Ccircumflex~Ccircumflex, uni018B~uni018B, E~E, Ecircumflex~Ecircumflex. If the reference is itself built on this open base, matches are expected; otherwise stop and find out why"
+ },
+ {
+  "group": "provenance",
+  "gate": "no outline matches a reference",
+  "state": "FAIL",
+  "detail": "Geist[wght].ttf: 7 match: O~O, bullet~bullet, circleblack~uni25CF, circleblack~blackCircled, circlewhite~circle, circlewhite~blackCircledStroke, ring~degree. If the reference is itself built on this open base, matches are expected; otherwise stop and find out why"
+ },
+ {
+  "group": "validity",
+  "gate": "ttx round trip",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "validity",
+  "gate": "win metrics cover every glyph",
+  "state": "PASS",
+  "detail": "win 1092/315, glyphs reach 1078/-315"
+ },
+ {
+  "group": "validity",
+  "gate": "no variation data left",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "validity",
+  "gate": "fontbakery",
+  "state": "INFO",
+  "detail": "not installed, not run (pip install fontbakery)"
+ },
+ {
+  "group": "licence",
+  "gate": "OFL notice in name 13",
+  "state": "PASS",
+  "detail": "This Font Software is licensed under the SIL Open Font Licen"
+ },
+ {
+  "group": "licence",
+  "gate": "OFL URL in name 14",
+  "state": "PASS",
+  "detail": "https://openfontlicense.org"
+ },
+ {
+  "group": "licence",
+  "gate": "no trademark record (name 7)",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "licence",
+  "gate": "family renamed",
+  "state": "PASS",
+  "detail": "'Stormej Sans', want 'Stormej Sans'"
+ },
+ {
+  "group": "licence",
+  "gate": "base's name only in the copyright line",
+  "state": "PASS",
+  "detail": ""
+ },
+ {
+  "group": "licence",
+  "gate": "new name avoids the base's name",
+  "state": "PASS",
+  "detail": "'Stormej Sans' vs base 'Inter Tight'"
+ },
+ {
+  "group": "licence",
+  "gate": "OFL.txt in the package",
+  "state": "PASS",
+  "detail": "dist/"
+ },
+ {
+  "group": "licence",
+  "gate": "FONTLOG.txt in the package",
+  "state": "PASS",
+  "detail": "dist/"
+ },
+ {
+  "group": "licence",
+  "gate": "new name avoids every Reserved Font Name",
+  "state": "PASS",
+  "detail": "RFN none"
+ }
+]

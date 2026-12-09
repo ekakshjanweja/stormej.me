@@ -1,0 +1,56 @@
+{
+ "direction": "Split tile",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "4.37 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "0 of 0",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "15.67:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "5.75:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.583",
+   "pass_at": "< 0.823",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.5825,
+   "ref": "refs/world-electric2/electric-logos/20255486.jpg"
+  },
+  {
+   "score": 0.5377,
+   "ref": "refs/world-faces/faces_logos/7580842.jpg"
+  },
+  {
+   "score": 0.3995,
+   "ref": "refs/arena/gd-logos-marks-symbols/38456447.jpg"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.6861,
+  "32": 0.6856,
+  "64": 0.6882,
+  "512": 0.6878
+ },
+ "ok": true
+}

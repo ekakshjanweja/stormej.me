@@ -1,0 +1,37 @@
+{
+ "input": "StormejSans-Medium.fit.ttf",
+ "side_moves": {
+  "lc": {
+   "S": -0.3,
+   "R": -0.1,
+   "O": -0.2
+  },
+  "uc": {
+   "S": 0.4,
+   "R": 0.0,
+   "O": 0.2
+  }
+ },
+ "anchors_moved": 1061,
+ "respaced_glyphs": 543,
+ "guard": [
+  {
+   "pair": "&A",
+   "open": 1,
+   "gap_before": 4.6
+  }
+ ],
+ "sides_before": {
+  "lc_straight": 58.5,
+  "lc_round": 32.1,
+  "uc_straight": 70.6,
+  "uc_round": 37.8
+ },
+ "sides_after": {
+  "lc_straight": 58.5,
+  "lc_round": 32.1,
+  "uc_straight": 70.6,
+  "uc_round": 37.8
+ },
+ "min_gap": 6
+}

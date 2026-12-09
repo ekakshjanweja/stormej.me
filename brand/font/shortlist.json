@@ -1,0 +1,1235 @@
+{
+ "targets": "targets.json",
+ "category": "sans-serif",
+ "rows": [
+  {
+   "family": "Roboto",
+   "file": "cache/full/roboto/Roboto[wdth,wght].ttf",
+   "origin": "google/fonts/ofl/roboto/Roboto[wdth,wght].ttf",
+   "licence_file": "ofl/roboto/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)",
+   "trademark": "Roboto is a trademark of Google.",
+   "distance": 4.126,
+   "deltas": {
+    "xh_cap": -0.006,
+    "asc": 38.5,
+    "desc": -19.8,
+    "contrast": -0.071,
+    "bar_stem": -0.097,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": 1.3,
+    "rhythm": 0.118,
+    "n_stem": -0.1,
+    "w_figures": 0.0185,
+    "w_lc_bowl": 0.0015,
+    "w_lc_diagonal": -0.0402,
+    "w_lc_narrow": 0.0483,
+    "w_lc_round": 0.0216,
+    "w_lc_straight": 0.0282,
+    "w_uc_diagonal": 0.0308,
+    "w_uc_narrow": 0.0387,
+    "w_uc_round": -0.027,
+    "w_uc_straight": 0.0043,
+    "w_uc_wide": 0.0051
+   },
+   "loc": {
+    "wght": 374.2
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 710.9,
+    "cap": 700,
+    "xh": 520.2,
+    "xh_cap": 0.743,
+    "asc": 738.5,
+    "desc": -200.0,
+    "overshoot_lc": 9.6,
+    "overshoot_uc": 9.6,
+    "n_stem": 80.8,
+    "n_counter": 242.8,
+    "H_stem": 84.2,
+    "H_bar": 69.1,
+    "o_side": 80.8,
+    "o_thin": 67.0,
+    "contrast": 0.829,
+    "bar_stem": 0.821,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 623.3,
+     "lc_bowl": 549.5,
+     "lc_round": 524.3,
+     "lc_diagonal": 524.9,
+     "lc_narrow": 282.3,
+     "uc_straight": 647.0,
+     "uc_round": 648.9,
+     "uc_diagonal": 611.7,
+     "uc_wide": 866.8,
+     "uc_narrow": 505.0,
+     "figures": 551.4
+    },
+    "lc_avg": 489.6,
+    "uc_avg": 623.4,
+    "sides": {
+     "lc_straight": 70.2,
+     "lc_round": 45.7,
+     "uc_straight": 82.6,
+     "uc_round": 58.3
+    },
+    "rhythm": 0.578,
+    "space": 243.3,
+    "para": 67682.0,
+    "vmetrics": {
+     "upm": 2048,
+     "hhea": [
+      1900,
+      -500,
+      0
+     ],
+     "typo": [
+      1536,
+      -512,
+      102
+     ],
+     "win": [
+      1946,
+      512
+     ],
+     "use_typo": false
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "wght": [
+     100.0,
+     400.0,
+     900.0
+    ],
+    "wdth": [
+     75.0,
+     100.0,
+     100.0
+    ]
+   },
+   "useful_axes": [
+    "wdth",
+    "wght"
+   ],
+   "glyphs": 1326,
+   "score": 4.126
+  },
+  {
+   "family": "Roboto Flex",
+   "file": "cache/full/robotoflex/RobotoFlex[GRAD,opsz,slnt,wdth,wght].ttf",
+   "origin": "google/fonts/ofl/robotoflex/RobotoFlex[GRAD,opsz,slnt,wdth,wght].ttf",
+   "licence_file": "ofl/robotoflex/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2017 The Roboto Flex Project Authors (https://github.com/TypeNetwork/Roboto-Flex)",
+   "trademark": "Roboto is a trademark of Google.",
+   "distance": 4.362,
+   "deltas": {
+    "xh_cap": -0.014,
+    "asc": 38.5,
+    "desc": -19.8,
+    "contrast": -0.075,
+    "bar_stem": -0.075,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": 6.1,
+    "rhythm": 0.08,
+    "n_stem": 0.0,
+    "w_figures": 0.0434,
+    "w_lc_bowl": 0.0474,
+    "w_lc_diagonal": -0.0243,
+    "w_lc_narrow": 0.0338,
+    "w_lc_round": 0.044,
+    "w_lc_straight": 0.0584,
+    "w_uc_diagonal": 0.0265,
+    "w_uc_narrow": 0.0311,
+    "w_uc_round": 0.0088,
+    "w_uc_straight": 0.0115,
+    "w_uc_wide": 0.0279
+   },
+   "loc": {
+    "opsz": 11.0,
+    "wght": 322.4
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 710.9,
+    "cap": 700,
+    "xh": 514.7,
+    "xh_cap": 0.735,
+    "asc": 738.5,
+    "desc": -200.0,
+    "overshoot_lc": 14.4,
+    "overshoot_uc": 14.4,
+    "n_stem": 80.9,
+    "n_counter": 260.3,
+    "H_stem": 83.6,
+    "H_bar": 70.5,
+    "o_side": 82.7,
+    "o_thin": 68.2,
+    "contrast": 0.825,
+    "bar_stem": 0.843,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 641.6,
+     "lc_bowl": 574.7,
+     "lc_round": 535.8,
+     "lc_diagonal": 533.6,
+     "lc_narrow": 278.4,
+     "uc_straight": 651.6,
+     "uc_round": 672.8,
+     "uc_diagonal": 609.1,
+     "uc_wide": 886.5,
+     "uc_narrow": 501.3,
+     "figures": 564.9
+    },
+    "lc_avg": 501.1,
+    "uc_avg": 629.3,
+    "sides": {
+     "lc_straight": 70.3,
+     "lc_round": 41.7,
+     "uc_straight": 81.2,
+     "uc_round": 55.2
+    },
+    "rhythm": 0.54,
+    "space": 240.4,
+    "para": 68947.0,
+    "vmetrics": {
+     "upm": 2048,
+     "hhea": [
+      1900,
+      -500,
+      0
+     ],
+     "typo": [
+      1900,
+      -500,
+      0
+     ],
+     "win": [
+      2461,
+      600
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "opsz": [
+     8.0,
+     14.0,
+     144.0
+    ],
+    "wght": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "GRAD": [
+     -200.0,
+     0.0,
+     150.0
+    ],
+    "wdth": [
+     25.0,
+     100.0,
+     151.0
+    ],
+    "slnt": [
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "XOPQ": [
+     27.0,
+     96.0,
+     175.0
+    ],
+    "YOPQ": [
+     25.0,
+     79.0,
+     135.0
+    ],
+    "XTRA": [
+     323.0,
+     468.0,
+     603.0
+    ],
+    "YTUC": [
+     528.0,
+     712.0,
+     760.0
+    ],
+    "YTLC": [
+     416.0,
+     514.0,
+     570.0
+    ],
+    "YTAS": [
+     649.0,
+     750.0,
+     854.0
+    ],
+    "YTDE": [
+     -305.0,
+     -203.0,
+     -98.0
+    ],
+    "YTFI": [
+     560.0,
+     738.0,
+     788.0
+    ]
+   },
+   "useful_axes": [
+    "wdth",
+    "wght",
+    "opsz",
+    "GRAD"
+   ],
+   "glyphs": 948,
+   "score": 4.362
+  },
+  {
+   "family": "Inter Tight",
+   "file": "cache/full/intertight/InterTight[wght].ttf",
+   "origin": "google/fonts/ofl/intertight/InterTight[wght].ttf",
+   "licence_file": "ofl/intertight/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)",
+   "trademark": "Inter UI and Inter is a trademark of rsms.",
+   "distance": 3.838,
+   "deltas": {
+    "xh_cap": 0.001,
+    "asc": 0.0,
+    "desc": -16.2,
+    "contrast": -0.009,
+    "bar_stem": -0.031,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": -1.7,
+    "rhythm": -0.071,
+    "n_stem": 0.2,
+    "w_figures": -0.0297,
+    "w_lc_bowl": -0.0272,
+    "w_lc_diagonal": -0.0397,
+    "w_lc_narrow": -0.088,
+    "w_lc_round": -0.0271,
+    "w_lc_straight": -0.0297,
+    "w_uc_diagonal": -0.0104,
+    "w_uc_narrow": -0.0381,
+    "w_uc_round": -0.019,
+    "w_uc_straight": -0.0287,
+    "w_uc_wide": -0.0195
+   },
+   "loc": {
+    "wght": 405.5
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 727.5,
+    "cap": 700,
+    "xh": 525.2,
+    "xh_cap": 0.75,
+    "asc": 700.0,
+    "desc": -196.4,
+    "overshoot_lc": 6.6,
+    "overshoot_uc": 9.4,
+    "n_stem": 81.1,
+    "n_counter": 254.4,
+    "H_stem": 85.7,
+    "H_bar": 76.0,
+    "o_side": 82.0,
+    "o_thin": 73.1,
+    "contrast": 0.891,
+    "bar_stem": 0.887,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 588.2,
+     "lc_bowl": 533.8,
+     "lc_round": 499.3,
+     "lc_diagonal": 525.2,
+     "lc_narrow": 245.6,
+     "uc_straight": 625.7,
+     "uc_round": 654.2,
+     "uc_diagonal": 587.2,
+     "uc_wide": 845.6,
+     "uc_narrow": 467.7,
+     "figures": 525.3
+    },
+    "lc_avg": 468.4,
+    "uc_avg": 602.8,
+    "sides": {
+     "lc_straight": 49.5,
+     "lc_round": 26.2,
+     "uc_straight": 61.7,
+     "uc_round": 34.7
+    },
+    "rhythm": 0.389,
+    "space": 225.0,
+    "para": 64474.0,
+    "vmetrics": {
+     "upm": 2048,
+     "hhea": [
+      1984,
+      -494,
+      0
+     ],
+     "typo": [
+      1984,
+      -494,
+      0
+     ],
+     "win": [
+      2263,
+      654
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "wght": [
+     100.0,
+     400.0,
+     900.0
+    ]
+   },
+   "useful_axes": [
+    "wght"
+   ],
+   "glyphs": 2547,
+   "score": 4.588
+  },
+  {
+   "family": "Google Sans Flex",
+   "file": "cache/full/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf",
+   "origin": "google/fonts/ofl/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf",
+   "licence_file": "ofl/googlesansflex/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2015 Google LLC. All Rights Reserved.",
+   "trademark": "Google Sans is a trademark of Google.",
+   "distance": 4.796,
+   "deltas": {
+    "xh_cap": -0.034,
+    "asc": 0.0,
+    "desc": -27.2,
+    "contrast": 0.017,
+    "bar_stem": 0.034,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": 6.3,
+    "rhythm": -0.026,
+    "n_stem": 0.1,
+    "w_figures": -0.0323,
+    "w_lc_bowl": 0.0385,
+    "w_lc_diagonal": -0.0373,
+    "w_lc_narrow": 0.0468,
+    "w_lc_round": 0.0249,
+    "w_lc_straight": 0.0224,
+    "w_uc_diagonal": 0.0152,
+    "w_uc_narrow": -0.0455,
+    "w_uc_round": 0.0828,
+    "w_uc_straight": -0.0286,
+    "w_uc_wide": 0.0203
+   },
+   "loc": {
+    "opsz": 36.9,
+    "wght": 400.0
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 716.0,
+    "cap": 700,
+    "xh": 500.8,
+    "xh_cap": 0.715,
+    "asc": 700.0,
+    "desc": -207.4,
+    "overshoot_lc": 14.6,
+    "overshoot_uc": 14.6,
+    "n_stem": 81.0,
+    "n_counter": 265.6,
+    "H_stem": 81.3,
+    "H_bar": 77.4,
+    "o_side": 81.0,
+    "o_thin": 74.3,
+    "contrast": 0.917,
+    "bar_stem": 0.952,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 619.8,
+     "lc_bowl": 569.8,
+     "lc_round": 526.0,
+     "lc_diagonal": 526.5,
+     "lc_narrow": 281.9,
+     "uc_straight": 625.8,
+     "uc_round": 722.1,
+     "uc_diagonal": 602.4,
+     "uc_wide": 879.9,
+     "uc_narrow": 464.1,
+     "figures": 523.9
+    },
+    "lc_avg": 494.3,
+    "uc_avg": 621.1,
+    "sides": {
+     "lc_straight": 57.7,
+     "lc_round": 33.2,
+     "uc_straight": 73.6,
+     "uc_round": 41.8
+    },
+    "rhythm": 0.434,
+    "space": 214.6,
+    "para": 67593.0,
+    "vmetrics": {
+     "upm": 2000,
+     "hhea": [
+      1932,
+      -572,
+      0
+     ],
+     "typo": [
+      1932,
+      -572,
+      0
+     ],
+     "win": [
+      2452,
+      999
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "opsz": [
+     1.0,
+     18.0,
+     144.0
+    ],
+    "wdth": [
+     25.0,
+     100.0,
+     151.0
+    ],
+    "wght": [
+     1.0,
+     400.0,
+     1000.0
+    ],
+    "ROND": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "slnt": [
+     -10.0,
+     0.0,
+     0.0
+    ]
+   },
+   "useful_axes": [
+    "wdth",
+    "wght",
+    "opsz"
+   ],
+   "glyphs": 686,
+   "score": 4.796
+  },
+  {
+   "family": "Vazirmatn",
+   "file": "cache/full/vazirmatn/Vazirmatn[wght].ttf",
+   "origin": "google/fonts/ofl/vazirmatn/Vazirmatn[wght].ttf",
+   "licence_file": "ofl/vazirmatn/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)",
+   "trademark": null,
+   "distance": 4.726,
+   "deltas": {
+    "xh_cap": -0.006,
+    "asc": 38.5,
+    "desc": -19.8,
+    "contrast": -0.071,
+    "bar_stem": -0.097,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": 1.3,
+    "rhythm": 0.119,
+    "n_stem": 0.0,
+    "w_figures": 0.0185,
+    "w_lc_bowl": 0.0016,
+    "w_lc_diagonal": -0.0402,
+    "w_lc_narrow": 0.0483,
+    "w_lc_round": 0.0216,
+    "w_lc_straight": 0.0282,
+    "w_uc_diagonal": 0.031,
+    "w_uc_narrow": 0.0387,
+    "w_uc_round": -0.027,
+    "w_uc_straight": 0.0043,
+    "w_uc_wide": 0.0051
+   },
+   "loc": {
+    "wght": 349.2
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 710.9,
+    "cap": 700,
+    "xh": 520.2,
+    "xh_cap": 0.743,
+    "asc": 738.5,
+    "desc": -200.0,
+    "overshoot_lc": 9.6,
+    "overshoot_uc": 9.6,
+    "n_stem": 80.9,
+    "n_counter": 242.6,
+    "H_stem": 84.3,
+    "H_bar": 69.2,
+    "o_side": 80.9,
+    "o_thin": 67.1,
+    "contrast": 0.829,
+    "bar_stem": 0.821,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 623.3,
+     "lc_bowl": 549.6,
+     "lc_round": 524.3,
+     "lc_diagonal": 524.9,
+     "lc_narrow": 282.3,
+     "uc_straight": 647.0,
+     "uc_round": 648.9,
+     "uc_diagonal": 611.8,
+     "uc_wide": 866.8,
+     "uc_narrow": 505.0,
+     "figures": 551.4
+    },
+    "lc_avg": 489.7,
+    "uc_avg": 623.4,
+    "sides": {
+     "lc_straight": 70.2,
+     "lc_round": 45.7,
+     "uc_straight": 82.6,
+     "uc_round": 58.3
+    },
+    "rhythm": 0.579,
+    "space": 264.4,
+    "para": 68317.0,
+    "vmetrics": {
+     "upm": 2048,
+     "hhea": [
+      2100,
+      -1100,
+      0
+     ],
+     "typo": [
+      2100,
+      -1100,
+      0
+     ],
+     "win": [
+      2200,
+      1300
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "wght": [
+     100.0,
+     400.0,
+     900.0
+    ]
+   },
+   "useful_axes": [
+    "wght"
+   ],
+   "glyphs": 1333,
+   "score": 5.476
+  },
+  {
+   "family": "National Park",
+   "file": "cache/full/nationalpark/NationalPark[wght].ttf",
+   "origin": "google/fonts/ofl/nationalpark/NationalPark[wght].ttf",
+   "licence_file": "ofl/nationalpark/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2024 The National Park Project Authors (https://github.com/benhoepner/National-Park)",
+   "trademark": null,
+   "distance": 4.801,
+   "deltas": {
+    "xh_cap": 0.001,
+    "asc": 30.0,
+    "desc": -29.8,
+    "contrast": 0.014,
+    "bar_stem": 0.021,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": -3.3,
+    "rhythm": 0.055,
+    "n_stem": 0.1,
+    "w_figures": 0.058,
+    "w_lc_bowl": 0.0239,
+    "w_lc_diagonal": -0.0437,
+    "w_lc_narrow": 0.0397,
+    "w_lc_round": 0.0039,
+    "w_lc_straight": 0.052,
+    "w_uc_diagonal": -0.0339,
+    "w_uc_narrow": -0.0339,
+    "w_uc_round": -0.0532,
+    "w_uc_straight": -0.0281,
+    "w_uc_wide": -0.0434
+   },
+   "loc": {
+    "wght": 399.8
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 700.0,
+    "cap": 700,
+    "xh": 525.0,
+    "xh_cap": 0.75,
+    "asc": 730.0,
+    "desc": -210.0,
+    "overshoot_lc": 5.0,
+    "overshoot_uc": 15.0,
+    "n_stem": 81.0,
+    "n_counter": 263.0,
+    "H_stem": 82.0,
+    "H_bar": 77.0,
+    "o_side": 81.0,
+    "o_thin": 74.0,
+    "contrast": 0.914,
+    "bar_stem": 0.939,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 637.7,
+     "lc_bowl": 561.8,
+     "lc_round": 515.2,
+     "lc_diagonal": 523.0,
+     "lc_narrow": 280.0,
+     "uc_straight": 626.1,
+     "uc_round": 631.4,
+     "uc_diagonal": 573.3,
+     "uc_wide": 825.0,
+     "uc_narrow": 469.7,
+     "figures": 572.8
+    },
+    "lc_avg": 492.3,
+    "uc_avg": 594.1,
+    "sides": {
+     "lc_straight": 67.7,
+     "lc_round": 40.0,
+     "uc_straight": 79.4,
+     "uc_round": 51.8
+    },
+    "rhythm": 0.515,
+    "space": 275.0,
+    "para": 69817.0,
+    "vmetrics": {
+     "upm": 1000,
+     "hhea": [
+      1030,
+      -300,
+      0
+     ],
+     "typo": [
+      1030,
+      -300,
+      0
+     ],
+     "win": [
+      1194,
+      300
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "wght": [
+     200.0,
+     400.0,
+     800.0
+    ]
+   },
+   "useful_axes": [
+    "wght"
+   ],
+   "glyphs": 798,
+   "score": 5.551
+  },
+  {
+   "family": "Heebo",
+   "file": "cache/full/heebo/Heebo[wght].ttf",
+   "origin": "google/fonts/ofl/heebo/Heebo[wght].ttf",
+   "licence_file": "ofl/heebo/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo)",
+   "trademark": null,
+   "distance": 4.969,
+   "deltas": {
+    "xh_cap": -0.006,
+    "asc": 38.5,
+    "desc": -19.8,
+    "contrast": -0.089,
+    "bar_stem": -0.105,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": 1.3,
+    "rhythm": 0.121,
+    "n_stem": 0.0,
+    "w_figures": 0.0185,
+    "w_lc_bowl": 0.0015,
+    "w_lc_diagonal": -0.0399,
+    "w_lc_narrow": 0.0538,
+    "w_lc_round": 0.0216,
+    "w_lc_straight": 0.0282,
+    "w_uc_diagonal": 0.0308,
+    "w_uc_narrow": 0.0391,
+    "w_uc_round": -0.0265,
+    "w_uc_straight": 0.0042,
+    "w_uc_wide": 0.0051
+   },
+   "loc": {
+    "wght": 361.7
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 710.9,
+    "cap": 700,
+    "xh": 520.2,
+    "xh_cap": 0.743,
+    "asc": 738.5,
+    "desc": -200.0,
+    "overshoot_lc": 9.6,
+    "overshoot_uc": 9.6,
+    "n_stem": 80.9,
+    "n_counter": 243.0,
+    "H_stem": 83.8,
+    "H_bar": 68.1,
+    "o_side": 80.9,
+    "o_thin": 65.6,
+    "contrast": 0.811,
+    "bar_stem": 0.813,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 623.3,
+     "lc_bowl": 549.5,
+     "lc_round": 524.3,
+     "lc_diagonal": 525.1,
+     "lc_narrow": 283.8,
+     "uc_straight": 646.9,
+     "uc_round": 649.2,
+     "uc_diagonal": 611.7,
+     "uc_wide": 866.8,
+     "uc_narrow": 505.2,
+     "figures": 551.4
+    },
+    "lc_avg": 490.0,
+    "uc_avg": 623.4,
+    "sides": {
+     "lc_straight": 70.6,
+     "lc_round": 45.8,
+     "uc_straight": 82.8,
+     "uc_round": 58.4
+    },
+    "rhythm": 0.581,
+    "space": 242.8,
+    "para": 68440.0,
+    "vmetrics": {
+     "upm": 2048,
+     "hhea": [
+      2146,
+      -862,
+      0
+     ],
+     "typo": [
+      2146,
+      -862,
+      0
+     ],
+     "win": [
+      2146,
+      862
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "wght": [
+     100.0,
+     400.0,
+     900.0
+    ]
+   },
+   "useful_axes": [
+    "wght"
+   ],
+   "glyphs": 591,
+   "score": 5.719
+  },
+  {
+   "family": "Manrope",
+   "file": "cache/full/manrope/Manrope[wght].ttf",
+   "origin": "google/fonts/ofl/manrope/Manrope[wght].ttf",
+   "licence_file": "ofl/manrope/OFL.txt",
+   "licence": "OFL-1.1",
+   "reserved_font_names": [],
+   "copyright": "Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)",
+   "trademark": null,
+   "distance": 6.139,
+   "deltas": {
+    "xh_cap": 0.001,
+    "asc": 2.9,
+    "desc": -53.1,
+    "contrast": -0.002,
+    "bar_stem": 0.036,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "overshoot_lc": 6.3,
+    "rhythm": -0.001,
+    "n_stem": -0.1,
+    "w_figures": 0.0166,
+    "w_lc_bowl": 0.0463,
+    "w_lc_diagonal": 0.0046,
+    "w_lc_narrow": 0.1292,
+    "w_lc_round": 0.0754,
+    "w_lc_straight": 0.0655,
+    "w_uc_diagonal": -0.0005,
+    "w_uc_narrow": -0.0315,
+    "w_uc_round": 0.0235,
+    "w_uc_straight": -0.0022,
+    "w_uc_wide": 0.0073
+   },
+   "loc": {
+    "wght": 457.2
+   },
+   "measured": {
+    "source": "file",
+    "cap_em": 720.0,
+    "cap": 700,
+    "xh": 525.0,
+    "xh_cap": 0.75,
+    "asc": 702.9,
+    "desc": -233.3,
+    "overshoot_lc": 14.6,
+    "overshoot_uc": 14.6,
+    "n_stem": 80.8,
+    "n_counter": 295.7,
+    "H_stem": 80.0,
+    "H_bar": 76.3,
+    "o_side": 85.0,
+    "o_thin": 76.3,
+    "contrast": 0.898,
+    "bar_stem": 0.954,
+    "serif": false,
+    "serif_ext": 0.0,
+    "serif_tip": 0.0,
+    "widths": {
+     "lc_straight": 645.9,
+     "lc_bowl": 574.1,
+     "lc_round": 551.9,
+     "lc_diagonal": 549.4,
+     "lc_narrow": 304.1,
+     "uc_straight": 642.8,
+     "uc_round": 682.6,
+     "uc_diagonal": 593.1,
+     "uc_wide": 868.7,
+     "uc_narrow": 470.9,
+     "figures": 550.4
+    },
+    "lc_avg": 513.7,
+    "uc_avg": 616.7,
+    "sides": {
+     "lc_straight": 67.9,
+     "lc_round": 38.8,
+     "uc_straight": 69.7,
+     "uc_round": 31.5
+    },
+    "rhythm": 0.459,
+    "space": 194.4,
+    "para": 70706.0,
+    "vmetrics": {
+     "upm": 2000,
+     "hhea": [
+      2132,
+      -600,
+      0
+     ],
+     "typo": [
+      2132,
+      -600,
+      0
+     ],
+     "win": [
+      2132,
+      600
+     ],
+     "use_typo": true
+    },
+    "confidence": {
+     "cap_em": "high",
+     "cap": "high",
+     "xh": "high",
+     "xh_cap": "high",
+     "asc": "high",
+     "desc": "high",
+     "overshoot_lc": "high",
+     "overshoot_uc": "high",
+     "n_stem": "high",
+     "n_counter": "high",
+     "H_stem": "high",
+     "H_bar": "high",
+     "o_side": "high",
+     "o_thin": "high",
+     "contrast": "high",
+     "bar_stem": "high",
+     "serif": "high",
+     "serif_ext": "high",
+     "serif_tip": "high",
+     "widths": "high",
+     "lc_avg": "high",
+     "uc_avg": "high",
+     "sides": "high",
+     "rhythm": "high",
+     "space": "high",
+     "para": "high",
+     "vmetrics": "high"
+    }
+   },
+   "axes": {
+    "wght": [
+     200.0,
+     200.0,
+     800.0
+    ]
+   },
+   "useful_axes": [
+    "wght"
+   ],
+   "glyphs": 742,
+   "score": 6.889
+  }
+ ]
+}

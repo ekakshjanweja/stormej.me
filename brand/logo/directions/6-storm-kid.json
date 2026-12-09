@@ -1,0 +1,81 @@
+{
+ "name": "stormej",
+ "title": "Storm kid",
+ "idea": "A character, not a symbol: a wall socket's face, with a bolt where the earth pin goes.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "rect",
+   "x": 4,
+   "y": 6,
+   "w": 40,
+   "h": 36,
+   "r": 14
+  },
+  {
+   "op": "cut",
+   "shape": "rect",
+   "x": 13.5,
+   "y": 13,
+   "w": 5,
+   "h": 9,
+   "r": 2.5
+  },
+  {
+   "op": "cut",
+   "shape": "rect",
+   "x": 29.5,
+   "y": 13,
+   "w": 5,
+   "h": 9,
+   "r": 2.5
+  },
+  {
+   "op": "cut",
+   "shape": "polygon",
+   "points": [
+    [
+     26.5,
+     22.5
+    ],
+    [
+     17.5,
+     33.5
+    ],
+    [
+     23.0,
+     33.5
+    ],
+    [
+     21.0,
+     40.5
+    ],
+    [
+     30.5,
+     29.5
+    ],
+    [
+     25.0,
+     29.5
+    ]
+   ]
+  }
+ ],
+ "wordmark": {
+  "text": "stormej",
+  "font": "Bagel Fat One",
+  "weight": 400,
+  "tracking": 0
+ },
+ "lockup": {
+  "mark_scale": 1.9,
+  "gap": 0.7
+ },
+ "palette": {
+  "ink": "#1d1b2a",
+  "paper": "#f7f4ec",
+  "accent": "#e2572b",
+  "neutral": "#7b7786",
+  "tint": "#e9e5f0"
+ }
+}

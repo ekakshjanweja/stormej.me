@@ -1,0 +1,56 @@
+{
+ "direction": "Struck disc",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "4.60 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "0 of 0",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "17.20:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "5.75:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.961",
+   "pass_at": "traced from arena 21635536",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.9606,
+   "ref": "refs/arena/marks-monograms-symbols/21635536.jpg"
+  },
+  {
+   "score": 0.3843,
+   "ref": "refs/world-electric2/electric-logos/20255486.jpg"
+  },
+  {
+   "score": 0.2432,
+   "ref": "refs/world-faces/faces_logos/7546221.png"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.6414,
+  "32": 0.6432,
+  "64": 0.6456,
+  "512": 0.6465
+ },
+ "ok": true
+}

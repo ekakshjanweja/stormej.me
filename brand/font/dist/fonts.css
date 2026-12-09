@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "Stormej Sans";
+  src: url("webfonts/StormejSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stormej Sans";
+  src: url("webfonts/StormejSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
