@@ -1,13 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import {
-	playSound,
-	readSoundOn,
-	SOUND_EVENT,
-	SOUND_KEY,
-	saveSoundOn,
-} from "@/lib/sound";
+import { feedback } from "@/lib/feedback";
+import { readSoundOn, SOUND_EVENT, SOUND_KEY, saveSoundOn } from "@/lib/sound";
 
 /** the site's one sound switch, off until a visitor turns it on. it reads
     and writes the same setting as strip's sfx switch, and follows it when
@@ -35,10 +30,9 @@ export function SoundButton() {
 		const next = !on;
 		saveSoundOn(next);
 		setOn(next);
-		/* turning it on answers with a sound, so the switch says what it did */
-		if (next) {
-			playSound("tab");
-		}
+		/* turned on, it answers with a sound, so the switch says what it did;
+		   either way a device with haptics ticks */
+		feedback("switch");
 	}, [on]);
 
 	return (

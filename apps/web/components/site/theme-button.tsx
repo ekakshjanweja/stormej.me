@@ -3,7 +3,7 @@
 import { useTheme } from "next-themes";
 import { useCallback } from "react";
 import { track } from "@/lib/analytics";
-import { playSound } from "@/lib/sound";
+import { feedback } from "@/lib/feedback";
 
 /** the sun and the moon are both in the markup; css shows the one that
     matches the class on <html>, so the first paint is already right */
@@ -15,7 +15,7 @@ export function ThemeButton() {
 		const next = isDark ? "light" : "dark";
 		track("theme_toggled", { source: "button", to: next });
 		setTheme(next);
-		playSound("page");
+		feedback("page");
 	}, [setTheme]);
 
 	return (

@@ -9,7 +9,7 @@ import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef } from "react";
 import { track } from "@/lib/analytics";
 import { resume } from "@/lib/constants/links";
-import { playSound } from "@/lib/sound";
+import { feedback } from "@/lib/feedback";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { SoundButton } from "./sound-button";
 import { ThemeButton } from "./theme-button";
@@ -85,7 +85,7 @@ export function SiteHeader() {
 		(key: string) => {
 			const path = SHORTCUT_PATHS[key];
 			if (path) {
-				playSound("jump");
+				feedback("jump");
 				router.push(path);
 				return;
 			}
@@ -94,7 +94,7 @@ export function SiteHeader() {
 				const next = isDark ? "light" : "dark";
 				track("theme_toggled", { source: "keyboard", to: next });
 				setTheme(next);
-				playSound("page");
+				feedback("page");
 				return;
 			}
 			if (key === "r") {

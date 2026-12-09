@@ -3,7 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useCallback, useState } from "react";
 import { track } from "@/lib/analytics";
-import { playSound } from "@/lib/sound";
+import { feedback } from "@/lib/feedback";
 
 const SITE = "https://www.stormej.me";
 
@@ -40,7 +40,7 @@ export function AgentSetup({ slug, title }: { slug: string; title: string }) {
 			document.body.removeChild(area);
 		}
 		setCopied(true);
-		playSound("copy");
+		feedback("copy");
 		track("trove_agent_prompt_copied", { slug });
 		setTimeout(() => setCopied(false), 2000);
 	}, [prompt, slug]);

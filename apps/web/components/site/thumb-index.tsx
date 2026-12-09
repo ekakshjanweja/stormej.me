@@ -4,11 +4,11 @@ import { AREAS, areaForPath } from "@stormej/design/areas";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { playSound } from "@/lib/sound";
+import { feedback } from "@/lib/feedback";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 
-/* a tab pulled answers with a marker cap's click, when sound is on */
-const clickTab = () => playSound("tab");
+/* a tab pulled answers with a marker cap's click (when sound is on) and a tick */
+const clickTab = () => feedback("tab");
 
 const tabs = AREAS.filter((area) => TROVE_ENABLED || area.id !== "trove");
 

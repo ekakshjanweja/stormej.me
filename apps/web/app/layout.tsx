@@ -3,6 +3,7 @@ import "./globals.css";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { Colophon } from "@/components/site/colophon";
 import { DrawOn } from "@/components/site/draw-on";
+import { PressFeedback } from "@/components/site/press-feedback";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThumbIndex } from "@/components/site/thumb-index";
 import { PostHogProvider } from "@/lib/providers/posthog-provider";
@@ -142,6 +143,7 @@ export default async function RootLayout({
 									<Colophon />
 									{/* every route's strokes draw on as they arrive */}
 									<DrawOn />
+									<PressFeedback />
 								</div>
 							</RealtimeProvider>
 						</RootProvider>
