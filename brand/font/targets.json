@@ -1,0 +1,169 @@
+{
+ "family": "Stormej Sans",
+ "use": "text",
+ "scripts": [
+  "latin"
+ ],
+ "styles": [
+  {
+   "name": "Regular",
+   "weight": 400,
+   "n_stem": 80.9
+  },
+  {
+   "name": "Medium",
+   "weight": 500
+  }
+ ],
+ "targets": {
+  "xh": 524.3,
+  "xh_cap": 0.749,
+  "asc": 700.0,
+  "desc": -180.2,
+  "overshoot_lc": 8.3,
+  "overshoot_uc": 11.5,
+  "n_stem": 80.9,
+  "H_stem": 84.7,
+  "H_bar": 77.7,
+  "o_side": 82.8,
+  "o_thin": 74.5,
+  "contrast": 0.9,
+  "bar_stem": 0.918,
+  "serif_ext": 0.0,
+  "serif_tip": 0.0,
+  "n_counter": 253.5,
+  "rhythm": 0.46,
+  "lc_avg": 487.2,
+  "uc_avg": 617.2,
+  "space": 232.5,
+  "para": 65162.3,
+  "widths": {
+   "figures": 541.4,
+   "lc_bowl": 548.7,
+   "lc_diagonal": 546.9,
+   "lc_narrow": 269.3,
+   "lc_round": 513.2,
+   "lc_straight": 606.2,
+   "uc_diagonal": 593.4,
+   "uc_narrow": 486.2,
+   "uc_round": 666.9,
+   "uc_straight": 644.2,
+   "uc_wide": 862.4
+  },
+  "sides": {
+   "lc_round": 32.0,
+   "lc_straight": 58.2,
+   "uc_round": 37.8,
+   "uc_straight": 71.0
+  },
+  "serif": false
+ },
+ "confidence": {
+  "xh": "high",
+  "xh_cap": "high",
+  "asc": "high",
+  "desc": "high",
+  "overshoot_lc": "high",
+  "overshoot_uc": "high",
+  "n_stem": "high",
+  "H_stem": "high",
+  "H_bar": "high",
+  "o_side": "high",
+  "o_thin": "high",
+  "contrast": "high",
+  "bar_stem": "high",
+  "serif_ext": "high",
+  "serif_tip": "high",
+  "n_counter": "high",
+  "rhythm": "high",
+  "lc_avg": "high",
+  "uc_avg": "high",
+  "space": "high",
+  "para": "high"
+ },
+ "spread": {
+  "rhythm": [
+   0.388,
+   0.605
+  ],
+  "w_figures": [
+   524.5,
+   575.2
+  ],
+  "w_lc_bowl": [
+   533.4,
+   579.2
+  ],
+  "w_lc_diagonal": [
+   524.3,
+   592.2
+  ],
+  "w_lc_narrow": [
+   244.8,
+   318.3
+  ],
+  "w_lc_round": [
+   498.7,
+   542.3
+  ],
+  "w_lc_straight": [
+   587.2,
+   644.3
+  ],
+  "w_uc_narrow": [
+   467.1,
+   524.5
+  ],
+  "w_uc_round": [
+   653.8,
+   693.1
+  ],
+  "w_uc_straight": [
+   625.4,
+   681.8
+  ],
+  "w_uc_wide": [
+   844.5,
+   898.2
+  ]
+ },
+ "tolerances": {
+  "stem": 3,
+  "width_pct": 1.5,
+  "para_pct": 1.5,
+  "contrast": 0.05,
+  "xh": 6,
+  "side": 4,
+  "min_gap": 6
+ },
+ "cap_em": 718.8,
+ "vmetrics": {
+  "upm": 2048,
+  "hhea": [
+   1984,
+   -494,
+   0
+  ],
+  "typo": [
+   1984,
+   -494,
+   0
+  ],
+  "win": [
+   2263,
+   654
+  ],
+  "use_typo": true
+ },
+ "sources": [
+  {
+   "file": "InterTight[wght].ttf",
+   "source": "file"
+  },
+  {
+   "file": "Geist[wght].ttf",
+   "source": "file"
+  }
+ ],
+ "units": "cap-normalised: cap height 700"
+}

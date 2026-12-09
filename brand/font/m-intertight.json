@@ -1,0 +1,106 @@
+{
+ "source": "file",
+ "cap_em": 727.5,
+ "cap": 700,
+ "xh": 525.2,
+ "xh_cap": 0.75,
+ "asc": 700.0,
+ "desc": -196.4,
+ "overshoot_lc": 6.6,
+ "overshoot_uc": 9.4,
+ "n_stem": 79.9,
+ "n_counter": 255.6,
+ "H_stem": 84.6,
+ "H_bar": 75.2,
+ "o_side": 80.8,
+ "o_thin": 72.3,
+ "contrast": 0.895,
+ "bar_stem": 0.889,
+ "serif": false,
+ "serif_ext": 0.0,
+ "serif_tip": 0.0,
+ "widths": {
+  "lc_straight": 587.2,
+  "lc_bowl": 533.4,
+  "lc_round": 498.7,
+  "lc_diagonal": 524.3,
+  "lc_narrow": 244.8,
+  "uc_straight": 625.4,
+  "uc_round": 653.8,
+  "uc_diagonal": 586.0,
+  "uc_wide": 844.5,
+  "uc_narrow": 467.1,
+  "figures": 524.5
+ },
+ "lc_avg": 467.6,
+ "uc_avg": 602.1,
+ "sides": {
+  "lc_straight": 49.6,
+  "lc_round": 26.3,
+  "uc_straight": 62.0,
+  "uc_round": 34.8
+ },
+ "rhythm": 0.388,
+ "space": 225.5,
+ "para": 63230.0,
+ "vmetrics": {
+  "upm": 2048,
+  "hhea": [
+   1984,
+   -494,
+   0
+  ],
+  "typo": [
+   1984,
+   -494,
+   0
+  ],
+  "win": [
+   2263,
+   654
+  ],
+  "use_typo": true
+ },
+ "confidence": {
+  "cap_em": "high",
+  "cap": "high",
+  "xh": "high",
+  "xh_cap": "high",
+  "asc": "high",
+  "desc": "high",
+  "overshoot_lc": "high",
+  "overshoot_uc": "high",
+  "n_stem": "high",
+  "n_counter": "high",
+  "H_stem": "high",
+  "H_bar": "high",
+  "o_side": "high",
+  "o_thin": "high",
+  "contrast": "high",
+  "bar_stem": "high",
+  "serif": "high",
+  "serif_ext": "high",
+  "serif_tip": "high",
+  "widths": "high",
+  "lc_avg": "high",
+  "uc_avg": "high",
+  "sides": "high",
+  "rhythm": "high",
+  "space": "high",
+  "para": "high",
+  "vmetrics": "high"
+ },
+ "file": "InterTight[wght].ttf",
+ "loc": {
+  "wght": 400.0
+ },
+ "axes": {
+  "wght": [
+   100.0,
+   400.0,
+   900.0
+  ]
+ },
+ "family": "Inter Tight",
+ "glyphs": 2547
+}

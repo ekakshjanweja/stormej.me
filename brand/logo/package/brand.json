@@ -1,0 +1,14 @@
+{
+ "name": "stormej",
+ "direction": "Split tile",
+ "palette": {
+  "ink": "#1a1d1a",
+  "paper": "#f5f6f2",
+  "accent": "#3d6a4c",
+  "neutral": "#646c63",
+  "tint": "#ebede7"
+ },
+ "fonts": [
+  "Inter Tight"
+ ]
+}

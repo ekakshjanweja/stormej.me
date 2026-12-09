@@ -1,0 +1,63 @@
+{
+ "name": "stormej",
+ "title": "ej",
+ "idea": "The last two letters and his initials, the j dotted with a bolt.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "glyph",
+   "text": "e\u0237",
+   "font": "Bricolage Grotesque",
+   "weight": 800,
+   "x": 5,
+   "y": 39,
+   "cap": 25
+  },
+  {
+   "shape": "polygon",
+   "points": [
+    [
+     35.0,
+     1.5
+    ],
+    [
+     28.0,
+     10.5
+    ],
+    [
+     32.5,
+     10.5
+    ],
+    [
+     31.0,
+     17.5
+    ],
+    [
+     38.0,
+     8.5
+    ],
+    [
+     33.5,
+     8.5
+    ]
+   ]
+  }
+ ],
+ "wordmark": {
+  "text": "stormej",
+  "font": "Bricolage Grotesque",
+  "weight": 700,
+  "tracking": -20
+ },
+ "lockup": {
+  "mark_scale": 1.8,
+  "gap": 0.7
+ },
+ "palette": {
+  "ink": "#191919",
+  "paper": "#f6f4ee",
+  "accent": "#d9a400",
+  "neutral": "#77736b",
+  "tint": "#ebe7dc"
+ }
+}

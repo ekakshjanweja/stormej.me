@@ -1,0 +1,67 @@
+{
+ "name": "stormej",
+ "title": "Two layers",
+ "idea": "The app and the backend behind it, two sheets that slip into a bolt.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "polygon",
+   "points": [
+    [
+     26,
+     3
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     26,
+     23
+    ],
+    [
+     12,
+     23
+    ]
+   ]
+  },
+  {
+   "shape": "polygon",
+   "points": [
+    [
+     22,
+     25
+    ],
+    [
+     36,
+     25
+    ],
+    [
+     22,
+     45
+    ],
+    [
+     8,
+     45
+    ]
+   ]
+  }
+ ],
+ "wordmark": {
+  "text": "stormej",
+  "font": "Space Grotesk",
+  "weight": 500,
+  "tracking": -10
+ },
+ "lockup": {
+  "mark_scale": 2.0,
+  "gap": 0.7
+ },
+ "palette": {
+  "ink": "#14161c",
+  "paper": "#f4f3ef",
+  "accent": "#2f55d4",
+  "neutral": "#6d7078",
+  "tint": "#e4e5ea"
+ }
+}

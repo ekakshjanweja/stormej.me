@@ -1,0 +1,56 @@
+{
+ "name": "stormej",
+ "grid": 48,
+ "mark_box": [
+  4.0,
+  6.0,
+  44.0,
+  42.0
+ ],
+ "guides": {
+  "x": [
+   4.0,
+   13.5,
+   17.5,
+   18.5,
+   21.0,
+   23.0,
+   25.0,
+   26.5,
+   29.5,
+   30.5,
+   34.5,
+   44.0
+  ],
+  "y": [
+   6.0,
+   13.0,
+   22.0,
+   22.5,
+   29.5,
+   33.5,
+   40.5,
+   42.0
+  ]
+ },
+ "wordmark": {
+  "text": "stormej",
+  "font": "Bagel Fat One",
+  "weight": 400,
+  "cap": 726,
+  "licence": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/bagelfatone/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Bagel Fat One": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/bagelfatone/OFL.txt"
+ },
+ "title": "Storm kid",
+ "idea": "A character, not a symbol: a wall socket's face, with a bolt where the earth pin goes.",
+ "palette": {
+  "ink": "#1d1b2a",
+  "paper": "#f7f4ec",
+  "accent": "#e2572b",
+  "neutral": "#7b7786",
+  "tint": "#e9e5f0"
+ }
+}

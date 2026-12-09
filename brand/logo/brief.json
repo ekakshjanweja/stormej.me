@@ -1,0 +1,12 @@
+{
+  "name": "stormej",
+  "what": "the personal brand of ekaksh janweja, a mobile engineer: apps on ios and android, plus the backend behind them. lives at stormej.me",
+  "for_whom": "people who hire or work with him, and other builders who read the site and the lab",
+  "idea": "something new, with experiments on the bolt (the storm in stormej). a cartoon avatar from his photos was offered as an alternative",
+  "references": "none given. the current bolt-in-squircle mark is the only own reference",
+  "lives": ["favicon and app icon", "site header", "social avatar"],
+  "colour": "one colour. site palette: paper #f5f6f2, ink #1a1d1a, accent #3d6a4c",
+  "deliver": "mark and wordmark",
+  "defaults_taken": ["mark + wordmark", "one colour", "app icon first", "are.na default set plus world sets (electric marks, faces, monograms)"],
+  "open": ["photos folder ~/Documents/media/photos does not exist on this machine, so the avatar direction is not built from photos"]
+}

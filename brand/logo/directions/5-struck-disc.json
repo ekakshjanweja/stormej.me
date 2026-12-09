@@ -1,0 +1,64 @@
+{
+ "name": "stormej",
+ "title": "Struck disc",
+ "idea": "A disc struck once: the lower break filled, the rest turned so the cut falls like lightning.",
+ "grid": 48,
+ "traced_from": "arena 21635536",
+ "mark": [
+  {
+   "shape": "rect",
+   "x": 16,
+   "y": 24,
+   "w": 30,
+   "h": 23,
+   "rotate": 28,
+   "about": [
+    24,
+    24
+   ]
+  },
+  {
+   "op": "keep",
+   "shape": "circle",
+   "cx": 24,
+   "cy": 24,
+   "r": 16.5
+  },
+  {
+   "shape": "trace",
+   "file": "trace/split.svg",
+   "x": 6,
+   "y": 6,
+   "size": 36,
+   "rotate": 28,
+   "about": [
+    24,
+    24
+   ]
+  },
+  {
+   "op": "keep",
+   "shape": "circle",
+   "cx": 24,
+   "cy": 24,
+   "r": 16
+  }
+ ],
+ "wordmark": {
+  "text": "stormej",
+  "font": "Geist",
+  "weight": 600,
+  "tracking": -20
+ },
+ "lockup": {
+  "mark_scale": 1.9,
+  "gap": 0.7
+ },
+ "palette": {
+  "ink": "#111311",
+  "paper": "#f5f6f2",
+  "accent": "#3d6a4c",
+  "neutral": "#646c63",
+  "tint": "#e3e8e1"
+ }
+}

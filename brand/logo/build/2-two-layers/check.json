@@ -1,0 +1,56 @@
+{
+ "direction": "Two layers",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "2.94 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "0 of 0",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "16.29:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "5.61:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.185",
+   "pass_at": "< 0.823",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.1848,
+   "ref": "refs/mine/current-mark.png"
+  },
+  {
+   "score": 0.1473,
+   "ref": "refs/world-electric2/electric-logos/20255760.jpg"
+  },
+  {
+   "score": 0.0857,
+   "ref": "refs/world-faces/faces_logos/7362785.jpg"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.377,
+  "32": 0.3828,
+  "64": 0.3827,
+  "512": 0.3823
+ },
+ "ok": true
+}
