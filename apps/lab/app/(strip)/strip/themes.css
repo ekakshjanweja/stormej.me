@@ -1,6 +1,6 @@
 /* the strip's colours: stormej.me's paper, ink and rules
    (packages/design/tokens.css), light on :root and dark on .dark, plus one
-   of the site's seven marker inks, picked in the corner. the ink is never a
+   of the site's five tab colours, picked in the corner. the ink is never a
    text colour: it is the swipe behind a word, the wake behind the cursor,
    the glow at the end of the strip.
 
@@ -35,24 +35,16 @@
 	--accent: var(--ink-blog);
 }
 
-:root[data-ink="publication"] {
-	--accent: var(--ink-publication);
-}
-
 :root[data-ink="trove"] {
 	--accent: var(--ink-trove);
-}
-
-:root[data-ink="watch"] {
-	--accent: var(--ink-watch);
 }
 
 :root[data-ink="about"] {
 	--accent: var(--ink-about);
 }
 
-/* dark: the inks drop to a deep stain, so the line drawn from one leans to
-   the light ink instead of the dark */
+/* dark: the tab colours stay bright on black, so the line drawn from one
+   leans to the light ink instead of the dark */
 .dark {
 	--accent-line: color-mix(in oklab, var(--accent) 45%, var(--ink));
 	--glow-1: color-mix(in oklab, var(--accent) 55%, var(--paper));

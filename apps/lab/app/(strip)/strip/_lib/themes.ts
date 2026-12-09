@@ -1,5 +1,5 @@
-/* the strip's two settings, chosen apart: an ink (one of stormej.me's seven
-   area markers, which the strip's swipes, glows and cursor are made of) and
+/* the strip's two settings, chosen apart: an ink (one of stormej.me's five
+   tab colours, which the strip's swipes, glows and cursor are made of) and
    a type style (erode for the big words, or schibsted grotesk). light and
    dark are the site's own (lib/theme.ts). the inks and faces themselves
    live in packages/design/tokens.css, themes.css and type.css; these are
@@ -9,9 +9,7 @@ export const INKS = [
 	{ id: "work", name: "work" },
 	{ id: "projects", name: "projects" },
 	{ id: "blog", name: "blog" },
-	{ id: "publication", name: "publication" },
 	{ id: "trove", name: "trove" },
-	{ id: "watch", name: "watch" },
 	{ id: "about", name: "about" },
 ] as const;
 
