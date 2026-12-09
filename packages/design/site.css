@@ -660,6 +660,79 @@ kbd,
 	background-size: 100% 1.5px;
 }
 
+/* the paper's tint, at the foot of every page: three quiet words, the
+   chosen one underlined in ink. each is a 44px target; the radio is the
+   control, the word its label */
+.tint-switch {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-sm);
+	align-items: center;
+	padding: 0;
+	margin: var(--space-xs) 0 0;
+	border: 0;
+}
+
+.tint-label {
+	float: left;
+	padding: 0;
+	margin-right: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.tint-options {
+	display: flex;
+	gap: var(--space-2xs);
+}
+
+.tint-option {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 var(--space-2xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+	cursor: pointer;
+}
+
+.tint-option input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	clip-path: inset(50%);
+}
+
+.tint-word {
+	background-image: linear-gradient(var(--ink), var(--ink));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 1.5px;
+	transition: background-size var(--dur-short) var(--ease-out);
+}
+
+.tint-option:hover,
+.tint-option:has(input:checked) {
+	color: var(--ink);
+}
+
+.tint-option:has(input:checked) .tint-word,
+.tint-option:hover .tint-word {
+	background-size: 100% 1.5px;
+}
+
+.tint-option:has(input:focus-visible) {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: var(--radius-control);
+}
+
 /* ───────── responsive chrome ───────── */
 @media (max-width: 900px) {
 	:root {

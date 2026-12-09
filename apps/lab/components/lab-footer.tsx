@@ -3,6 +3,7 @@ import Image from "next/image";
 import { LAB_INDEX, withBase } from "@/lib/base";
 import { LINKS, SITE } from "@/lib/profile";
 import { Clock } from "./clock";
+import { TintSwitch } from "./tint-switch";
 
 const index = [
 	...AREAS.map((area) => ({
@@ -52,6 +53,7 @@ export function LabFooter() {
 					<a href={`${SITE}/terms`}>terms</a>
 					<a href={`${SITE}/vault`}>vault</a>
 				</p>
+				<TintSwitch />
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">

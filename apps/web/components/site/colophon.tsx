@@ -4,6 +4,7 @@ import Link from "next/link";
 import { github } from "@/lib/constants/links";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { Clock } from "./clock";
+import { TintSwitch } from "./tint-switch";
 
 const index = [
 	...AREAS.filter((area) => TROVE_ENABLED || area.id !== "trove").map(
@@ -52,6 +53,7 @@ export function Colophon() {
 					<Link href="/terms">terms</Link>
 					<Link href="/vault">vault</Link>
 				</p>
+				<TintSwitch />
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">
