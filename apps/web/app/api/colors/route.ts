@@ -41,6 +41,7 @@ export async function PUT(request: Request) {
 	if (!body?.colors) {
 		return Response.json({ error: "missing colours" }, { status: 400 });
 	}
+	/* normalizeColors stamps the palette version 2, the only one the site applies */
 	const colors = normalizeColors(body.colors);
 	const failed = await forward(request, {
 		body: JSON.stringify({ colors }),

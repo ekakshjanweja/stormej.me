@@ -13,12 +13,16 @@ import Link from "next/link";
 import {
 	type ChangeEvent,
 	type FormEvent,
+	type ReactNode,
 	useCallback,
 	useEffect,
+	useId,
 	useMemo,
 	useState,
 } from "react";
-import { Button } from "@/components/ui/button";
+import { DrawOn } from "@/components/site/draw-on";
+import { Empty } from "@/components/site/empty";
+import { PageSection } from "@/components/site/page-head";
 import { VaultFileUpload } from "@/components/vault-file-upload";
 import { VaultSiteColors } from "@/components/vault-site-colors";
 
@@ -104,9 +108,6 @@ const uploadWithProgress = (
 		request.send(file);
 	});
 
-const inputClassName =
-	"rounded-md border border-border/60 bg-background px-3 py-2.5 text-[14px] outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground/40";
-
 const readError = async (response: Response) => {
 	const text = await response.text();
 	try {
@@ -142,6 +143,8 @@ function VaultFileRow({
 	onRenameKeyChange,
 	onUpload,
 }: VaultFileRowProps) {
+	const renameId = useId();
+
 	const remove = useCallback(() => {
 		onDelete(file.key).catch((err: Error) => onFailure(err.message));
 	}, [file.key, onDelete, onFailure]);
@@ -163,77 +166,71 @@ function VaultFileRow({
 	);
 
 	return (
-		<li
-			className="group/file border-border/60 border-t py-5 first:border-t-0 first:pt-0 last:pb-0"
-			key={file.key}
-		>
-			<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-				<div className="min-w-0 flex-1">
-					<div className="flex flex-wrap items-center gap-2">
-						<FileText className="size-4 shrink-0 text-muted-foreground" />
-						<span className="break-all font-mono text-[13px] text-foreground">
-							{file.key}
-						</span>
-						{isResume && (
-							<span className="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.12em]">
-								resume
-							</span>
-						)}
-					</div>
-					<p className="meta-tag mt-2 normal-case">
+		<li className="file">
+			<div className="file-head">
+				<div className="file-main">
+					<p className="file-name">
+						<span>{file.key}</span>
+						{isResume ? <span className="tag">resume</span> : null}
+					</p>
+					<p className="label">
 						{formatBytes(file.size)} · uploaded{" "}
 						{new Date(file.uploaded).toLocaleString()}
 					</p>
 				</div>
 
-				<div className="flex shrink-0 flex-wrap items-center gap-2">
+				<div className="vault-actions">
 					<a
-						className="group inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-background px-3 py-1.5 text-[12px] transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
+						className="btn btn-line btn-sm"
 						href={file.publicUrl}
 						rel="noreferrer"
 						target="_blank"
 					>
-						<span className="tabular-nums">open</span>
-						<ArrowUpRight
-							aria-hidden
-							className="size-3 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
-						/>
+						open
+						<ArrowUpRight aria-hidden />
+						<span className="sr-only">{file.key} in a new tab</span>
 					</a>
 					<button
-						className="inline-flex items-center gap-1.5 rounded-full border border-destructive/30 bg-background px-3 py-1.5 text-[12px] text-destructive transition-all duration-200 hover:-translate-y-0.5 hover:border-destructive/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-destructive/20 focus-visible:ring-offset-2"
+						className="btn btn-danger btn-sm"
 						onClick={remove}
 						type="button"
 					>
-						<Trash2 aria-hidden className="size-3 shrink-0" />
-						<span>delete</span>
+						<Trash2 aria-hidden />
+						delete
+						<span className="sr-only">{file.key}</span>
 					</button>
 				</div>
 			</div>
 
-			<div className="mt-4 flex flex-col gap-2 sm:flex-row">
-				<input
-					className={`${inputClassName} min-w-0 flex-1 py-2 font-mono text-sm`}
-					onChange={onKeyInput}
-					value={renameKey}
-				/>
-				<button
-					className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border/40 bg-background px-4 py-2 text-[12px] transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
-					onClick={rename}
-					type="button"
-				>
-					<Pencil aria-hidden className="size-3 shrink-0" />
-					<span>rename</span>
-				</button>
+			<div className="field file-rename">
+				<label className="field-label" htmlFor={renameId}>
+					rename to
+				</label>
+				<div className="field-row">
+					<input
+						className="input input-mono"
+						id={renameId}
+						onChange={onKeyInput}
+						spellCheck={false}
+						value={renameKey}
+					/>
+					<button
+						className="btn btn-line btn-sm"
+						onClick={rename}
+						type="button"
+					>
+						<Pencil aria-hidden />
+						rename
+					</button>
+				</div>
 			</div>
 
-			<details className="group/replace mt-4">
-				<summary className="meta-tag inline-flex cursor-pointer items-center gap-1.5 normal-case hover:text-foreground">
-					<span className="transition-transform group-open/replace:rotate-45">
-						<Plus className="size-3" />
-					</span>
+			<details className="file-replace">
+				<summary>
+					<Plus aria-hidden />
 					replace this file
 				</summary>
-				<div className="mt-4">
+				<div>
 					<VaultFileUpload
 						compact
 						description={`drop a new file to overwrite ${file.key}.`}
@@ -245,6 +242,43 @@ function VaultFileRow({
 				</div>
 			</details>
 		</li>
+	);
+}
+
+/** the vault's head: the pencil mark, a serif line and the copy. it holds
+    still across checking, locked and open, so nothing jumps */
+function VaultHead({ children }: { children?: ReactNode }) {
+	return (
+		<header className="wrap cols page-head a-pencil">
+			<DrawOn />
+			<div className="area-side draw">
+				<div className="area-side-in">
+					<span className="mark">vault</span>
+					<p className="note">admins only.</p>
+				</div>
+			</div>
+			<div className="area-body">
+				<h1 className="page-title">where all the chaos lives.</h1>
+				<p className="post-lede">
+					resumes, screenshots, random docs, mildly important things, probably a
+					few cursed files too.
+				</p>
+				{children}
+			</div>
+		</header>
+	);
+}
+
+/** a reply from the vault: a swipe says what kind, the words say what */
+function Notice({ error, message }: { error: boolean; message: string }) {
+	return (
+		<p
+			className={`notice ${error ? "notice-error" : "notice-done"}`}
+			role={error ? "alert" : "status"}
+		>
+			<span className="mark">{error ? "error" : "done"}</span>
+			<span>{message}</span>
+		</p>
 	);
 }
 
@@ -480,193 +514,166 @@ export default function VaultPage() {
 
 	if (isCheckingGate) {
 		return (
-			<div className="flex min-h-[70vh] w-full items-center justify-center py-12">
-				<p className="meta-tag normal-case">checking the locks...</p>
-			</div>
+			<>
+				<VaultHead />
+				<PageSection area="pencil">
+					<div aria-busy="true" className="vault-stack vault-lock">
+						<p className="label" role="status">
+							checking the locks...
+						</p>
+						<div aria-hidden="true" className="skeleton">
+							<span className="skeleton-bar short" />
+							<span className="skeleton-bar wide" />
+						</div>
+					</div>
+				</PageSection>
+			</>
 		);
 	}
 
 	if (!isUnlocked) {
 		return (
-			<div className="flex min-h-[70vh] w-full items-center justify-center py-12">
-				<div className="flex w-full max-w-[40ch] flex-col items-center gap-8 text-center">
-					<div className="flex flex-col items-center gap-5">
-						<p className="section-label">the vault™</p>
-						<h1 className="hero-lede text-[clamp(24px,4vw,32px)]">
-							where all the chaos lives. resumes, screenshots, random docs,
-							mildly{" "}
-							<span className="font-serif text-[var(--text-highlight)] italic">
-								important
-							</span>{" "}
-							things, probably a few cursed files too.
-						</h1>
-						<p className="text-[14px] text-muted-foreground leading-6">
+			<>
+				<VaultHead />
+				<PageSection area="pencil" label="locked">
+					<div className="vault-stack vault-lock">
+						<p className="vault-copy">
 							locked with a private key only the owner has. if you somehow
 							landed here without it, respectfully pretend you didn&apos;t.
 						</p>
-						<p className="meta-tag normal-case tracking-[0.08em]">
-							admins only.
+
+						<form className="vault-stack" onSubmit={unlock}>
+							<div className="field">
+								<label className="field-label" htmlFor="vault-access-key">
+									access key
+								</label>
+								<input
+									autoComplete="current-password"
+									className="input"
+									id="vault-access-key"
+									onChange={onAccessKeyChange}
+									placeholder="the key that opens nothing for anyone else"
+									spellCheck={false}
+									type="password"
+									value={accessKey}
+								/>
+							</div>
+							<div>
+								<button
+									className="btn btn-solid"
+									disabled={isLoading || accessKey.trim().length === 0}
+									type="submit"
+								>
+									{isLoading ? "opening..." : "enter the abyss"}
+									<ArrowUpRight aria-hidden />
+								</button>
+							</div>
+						</form>
+
+						{error ? <Notice error message={error} /> : null}
+
+						<p className="vault-links">
+							<Link className="ln" href="/privacy">
+								privacy
+							</Link>
+							<Link className="ln" href="/terms">
+								terms
+							</Link>
 						</p>
 					</div>
-
-					<form
-						className="flex w-full flex-col gap-4 text-left"
-						onSubmit={unlock}
-					>
-						<label className="flex flex-col gap-1.5">
-							<span className="meta-tag normal-case">access key</span>
-							<input
-								autoComplete="current-password"
-								className={inputClassName}
-								onChange={onAccessKeyChange}
-								placeholder="the key that opens nothing for anyone else"
-								spellCheck={false}
-								type="password"
-								value={accessKey}
-							/>
-						</label>
-						<Button
-							className="group mt-2 inline-flex items-center justify-center gap-2 self-center rounded-full bg-foreground px-5 py-3 text-background shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 sm:py-2.5"
-							disabled={isLoading || accessKey.trim().length === 0}
-							type="submit"
-						>
-							<span className="tabular-nums">
-								{isLoading ? "opening..." : "enter the abyss"}
-							</span>
-							<ArrowUpRight
-								aria-hidden
-								className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-							/>
-						</Button>
-					</form>
-
-					<p className="meta-tag normal-case tracking-[0.08em]">
-						<Link className="hover-dim" href="/privacy">
-							privacy
-						</Link>
-						<span aria-hidden className="mx-2 opacity-40">
-							·
-						</span>
-						<Link className="hover-dim" href="/terms">
-							terms
-						</Link>
-					</p>
-
-					{error && (
-						<p className="meta-tag text-destructive normal-case">{error}</p>
-					)}
-				</div>
-			</div>
+				</PageSection>
+			</>
 		);
 	}
 
 	return (
-		<div className="flex flex-col gap-12 py-2">
-			<section>
-				<p className="section-label">the vault™</p>
-				<h1 className="hero-lede mt-5 max-w-[58ch] text-[clamp(26px,4vw,34px)]">
-					where all the chaos lives. resumes, screenshots, random docs, mildly{" "}
-					<span className="font-serif text-[var(--text-highlight)] italic">
-						important
-					</span>{" "}
-					things, probably a few cursed files too.
-				</h1>
-				<p className="mt-6 max-w-[58ch] text-[14px] text-muted-foreground leading-6">
-					if you somehow landed here without access, respectfully pretend you
-					didn&apos;t.
-				</p>
-				<div className="mt-3 flex items-baseline justify-between gap-4">
-					<p className="meta-tag normal-case tracking-[0.08em]">admins only.</p>
+		<>
+			<VaultHead>
+				<div className="vault-head-actions">
+					<p className="vault-copy">
+						if you somehow landed here without access, respectfully pretend you
+						didn&apos;t.
+					</p>
 					<button
-						className="meta-tag hover-dim inline-flex items-center gap-1.5 rounded normal-case focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
+						className="btn btn-line btn-sm"
 						onClick={signOutClicked}
 						type="button"
 					>
-						<LogOut className="size-3" />
+						<LogOut aria-hidden />
 						sign out
 					</button>
 				</div>
-			</section>
+			</VaultHead>
 
-			<section data-cursor-anchor="resume">
-				<div className="mb-4 flex items-baseline justify-between gap-4">
-					<h2 className="section-label">canonical resume</h2>
-					<button
-						className="meta-tag hover-dim inline-flex items-center gap-1.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
-						onClick={refresh}
-						type="button"
-					>
-						<RefreshCcw className="size-3" />
-						refresh
-					</button>
-				</div>
-				<div className="flex flex-col gap-3">
-					<div className="break-all rounded-md border border-border/60 bg-muted/20 px-3 py-2.5 font-mono text-xs">
-						{publicResumeUrl}
+			<PageSection area="pencil" label="resume">
+				<div className="vault-stack" data-cursor-anchor="resume">
+					<div className="vault-title-row">
+						<h2 className="area-title">canonical resume</h2>
+						<button className="btn-text" onClick={refresh} type="button">
+							<RefreshCcw aria-hidden />
+							refresh
+						</button>
 					</div>
+					<p className="vault-url">{publicResumeUrl}</p>
 					{currentResume ? (
-						<p className="meta-tag normal-case">
+						<p className="label">
 							last uploaded {new Date(currentResume.uploaded).toLocaleString()}{" "}
 							· {formatBytes(currentResume.size)}
 						</p>
 					) : (
-						<p className="meta-tag normal-case">
-							no <span className="font-mono">{resumeKey}</span> yet.
-						</p>
+						<p className="label">no {resumeKey} yet.</p>
 					)}
-					<div className="flex flex-wrap gap-3 pt-1">
+					<div className="vault-actions">
 						<a
-							className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-border/40 bg-background px-4 py-2 text-[13px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/40 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
+							className="btn btn-line btn-sm"
 							href={publicResumeUrl}
 							rel="noreferrer"
 							target="_blank"
 						>
-							<FileText aria-hidden className="size-3.5 shrink-0" />
-							<span className="tabular-nums">open resume</span>
-							<ArrowUpRight
-								aria-hidden
-								className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
-							/>
+							<FileText aria-hidden />
+							open resume
+							<ArrowUpRight aria-hidden />
 						</a>
 					</div>
 				</div>
-			</section>
+			</PageSection>
 
-			<section>
-				<div className="mb-4 flex items-baseline justify-between gap-4">
-					<h2 className="section-label">site colours</h2>
+			<PageSection area="pencil" label="colours">
+				<div className="vault-stack">
+					<div className="vault-title-row">
+						<h2 className="area-title">site colours</h2>
+					</div>
+					<p className="vault-copy">
+						six colours for each mode: paper, ink and the lines between. the
+						seven area inks stay as they are. changes preview on this page;
+						publish to apply them for everyone.
+					</p>
+					<VaultSiteColors />
 				</div>
-				<p className="mb-5 max-w-[58ch] text-[13px] text-muted-foreground leading-5">
-					six colours for each mode. changes preview on this page; publish to
-					apply them for everyone.
-				</p>
-				<VaultSiteColors />
-			</section>
+			</PageSection>
 
-			<section>
-				<div className="mb-4 flex items-baseline justify-between gap-4">
-					<h2 className="section-label inline-flex items-baseline gap-2">
-						<Plus className="size-3.5 translate-y-0.5" />
-						add or replace
-					</h2>
-					<span className="meta-tag whitespace-nowrap">
-						({sortedFiles.length} in vault)
-					</span>
-				</div>
-				<p className="mb-5 text-[13px] text-muted-foreground leading-5">
-					type a key, drop a file. existing keys get overwritten without
-					ceremony.
-				</p>
-				<div className="flex flex-col gap-4">
-					<label className="flex flex-col gap-1.5">
-						<span className="meta-tag normal-case">file key</span>
+			<PageSection area="pencil" label={`${sortedFiles.length} in vault`}>
+				<div className="vault-stack" id="upload">
+					<div className="vault-title-row">
+						<h2 className="area-title">add or replace</h2>
+					</div>
+					<p className="vault-copy">
+						type a key, drop a file. existing keys get overwritten without
+						ceremony.
+					</p>
+					<div className="field">
+						<label className="field-label" htmlFor="vault-new-key">
+							file key
+						</label>
 						<input
-							className={`${inputClassName} font-mono text-sm`}
+							className="input input-mono"
+							id="vault-new-key"
 							onChange={onNewFileKeyChange}
 							placeholder="resume.pdf"
+							spellCheck={false}
 							value={newFileKey}
 						/>
-					</label>
+					</div>
 					<VaultFileUpload
 						description="pdfs and images. one filename like resume.pdf or sunset.jpg."
 						onUpload={uploadNewFile}
@@ -675,19 +682,26 @@ export default function VaultPage() {
 						uploadButtonLabel="upload to vault"
 					/>
 				</div>
-			</section>
+			</PageSection>
 
-			<section>
-				<div className="mb-4 flex items-baseline justify-between gap-4">
-					<h2 className="section-label">the vault</h2>
-					<span className="meta-tag whitespace-nowrap">
-						{sortedFiles.length === 0 ? "(empty)" : `(${sortedFiles.length})`}
+			<PageSection area="pencil" label="files">
+				<div className="vault-title-row">
+					<h2 className="area-title">the vault</h2>
+					<span className="label">
+						{sortedFiles.length === 0
+							? "empty"
+							: `${sortedFiles.length} ${sortedFiles.length === 1 ? "file" : "files"}`}
 					</span>
 				</div>
 				{sortedFiles.length === 0 ? (
-					<p className="meta-tag normal-case">nothing here yet.</p>
+					<Empty
+						area="pencil"
+						href="#upload"
+						line="nothing here yet."
+						linkLabel="add the first file"
+					/>
 				) : (
-					<ul className="flex flex-col">
+					<ul className="files">
 						{sortedFiles.map((file) => (
 							<VaultFileRow
 								file={file}
@@ -703,19 +717,15 @@ export default function VaultPage() {
 						))}
 					</ul>
 				)}
-			</section>
+			</PageSection>
 
-			{(status || error) && (
-				<div
-					className={`rounded-md border px-3 py-2.5 text-[13px] ${
-						error
-							? "border-destructive/40 text-destructive"
-							: "border-foreground/20 text-foreground"
-					}`}
-				>
-					{error ?? status}
+			{status || error ? (
+				<div className="wrap cols vault-status">
+					<div className="area-body">
+						<Notice error={Boolean(error)} message={error ?? status ?? ""} />
+					</div>
 				</div>
-			)}
-		</div>
+			) : null}
+		</>
 	);
 }
