@@ -524,13 +524,12 @@ export function SpotifyPanel() {
 				<h2 className="area-title rec-heading" id="speakers">
 					most played, the last four weeks
 				</h2>
-				<div className="empty a-pencil">
-					<span aria-hidden="true" className="empty-stroke" />
-					<p>nothing on the speakers right now.</p>
+				<p className="rec-quiet">
+					nothing on the speakers right now.{" "}
 					<span className="label">
 						spotify didn't answer; the records come back when it does.
 					</span>
-				</div>
+				</p>
 			</StripArea>
 		);
 	}
