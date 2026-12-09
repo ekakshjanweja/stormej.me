@@ -45,6 +45,14 @@ html.lenis body {
 	height: auto;
 }
 
+/* strip smooths its own scrolling (lenis), so the shared site.css's native
+   smooth scroll must not reach it: before lenis starts, it turned every
+   scroll into an animation that a scrolltrigger refresh then cut off at
+   the top, so a scroll in the first moment was lost */
+html {
+	scroll-behavior: auto;
+}
+
 .lenis.lenis-smooth {
 	scroll-behavior: auto !important;
 }
