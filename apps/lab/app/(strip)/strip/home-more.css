@@ -431,7 +431,7 @@
 	overflow: hidden;
 	background: var(--night-deep);
 	border-radius: 10px;
-	box-shadow: 0 18px 30px -16px rgb(0 0 0 / 55%);
+	box-shadow: 0 18px 30px -16px color-mix(in oklab, black 55%, transparent);
 	transform: rotate(var(--tilt, 0deg));
 	transition:
 		transform 500ms var(--ease-out),
@@ -449,7 +449,7 @@
 .hm-loose:focus-visible,
 .hm-loose[data-open] {
 	z-index: 3;
-	box-shadow: 0 30px 50px -20px rgb(0 0 0 / 60%);
+	box-shadow: 0 30px 50px -20px color-mix(in oklab, black 60%, transparent);
 	transform: rotate(0deg) scale(1.5);
 }
 

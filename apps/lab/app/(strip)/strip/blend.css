@@ -81,14 +81,14 @@
 	mask-image: linear-gradient(
 		90deg,
 		transparent 0%,
-		rgb(0 0 0 / 0.3) 3%,
-		rgb(0 0 0 / 0.8) 6%,
-		#000 9%,
-		#000 56%,
-		rgb(0 0 0 / 0.86) 64%,
-		rgb(0 0 0 / 0.55) 72%,
-		rgb(0 0 0 / 0.22) 79%,
-		rgb(0 0 0 / 0.05) 85%,
+		color-mix(in oklab, black 30%, transparent) 3%,
+		color-mix(in oklab, black 80%, transparent) 6%,
+		black 9%,
+		black 56%,
+		color-mix(in oklab, black 86%, transparent) 64%,
+		color-mix(in oklab, black 55%, transparent) 72%,
+		color-mix(in oklab, black 22%, transparent) 79%,
+		color-mix(in oklab, black 5%, transparent) 85%,
 		transparent 89%
 	);
 }
@@ -108,7 +108,7 @@
 
 /* on paper the grain would draw the panel's edge, so it lives in the dark */
 .s-gradient::after {
-	mask-image: linear-gradient(90deg, transparent 40%, #000 82%);
+	mask-image: linear-gradient(90deg, transparent 40%, black 82%);
 }
 
 /* the outro paints its bloom and grain under its own text */
@@ -174,10 +174,12 @@
 	--flash-r: 150%;
 	background: radial-gradient(
 		var(--bloom-shape, circle) at var(--fx) var(--fy),
-		#fff 0%,
-		#fff calc(var(--flash-r) * 0.45),
-		rgb(255 252 244 / 0.7) calc(var(--flash-r) * 0.8),
-		rgb(255 252 244 / 0) calc(var(--flash-r) * 1.25)
+		white 0%,
+		white calc(var(--flash-r) * 0.45),
+		color-mix(in oklab, var(--paper) 70%, transparent)
+			calc(var(--flash-r) * 0.8),
+		color-mix(in oklab, var(--paper) 0%, transparent)
+			calc(var(--flash-r) * 1.25)
 	);
 }
 
@@ -186,7 +188,7 @@
 	background:
 		radial-gradient(
 			ellipse var(--burn-size, 34% 46%) at var(--fx) var(--fy),
-			color-mix(in oklab, var(--glow-2) 55%, #fff) 0%,
+			color-mix(in oklab, var(--glow-2) 55%, white) 0%,
 			color-mix(in oklab, var(--glow-3) 50%, transparent) 42%,
 			color-mix(in oklab, var(--glow-3) 0%, transparent) 78%
 		),
@@ -205,10 +207,10 @@
 	height: 4vh;
 	background: radial-gradient(
 		ellipse 50% 50% at var(--fx) 50%,
-		#fff 0%,
-		rgb(255 255 255 / 0.75) 18%,
-		rgb(255 250 240 / 0.25) 45%,
-		rgb(255 250 240 / 0) 72%
+		white 0%,
+		color-mix(in oklab, white 75%, transparent) 18%,
+		color-mix(in oklab, var(--paper) 25%, transparent) 45%,
+		color-mix(in oklab, var(--paper) 0%, transparent) 72%
 	);
 	filter: blur(3px);
 	transform-origin: var(--fx) 50%;
@@ -276,19 +278,19 @@
 		mask-image: linear-gradient(
 			180deg,
 			transparent 0%,
-			rgb(0 0 0 / 0.3) 4%,
-			rgb(0 0 0 / 0.8) 8%,
-			#000 12%,
-			#000 50%,
-			rgb(0 0 0 / 0.8) 60%,
-			rgb(0 0 0 / 0.45) 70%,
-			rgb(0 0 0 / 0.15) 79%,
+			color-mix(in oklab, black 30%, transparent) 4%,
+			color-mix(in oklab, black 80%, transparent) 8%,
+			black 12%,
+			black 50%,
+			color-mix(in oklab, black 80%, transparent) 60%,
+			color-mix(in oklab, black 45%, transparent) 70%,
+			color-mix(in oklab, black 15%, transparent) 79%,
 			transparent 88%
 		);
 	}
 
 	.s-gradient::after {
-		mask-image: linear-gradient(180deg, transparent 40%, #000 82%);
+		mask-image: linear-gradient(180deg, transparent 40%, black 82%);
 	}
 
 	.s-outro {

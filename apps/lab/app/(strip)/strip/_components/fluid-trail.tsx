@@ -295,7 +295,7 @@ const resolveTints = (names: string[]): Rgb[] => {
 			return fallback;
 		}
 		probe.style.color = `var(${name})`;
-		const before = "#010203";
+		const before = "#010203"; // check-design-ignore: a sentinel that tells an unparsed colour apart, never painted
 		context.fillStyle = before;
 		context.fillStyle = getComputedStyle(probe).color;
 		if (context.fillStyle === before) {

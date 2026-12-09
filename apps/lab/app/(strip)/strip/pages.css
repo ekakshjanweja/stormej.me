@@ -860,10 +860,19 @@
 	width: 2.5rem;
 	aspect-ratio: 1;
 	background:
-		radial-gradient(circle, transparent 0 32%, #080808 33% 35%, transparent 36%),
-		repeating-radial-gradient(circle, #171717 0 1px, #0d0d0d 1px 2px);
+		radial-gradient(
+			circle,
+			transparent 0 32%,
+			var(--plate) 33% 35%,
+			transparent 36%
+		),
+		repeating-radial-gradient(
+			circle,
+			color-mix(in oklab, var(--plate) 88%, white) 0 1px,
+			color-mix(in oklab, var(--plate) 96%, white) 1px 2px
+		);
 	border-radius: 50%;
-	box-shadow: 0 6px 14px -8px rgb(0 0 0 / 60%);
+	box-shadow: 0 6px 14px -8px color-mix(in oklab, black 60%, transparent);
 }
 
 /* the record that plays: the button is its footprint, and the badge sits
@@ -1100,14 +1109,18 @@
 		radial-gradient(
 			circle,
 			transparent 0 31%,
-			#080808 31.5% 33%,
+			var(--plate) 31.5% 33%,
 			transparent 33.5%
 		),
-		repeating-radial-gradient(circle, #171717 0 1.5px, #0d0d0d 1.5px 3px);
+		repeating-radial-gradient(
+			circle,
+			color-mix(in oklab, var(--plate) 88%, white) 0 1.5px,
+			color-mix(in oklab, var(--plate) 96%, white) 1.5px 3px
+		);
 	border-radius: 50%;
 	box-shadow:
-		inset 0 0 0 1px rgb(255 255 255 / 6%),
-		0 12px 26px -14px rgb(0 0 0 / 70%);
+		inset 0 0 0 1px color-mix(in oklab, white 6%, transparent),
+		0 12px 26px -14px color-mix(in oklab, black 70%, transparent);
 }
 
 .rec-vinyl::after {
@@ -1117,9 +1130,9 @@
 	background: conic-gradient(
 		from 30deg,
 		transparent 0 18%,
-		rgb(255 255 255 / 11%) 24%,
+		color-mix(in oklab, white 11%, transparent) 24%,
 		transparent 31% 68%,
-		rgb(255 255 255 / 8%) 74%,
+		color-mix(in oklab, white 8%, transparent) 74%,
 		transparent 81%
 	);
 	border-radius: 50%;
@@ -2038,7 +2051,7 @@
 	overflow: hidden;
 	background: var(--night-deep);
 	border-radius: 14px;
-	box-shadow: 0 40px 70px -40px rgb(0 0 0 / 80%);
+	box-shadow: 0 40px 70px -40px color-mix(in oklab, black 80%, transparent);
 }
 
 .npx-sleeve img,
@@ -2056,12 +2069,16 @@
 		radial-gradient(
 			circle,
 			transparent 0 31%,
-			#000 31.5% 33%,
+			black 31.5% 33%,
 			transparent 33.5%
 		),
-		repeating-radial-gradient(circle, #1a1a1a 0 2px, #0e0e0e 2px 4px);
+		repeating-radial-gradient(
+			circle,
+			color-mix(in oklab, var(--plate) 86%, white) 0 2px,
+			color-mix(in oklab, var(--plate) 95%, white) 2px 4px
+		);
 	border-radius: 50%;
-	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, white 7%, transparent);
 	animation: rec-spin 2.4s linear infinite;
 }
 
