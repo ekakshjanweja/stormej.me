@@ -1,34 +1,26 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
-import { CaseStudyHero, type HeroLink } from "@/components/case-study/hero";
 import { getMDXComponents } from "@/components/mdx";
 import { Chapter } from "@/components/mdx/chapter";
-import { Figure } from "@/components/mdx/figure";
-import { Gallery } from "@/components/mdx/gallery";
 import { Screens } from "@/components/mdx/screens";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { StoryLayout } from "@/components/story/story-layout";
-import { WorkDefaultHeader } from "@/components/work/header";
+import { PostLayout } from "@/components/site/post-layout";
+import { Shots } from "@/components/site/shots";
 import {
 	buildBreadcrumbSchema,
 	buildCreativeWorkSchema,
 	jsonLd,
 } from "@/lib/schema";
 import { workSource } from "@/lib/source";
+import { tocFrom } from "@/lib/toc";
 import type { WorkImageAsset } from "@/lib/types/types";
-import { getWork, type WorkFrontmatter } from "@/lib/work";
-
-/** "2024 → 2026", "2026 → now", or just "2024" */
-function formatYears(start: Date, end?: Date | null) {
-	const from = start.getFullYear();
-	if (!end) {
-		return `${from} → now`;
-	}
-	const to = end.getFullYear();
-	return from === to ? `${from}` : `${from} → ${to}`;
-}
+import {
+	getWork,
+	listWork,
+	shortWorkName,
+	type WorkFrontmatter,
+	workYears,
+} from "@/lib/work";
 
 function formatRange(start: Date, end?: Date | null) {
 	const fmt = (d: Date) =>
@@ -95,12 +87,10 @@ export default async function Page({ params }: PageProps) {
 	const fm = page.data as WorkFrontmatter;
 	const startDate = new Date(fm.startDate);
 	const endDate = fm.endDate ? new Date(fm.endDate) : undefined;
-	const hasCaseStudy = !!(fm.chapters && fm.chapters.length > 0);
 	const MDX = page.data.body;
+	const name = shortWorkName(fm.title);
 
 	const chapters = fm.chapters ?? [];
-	const firstChapterId = chapters[0]?.id;
-
 	const chapterIndexById = new Map<string, number>();
 	for (const [i, c] of chapters.entries()) {
 		chapterIndexById.set(c.id, i);
@@ -125,8 +115,7 @@ export default async function Page({ params }: PageProps) {
 		);
 	};
 
-	// the gallery closes the page with the screens the chapters never showed;
-	// anything a chapter already put on screen is not repeated
+	// screens already beside a chapter don't repeat in the closing set
 	const shownInChapters = new Set(
 		chapters.flatMap((c) => c.media ?? []).map((asset) => assetPath(asset))
 	);
@@ -136,17 +125,47 @@ export default async function Page({ params }: PageProps) {
 			images={props.images?.filter(
 				(asset) => !shownInChapters.has(assetPath(asset))
 			)}
-			mockup={props.mockup ?? fm.screenshotMockup}
-			title={props.title ?? fm.title}
+			title={props.title ?? name}
 		/>
 	);
 
 	const components = getMDXComponents({
 		Chapter: ChapterWithIndex,
-		Figure,
-		Gallery,
 		Screens: ScreensWithTitle,
 	});
+
+	/* the case study's chapters are its contents; a plain page lists its
+	   own headings */
+	const toc =
+		chapters.length > 0
+			? chapters.map((chapter, position) => ({
+					id: chapter.id,
+					label: `${String(position + 1).padStart(2, "0")} ${chapter.label}`,
+				}))
+			: tocFrom(page.data.toc);
+
+	const links = [
+		fm.website ? { href: fm.website, label: "website" } : null,
+		fm.appStore ? { href: fm.appStore, label: "app store" } : null,
+		fm.playStore ? { href: fm.playStore, label: "play store" } : null,
+	].filter((link) => link !== null);
+
+	const all = listWork();
+	const index = all.findIndex((item) => item.slug === slug);
+	const next = all[index + 1];
+	const end = [
+		next
+			? {
+					href: next.url,
+					kicker: `before this, ${workYears(next.startDate, next.endDate)}`,
+					title: shortWorkName(next.title),
+				}
+			: null,
+		{ href: "/work", kicker: "every role", title: "back to work" },
+	].filter((item) => item !== null);
+
+	// without chapters, the job's own screens close the page
+	const images = chapters.length === 0 ? (fm.images ?? []) : [];
 
 	const schemas = [
 		buildCreativeWorkSchema({
@@ -170,77 +189,64 @@ export default async function Page({ params }: PageProps) {
 	];
 
 	return (
-		<main>
+		<>
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: json-ld is serialised by jsonLd(); next has no other way to emit structured data
 				dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }}
 				type="application/ld+json"
 			/>
 			<ContentViewTracker kind="work" slug={slug} title={fm.title} />
-			<SmoothScroll />
-			{hasCaseStudy && firstChapterId && (
-				<a
-					className="sr-only focus:not-sr-only focus:fixed focus:top-24 focus:left-4 focus:z-[200] focus:rounded-md focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-[13px] focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
-					href={`#${firstChapterId}`}
-				>
-					skip to case study
-				</a>
-			)}
-
-			<article className="relative">
-				<StoryLayout
-					header={
-						hasCaseStudy ? undefined : (
-							<>
-								<Link
-									className="meta-tag hover-dim mb-12 inline-flex items-center gap-1.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
-									href="/work"
-								>
-									← back
-								</Link>
-								<WorkDefaultHeader
-									endDate={endDate}
-									fm={fm}
-									formatRange={formatRange}
-									startDate={startDate}
-								/>
-							</>
-						)
-					}
-					intro={
-						hasCaseStudy ? (
-							<CaseStudyHero
-								backHref="/work"
-								facts={[
-									{ label: "role", value: fm.role },
-									{
-										label: "timeline",
-										value: formatYears(startDate, endDate),
-									},
-									{ label: "stack", value: fm.tech.join(" · ") },
-								]}
-								headline={fm.challenge ?? fm.description}
-								href={fm.website}
-								links={[
-									fm.appStore
-										? { href: fm.appStore, label: "app store" }
-										: null,
-									fm.playStore
-										? { href: fm.playStore, label: "play store" }
-										: null,
-								].filter((link): link is HeroLink => link !== null)}
-								logo={fm.logo}
-								name={fm.title.split(" - ")[0] ?? fm.title}
-								overview={fm.overview ?? fm.description}
-							/>
-						) : undefined
-					}
-				>
-					<div className="story-flow space-y-16">
-						<MDX components={components} />
-					</div>
-				</StoryLayout>
-			</article>
-		</main>
+			<PostLayout
+				area="work"
+				areaHref="/work"
+				areaLabel="work"
+				end={end}
+				facts={[
+					{ label: "role", value: fm.role },
+					{ label: "when", value: formatRange(startDate, endDate) },
+					fm.tech.length > 0
+						? {
+								label: "stack",
+								value: (
+									<span className="tags">
+										{fm.tech.map((tech) => (
+											<span className="tag" key={tech}>
+												{tech}
+											</span>
+										))}
+									</span>
+								),
+							}
+						: null,
+					links.length > 0
+						? {
+								label: "links",
+								value: (
+									<span className="fact-links">
+										{links.map((link) => (
+											<a
+												className="ln"
+												href={link.href}
+												key={link.href}
+												rel="noopener noreferrer"
+												target="_blank"
+											>
+												{link.label}
+											</a>
+										))}
+									</span>
+								),
+							}
+						: null,
+				].filter((fact) => fact !== null)}
+				lede={fm.challenge ?? fm.overview ?? fm.description}
+				meta={[fm.subtitle ?? null].filter(Boolean)}
+				title={name}
+				toc={toc}
+			>
+				<MDX components={components} />
+				{images.length > 0 ? <Shots images={images} label={name} /> : null}
+			</PostLayout>
+		</>
 	);
 }

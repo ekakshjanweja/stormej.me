@@ -13,12 +13,8 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import type * as React from "react";
 import { Spread } from "./case-study/spread";
-import { ChapterNav } from "./mdx/chapter-nav";
 import { CopyFile } from "./mdx/copy-file";
-import { Figure } from "./mdx/figure";
 import { FlutterDemo } from "./mdx/flutter-demo";
-import { Gallery } from "./mdx/gallery";
-import { Highlights } from "./mdx/highlights";
 import { HuggingFaceStat } from "./mdx/hugging-face-stat";
 import { Lead } from "./mdx/lead";
 import { Links } from "./mdx/links";
@@ -137,18 +133,14 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		Callout: MappedCallout,
 		Card,
 		Cards,
-		ChapterNav,
 		CodeBlock,
 		Compare,
 		CopyFile,
-		Figure,
 		File,
 		Files,
 		FlutterDemo,
 		Folder,
-		Gallery,
 		GithubInfo,
-		Highlights,
 		HuggingFaceStat,
 		ImageZoom,
 		InlineTOC,

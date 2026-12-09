@@ -2094,31 +2094,31 @@ a.row:focus-visible .ln {
 	box-shadow: inset 0 -1.3em 0 var(--c, var(--ink-pencil));
 }
 
-.prose-hl :is(ul, ol):not([class]) {
+.prose-hl :where(ul, ol):not([class]) {
 	padding-left: 0;
 	list-style: none;
 }
 
-.prose-hl ul:not([class]) > li {
+.prose-hl :where(ul:not([class])) > li {
 	position: relative;
 	padding-left: 1.25em;
 }
 
-.prose-hl ol:not([class]) {
+.prose-hl :where(ol:not([class])) {
 	counter-reset: item;
 }
 
-.prose-hl ol:not([class]) > li {
+.prose-hl :where(ol:not([class])) > li {
 	position: relative;
 	padding-left: 1.75em;
 	counter-increment: item;
 }
 
-.prose-hl :is(ul, ol):not([class]) > li + li {
+.prose-hl :where(ul, ol):not([class]) > li + li {
 	margin-top: 0.35em;
 }
 
-.prose-hl ul:not([class]) > li::before {
+.prose-hl :where(ul:not([class])) > li::before {
 	position: absolute;
 	top: 0.8em;
 	left: 0.1em;
@@ -2128,7 +2128,7 @@ a.row:focus-visible .ln {
 	background: var(--ink-3);
 }
 
-.prose-hl ol:not([class]) > li::before {
+.prose-hl :where(ol:not([class])) > li::before {
 	position: absolute;
 	top: 0.2em;
 	left: 0;
@@ -2406,4 +2406,294 @@ a.row:focus-visible .ln {
 	.post-facts {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* ───────── case studies: chapters, ledgers, screens ───────── */
+.prose-hl > section,
+.prose-hl > .lead > * + * {
+	margin-top: var(--space-2xl);
+}
+
+.lead {
+	display: grid;
+	gap: var(--space-lg);
+}
+
+.lead > * + * {
+	margin-top: 0;
+}
+
+.chapter,
+.spread {
+	scroll-margin-top: calc(var(--header-h) + var(--space-lg));
+}
+
+.chapter > * + *,
+.spread-text > * + * {
+	margin-top: 1em;
+}
+
+.chapter-kicker {
+	display: flex;
+	gap: var(--space-sm);
+	align-items: baseline;
+	margin: 0;
+}
+
+.chapter h2 {
+	max-width: 30ch;
+	margin-top: var(--space-sm);
+}
+
+.chapter-body,
+.spread-text {
+	max-width: 66ch;
+}
+
+.chapter-body > * + * {
+	margin-top: 1em;
+}
+
+.chapter blockquote {
+	max-width: 52ch;
+}
+
+.callout h3,
+.notable-title {
+	margin: 0 0 var(--space-sm);
+	font-family: var(--font-display);
+	font-size: 1.375rem;
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: -0.012em;
+}
+
+.callout ul {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.callout ul > li {
+	position: relative;
+	padding-left: 1.25em;
+}
+
+.callout ul > li + li {
+	margin-top: 0.4em;
+}
+
+.callout ul > li::before {
+	position: absolute;
+	top: 0.78em;
+	left: 0.1em;
+	width: 0.55em;
+	height: 2px;
+	content: "";
+	background: var(--ink-3);
+}
+
+.links ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	padding: 0;
+	margin: var(--space-md) 0 0;
+	font-size: var(--text-small);
+	list-style: none;
+}
+
+.links h3 {
+	margin: 0;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-weight: 400;
+	color: var(--ink-3);
+}
+
+.outcomes-h {
+	margin: 0 0 var(--space-sm);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-weight: 400;
+	color: var(--ink-3);
+	letter-spacing: 0;
+}
+
+.outcomes ul {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	border-top: 1px solid var(--rule);
+}
+
+.outcomes li {
+	padding-left: 0;
+	border-bottom: 1px solid var(--rule);
+}
+
+.outcomes li::before {
+	content: none;
+}
+
+.outcome {
+	display: grid;
+	grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+	gap: var(--space-2xs) var(--space-lg);
+	align-items: baseline;
+	padding: var(--space-md) 0;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.outcome-metric {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	font-variant-numeric: lining-nums;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.outcome-label {
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+a.outcome:hover .ln,
+a.outcome:focus-visible .ln {
+	box-shadow: inset 0 -1.35em 0 var(--c, var(--ink-pencil));
+}
+
+/* screens on plates */
+.shots {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-md);
+	max-width: none;
+	padding: 0;
+	margin: var(--space-lg) 0 0;
+	list-style: none;
+}
+
+.shots > li {
+	padding: 0;
+	margin: 0;
+}
+
+.shots > li::before {
+	content: none;
+}
+
+.shots .plate img {
+	object-position: top;
+}
+
+.shots-wide {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.shots-wide .plate img {
+	height: auto;
+}
+
+/* the media that opens a project: its film or its first screens */
+.post-film .plate {
+	max-width: 100%;
+}
+
+.post-film-portrait {
+	max-width: 340px;
+}
+
+@media (max-width: 640px) {
+	.shots {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-sm);
+	}
+
+	.shots-wide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.outcome {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.fact-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+}
+
+.stat {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-sm);
+	align-items: baseline;
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+.stat b {
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	font-weight: 400;
+	line-height: 1;
+	color: var(--ink);
+	letter-spacing: -0.02em;
+}
+
+.callout .links ul > li {
+	padding-left: 0;
+}
+
+.callout .links ul > li::before {
+	content: none;
+}
+
+.figures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-lg) var(--space-2xl);
+}
+
+.figures .numeral-n {
+	font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+
+.agent-setup {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	align-items: center;
+	font-size: var(--text-small);
+}
+
+.fact-code {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+/* fumadocs cards: a quiet well, the title in the serif, no icon gap */
+.prose-hl [data-card] {
+	padding: var(--space-md) var(--space-lg);
+	background: var(--paper-2);
+	border-color: var(--rule);
+	border-radius: var(--radius-plate);
+}
+
+.prose-hl [data-card] h3 {
+	margin: 0 0 var(--space-2xs);
+	font-size: 1.1875rem;
+	line-height: 1.25;
+}
+
+.prose-hl [data-card] p {
+	font-size: var(--text-small);
+	line-height: 1.5;
+	color: var(--ink-2);
 }
