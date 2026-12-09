@@ -2915,3 +2915,89 @@ a.outcome:focus-visible .ln {
 .state-frame .area-side {
 	display: none;
 }
+
+/* a trove file: its name and length, a copy button, the code folded away */
+.copy-file {
+	margin-block: 1.5em;
+	overflow: hidden;
+	background: var(--paper);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+}
+
+.copy-file-head {
+	display: flex;
+	gap: var(--space-sm);
+	align-items: center;
+	padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+}
+
+.copy-file-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	color: var(--ink);
+	white-space: nowrap;
+}
+
+.copy-file-head .btn {
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+.copy-file-toggle {
+	display: flex;
+	gap: var(--space-2xs);
+	align-items: center;
+	width: 100%;
+	padding: var(--space-xs) var(--space-md);
+	font: inherit;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+	text-align: left;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.copy-file-toggle:hover {
+	color: var(--ink);
+}
+
+.copy-file-chevron {
+	transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.copy-file-chevron.is-open {
+	transform: rotate(90deg);
+}
+
+.copy-file-code {
+	background: var(--paper-2);
+	border-top: 1px solid var(--rule);
+}
+
+.prose-hl .copy-file-code figure.shiki {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+
+.demo-bar {
+	display: flex;
+	gap: var(--space-sm);
+	align-items: center;
+	min-height: 40px;
+	padding: 0 var(--space-xs) 0 var(--space-sm);
+	background: var(--paper);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+}
+
+.demo-bar > :last-child {
+	margin-left: auto;
+}

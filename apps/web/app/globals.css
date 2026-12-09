@@ -4,6 +4,7 @@
 /* the shared language, from packages/design (tailwind resolves css by path) */
 @import "../../../packages/design/tokens.css";
 @import "../../../packages/design/site.css";
+@import "../../../packages/design/forms.css";
 @source "../node_modules/fumadocs-ui/dist/**/*.js";
 
 /* the highlighter tokens (packages/design/tokens.css) are the only colours.

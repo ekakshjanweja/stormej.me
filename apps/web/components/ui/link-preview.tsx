@@ -164,7 +164,7 @@ export const LinkPreview = ({
 											/>
 										</div>
 										<div className="border-border/70 border-t px-2.5 py-1.5">
-											<span className="meta-tag truncate">{hostname}</span>
+											<span className="label truncate">{hostname}</span>
 										</div>
 									</Link>
 								</motion.div>

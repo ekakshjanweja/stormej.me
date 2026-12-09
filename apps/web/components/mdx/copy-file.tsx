@@ -69,24 +69,11 @@ export function CopyFile({
 	}, [copy]);
 
 	return (
-		<div
-			className={cn(
-				"my-4 overflow-hidden rounded-md border border-border/40",
-				className
-			)}
-		>
-			<div className="flex items-center gap-3 px-3 py-1.5">
-				<span className="min-w-0 truncate font-mono text-[13px] text-foreground">
-					{fileName}
-				</span>
-				{lines && (
-					<span className="meta-tag shrink-0 tabular-nums">{lines} lines</span>
-				)}
-				<button
-					className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 font-medium text-[12px] text-foreground transition-colors hover:bg-muted/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
-					onClick={runCopy}
-					type="button"
-				>
+		<div className={cn("copy-file", className)}>
+			<div className="copy-file-head">
+				<span className="copy-file-name">{fileName}</span>
+				{lines ? <span className="label">{lines} lines</span> : null}
+				<button className="btn btn-line btn-sm" onClick={runCopy} type="button">
 					{state === "copied" ? (
 						<Check aria-hidden className="size-3.5" />
 					) : (
@@ -98,26 +85,19 @@ export function CopyFile({
 
 			<button
 				aria-expanded={open}
-				className="flex w-full items-center gap-1.5 border-border/40 border-t px-3 py-1.5 font-light text-[12px] text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-inset"
+				className="copy-file-toggle"
 				onClick={toggleOpen}
 				type="button"
 			>
 				<ChevronRight
 					aria-hidden
-					className={cn(
-						"size-3.5 transition-transform duration-150 ease-out motion-reduce:transition-none",
-						open && "rotate-90"
-					)}
+					className={cn("copy-file-chevron size-3.5", open && "is-open")}
 				/>
 				{open ? "hide code" : "show code"}
 			</button>
 
 			{/* kept mounted so copy works while collapsed */}
-			<div
-				className="border-border/40 border-t bg-muted/20 px-3 py-2 [&_figure]:my-0 [&_figure_[role=region]]:py-2"
-				hidden={!open}
-				ref={codeRef}
-			>
+			<div className="copy-file-code" hidden={!open} ref={codeRef}>
 				{children}
 			</div>
 		</div>
