@@ -12,9 +12,9 @@ interface IntroOptions {
 }
 
 /**
- * The home page arriving once a loader lets go: the navbar drops in, the
- * eyebrow unscrambles, the hero rises word by word and the sections below
- * follow. Build it while the loader still covers the page (every from()
+ * The home page arriving once a loader lets go: the masthead drops in, the
+ * contents caption unscrambles, the statement and lede rise word by word and
+ * the sections below follow. Build it while the loader still covers the page (every from()
  * state applies at once, so nothing flashes), then place it on the loader's
  * timeline where the cover lifts. Splits and states undo themselves when the
  * loader's gsap context reverts.
@@ -29,13 +29,13 @@ export function pageIntro({
 	const all = (selector: string) => [
 		...document.querySelectorAll<HTMLElement>(selector),
 	];
-	const nav = document.querySelector<HTMLElement>(".site-nav");
-	const eyebrow = document.querySelector<HTMLElement>(".hero-eyebrow");
-	const ledes = all(".home-hero .hero-lede").filter(
-		(el) => heading || el.id !== "hero-heading"
+	const nav = document.querySelector<HTMLElement>(".masthead");
+	const eyebrow = document.querySelector<HTMLElement>(".book-cap");
+	const ledes = all(".hero .statement, .hero .lede").filter(
+		(el) => heading || el.id !== "statement"
 	);
-	const actions = all(".home-hero > div:last-child > *");
-	const sections = all(".home-stack > :not(.home-hero)");
+	const actions = all(".hero .actions, .hero .facts, .hero .book ol");
+	const sections = all(".site-main > :not(.hero)");
 
 	if (nav) {
 		tl.from(

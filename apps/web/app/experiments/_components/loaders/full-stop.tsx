@@ -28,8 +28,8 @@ function Char({ char }: { char: string }) {
 }
 
 /**
- * The cover is ink and the letters are holes in it: "stormej.me" set in the
- * serif is a window onto the page. The letters bob, then fall off the
+ * The cover is ink and the letters are holes in it: "stormej.me" set in
+ * erode is a window onto the page. The letters bob, then fall off the
  * screen, leaving the full stop. It beats twice and we dive through it.
  */
 export function FullStop({ onDone }: LoaderProps) {
@@ -120,13 +120,18 @@ export function FullStop({ onDone }: LoaderProps) {
 	return (
 		<div
 			aria-hidden
-			className={`${COVER} bg-foreground mix-blend-multiply dark:mix-blend-screen`}
+			className={`${COVER} mix-blend-multiply dark:mix-blend-screen`}
 			ref={root}
+			style={{ background: "var(--ink)" }}
 		>
 			{/* multiply: white shows the page untouched, ink stays ink (screen
-			    does the same in dark mode with black) */}
+			    does the same in dark mode with black). pure white and black
+			    here are blend maths, not colours anyone sees */}
 			<div className="absolute inset-0 flex flex-col items-center justify-center text-white dark:text-black">
-				<p className="whitespace-nowrap font-serif text-[clamp(84px,19vw,320px)] italic leading-none tracking-[-0.02em]">
+				<p
+					className="whitespace-nowrap text-[clamp(84px,19vw,320px)] leading-none tracking-[-0.03em]"
+					style={{ fontFamily: "var(--font-display)" }}
+				>
 					{HEAD.map((char, i) => (
 						// biome-ignore lint/suspicious/noArrayIndexKey: letters of a fixed word
 						<Char char={char} key={`h${i}`} />
@@ -141,8 +146,9 @@ export function FullStop({ onDone }: LoaderProps) {
 					))}
 				</p>
 				<p
-					className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em]"
+					className="text-(length:--text-label) mt-6 tracking-[0.08em]"
 					data-caption
+					style={{ fontFamily: "var(--font-mono)" }}
 				>
 					&nbsp;
 				</p>

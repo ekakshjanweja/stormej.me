@@ -16,7 +16,6 @@ import {
 	useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/lib/utils";
 import { GROUP_LABELS, LOADERS, type LoaderGroup } from "./loaders";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -38,9 +37,6 @@ const PORTFOLIO_EXPERIMENTS = [
 	},
 ] as const;
 
-const pill =
-	"inline-flex h-8 items-center justify-center gap-1.5 rounded-full transition-[background-color,color,scale] duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none";
-
 function slugIndex(slug: string | null) {
 	const i = LOADERS.findIndex((loader) => loader.slug === slug);
 	return i === -1 ? 0 : i;
@@ -58,10 +54,7 @@ function IconButton({
 	return (
 		<button
 			aria-label={label}
-			className={cn(
-				pill,
-				"w-8 text-muted-foreground hover:bg-muted hover:text-foreground"
-			)}
+			className="icon-btn"
 			onClick={onClick}
 			title={label}
 			type="button"
@@ -74,7 +67,9 @@ function IconButton({
 /**
  * Plays one loader at a time over the real home page, with a small dock to
  * step through them, replay, or pick one from the list. ←/→ step, esc skips.
- * The choice lives in ?l= so a loader can be linked to directly.
+ * The choice lives in ?l= so a loader can be linked to directly. Under
+ * reduced motion nothing plays by itself: stepping only picks, and a loader
+ * runs only from "play anyway".
  */
 export function LoaderLab() {
 	const [mounted, setMounted] = useState(false);
@@ -85,28 +80,43 @@ export function LoaderLab() {
 	const [reduced, setReduced] = useState(false);
 	const dock = useRef<HTMLDivElement>(null);
 
-	const play = useCallback((next: number) => {
+	/* point the lab at a loader without playing it */
+	const select = useCallback((next: number) => {
 		const i = (next + LOADERS.length) % LOADERS.length;
-		window.scrollTo({ behavior: "instant", top: 0 });
 		setIndex(i);
-		setRun((r) => r + 1);
-		setPlaying(true);
 		setMenuOpen(false);
 		const url = new URL(window.location.href);
 		url.searchParams.set("l", LOADERS[i]?.slug ?? "");
 		window.history.replaceState(null, "", url);
+		return i;
 	}, []);
 
+	const play = useCallback(
+		(next: number) => {
+			select(next);
+			window.scrollTo({ behavior: "instant", top: 0 });
+			setRun((r) => r + 1);
+			setPlaying(true);
+		},
+		[select]
+	);
+
+	/* stepping plays, unless motion is reduced; then it only picks */
+	const go = useCallback(
+		(next: number) => (reduced ? select(next) : play(next)),
+		[play, reduced, select]
+	);
+
 	const finish = useCallback(() => setPlaying(false), []);
-	const stepBack = useCallback(() => play(index - 1), [index, play]);
-	const stepForward = useCallback(() => play(index + 1), [index, play]);
+	const stepBack = useCallback(() => go(index - 1), [go, index]);
+	const stepForward = useCallback(() => go(index + 1), [go, index]);
 	const replay = useCallback(() => play(index), [index, play]);
 	const toggleMenu = useCallback(() => setMenuOpen((open) => !open), []);
 	/* the menu's rows carry their index, so one handler serves them all */
 	const pick = useCallback(
 		(event: MouseEvent<HTMLButtonElement>) =>
-			play(Number(event.currentTarget.dataset.index)),
-		[play]
+			go(Number(event.currentTarget.dataset.index)),
+		[go]
 	);
 
 	useEffect(() => {
@@ -147,14 +157,14 @@ export function LoaderLab() {
 				}
 				setMenuOpen(false);
 			} else if (event.key === "ArrowRight") {
-				play(index + 1);
+				go(index + 1);
 			} else if (event.key === "ArrowLeft") {
-				play(index - 1);
+				go(index - 1);
 			}
 		};
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, [finish, index, play, playing]);
+	}, [finish, go, index, playing]);
 
 	useEffect(() => {
 		if (!menuOpen) {
@@ -174,8 +184,8 @@ export function LoaderLab() {
 	if (!mounted) {
 		return (
 			<>
-				<style>{".site-nav{visibility:hidden}"}</style>
-				<div className="fixed inset-0 z-[200] bg-background" />
+				<style>{".masthead,.thumbs{visibility:hidden}"}</style>
+				<div className="lab-cover" />
 			</>
 		);
 	}
@@ -193,53 +203,40 @@ export function LoaderLab() {
 
 			{playing ? (
 				<button
-					className="fixed right-4 bottom-4 z-[210] font-mono text-[11px] text-white uppercase tracking-[0.16em] opacity-60 mix-blend-difference transition-opacity hover:opacity-100"
+					className="btn btn-line btn-sm lab-skip"
 					onClick={finish}
 					type="button"
 				>
-					skip · esc
+					skip <kbd>esc</kbd>
 				</button>
 			) : null}
 
-			<div
-				className={cn(
-					"pointer-events-none fixed inset-x-0 bottom-5 z-[150] flex justify-center px-4 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none",
-					playing && "translate-y-3 opacity-0"
-				)}
-			>
-				<div
-					className={cn("relative", !playing && "pointer-events-auto")}
-					ref={dock}
-				>
+			<div className="lab-dock" data-hidden={playing ? "" : undefined}>
+				<div className="lab-dock-in" ref={dock}>
 					{menuOpen ? (
-						<div className="absolute right-0 bottom-full left-0 mb-2 min-w-[min(92vw,22rem)] rounded-2xl border border-border bg-background/95 p-1.5 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.35)] backdrop-blur-md sm:left-1/2 sm:-translate-x-1/2">
+						<div className="lab-menu" id="lab-menu">
 							{GROUPS.map((group) => (
-								<div className="py-1" key={group}>
-									<p className="meta-tag px-2.5 pt-1 pb-1.5">
-										{GROUP_LABELS[group]}
-									</p>
+								<div className="lab-menu-group" key={group}>
+									<p className="label">{GROUP_LABELS[group]}</p>
 									<ul>
 										{LOADERS.map((loader, i) =>
 											loader.group === group ? (
 												<li key={loader.slug}>
 													<button
 														aria-current={i === index ? "true" : undefined}
-														className={cn(
-															"flex w-full items-baseline gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted",
-															i === index && "bg-muted"
-														)}
+														className="lab-item"
 														data-index={i}
 														onClick={pick}
 														type="button"
 													>
-														<span className="w-5 shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+														<span className="label">
 															{String(i + 1).padStart(2, "0")}
 														</span>
-														<span className="min-w-0">
-															<span className="block text-[13px] text-foreground">
+														<span>
+															<span className="lab-item-name">
 																{loader.name}
 															</span>
-															<span className="block text-[12px] text-muted-foreground">
+															<span className="lab-item-blurb">
 																{loader.blurb}
 															</span>
 														</span>
@@ -250,26 +247,18 @@ export function LoaderLab() {
 									</ul>
 								</div>
 							))}
-							<div className="mt-1 border-border border-t py-1 pt-2">
-								<p className="meta-tag px-2.5 pt-1 pb-1.5">
-									portfolio experiments
-								</p>
+							<div className="lab-menu-group">
+								<p className="label">portfolio experiments</p>
 								<ul>
 									{PORTFOLIO_EXPERIMENTS.map((experiment) => (
 										<li key={experiment.href}>
-											<a
-												className="flex w-full items-baseline gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted"
-												href={experiment.href}
-											>
-												<ArrowUpRight
-													aria-hidden
-													className="size-3 w-5 shrink-0 self-center text-muted-foreground"
-												/>
-												<span className="min-w-0">
-													<span className="block text-[13px] text-foreground">
+											<a className="lab-item" href={experiment.href}>
+												<ArrowUpRight aria-hidden />
+												<span>
+													<span className="lab-item-name">
 														{experiment.name}
 													</span>
-													<span className="block text-[12px] text-muted-foreground">
+													<span className="lab-item-blurb">
 														{experiment.blurb}
 													</span>
 												</span>
@@ -283,43 +272,33 @@ export function LoaderLab() {
 
 					<div
 						aria-label="loader experiments"
-						className="flex items-center gap-0.5 rounded-full border border-border bg-background/85 p-1 text-[13px] shadow-[0_10px_30px_-14px_rgba(0,0,0,0.3)] backdrop-blur-md"
+						className="lab-bar"
 						role="toolbar"
 					>
 						<IconButton label="previous loader" onClick={stepBack}>
-							<ArrowLeft aria-hidden className="size-4" />
+							<ArrowLeft aria-hidden />
 						</IconButton>
 						<button
+							aria-controls={menuOpen ? "lab-menu" : undefined}
 							aria-expanded={menuOpen}
 							aria-haspopup="true"
-							className={cn(pill, "gap-2 px-3 hover:bg-muted")}
+							className="btn btn-sm lab-pick"
 							onClick={toggleMenu}
 							type="button"
 						>
-							<span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-								{counter}
-							</span>
-							<span className="text-foreground">{current.name}</span>
-							<ChevronUp
-								aria-hidden
-								className={cn(
-									"size-3.5 text-muted-foreground transition-transform duration-200",
-									!menuOpen && "rotate-180"
-								)}
-							/>
+							<span className="lab-count">{counter}</span>
+							<span className="lab-name">{current.name}</span>
+							<ChevronUp aria-hidden />
 						</button>
 						<IconButton label="next loader" onClick={stepForward}>
-							<ArrowRight aria-hidden className="size-4" />
+							<ArrowRight aria-hidden />
 						</IconButton>
 						<button
-							className={cn(
-								pill,
-								"ml-1 bg-foreground px-3.5 font-medium text-background hover:bg-foreground/85"
-							)}
+							className="btn btn-solid btn-sm lab-play a-pencil"
 							onClick={replay}
 							type="button"
 						>
-							<RotateCcw aria-hidden className="size-3.5" />
+							<RotateCcw aria-hidden />
 							{reduced ? "play anyway" : "replay"}
 						</button>
 					</div>

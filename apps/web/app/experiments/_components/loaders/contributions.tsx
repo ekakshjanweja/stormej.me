@@ -3,7 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef, useState } from "react";
-import { cssVar, pageIntro } from "@/components/curtain/page-intro";
+import { pageIntro } from "@/components/curtain/page-intro";
+import { tokenFont, tokenRgb } from "./ink";
 import { COVER, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP);
@@ -37,13 +38,13 @@ function litCells({ cols, rows }: Grid, text: string): boolean[] {
 	if (!ctx) {
 		return [];
 	}
-	const family = getComputedStyle(document.body).fontFamily;
+	const family = tokenFont("--font-display", "serif");
 	let size = rows * 0.62;
-	ctx.font = `600 ${size}px ${family}`;
+	ctx.font = `500 ${size}px ${family}`;
 	const { width } = ctx.measureText(text);
 	if (width > cols * 0.84) {
 		size *= (cols * 0.84) / width;
-		ctx.font = `600 ${size}px ${family}`;
+		ctx.font = `500 ${size}px ${family}`;
 	}
 	ctx.textAlign = "center";
 	ctx.textBaseline = "middle";
@@ -56,9 +57,9 @@ function litCells({ cols, rows }: Grid, text: string): boolean[] {
 }
 
 /**
- * The contribution graph, taken over: the whole screen fills with squares,
- * waves of commits wash across it, the squares spell the name like those
- * hand-drawn github graphs, then they wink out cell by cell.
+ * The year graph, taken over: the whole screen fills with squares, waves
+ * of commits in the about ink wash across it, the squares spell the name
+ * like those hand-drawn github graphs, then they wink out cell by cell.
  */
 export function Contributions({ onDone }: LoaderProps) {
 	const root = useRef<HTMLDivElement>(null);
@@ -72,15 +73,17 @@ export function Contributions({ onDone }: LoaderProps) {
 			const { cols, rows } = grid;
 			const shape: [number, number] = [rows, cols];
 
-			const paper = cssVar("--background") || "#f5f6f2";
-			const accent = cssVar("--highlight") || "#3d6a4c";
-			const empty = cssVar("--card") || "#ebede7";
-			/* github's five steps, from no commits to a lot */
+			/* the same five steps as the year graph on the home page: the
+			   about ink, then deeper into the ink (packages/design/site.css) */
+			const ink = tokenRgb("--ink");
+			const green = tokenRgb("--ink-about");
+			const empty = tokenRgb("--paper-3");
+			const accent = gsap.utils.interpolate(green, ink, 0.75);
 			const level = [
 				empty,
-				gsap.utils.interpolate(paper, accent, 0.3),
-				gsap.utils.interpolate(paper, accent, 0.55),
-				gsap.utils.interpolate(paper, accent, 0.8),
+				green,
+				gsap.utils.interpolate(green, ink, 0.28),
+				gsap.utils.interpolate(green, ink, 0.52),
 				accent,
 			] as const;
 			const lit = litCells(grid, cols / rows > 1.3 ? "ekaksh" : "ej");
@@ -96,7 +99,7 @@ export function Contributions({ onDone }: LoaderProps) {
 				stagger: { amount: 0.8, from: "center", grid: shape },
 			});
 
-			/* commit storms: waves of green rolling out from random cells */
+			/* commit storms: waves of ink rolling out from random cells */
 			for (const [i, at] of [0.55, 0.95, 1.3, 1.6].entries()) {
 				tl.to(
 					squares,
@@ -171,12 +174,13 @@ export function Contributions({ onDone }: LoaderProps) {
 			>
 				{Array.from({ length: cols * rows }, (_, i) => (
 					<div
-						className="bg-background p-[3px] will-change-transform"
+						className="p-[3px] will-change-transform"
 						data-cell
 						// biome-ignore lint/suspicious/noArrayIndexKey: a fixed grid of identical cells
 						key={i}
+						style={{ background: "var(--paper)" }}
 					>
-						<div className="size-full rounded-[4px]" data-square />
+						<div className="size-full rounded-[2px]" data-square />
 					</div>
 				))}
 			</div>

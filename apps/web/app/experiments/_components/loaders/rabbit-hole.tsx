@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useId, useRef } from "react";
 import { pageIntro } from "@/components/curtain/page-intro";
-import { COVER, type LoaderProps } from "./types";
+import { COVER, INK_VARS, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP);
 
@@ -25,12 +25,18 @@ const LABELS = [
 	"idea",
 	"production",
 ];
-/** ring, then text: ink on paper, paper on ink, paper on sage */
-const SCHEMES = [
-	["var(--foreground)", "var(--background)"],
-	["var(--highlight)", "var(--background)"],
-	["var(--background)", "var(--foreground)"],
-] as const;
+/** ring, then text, by ring: ink with paper letters, then a marker ink
+ *  with ink letters, then paper with ink letters. the marker steps through
+ *  all seven inks on the way down */
+function scheme(i: number): [string, string] {
+	if (i % 3 === 0) {
+		return ["var(--ink)", "var(--paper)"];
+	}
+	if (i % 3 === 1) {
+		return [INK_VARS[Math.floor(i / 3) % INK_VARS.length] ?? "", "var(--ink)"];
+	}
+	return ["var(--paper)", "var(--ink)"];
+}
 /** in viewBox units: a band from r=25 to r=50, so each ring's hole is
  *  exactly the next ring's outside */
 const MID = 37.5;
@@ -93,7 +99,7 @@ export function RabbitHole({ onDone }: LoaderProps) {
 	return (
 		<div aria-hidden className={COVER} ref={root}>
 			{LABELS.map((label, i) => {
-				const [ring, ink] = SCHEMES[i % SCHEMES.length] ?? SCHEMES[0];
+				const [ring, ink] = scheme(i);
 				const path = `${id}-${i}`;
 				const text = `${label} · `.repeat(label.length > 14 ? 3 : 4);
 				return (
@@ -129,7 +135,7 @@ export function RabbitHole({ onDone }: LoaderProps) {
 							letterSpacing={0.6}
 							style={{
 								fill: ink,
-								fontFamily: "var(--font-geist-mono)",
+								fontFamily: "var(--font-mono)",
 								textTransform: "uppercase",
 							}}
 						>

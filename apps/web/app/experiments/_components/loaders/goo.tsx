@@ -4,18 +4,21 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useId, useRef } from "react";
 import { pageIntro } from "@/components/curtain/page-intro";
-import { COVER, type LoaderProps } from "./types";
+import { COVER, INK_VARS, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP);
 
+/** one blob per ink, two of them twice */
 const BLOBS = 9;
+/** the last blob is on top when they flood, so the drops share its ink */
+const FLOOD_INK = "var(--ink-about)";
 /** the splash: a grid of drops big enough to merge into one solid sheet */
 const DROP_COLS = 6;
 const DROP_ROWS = 4;
 
 /**
- * Liquid sage. One drop splits into a ring of blobs that orbit, swell and
- * stretch into each other (an svg blur-and-threshold "goo" filter), they
+ * Liquid ink. One drop splits into a ring of blobs, one per marker, that
+ * orbit, swell and stretch into each other (an svg blur-and-threshold "goo" filter), they
  * collapse back into one, say hi, flood the screen, and the flood bursts
  * into droplets that fly off to reveal the page.
  */
@@ -137,7 +140,11 @@ export function Goo({ onDone }: LoaderProps) {
 
 	return (
 		<div aria-hidden className={COVER} ref={root}>
-			<div className="absolute inset-0 bg-background" data-paper />
+			<div
+				className="absolute inset-0"
+				data-paper
+				style={{ background: "var(--paper)" }}
+			/>
 			<svg aria-hidden className="absolute size-0">
 				<title>goo filter</title>
 				<defs>
@@ -158,21 +165,27 @@ export function Goo({ onDone }: LoaderProps) {
 				<div className="absolute top-1/2 left-1/2" data-orbit>
 					{Array.from({ length: BLOBS }, (_, i) => (
 						<div
-							className="absolute size-[20vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-highlight"
+							className="absolute size-[20vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
 							data-blob
 							// biome-ignore lint/suspicious/noArrayIndexKey: identical blobs
 							key={i}
-							style={{ left: 0, top: 0 }}
+							style={{
+								background:
+									i === BLOBS - 1 ? FLOOD_INK : INK_VARS[i % INK_VARS.length],
+								left: 0,
+								top: 0,
+							}}
 						/>
 					))}
 				</div>
 				{Array.from({ length: DROP_COLS * DROP_ROWS }, (_, i) => (
 					<div
-						className="absolute rounded-full bg-highlight"
+						className="absolute rounded-full"
 						data-drop
 						// biome-ignore lint/suspicious/noArrayIndexKey: identical drops
 						key={i}
 						style={{
+							background: FLOOD_INK,
 							height: dropSize,
 							left: `${((i % DROP_COLS) + 0.5) * (100 / DROP_COLS)}%`,
 							marginLeft: `calc(${dropSize} / -2)`,
@@ -184,8 +197,9 @@ export function Goo({ onDone }: LoaderProps) {
 				))}
 			</div>
 			<p
-				className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif text-[9vmin] text-background italic opacity-0"
+				className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[9vmin] opacity-0"
 				data-hello
+				style={{ color: "var(--ink)", fontFamily: "var(--font-display)" }}
 			>
 				hi.
 			</p>

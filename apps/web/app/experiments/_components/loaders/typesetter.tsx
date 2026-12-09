@@ -5,22 +5,15 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useRef } from "react";
 import { pageIntro } from "@/components/curtain/page-intro";
-import { COVER, type LoaderProps } from "./types";
+import { COVER, INK_VARS, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
 const HEADLINE =
 	"early-stage engineer building products from idea to production.";
 const WORDS = HEADLINE.split(" ");
-/** every face the site already ships, so the roulette costs no downloads */
-const FONTS = [
-	"var(--font-instrument-serif)",
-	"var(--font-geist-sans)",
-	"var(--font-geist-mono)",
-	"var(--font-garamond)",
-	"var(--font-space-mono)",
-	"var(--font-handjet)",
-];
+/** the three faces the site ships, so the roulette costs no downloads */
+const FONTS = ["var(--font-display)", "var(--font-body)", "var(--font-mono)"];
 /** seconds between font flips while the roulette runs */
 const FLIP_EVERY = 0.07;
 
@@ -36,14 +29,14 @@ const box = (el: Element): Box => {
 	return { height, left, top, width };
 };
 
-/** one pull of the slot machine: a new face, sometimes slanted, set in
- *  capitals or in the accent */
+/** one pull of the slot machine: a new face, sometimes in capitals, and
+ *  now and then a marker swipe behind it in one of the seven inks */
 function spin(word: HTMLElement) {
 	const { style } = word;
 	style.fontFamily = gsap.utils.random(FONTS);
-	style.fontStyle = Math.random() < 0.3 ? "italic" : "normal";
 	style.textTransform = Math.random() < 0.18 ? "uppercase" : "none";
-	style.color = Math.random() < 0.12 ? "var(--highlight)" : "inherit";
+	style.backgroundColor =
+		Math.random() < 0.2 ? gsap.utils.random(INK_VARS) : "transparent";
 }
 
 /**
@@ -81,7 +74,7 @@ export function Typesetter({ onDone }: LoaderProps) {
 				if (!alive) {
 					return;
 				}
-				const heading = document.getElementById("hero-heading");
+				const heading = document.getElementById("statement");
 				if (!(heading && line)) {
 					onDone();
 					return;
@@ -146,9 +139,8 @@ export function Typesetter({ onDone }: LoaderProps) {
 							rolling = false;
 							for (const word of words) {
 								word.style.fontFamily = "";
-								word.style.fontStyle = "";
 								word.style.textTransform = "";
-								word.style.color = "";
+								word.style.backgroundColor = "";
 							}
 						},
 						[],
@@ -237,15 +229,25 @@ export function Typesetter({ onDone }: LoaderProps) {
 
 	return (
 		<div aria-hidden className={COVER} ref={root}>
-			<div className="absolute inset-0 bg-background" data-paper />
+			<div
+				className="absolute inset-0"
+				data-paper
+				style={{ background: "var(--paper)" }}
+			/>
 			<div className="absolute inset-0 flex items-center justify-center px-6">
 				<p
-					className="max-w-[11em] text-center text-[clamp(44px,8vw,120px)] text-foreground"
+					className="max-w-[11em] text-center text-[clamp(44px,8vw,120px)]"
 					data-line
+					style={{ color: "var(--ink)" }}
 				>
 					{WORDS.map((word, i) => (
 						<span key={word}>
-							<span className="inline-block will-change-transform" data-word>
+							<span
+								className="inline-block will-change-transform"
+								data-word
+								/* the swipe the roulette paints behind a word */
+								style={{ borderRadius: "var(--radius-swipe)" }}
+							>
 								{word}
 							</span>
 							{i < WORDS.length - 1 ? " " : null}

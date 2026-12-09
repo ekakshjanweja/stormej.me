@@ -4,14 +4,16 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import { pageIntro } from "@/components/curtain/page-intro";
-import { COVER, type LoaderProps } from "./types";
+import { tokenFont, tokenRgb } from "./ink";
+import { COVER, INKS, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP);
 
-const SKY = "#0a0c0a";
-const SKY_RGB = "10, 12, 10";
-const PALETTE = ["#8fc09d", "#3d6a4c", "#e7ebe6", "#c8ecd2", "#5f8f6c"];
 const WORD = "stormej";
+/** how much of each frame the sky paints over the last, for the trails */
+const TRAIL = 0.2;
+/** how far each ink moves toward the plate's light in dark mode */
+const DARK_LIFT = 0.45;
 /** how far the formation is staggered across particles (0–1 of the tween) */
 const SPREAD = 0.4;
 
@@ -30,12 +32,9 @@ interface Particle {
 
 const inOut = gsap.parseEase("power3.inOut");
 
-/** the word as a cloud of points, read off an offscreen canvas */
-const serif = () =>
-	getComputedStyle(document.documentElement)
-		.getPropertyValue("--font-instrument-serif")
-		.trim() || "serif";
+const serif = () => tokenFont("--font-display", "serif");
 
+/** the word as a cloud of points, read off an offscreen canvas */
 function wordPoints(vw: number, vh: number, count: number) {
 	const canvas = document.createElement("canvas");
 	canvas.width = vw;
@@ -45,7 +44,7 @@ function wordPoints(vw: number, vh: number, count: number) {
 		return [];
 	}
 	const size = Math.min(vw * 0.24, vh * 0.42);
-	ctx.font = `italic 400 ${size}px ${serif()}`;
+	ctx.font = `400 ${size}px ${serif()}`;
 	ctx.textAlign = "center";
 	ctx.textBaseline = "middle";
 	ctx.fillText(WORD, vw / 2, vh / 2);
@@ -87,7 +86,8 @@ function bolt(x0: number, y0: number, x1: number, y1: number, spread: number) {
 }
 
 /**
- * A storm, because stormej: a few thousand specks spin up into a cyclone,
+ * A storm, because stormej: a few thousand specks of the seven inks spin
+ * up into a cyclone on the dark plate,
  * lightning cracks across it, the cyclone condenses into the word, and the
  * word detonates outwards off the page.
  */
@@ -116,6 +116,22 @@ export function Storm({ onDone }: LoaderProps) {
 			const count = Math.round(gsap.utils.clamp(900, 2600, (vw * vh) / 420));
 			const state = { blast: 0, form: 0, pull: 0, ring: 0, spin: 0 };
 			const strikes: [number, number][][] = [];
+			/* the plate is the same warm black in both themes; the specks are
+			   the seven inks and the plate's own light */
+			const sky = tokenRgb("--plate");
+			const light = tokenRgb("--on-plate", "rgb(236, 233, 226)"); // check-design-ignore: fallback before the tokens load, --on-plate
+			const glow = tokenRgb("--ink-projects");
+			/* in dark the inks are deep stains, too dim on the plate to form a
+			   word, so they're lifted toward the plate's light */
+			const lift = document.documentElement.classList.contains("dark")
+				? DARK_LIFT
+				: 0;
+			const palette = [
+				...INKS.map((ink) =>
+					gsap.utils.interpolate(tokenRgb(ink), light, lift)
+				),
+				light,
+			];
 
 			const particles: Particle[] = Array.from({ length: count }, () => {
 				const radius = reach * (0.04 + 0.9 * Math.sqrt(Math.random()));
@@ -124,7 +140,7 @@ export function Storm({ onDone }: LoaderProps) {
 					angle: Math.random() * Math.PI * 2,
 					blastX: Math.cos(out),
 					blastY: Math.sin(out),
-					colour: gsap.utils.random(0, PALETTE.length - 1, 1),
+					colour: gsap.utils.random(0, palette.length - 1, 1),
 					delay: Math.random() * SPREAD,
 					radius,
 					size: gsap.utils.random(0.8, 2.4),
@@ -166,14 +182,16 @@ export function Storm({ onDone }: LoaderProps) {
 				if (state.blast > 0) {
 					ctx.clearRect(0, 0, vw, vh);
 				} else {
-					ctx.fillStyle = `rgba(${SKY_RGB}, 0.2)`;
+					ctx.globalAlpha = TRAIL;
+					ctx.fillStyle = sky;
 					ctx.fillRect(0, 0, vw, vh);
+					ctx.globalAlpha = 1;
 				}
 
 				for (const path of strikes.splice(0)) {
 					ctx.save();
-					ctx.strokeStyle = "#f4fff7";
-					ctx.shadowColor = "#8fc09d";
+					ctx.strokeStyle = light;
+					ctx.shadowColor = glow;
 					ctx.shadowBlur = 24;
 					ctx.lineWidth = 2.2;
 					ctx.beginPath();
@@ -208,14 +226,15 @@ export function Storm({ onDone }: LoaderProps) {
 						shimmer;
 					if (p.colour !== batch) {
 						batch = p.colour;
-						ctx.fillStyle = PALETTE[batch] ?? "#fff";
+						ctx.fillStyle = palette[batch] ?? light;
 					}
 					ctx.fillRect(x, y, p.size, p.size);
 				}
 
 				if (state.ring > 0 && state.ring < 1) {
 					ctx.save();
-					ctx.strokeStyle = `rgba(231, 235, 230, ${1 - state.ring})`;
+					ctx.globalAlpha = 1 - state.ring;
+					ctx.strokeStyle = light;
 					ctx.lineWidth = 3 + 30 * (1 - state.ring);
 					ctx.beginPath();
 					ctx.arc(cx, cy, state.ring * reach * 1.2, 0, Math.PI * 2);
@@ -224,9 +243,9 @@ export function Storm({ onDone }: LoaderProps) {
 				}
 			};
 
-			/* the italic cut isn't on the page yet; fetch it before the word forms */
-			document.fonts.load(`italic 400 100px ${serif()}`).catch(() => undefined);
-			ctx.fillStyle = SKY;
+			/* make sure the face is in before the word forms */
+			document.fonts.load(`400 100px ${serif()}`).catch(() => undefined);
+			ctx.fillStyle = sky;
 			ctx.fillRect(0, 0, vw, vh);
 			gsap.ticker.add(draw);
 
@@ -302,15 +321,21 @@ export function Storm({ onDone }: LoaderProps) {
 
 	return (
 		<div aria-hidden className={COVER} ref={root}>
-			<div className="absolute inset-0" data-sky style={{ background: SKY }} />
+			<div
+				className="absolute inset-0"
+				data-sky
+				style={{ background: "var(--plate)" }}
+			/>
 			<canvas className="absolute inset-0 size-full" ref={canvasRef} />
 			<div
-				className="absolute inset-0 bg-[#f4fff7] opacity-0 mix-blend-screen"
+				className="absolute inset-0 opacity-0 mix-blend-screen"
 				data-flash
+				style={{ background: "var(--on-plate)" }}
 			/>
 			<p
-				className="absolute bottom-6 left-6 font-mono text-[#8fc09d] text-[11px] uppercase tracking-[0.2em]"
+				className="text-(length:--text-label) absolute bottom-6 left-6 tracking-[0.06em]"
 				data-caption
+				style={{ color: "var(--on-plate-2)", fontFamily: "var(--font-mono)" }}
 			>
 				stormej.me · pressure <span data-pressure>1013</span> hpa
 			</p>

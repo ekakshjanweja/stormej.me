@@ -48,7 +48,7 @@ export const LOADERS: LoaderEntry[] = [
 		slug: "full-stop",
 	},
 	{
-		blurb: "the contribution graph takes the screen and spells the name",
+		blurb: "the year graph takes the screen and spells the name",
 		Component: Contributions,
 		group: "home",
 		name: "contributions",
@@ -62,7 +62,7 @@ export const LOADERS: LoaderEntry[] = [
 		slug: "storm",
 	},
 	{
-		blurb: "a boot log that panics, tears into rgb and switches off",
+		blurb: "a boot log that panics, tears into inked shreds and switches off",
 		Component: KernelPanic,
 		group: "wild",
 		name: "kernel panic",
@@ -83,7 +83,7 @@ export const LOADERS: LoaderEntry[] = [
 		slug: "type-wall",
 	},
 	{
-		blurb: "sage blobs orbit and merge, flood, then splash away",
+		blurb: "seven inks orbit and merge, flood, then splash away",
 		Component: Goo,
 		group: "wild",
 		name: "goo",

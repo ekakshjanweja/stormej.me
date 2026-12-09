@@ -4,18 +4,20 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef, useState } from "react";
 import { pageIntro } from "@/components/curtain/page-intro";
-import { COVER, type LoaderProps } from "./types";
+import { COVER, INK_VARS, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP);
 
-const PHRASE = "ekaksh janweja ✺ product ✺ mobile ✺ ai ✺ idea → production ✺ ";
-/** [row, text] pairs the strobe cycles through */
-const SCHEMES = [
-	["var(--foreground)", "var(--background)"],
-	["var(--highlight)", "var(--foreground)"],
-	["var(--background)", "var(--foreground)"],
-	["var(--foreground)", "var(--highlight)"],
-] as const;
+const PHRASE = "ekaksh janweja / product / mobile / ai / idea to production / ";
+/** [row, text] pairs the strobe cycles through: ink and paper, and each
+ *  marker ink with ink type on it (an ink is never the type itself) */
+const SCHEMES: [string, string][] = [
+	["var(--ink)", "var(--paper)"],
+	...INK_VARS.flatMap((ink): [string, string][] => [
+		[ink, "var(--ink)"],
+		["var(--paper)", "var(--ink)"],
+	]),
+];
 /** when the colours flip: slow, then faster, then a blur */
 const STROBE = [
 	0.5, 0.95, 1.3, 1.55, 1.75, 1.9, 2.02, 2.12, 2.2, 2.27, 2.33, 2.38, 2.43,
@@ -26,7 +28,7 @@ const rowCount = () => (window.innerHeight > window.innerWidth ? 9 : 6);
 
 /**
  * A wall of type: the screen stacked with giant rows of the name running
- * in alternating directions, accelerating, strobing through the palette and
+ * in alternating directions, accelerating, strobing through the inks and
  * squashing like an equaliser, until the rows slam shut one by one.
  */
 export function TypeWall({ onDone }: LoaderProps) {
@@ -36,15 +38,19 @@ export function TypeWall({ onDone }: LoaderProps) {
 	useGSAP(
 		() => {
 			const q = gsap.utils.selector(root);
-			const lines = q("[data-row]");
+			const lines = q<HTMLElement>("[data-row]");
 			const tracks = q("[data-track]");
 			const speed = { value: 0.6 };
 
 			const paint = (offset: number) => {
 				for (const [i, line] of lines.entries()) {
-					const [bg, ink] =
-						SCHEMES[(i + offset) % SCHEMES.length] ?? SCHEMES[0];
-					gsap.set(line, { backgroundColor: bg, color: ink });
+					const [bg, ink] = SCHEMES[(i + offset) % SCHEMES.length] ?? [
+						"var(--ink)",
+						"var(--paper)",
+					];
+					/* straight onto the style: the browser resolves the var() */
+					line.style.backgroundColor = bg;
+					line.style.color = ink;
 				}
 			};
 			paint(0);
@@ -128,10 +134,11 @@ export function TypeWall({ onDone }: LoaderProps) {
 					key={i}
 				>
 					<div
-						className="flex w-max whitespace-nowrap font-black uppercase leading-[0.8] tracking-[-0.045em]"
+						className="flex w-max whitespace-nowrap font-medium uppercase leading-[0.8] tracking-[-0.035em]"
 						data-track
 						style={{
-							fontSize: `calc(100vh / ${rows} * 1.02)`,
+							fontFamily: "var(--font-display)",
+							fontSize: `calc(100vh / ${rows} * 1.02)`, // check-design-ignore: each row fills its share of the screen
 							/* every third row is set in outline */
 							...(i % 3 === 1
 								? {

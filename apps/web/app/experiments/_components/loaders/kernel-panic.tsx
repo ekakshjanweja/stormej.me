@@ -8,9 +8,16 @@ import { COVER, type LoaderProps } from "./types";
 
 gsap.registerPlugin(useGSAP);
 
-const PHOSPHOR = "#8fc09d";
-const GLASS = "#050605";
-const ALARM = "#ff5f56";
+/* the tube is the dark plate and its light; the alarm is a marker ink laid
+   behind ink type, and the colour split tears in two more inks */
+const PHOSPHOR = "var(--on-plate)";
+const GLASS = "var(--plate)";
+const ALARM_FILL = "var(--ink-blog)";
+const ALARM_STYLE = {
+	background: ALARM_FILL,
+	color: "var(--ink)",
+	padding: "0 0.4em",
+} as const;
 const BAR_WIDTH = 32;
 const HEX = "0123456789abcdef";
 
@@ -47,9 +54,25 @@ function hexDump(length: number) {
 	return out;
 }
 
+/** one torn copy of the log: a random band of it, shoved sideways and now
+ *  and then inverted. colours go straight onto the style, so the browser
+ *  resolves the var(); gsap only moves things */
+function shred(slice: HTMLElement) {
+	const top = gsap.utils.random(0, 92);
+	const height = gsap.utils.random(2, 14);
+	const inverted = Math.random() < 0.3;
+	slice.style.backgroundColor = inverted ? PHOSPHOR : GLASS;
+	slice.style.color = inverted ? GLASS : PHOSPHOR;
+	gsap.set(slice, {
+		clipPath: `inset(${top}% 0 ${Math.max(0, 100 - top - height)}% 0)`,
+		visibility: "visible",
+		x: gsap.utils.random(-90, 90),
+	});
+}
+
 function Log() {
 	return (
-		<div className="p-5 text-[11px] leading-[1.7] sm:p-10 sm:text-[13px]">
+		<div className="text-(length:--text-micro) sm:text-(length:--text-caption) p-5 leading-[1.7] sm:p-10">
 			{BOOT.map(([message, status], i) => (
 				<p className="flex gap-3 whitespace-nowrap" data-line={i} key={message}>
 					<span className="truncate">{message}</span>
@@ -60,7 +83,7 @@ function Log() {
 							</span>
 							<span
 								data-status={i}
-								style={status === "fail" ? { color: ALARM } : undefined}
+								style={status === "fail" ? ALARM_STYLE : undefined}
 							>
 								[ {status} ]
 							</span>
@@ -73,10 +96,10 @@ function Log() {
 			</p>
 			{PANIC.map((line, i) => (
 				<p
-					className="whitespace-pre"
+					className="w-fit whitespace-pre"
 					data-panic-line={i}
 					key={line}
-					style={{ color: ALARM }}
+					style={ALARM_STYLE}
 				>
 					{line}
 				</p>
@@ -87,8 +110,9 @@ function Log() {
 
 /**
  * A boot log for the site that gets a little too pleased with itself: it
- * runs green, fails on "shipping to production", panics, tears itself into
- * rgb shreds, then the tube switches off and the page is behind it.
+ * runs on the plate, fails on "shipping to production", panics, tears
+ * itself into inked shreds, then the tube switches off and the page is
+ * behind it.
  */
 export function KernelPanic({ onDone }: LoaderProps) {
 	const root = useRef<HTMLDivElement>(null);
@@ -96,10 +120,10 @@ export function KernelPanic({ onDone }: LoaderProps) {
 	useGSAP(
 		() => {
 			const q = gsap.utils.selector(root);
-			const [screen] = q("[data-screen]");
+			const [screen] = q<HTMLElement>("[data-screen]");
 			const [dump] = q("[data-dump]");
-			const slices = q("[data-slice]");
-			const logs = q("[data-log]");
+			const slices = q<HTMLElement>("[data-slice]");
+			const logs = q<HTMLElement>("[data-log]");
 			const bars = q("[data-bar]");
 			const glitch = { on: 0 };
 			const progress = { value: 0 };
@@ -128,20 +152,11 @@ export function KernelPanic({ onDone }: LoaderProps) {
 					x: gsap.utils.random(-10, 10),
 					y: gsap.utils.random(-6, 6),
 				});
-				gsap.set(logs, {
-					textShadow: `${split}px 0 ${ALARM}, ${-split}px 0 #05d9e8`,
-				});
+				for (const log of logs) {
+					log.style.textShadow = `${split}px 0 var(--ink-blog), ${-split}px 0 var(--ink-projects)`;
+				}
 				for (const slice of slices) {
-					const top = gsap.utils.random(0, 92);
-					const height = gsap.utils.random(2, 14);
-					const inverted = Math.random() < 0.3;
-					gsap.set(slice, {
-						backgroundColor: inverted ? PHOSPHOR : GLASS,
-						clipPath: `inset(${top}% 0 ${Math.max(0, 100 - top - height)}% 0)`,
-						color: inverted ? GLASS : PHOSPHOR,
-						visibility: "visible",
-						x: gsap.utils.random(-90, 90),
-					});
+					shred(slice);
 				}
 				if (dump) {
 					dump.textContent = hexDump(2400);
@@ -201,7 +216,15 @@ export function KernelPanic({ onDone }: LoaderProps) {
 				.to(q("[data-scan]"), { duration: 0.2, opacity: 0.9 }, at + 0.6)
 				.set(glitch, { on: 0 }, at + 1.75)
 				.set(slices, { visibility: "hidden" }, at + 1.75)
-				.set(logs, { textShadow: "none" }, at + 1.75)
+				.call(
+					() => {
+						for (const log of logs) {
+							log.style.textShadow = "none";
+						}
+					},
+					[],
+					at + 1.75
+				)
 				.set(screen ?? [], { x: 0, y: 0 }, at + 1.75)
 				.set(q("[data-panic]"), { autoAlpha: 0 }, at + 1.75)
 				.set(dump ?? [], { opacity: 0 }, at + 1.75);
@@ -209,9 +232,13 @@ export function KernelPanic({ onDone }: LoaderProps) {
 			/* the tube switches off: a white line, a dot, nothing */
 			const off = at + 1.8;
 			tl.set(root.current, { pointerEvents: "none" }, off)
-				.to(
-					screen ?? [],
-					{ backgroundColor: "#e9fff0", duration: 0.12, ease: "power2.in" },
+				.call(
+					() => {
+						if (screen) {
+							screen.style.backgroundColor = PHOSPHOR;
+						}
+					},
+					[],
 					off
 				)
 				.to(
@@ -236,12 +263,16 @@ export function KernelPanic({ onDone }: LoaderProps) {
 	return (
 		<div aria-hidden className={COVER} ref={root}>
 			<div
-				className="absolute inset-0 overflow-hidden font-mono"
+				className="absolute inset-0 overflow-hidden"
 				data-screen
-				style={{ backgroundColor: GLASS, color: PHOSPHOR }}
+				style={{
+					backgroundColor: GLASS,
+					color: PHOSPHOR,
+					fontFamily: "var(--font-mono)",
+				}}
 			>
 				<pre
-					className="absolute inset-0 overflow-hidden whitespace-pre-wrap break-all p-2 text-[10px] leading-[1.15] opacity-0"
+					className="text-(length:--text-micro) absolute inset-0 overflow-hidden whitespace-pre-wrap break-all p-2 leading-[1.15] opacity-0"
 					data-dump
 				/>
 				<div className="relative" data-log>
@@ -259,12 +290,13 @@ export function KernelPanic({ onDone }: LoaderProps) {
 					</div>
 				))}
 				<div
-					className="absolute inset-0 grid place-items-center bg-[#e9fff0] opacity-0"
+					className="absolute inset-0 grid place-items-center opacity-0"
 					data-panic
+					style={{ background: ALARM_FILL }}
 				>
 					<p
-						className="text-center font-bold font-space-mono text-[clamp(56px,13vw,220px)] uppercase leading-[0.85] tracking-tight"
-						style={{ color: GLASS }}
+						className="text-center text-[clamp(56px,13vw,220px)] uppercase leading-[0.85] tracking-[-0.03em]"
+						style={{ color: "var(--ink)", fontFamily: "var(--font-display)" }}
 					>
 						kernel
 						<br />
@@ -277,20 +309,24 @@ export function KernelPanic({ onDone }: LoaderProps) {
 					data-scan
 					style={{
 						background:
-							"repeating-linear-gradient(to bottom, rgba(0,0,0,0.5) 0 1px, transparent 1px 3px)",
+							"repeating-linear-gradient(to bottom, color-mix(in oklab, var(--plate) 55%, transparent) 0 1px, transparent 1px 3px)",
 					}}
 				/>
 				<div
 					className="pointer-events-none absolute inset-0"
 					style={{
 						background:
-							"radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.65))",
+							"radial-gradient(ellipse at center, transparent 55%, color-mix(in oklab, var(--plate) 70%, transparent))",
 					}}
 				/>
 			</div>
 			<div
-				className="absolute top-1/2 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-0 shadow-[0_0_30px_12px_rgba(201,255,214,0.8)]"
+				className="absolute top-1/2 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
 				data-glow
+				style={{
+					background: "var(--on-plate)",
+					boxShadow: "0 0 30px 12px var(--on-plate-2)",
+				}}
 			/>
 		</div>
 	);

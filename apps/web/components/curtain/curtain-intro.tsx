@@ -188,11 +188,11 @@ export function CurtainIntro({ onCovered, onDone }: CurtainIntroProps) {
 
 			<div className="absolute inset-0 text-background">
 				<div className="flex items-start justify-between p-5 sm:p-8">
-					<p className="text-[15px] tracking-tight" data-chrome>
+					<p className="text-(length:--text-small) tracking-tight" data-chrome>
 						ekaksh janweja
 					</p>
 					<p
-						className="font-mono text-[11px] uppercase tracking-[0.18em] opacity-70"
+						className="text-(length:--text-micro) font-mono uppercase tracking-[0.18em] opacity-70"
 						data-chrome
 						data-tagline
 					>
@@ -201,7 +201,7 @@ export function CurtainIntro({ onCovered, onDone }: CurtainIntroProps) {
 				</div>
 
 				<ul
-					className="absolute top-24 right-5 space-y-1 text-right font-mono text-[11px] opacity-60 sm:right-8"
+					className="text-(length:--text-micro) absolute top-24 right-5 space-y-1 text-right font-mono opacity-60 sm:right-8"
 					data-log
 				>
 					{LOG.map((line) => (
@@ -224,7 +224,7 @@ export function CurtainIntro({ onCovered, onDone }: CurtainIntroProps) {
 							</div>
 						</div>
 						<p
-							className="pb-2 font-mono text-[11px] tabular-nums opacity-70"
+							className="text-(length:--text-micro) pb-2 font-mono tabular-nums opacity-70"
 							data-chrome
 						>
 							<span data-percent>000</span> / 100
