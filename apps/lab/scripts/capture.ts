@@ -23,6 +23,8 @@ interface Route {
 	expect?: RegExp;
 	name: string;
 	path: string;
+	/* the http status the page should answer with; 200 unless it's a 404 */
+	status?: number;
 }
 type Scheme = "light" | "dark";
 
@@ -61,6 +63,7 @@ const ROUTES: Route[] = [
 		expect: /status of 404/,
 		name: "not-found",
 		path: "/this-page-does-not-exist",
+		status: 404,
 	},
 	{ app: "web", name: "dev-states", path: "/dev/states" },
 	{ app: "lab", name: "lab", path: "/experiments/lab" },
@@ -70,6 +73,7 @@ const ROUTES: Route[] = [
 		expect: /status of 404/,
 		name: "strip-not-found",
 		path: "/experiments/strip/nowhere",
+		status: 404,
 	},
 ];
 
@@ -102,6 +106,9 @@ const report = {
 	}[],
 	overflow: [] as { by: number; shot: string }[],
 	shots: [] as Shot[],
+	/* a page that answered with the wrong status: a route that 404s by
+	   mistake shoots a 404 page, so it fails the run */
+	status: [] as { got: number; shot: string; want: number }[],
 };
 
 async function prime(page: Page, scheme: Scheme) {
@@ -165,10 +172,15 @@ async function shoot(
 		}
 	});
 	try {
-		await page.goto(`${base}${route.path}`, {
+		const response = await page.goto(`${base}${route.path}`, {
 			timeout: 60_000,
 			waitUntil: "load",
 		});
+		const want = route.status ?? 200;
+		const got = response?.status() ?? 0;
+		if (got !== want) {
+			report.status.push({ got, shot, want });
+		}
 	} catch (error) {
 		report.errors.push({ error: `goto: ${String(error).slice(0, 160)}`, shot });
 	}
@@ -265,13 +277,23 @@ async function main() {
 	await writeFile(join(out, "report.json"), JSON.stringify(report, null, 2));
 	const expected = routes.length * WIDTHS.length * SCHEMES.length;
 	console.log(
-		`${report.shots.length} of ${expected} shots, ${report.overflow.length} overflowing, ${report.errors.length} errors -> ${out}`
+		`${report.shots.length} of ${expected} shots, ${report.overflow.length} overflowing, ${report.status.length} wrong status, ${report.errors.length} errors -> ${out}`
 	);
 	for (const spill of report.overflow) {
 		console.log(`overflow: ${spill.shot} by ${spill.by}px`);
 	}
-	/* a sideways scroll or a missing shot fails the run */
-	if (report.overflow.length > 0 || report.shots.length !== expected) {
+	for (const wrong of report.status) {
+		console.log(
+			`status: ${wrong.shot} answered ${wrong.got}, not ${wrong.want}`
+		);
+	}
+	/* a sideways scroll, a missing shot or a page with the wrong status
+	   fails the run */
+	if (
+		report.overflow.length > 0 ||
+		report.status.length > 0 ||
+		report.shots.length !== expected
+	) {
 		process.exitCode = 1;
 	}
 }
