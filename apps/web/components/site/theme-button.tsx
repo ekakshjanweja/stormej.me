@@ -15,7 +15,7 @@ export function ThemeButton() {
 		const next = isDark ? "light" : "dark";
 		track("theme_toggled", { source: "button", to: next });
 		setTheme(next);
-		feedback("page");
+		feedback(next);
 	}, [setTheme]);
 
 	return (

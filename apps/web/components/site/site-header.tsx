@@ -94,7 +94,7 @@ export function SiteHeader() {
 				const next = isDark ? "light" : "dark";
 				track("theme_toggled", { source: "keyboard", to: next });
 				setTheme(next);
-				feedback("page");
+				feedback(next);
 				return;
 			}
 			if (key === "r") {

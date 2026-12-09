@@ -60,7 +60,7 @@ const checks: [string, () => void][] = [
 	[
 		"does nothing where neither api exists",
 		() => {
-			assert.equal(hapticWith("page", { reducedMotion: false }), false);
+			assert.equal(hapticWith("dark", { reducedMotion: false }), false);
 		},
 	],
 	[

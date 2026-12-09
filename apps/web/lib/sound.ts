@@ -11,7 +11,41 @@ export const SOUND_KEY = "lab:sfx";
 /** fired on this tab when the setting changes (storage only fires on others) */
 export const SOUND_EVENT = "stormej:sound";
 
-export type Sound = "page" | "jump" | "tab" | "copy";
+export type Sound = "dark" | "light" | "jump" | "tab" | "copy";
+
+/** the theme switch, as a pair: falling into dark, rising into light. three
+    candidates live on /dev/sounds; THEME_SWITCH is the one the site plays */
+export type ThemeSwitch = "lamp" | "page" | "click";
+export const THEME_SWITCH: ThemeSwitch = "lamp";
+
+/** every sound the site makes, and where: /dev/sounds lists it */
+export const SOUNDS: { sound: Sound; name: string; where: string }[] = [
+	{
+		name: "into dark",
+		sound: "dark",
+		where: "the theme switch, or t, going dark",
+	},
+	{
+		name: "into light",
+		sound: "light",
+		where: "the theme switch, or t, going light",
+	},
+	{
+		name: "pen tap",
+		sound: "jump",
+		where: "a keyboard shortcut jumping to an area",
+	},
+	{
+		name: "marker cap",
+		sound: "tab",
+		where: "a thumb index tab; the sound switch turned on",
+	},
+	{
+		name: "stamp",
+		sound: "copy",
+		where: "copying in trove (a prompt, a file)",
+	},
+];
 
 const FLOOR = 0.0001;
 const MASTER = 0.5;
@@ -68,20 +102,22 @@ function audio(): {
 	return { context, noise, output };
 }
 
-/** filtered noise: paper, a pen's nib, a cap */
+/** filtered noise: paper, a pen's nib, a cap. lowpass for something laid
+    down, bandpass for a click */
 function brush(
 	duration: number,
 	frequency: number,
 	q: number,
 	level: number,
-	delay = 0
+	delay = 0,
+	type: BiquadFilterType = "bandpass"
 ): void {
 	const { context: c, noise: buffer, output: out } = audio();
 	const at = c.currentTime + delay;
 	const source = c.createBufferSource();
 	source.buffer = buffer;
 	const filter = c.createBiquadFilter();
-	filter.type = "bandpass";
+	filter.type = type;
 	filter.frequency.value = frequency;
 	filter.Q.value = q;
 	const envelope = c.createGain();
@@ -115,8 +151,70 @@ function tone(
 	voice.stop(at + duration + 0.02);
 }
 
-export function playSound(sound: Sound): void {
-	if (!readSoundOn() || document.visibilityState !== "visible") {
+/* the theme switch: short, soft and low, under 120 ms and quieter than
+   the rest. no tone you could mistake for a notification: a noise burst
+   for the contact and a low body whose pitch falls into dark and rises
+   into light */
+function themeSwitch(to: "dark" | "light", candidate: ThemeSwitch): void {
+	const down = to === "dark";
+	switch (candidate) {
+		/* a lamp's switch: a dry click, then a low thump */
+		case "lamp":
+			brush(0.018, 2200, 1.1, 0.07);
+			tone(down ? 150 : 105, down ? 105 : 150, 0.075, 0.06, 0.008);
+			break;
+		/* a page laid down: a short soft hush with a low body under it */
+		case "page":
+			brush(0.07, down ? 900 : 1300, 0.7, 0.06, 0, "lowpass");
+			tone(down ? 130 : 95, down ? 95 : 130, 0.09, 0.045);
+			break;
+		/* two soft clicks, stepping down or up */
+		case "click":
+			brush(0.01, down ? 2600 : 1700, 1.3, 0.06);
+			brush(0.01, down ? 1700 : 2600, 1.3, 0.05, 0.035);
+			tone(down ? 140 : 110, down ? 110 : 140, 0.05, 0.035, 0.03);
+			break;
+		default:
+			break;
+	}
+}
+
+function render(sound: Sound, candidate: ThemeSwitch): void {
+	switch (sound) {
+		case "dark":
+		case "light":
+			themeSwitch(sound, candidate);
+			break;
+		/* a pen tapped on the desk */
+		case "jump":
+			brush(0.02, 3200, 1.2, 0.14);
+			tone(820, 640, 0.045, 0.035);
+			break;
+		/* a marker's cap clicking shut */
+		case "tab":
+			brush(0.012, 4800, 1.4, 0.13);
+			brush(0.014, 3400, 1.4, 0.1, 0.045);
+			break;
+		/* a rubber stamp: a low soft press and its tick */
+		case "copy":
+			tone(210, 150, 0.1, 0.1);
+			brush(0.016, 3800, 1.2, 0.08, 0.02);
+			break;
+		default:
+			break;
+	}
+}
+
+/** play a sound if the visitor turned sound on. /dev/sounds passes
+    `audition` to play it regardless, and a candidate for the theme pair */
+export function playSound(
+	sound: Sound,
+	{
+		audition = false,
+		candidate = THEME_SWITCH,
+	}: { audition?: boolean; candidate?: ThemeSwitch } = {}
+): void {
+	if (!(audition || readSoundOn()) || document.visibilityState !== "visible") {
 		return;
 	}
 	try {
@@ -124,30 +222,7 @@ export function playSound(sound: Sound): void {
 		if (c.state === "suspended") {
 			c.resume().catch(() => undefined);
 		}
-		switch (sound) {
-			/* a page turning: a soft papery sweep, then its edge settling */
-			case "page":
-				brush(0.24, 1600, 0.5, 0.1);
-				brush(0.08, 4200, 0.9, 0.04, 0.16);
-				break;
-			/* a pen tapped on the desk */
-			case "jump":
-				brush(0.02, 3200, 1.2, 0.2);
-				tone(820, 640, 0.045, 0.04);
-				break;
-			/* a marker's cap clicking shut */
-			case "tab":
-				brush(0.012, 4800, 1.4, 0.18);
-				brush(0.014, 3400, 1.4, 0.14, 0.045);
-				break;
-			/* a rubber stamp: a low soft press and its tick */
-			case "copy":
-				tone(210, 150, 0.1, 0.12);
-				brush(0.016, 3800, 1.2, 0.1, 0.02);
-				break;
-			default:
-				break;
-		}
+		render(sound, candidate);
 	} catch {
 		// no audio here (blocked, or no web audio): the action stands on its own
 	}

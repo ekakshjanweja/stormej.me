@@ -12,12 +12,20 @@
 
 import { playSound, type Sound } from "./sound";
 
-export type Action = "page" | "jump" | "tab" | "copy" | "switch" | "press";
+export type Action =
+	| "dark"
+	| "light"
+	| "jump"
+	| "tab"
+	| "copy"
+	| "switch"
+	| "press";
 
 /** one short tick is 8 to 15 ms; "done" (a copy) is the one longer pattern */
 export const HAPTICS: Partial<Record<Action, number | number[]>> = {
 	copy: [10, 60, 14],
-	page: 12,
+	dark: 12,
+	light: 12,
 	press: 8,
 	switch: 10,
 	tab: 8,
@@ -25,8 +33,9 @@ export const HAPTICS: Partial<Record<Action, number | number[]>> = {
 
 const SOUNDS: Partial<Record<Action, Sound>> = {
 	copy: "copy",
+	dark: "dark",
 	jump: "jump",
-	page: "page",
+	light: "light",
 	switch: "tab",
 	tab: "tab",
 };
@@ -92,6 +101,15 @@ function environment(): HapticEnv {
 		return { iosTick, reducedMotion };
 	}
 	return { reducedMotion };
+}
+
+/** one action's tick on its own, as the site would give it (/dev/sounds) */
+export function haptic(action: Action): boolean {
+	try {
+		return hapticWith(action, environment());
+	} catch {
+		return false;
+	}
 }
 
 /** answer a real action: its sound if sound is on, its tick if the device has one */

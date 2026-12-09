@@ -728,6 +728,62 @@ kbd,
 	transition: transform var(--dur-short) var(--ease-out);
 }
 
+/* /dev/sounds: a play or tick button, the name, where it fires */
+.board {
+	display: grid;
+	gap: var(--space-2xl);
+}
+
+.board-h {
+	margin: 0 0 var(--space-sm);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-weight: 400;
+	color: var(--ink-3);
+}
+
+.board-list {
+	display: grid;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.board-list > li {
+	display: grid;
+	grid-template-columns: 9rem 10rem minmax(0, 1fr);
+	gap: var(--space-md);
+	align-items: center;
+	padding: var(--space-xs) 0;
+	border-top: 1px solid var(--rule);
+}
+
+.board-pair {
+	display: flex;
+	gap: var(--space-2xs);
+}
+
+.board-name {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+}
+
+.board-where,
+.board-note {
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+	.board-list > li {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.board-where {
+		grid-column: 1 / -1;
+	}
+}
+
 /* ───────── small physical answers ─────────
    paper and pen: a button presses in, a link's line lifts (see .ln), a
    project's frame rises to the pointer, the theme switch turns its sun or
