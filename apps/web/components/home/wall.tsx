@@ -7,6 +7,17 @@ import { LumenRemote } from "./lumen-remote";
 const sum = (tiles: WallTile[]) =>
 	tiles.reduce((total, tile) => total + tile.aspect, 0);
 
+/* the live remote and line drawings sit on paper in the light theme, so the
+   wall isn't a run of black slabs (see .plate-live, .plate-drawing) */
+function plateClass(tile: WallTile) {
+	if (tile.kind === "live") {
+		return "plate-live";
+	}
+	if (tile.kind === "image" && tile.drawing) {
+		return "plate-drawing";
+	}
+}
+
 function Tile({ entry, tile }: { entry: WallEntry; tile: WallTile }) {
 	const style = { "--a": tile.aspect } as CSSProperties;
 	let media: React.ReactNode;
@@ -24,7 +35,7 @@ function Tile({ entry, tile }: { entry: WallEntry; tile: WallTile }) {
 		<li data-wide-only={tile.wideOnly ? "" : undefined} style={style}>
 			<figure className="wall-tile">
 				<div className="wall-mat">
-					<Plate>{media}</Plate>
+					<Plate className={plateClass(tile)}>{media}</Plate>
 				</div>
 				<figcaption>
 					<span className="tile-path">

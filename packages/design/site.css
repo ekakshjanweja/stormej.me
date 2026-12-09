@@ -3076,3 +3076,38 @@ a.outcome:focus-visible .ln {
 .a-publication .prose-hl :is(h1, h2, h3, h4) {
 	text-transform: lowercase;
 }
+
+/* dark media on light paper: the wall's own live tile and line drawings
+   don't need a black mount, so in the light theme they lie on paper. the
+   product screens that are dark by design keep the plate */
+:root:not(.dark) .plate-drawing {
+	background: var(--paper);
+}
+
+:root:not(.dark) .plate-drawing img {
+	mix-blend-mode: multiply;
+	filter: invert(1) hue-rotate(180deg);
+}
+
+:root:not(.dark) .plate-live {
+	background: var(--paper-2);
+}
+
+:root:not(.dark) .plate-live .remote {
+	color: var(--ink);
+}
+
+:root:not(.dark) .plate-live :is(.bulb, .pill) {
+	background: var(--paper-3);
+	box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+:root:not(.dark) .plate-live .bulb-read,
+:root:not(.dark) .plate-live .temp-label output {
+	color: var(--ink);
+	text-shadow: none;
+}
+
+:root:not(.dark) .plate-live .temp {
+	color: var(--ink-2);
+}

@@ -14,6 +14,8 @@ export type WallTile =
 			alt: string;
 			aspect: number;
 			caption: string;
+			/** light lines on black: set as ink on paper in the light theme */
+			drawing?: true;
 			kind: "image";
 			wideOnly?: true;
 			src: WorkImageAsset;
@@ -146,6 +148,7 @@ const ROWS: WallPick[][] = [
 					alt: "turi's agent workflow: input, an intent check, gmail tools, then text and audio streamed back",
 					aspect: 1800 / 1888,
 					caption: "agent workflow",
+					drawing: true,
 					kind: "image",
 					src: "/images/turi/agent-workflow.webp",
 				},
