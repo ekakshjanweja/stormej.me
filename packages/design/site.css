@@ -2671,20 +2671,21 @@ a.outcome:focus-visible .ln {
 }
 
 /* fumadocs cards: a quiet well, the title in the serif, no icon gap */
-.prose-hl [data-card] {
+/* fumadocs also marks heading anchors data-card; those stay plain */
+.prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] {
 	padding: var(--space-md) var(--space-lg);
 	background: var(--paper-2);
 	border-color: var(--rule);
 	border-radius: var(--radius-plate);
 }
 
-.prose-hl [data-card] h3 {
+.prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] h3 {
 	margin: 0 0 var(--space-2xs);
 	font-size: var(--text-lede);
 	line-height: 1.25;
 }
 
-.prose-hl [data-card] p {
+.prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] p {
 	font-size: var(--text-small);
 	line-height: 1.5;
 	color: var(--ink-2);
