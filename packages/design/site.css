@@ -1189,15 +1189,6 @@ a.row:focus-visible .ln {
 
 /* ───────── the lumen remote, a live tile ───────── */
 .remote {
-	/* the blackbody colours of 2500k to 9900k: data about light, not paint */
-	--kelvin-ramp: linear-gradient(
-		to right,
-		#ff9b3c,
-		#ffd6aa,
-		#fff4ea,
-		#dbe6ff,
-		#b4c8ff
-	); /* check-design-ignore: colour temperatures the slider sets */
 	--k-rgb: 255 214 170;
 	--level: 0.8;
 	position: absolute;
