@@ -11,9 +11,10 @@ export function LabChrome({ children }: { children: ReactNode }) {
 			<a className="skip" href="#main-content">
 				skip to content
 			</a>
-			<LabThumbs />
 			<div className="site">
 				<LabHeader />
+				{/* fixed to the page edge; after the header in tab order */}
+				<LabThumbs />
 				<main className="site-main" id="main-content" tabIndex={-1}>
 					{children}
 				</main>

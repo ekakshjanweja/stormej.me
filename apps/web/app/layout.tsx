@@ -131,9 +131,10 @@ export default async function RootLayout({
 						</a>
 						<RootProvider theme={{ enabled: false }}>
 							<RealtimeProvider>
-								<ThumbIndex />
 								<div className="site">
 									<SiteHeader />
+									{/* fixed to the page edge; after the header in tab order */}
+									<ThumbIndex />
 									<main className="site-main" id="main-content" tabIndex={-1}>
 										{children}
 									</main>

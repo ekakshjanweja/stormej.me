@@ -16,7 +16,16 @@ const troveEnabled = /TROVE_ENABLED:\s*boolean\s*=\s*true/.test(
 /** @type {import('next-sitemap').IConfig} */
 export default {
 	changefreq: "weekly",
-	exclude: ["/api/*", "/og", "/og/*", "/llms.txt", "/experiments"],
+	exclude: [
+		"/api/*",
+		"/og",
+		"/og/*",
+		"/llms.txt",
+		"/experiments",
+		// dev-only fixtures: 404 in production, never advertised
+		"/dev",
+		"/dev/*",
+	],
 	generateRobotsTxt: false,
 	priority: 0.7,
 	siteUrl: process.env.SITE_URL || "https://www.stormej.me",
