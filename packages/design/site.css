@@ -2988,3 +2988,33 @@ a.outcome:focus-visible .ln {
 .demo-bar > :last-child {
 	margin-left: auto;
 }
+
+/* on a phone the page reads mark, title, then the facts: the side column
+   opens up so its pieces can take their own places in the one column */
+@media (max-width: 900px) {
+	.post-side,
+	.post-side-in {
+		display: contents;
+	}
+
+	.post-meta {
+		order: 0;
+	}
+
+	.post-main {
+		order: 1;
+	}
+
+	.post-facts {
+		order: 2;
+		padding-bottom: var(--space-sm);
+	}
+
+	.post-notes {
+		order: 3;
+	}
+
+	.post-end {
+		order: 4;
+	}
+}
