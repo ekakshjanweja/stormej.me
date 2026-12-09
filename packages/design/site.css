@@ -1614,11 +1614,6 @@ a.row:focus-visible .ln {
 }
 
 /* the year on github, inked in the about ink */
-.year {
-	padding-top: var(--space-lg);
-	margin-top: var(--space-2xl);
-	border-top: 1px solid var(--rule);
-}
 
 .year-head {
 	display: flex;
@@ -1631,51 +1626,43 @@ a.row:focus-visible .ln {
 	color: var(--ink-2);
 }
 
+/* the year on github: one figure and the profile, on a rule */
+.year {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	align-items: baseline;
+	justify-content: space-between;
+	padding-top: var(--space-lg);
+	margin-top: var(--space-2xl);
+	font-size: var(--text-small);
+	border-top: 1px solid var(--rule);
+}
+
+.year-figure {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-sm);
+	align-items: baseline;
+	margin: 0;
+	color: var(--ink-2);
+}
+
+.year-figure b {
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	font-weight: 400;
+	line-height: 1;
+	color: var(--ink);
+	letter-spacing: -0.02em;
+}
+
 .year-head b {
 	font-family: var(--font-display);
 	font-size: var(--text-h3);
 	font-weight: 400;
 	color: var(--ink);
 	letter-spacing: -0.01em;
-}
-
-.year-graph {
-	display: block;
-	width: 100%;
-	height: auto;
-}
-
-.year-graph rect {
-	rx: 1.5px;
-}
-
-.year-graph [data-l="0"] {
-	fill: var(--paper-3);
-}
-
-.year-graph [data-l="1"] {
-	fill: var(--ink-about);
-}
-
-.year-graph [data-l="2"] {
-	fill: color-mix(in oklab, var(--ink-about) 72%, var(--ink));
-}
-
-.year-graph [data-l="3"] {
-	fill: color-mix(in oklab, var(--ink-about) 48%, var(--ink));
-}
-
-.year-graph [data-l="4"] {
-	fill: color-mix(in oklab, var(--ink-about) 25%, var(--ink));
-}
-
-.year-scroll {
-	overflow-x: auto;
-	scrollbar-width: thin;
-}
-
-.year-scroll .year-graph {
-	min-width: 640px;
 }
 
 /* ───────── home, narrow ───────── */
@@ -1760,12 +1747,6 @@ a.row:focus-visible .ln {
 	.book .mark {
 		min-width: 104px;
 	}
-}
-
-.year-graph text {
-	font-family: var(--font-mono);
-	font-size: var(--text-micro);
-	fill: var(--ink-3);
 }
 
 /* ───────── inner pages: post layout ───────── */
