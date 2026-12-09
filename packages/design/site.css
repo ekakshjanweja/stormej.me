@@ -182,23 +182,23 @@ a:focus-visible > .ln {
    scripts/check-design.mjs fails a stroke on anything that may wrap */
 .hl {
 	white-space: nowrap;
-	text-decoration-line: underline;
-	text-decoration-thickness: 0.34em;
-	text-decoration-color: var(--c, var(--ink-pencil));
-	text-decoration-skip-ink: none;
-	text-underline-offset: -0.24em;
+	background-image: linear-gradient(
+		var(--c, var(--ink-pencil)),
+		var(--c, var(--ink-pencil))
+	);
+	background-repeat: no-repeat;
+	background-position: 0 92%;
+	background-size: 100% 0.36em;
 }
 
+/* it draws on once, left to right, as the heading arrives */
 @media (prefers-reduced-motion: no-preference) {
 	.js .hl {
-		transition:
-			text-decoration-thickness 620ms var(--ease-out),
-			text-decoration-color 380ms var(--ease-out);
+		transition: background-size 200ms var(--ease-out);
 	}
 
 	.js .hl:not(.in) {
-		text-decoration-thickness: 0.02em;
-		text-decoration-color: transparent;
+		background-size: 0% 0.36em;
 	}
 }
 
@@ -386,8 +386,8 @@ kbd,
 	content: "";
 	background: var(--c);
 	border-radius: var(--radius-swipe);
-	transform: skewX(-7deg) scaleY(0);
-	transform-origin: bottom center;
+	transform: skewX(-7deg) scale(0, 0.08);
+	transform-origin: left bottom;
 	transition: transform var(--dur-short) var(--ease-out);
 }
 
@@ -396,12 +396,12 @@ kbd,
 	color: var(--ink);
 }
 
-.navlinks a:hover::before {
-	transform: skewX(-7deg) scaleY(0.08);
+.navlinks a:is(:hover, :focus-visible)::before {
+	transform: skewX(-7deg) scale(1, 0.08);
 }
 
 .navlinks a[aria-current]::before {
-	transform: skewX(-7deg) rotate(-1deg) scaleY(0.78);
+	transform: skewX(-7deg) rotate(-1deg) scale(1, 0.78);
 }
 
 .masthead-tools {
@@ -571,13 +571,20 @@ kbd,
 /* the index is running text, not a tag: plain words with the quiet line */
 .colo-index .mark {
 	padding: 0;
-	text-decoration-line: underline;
-	text-decoration-thickness: 1.5px;
-	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
-	text-underline-offset: 0.26em;
-	transition:
-		text-decoration-color var(--dur-short) var(--ease-out),
-		text-underline-offset var(--dur-short) var(--ease-out);
+	background-image:
+		linear-gradient(var(--ink), var(--ink)),
+		linear-gradient(
+			color-mix(in oklab, var(--c) 72%, var(--ink)),
+			color-mix(in oklab, var(--c) 72%, var(--ink))
+		);
+	background-repeat: no-repeat;
+	background-position:
+		0 100%,
+		0 100%;
+	background-size:
+		0 1.5px,
+		100% 1.5px;
+	transition: background-size var(--dur-short) var(--ease-out);
 }
 
 .colo-index .mark::before {
@@ -585,8 +592,9 @@ kbd,
 }
 
 .colo-index a:is(:hover, :focus-visible, [aria-current]) .mark {
-	text-decoration-color: var(--ink);
-	text-underline-offset: 0.16em;
+	background-size:
+		100% 1.5px,
+		100% 1.5px;
 }
 
 .colo-index a {
@@ -637,10 +645,18 @@ kbd,
 .colo-small a {
 	color: var(--ink-2);
 	text-decoration: none;
+	background-image: linear-gradient(var(--ink), var(--ink));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 1.5px;
+	transition:
+		color var(--dur-micro) var(--ease-out),
+		background-size var(--dur-short) var(--ease-out);
 }
 
-.colo-small a:hover {
+.colo-small a:is(:hover, :focus-visible) {
 	color: var(--ink);
+	background-size: 100% 1.5px;
 }
 
 /* ───────── responsive chrome ───────── */
@@ -781,100 +797,6 @@ kbd,
 
 	.board-where {
 		grid-column: 1 / -1;
-	}
-}
-
-/* ───────── small physical answers ─────────
-   paper and pen: a button presses in, a link's line lifts (see .ln), a
-   project's frame rises to the pointer, the theme switch turns its sun or
-   moon in, a thumb tab gives a little as it's pulled, a contents row nudges
-   toward its count. none of it runs with less motion asked for */
-@media (prefers-reduced-motion: no-preference) {
-	.btn {
-		transition:
-			background-color var(--dur-micro) var(--ease-out),
-			color var(--dur-micro) var(--ease-out),
-			border-color var(--dur-micro) var(--ease-out),
-			transform var(--dur-micro) var(--ease-out);
-	}
-
-	.btn:active {
-		transform: translateY(1px) scale(0.98);
-	}
-
-	.feature-frame {
-		transition: transform var(--dur-short) var(--ease-out);
-	}
-
-	.feature-link:is(:hover, :focus-visible) .feature-frame {
-		transform: translateY(-4px);
-	}
-
-	.feature-link:is(:hover, :focus-visible) .go-arrow {
-		transform: translateX(4px);
-	}
-
-	.feature-link:active .feature-frame {
-		transform: translateY(-1px) scale(0.995);
-	}
-
-	:is(.theme-btn, .sound-btn) svg {
-		transition: transform var(--dur-short) var(--ease-out);
-	}
-
-	:is(.theme-btn, .sound-btn):hover svg {
-		transform: rotate(-10deg);
-	}
-
-	:is(.theme-btn, .sound-btn):active svg {
-		transform: rotate(-10deg) scale(0.86);
-	}
-
-	/* whichever of sun and moon shows turns in as it arrives */
-	.theme-btn :is(.sun, .moon) {
-		animation: turn-in var(--dur-long) var(--ease-out);
-	}
-
-	@media (hover: hover) and (min-width: 901px) {
-		.thumbs a:active {
-			transform: translateX(-4px);
-			transition-duration: var(--dur-micro);
-		}
-	}
-
-	.book .what,
-	.book .n {
-		transition: transform var(--dur-short) var(--ease-out);
-	}
-
-	.book a:is(:hover, :focus-visible) .what {
-		transform: translateX(3px);
-	}
-
-	.book a:active .what {
-		transform: translateX(1px);
-	}
-
-	.post-line,
-	.row {
-		transition: transform var(--dur-short) var(--ease-out);
-	}
-
-	a.post-line:active,
-	a.row:active {
-		transform: translateY(1px);
-	}
-}
-
-@keyframes turn-in {
-	from {
-		opacity: 0;
-		transform: rotate(-60deg) scale(0.7);
-	}
-
-	to {
-		opacity: 1;
-		transform: none;
 	}
 }
 
@@ -1032,10 +954,28 @@ kbd,
 }
 
 .book .leader {
+	position: relative;
 	flex: 1;
 	min-width: var(--space-md);
 	border-bottom: 1px dotted var(--rule-2);
 	transform: translateY(-4px);
+}
+
+/* pointed at, the dotted leader fills with the area's ink toward the count */
+.book .leader::after {
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	left: 0;
+	content: "";
+	border-bottom: 1px solid color-mix(in oklab, var(--c) 72%, var(--ink));
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform var(--dur-short) var(--ease-out);
+}
+
+.book a:is(:hover, :focus-visible) .leader::after {
+	transform: scaleX(1);
 }
 
 .book .n {
@@ -1043,6 +983,13 @@ kbd,
 	font-size: var(--text-label);
 	font-variant-numeric: tabular-nums;
 	color: var(--ink-3);
+}
+
+/* the count ticks as its leader fills */
+@media (prefers-reduced-motion: no-preference) {
+	.book a:is(:hover, :focus-visible) .n {
+		animation: count-tick 180ms var(--ease-out);
+	}
 }
 
 .book a:hover .what,
@@ -1233,7 +1180,7 @@ kbd,
 		gap: var(--space-2xs);
 		pointer-events: none;
 		opacity: 0;
-		transform: translate(6px, -50%);
+		transform: translate(-6px, -50%);
 		transition:
 			opacity var(--dur-short) var(--ease-out),
 			transform var(--dur-short) var(--ease-out),
@@ -1253,7 +1200,7 @@ kbd,
 	@starting-style {
 		a.row:is(:hover, :focus-visible) .row-preview {
 			opacity: 0;
-			transform: translate(6px, -50%);
+			transform: translate(-6px, -50%);
 		}
 	}
 }
@@ -1312,6 +1259,7 @@ a.row:focus-visible .ln {
 
 .post-line .m {
 	flex: none;
+	margin-left: auto;
 	font-family: var(--font-label);
 	font-size: var(--text-label);
 	font-variant-numeric: tabular-nums;
@@ -1321,6 +1269,20 @@ a.row:focus-visible .ln {
 
 a.post-line:is(:hover, :focus-visible) .t {
 	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+}
+
+/* an arrow at the row's end shows where it goes */
+.post-go {
+	flex: none;
+	color: var(--ink-3);
+	opacity: 0;
+	transition:
+		opacity var(--dur-short) var(--ease-out),
+		transform var(--dur-short) var(--ease-out);
+}
+
+a.post-line:is(:hover, :focus-visible) .post-go {
+	opacity: 1;
 }
 
 .row-lead .name {
@@ -1421,6 +1383,7 @@ a.post-line:is(:hover, :focus-visible) .t {
 	padding: clamp(var(--space-md), 7%, var(--space-3xl));
 	background: color-mix(in oklab, var(--m) 34%, var(--paper));
 	border-radius: 14px;
+	transition: background-color var(--dur-short) var(--ease-out);
 }
 
 .feature-lead .feature-mat {
@@ -1429,6 +1392,14 @@ a.post-line:is(:hover, :focus-visible) .t {
 
 .dark .feature-mat {
 	background: color-mix(in oklab, var(--m) 30%, var(--paper-2));
+}
+
+.feature-link:is(:hover, :focus-visible) .feature-mat {
+	background: color-mix(in oklab, var(--m) 44%, var(--paper));
+}
+
+.dark .feature-link:is(:hover, :focus-visible) .feature-mat {
+	background: color-mix(in oklab, var(--m) 40%, var(--paper-2));
 }
 
 .feature-frame {
@@ -3218,4 +3189,140 @@ a.outcome:focus-visible .ln {
 /* the blog speaks lowercase, older posts' titles included */
 .a-blog :is(.row .name, .post-line .t, .post-title, .post-end .t) {
 	text-transform: lowercase;
+}
+
+/* ───────── small physical answers ─────────
+   paper and pen: a button presses in, a link's line lifts (see .ln), a
+   project's frame rises to the pointer, the theme switch turns its sun or
+   moon in, a thumb tab gives a little as it's pulled, a contents row nudges
+   toward its count. none of it runs with less motion asked for */
+@media (prefers-reduced-motion: no-preference) {
+	.btn {
+		transition:
+			background-color var(--dur-micro) var(--ease-out),
+			color var(--dur-micro) var(--ease-out),
+			border-color var(--dur-micro) var(--ease-out),
+			transform var(--dur-micro) var(--ease-out);
+	}
+
+	.btn:active {
+		transform: translateY(1px) scale(0.98);
+	}
+
+	.feature-frame {
+		transition:
+			transform var(--dur-short) var(--ease-out),
+			box-shadow var(--dur-short) var(--ease-out);
+	}
+
+	.feature-link:is(:hover, :focus-visible) .feature-frame {
+		box-shadow:
+			inset 0 0 0 1px var(--plate-rule),
+			0 32px 56px -28px color-mix(in oklab, var(--ink) 50%, transparent);
+		transform: translateY(-4px);
+	}
+
+	.feature-link:is(:hover, :focus-visible) .go-arrow {
+		transform: translateX(4px);
+	}
+
+	.feature-link:active .feature-frame {
+		transform: translateY(-1px) scale(0.995);
+	}
+
+	:is(.theme-btn, .sound-btn) svg {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	:is(.theme-btn, .sound-btn):hover svg {
+		transform: rotate(-10deg);
+	}
+
+	:is(.theme-btn, .sound-btn):active svg {
+		transform: rotate(-10deg) scale(0.86);
+	}
+
+	/* whichever of sun and moon shows turns in as it arrives */
+	.theme-btn :is(.sun, .moon) {
+		animation: turn-in var(--dur-long) var(--ease-out);
+	}
+
+	@media (hover: hover) and (min-width: 901px) {
+		.thumbs a:active {
+			transform: translateX(-4px);
+			transition-duration: var(--dur-micro);
+		}
+	}
+
+	/* the logo tile: the bolt tilts to the pointer, and presses in */
+	.brand img {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	.brand:is(:hover, :focus-visible) img {
+		transform: rotate(-7deg);
+	}
+
+	.brand:active img {
+		transform: rotate(-7deg) scale(0.93);
+	}
+
+	/* a blog row: the title leans toward its arrow */
+	.post-line .t {
+		transition:
+			text-decoration-color var(--dur-short) var(--ease-out),
+			transform var(--dur-short) var(--ease-out);
+	}
+
+	a.post-line:is(:hover, :focus-visible) .t {
+		transform: translateX(4px);
+	}
+
+	/* a work row with screens: it steps in as its preview opens */
+	a.row:has(.row-preview) .main {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	a.row:has(.row-preview):is(:hover, :focus-visible) .main {
+		transform: translateX(4px);
+	}
+
+	/* the paper changes with a short cross-fade (lib/theme-switch.ts) */
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 180ms;
+		animation-timing-function: var(--ease-out);
+	}
+
+	.post-line,
+	.row {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	a.post-line:active,
+	a.row:active {
+		transform: translateY(1px);
+	}
+}
+
+@keyframes count-tick {
+	40% {
+		transform: translateY(-2px);
+	}
+
+	to {
+		transform: none;
+	}
+}
+
+@keyframes turn-in {
+	from {
+		opacity: 0;
+		transform: rotate(-60deg) scale(0.7);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
 }

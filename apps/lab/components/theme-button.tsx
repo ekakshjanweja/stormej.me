@@ -13,11 +13,19 @@ const saved = () => {
 	}
 };
 
-/** the class swaps in one frame, not as a fade (.no-tx in site.css) */
+/** the paper changes with a short cross-fade (a view transition, as on
+    stormej.me: apps/web/lib/theme-switch.ts); with less motion asked for,
+    or no view transitions, the class swaps in one frame (.no-tx) */
 const apply = (dark: boolean) => {
 	const root = document.documentElement;
+	const flip = () => root.classList.toggle("dark", dark);
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (!reduced && typeof document.startViewTransition === "function") {
+		document.startViewTransition(flip);
+		return;
+	}
 	root.classList.add("no-tx");
-	root.classList.toggle("dark", dark);
+	flip();
 	requestAnimationFrame(() =>
 		requestAnimationFrame(() => root.classList.remove("no-tx"))
 	);

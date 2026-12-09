@@ -7,8 +7,9 @@
    it also keeps the highlighter language clean: no face, colour or class
    from the old look, no area ink used as a text colour (inks are strokes
    behind ink text, see tokens.css), and no marker stroke on text that can
-   wrap: a css rule that lays one (the heading band's skip-ink: none, or an
-   inset ink box-shadow in em) must also say white-space: nowrap, so the
+   wrap: a css rule that lays one (a marker band: skip-ink: none, a
+   background band a third of an em tall, or an inset ink box-shadow in em)
+   must also say white-space: nowrap, so the
    marker only ever sits on a word or a few (ekaksh: "try not to highlight
    long lines of text").
 
@@ -155,7 +156,7 @@ function strip(text, path) {
 /* a marker stroke and no nowrap in the same css rule. blocks are matched
    innermost-first, so a rule inside @media is read on its own */
 const STROKE =
-	/text-decoration-skip-ink:\s*none|box-shadow:\s*inset\s+0\s+-[\d.]+em/;
+	/text-decoration-skip-ink:\s*none|box-shadow:\s*inset\s+0\s+-[\d.]+em|background-size:\s*[1-9][\d.]*%\s+0\.[2-9]\d*em/;
 const NOWRAP = /white-space:\s*nowrap/;
 const BLOCK = /([^{}]*)\{([^{}]*)\}/g;
 function strokesThatWrap(css) {

@@ -88,6 +88,9 @@ export function PostRows({ items }: { items: BlogListItem[] }) {
 						<span className="m">
 							{post.shortDate} · {readingMinutes(post.words)} min
 						</span>
+						<span aria-hidden="true" className="go-arrow post-go">
+							→
+						</span>
 					</Link>
 				</li>
 			))}

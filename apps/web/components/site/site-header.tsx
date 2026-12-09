@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { track } from "@/lib/analytics";
 import { resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
+import { switchTheme } from "@/lib/theme-switch";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { SoundButton } from "./sound-button";
 import { ThemeButton } from "./theme-button";
@@ -93,7 +94,7 @@ export function SiteHeader() {
 				const isDark = document.documentElement.classList.contains("dark");
 				const next = isDark ? "light" : "dark";
 				track("theme_toggled", { source: "keyboard", to: next });
-				setTheme(next);
+				switchTheme(next, setTheme);
 				feedback(next);
 				return;
 			}
