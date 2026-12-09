@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Wall } from "@/components/home/wall";
 import { WorkRows } from "@/components/site/lists";
 import { PageHead, PageSection } from "@/components/site/page-head";
-import { listWall } from "@/lib/wall";
 import { listWork } from "@/lib/work";
 
 const description = "roles, case studies, and the apps i've built at startups";
@@ -35,7 +33,6 @@ export const metadata: Metadata = {
 export default function WorkPage() {
 	const items = listWork();
 	const first = Math.min(...items.map((item) => item.startDate.getFullYear()));
-	const wall = listWall("work");
 	return (
 		<>
 			<PageHead
@@ -48,11 +45,6 @@ export default function WorkPage() {
 			<PageSection area="work">
 				<WorkRows items={items} />
 			</PageSection>
-			{wall.length > 0 ? (
-				<PageSection area="work" label="the apps, as they look" wide>
-					<Wall rows={wall} />
-				</PageSection>
-			) : null}
 		</>
 	);
 }

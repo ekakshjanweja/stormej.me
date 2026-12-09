@@ -12,9 +12,10 @@ import {
 	videoHref,
 	videoThumbnailUrl,
 } from "@/lib/videos";
+import { workScreens } from "@/lib/wall";
 import { shortWorkName, type WorkListItem, workYears } from "@/lib/work";
 import { Empty } from "./empty";
-import { Plate } from "./plate";
+import { Plate, PlateImage } from "./plate";
 
 /* the list forms every index and the home share. each takes its items, so
    an empty list renders its designed empty state (see /dev/states) */
@@ -40,10 +41,31 @@ export function WorkRows({ items }: { items: WorkListItem[] }) {
 							) : null}
 						</span>
 						<span className="side">{item.role}</span>
+						<RoleScreens slug={item.slug} />
 					</Link>
 				</li>
 			))}
 		</ol>
+	);
+}
+
+/** the app a role shipped, as it looks: two phone screens set in the
+    ledger row beside the role, small, the work section's own form (the
+    projects wall is for things made on my own). the role's page has them
+    large, so here they're pictures in the link, not extra names for it */
+function RoleScreens({ slug }: { slug: string }) {
+	const screens = workScreens(slug);
+	if (screens.length === 0) {
+		return null;
+	}
+	return (
+		<div aria-hidden="true" className="row-shots">
+			{screens.map((screen) => (
+				<Plate aspect={1170 / 2532} className="row-shot" key={screen.caption}>
+					<PlateImage alt="" sizes="96px" src={screen.src} />
+				</Plate>
+			))}
+		</div>
 	);
 }
 

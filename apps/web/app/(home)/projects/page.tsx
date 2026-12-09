@@ -36,7 +36,7 @@ export default function Projects() {
 	const projects = listProjects().filter((project) => !project.hidden);
 	const active = projects.filter((project) => !project.archived);
 	const archived = projects.filter((project) => project.archived);
-	const wall = listWall("projects");
+	const wall = listWall();
 	const onWall = new Set(wall.flat().map((entry) => entry.slug));
 	const rest = active.filter((project) => !onWall.has(project.slug));
 	return (

@@ -1,6 +1,5 @@
 import type { WorkImageAsset } from "@/lib/types/types";
 import { listProjects } from "./projects";
-import { listWork, shortWorkName, workYears } from "./work";
 
 /* the work wall: ekaksh's real screens and clips, grouped by the entry they
    belong to. which media to show is an editorial pick, so it is written
@@ -31,7 +30,6 @@ export type WallTile =
 	  };
 
 export interface WallEntry {
-	area: "work" | "projects";
 	desc: string;
 	href: string;
 	kind: string;
@@ -42,12 +40,10 @@ export interface WallEntry {
 }
 
 interface WallPick {
-	area: WallEntry["area"];
 	slug: string;
 	tiles: WallTile[];
 }
 
-const PHONE = 1170 / 2532;
 const WIDE = 1280 / 720;
 const BURROW_SHOT = 1280 / 860;
 const UMBER_SHOT = 1280 / 840;
@@ -56,7 +52,6 @@ const UMBER_SHOT = 1280 / 840;
 const ROWS: WallPick[][] = [
 	[
 		{
-			area: "projects",
 			slug: "umber",
 			tiles: [
 				{
@@ -94,7 +89,6 @@ const ROWS: WallPick[][] = [
 	],
 	[
 		{
-			area: "projects",
 			slug: "burrow",
 			tiles: [
 				/* a still, not the preview film: the film is a zoomed pan, so every
@@ -120,7 +114,6 @@ const ROWS: WallPick[][] = [
 	],
 	[
 		{
-			area: "projects",
 			slug: "aarthiqai",
 			tiles: [
 				{
@@ -134,7 +127,6 @@ const ROWS: WallPick[][] = [
 			],
 		},
 		{
-			area: "projects",
 			slug: "turi",
 			tiles: [
 				{
@@ -148,112 +140,85 @@ const ROWS: WallPick[][] = [
 			],
 		},
 	],
-	[
-		{
-			area: "work",
-			slug: "fpv-labs",
-			tiles: [
-				{
-					alt: "stera by fpv labs: collect multimodal data",
-					aspect: PHONE,
-					caption: "capture home",
-					kind: "image",
-					src: {
-						dark: "/images/fpv-labs/fpv_one_dark.webp",
-						light: "/images/fpv-labs/fpv_one.webp",
-					},
-				},
-				{
-					alt: "stera's library: nothing in queue, and every uploaded session with its length",
-					aspect: PHONE,
-					caption: "upload library",
-					kind: "image",
-					src: {
-						dark: "/images/fpv-labs/fpv_five_dark.webp",
-						light: "/images/fpv-labs/fpv_five.webp",
-					},
-				},
-			],
-		},
-		{
-			area: "work",
-			slug: "digital-domi",
-			tiles: [
-				{
-					alt: "digital domi's inbox: scanned mail with an open mail action",
-					aspect: PHONE,
-					caption: "inbox",
-					kind: "image",
-					src: {
-						dark: "/images/domi/domi_two_dark.webp",
-						light: "/images/domi/domi_two.webp",
-					},
-				},
-				{
-					alt: "digital domi's dashboard: mailers, scan mail and balance",
-					aspect: PHONE,
-					caption: "dashboard",
-					kind: "image",
-					src: {
-						dark: "/images/domi/domi_three_dark.webp",
-						light: "/images/domi/domi_three.webp",
-					},
-				},
-			],
-		},
-	],
 ];
 
 type Projects = Map<string, ReturnType<typeof listProjects>[number]>;
-type Work = Map<string, ReturnType<typeof listWork>[number]>;
 
 /** one pick with its text filled in from content; none when its page is gone */
-function entryFor(pick: WallPick, projects: Projects, work: Work): WallEntry[] {
-	if (pick.area === "projects") {
-		const project = projects.get(pick.slug);
-		if (!project) {
-			return [];
-		}
-		return [
-			{
-				area: "projects",
-				desc: project.subtitle ?? project.description ?? "",
-				href: project.url,
-				kind: project.kind ?? "project",
-				name: project.title,
-				slug: pick.slug,
-				tiles: pick.tiles,
-				when: project.year ? String(project.year) : "",
-			},
-		];
-	}
-	const item = work.get(pick.slug);
-	if (!item) {
+function entryFor(pick: WallPick, projects: Projects): WallEntry[] {
+	const project = projects.get(pick.slug);
+	if (!project) {
 		return [];
 	}
 	return [
 		{
-			area: "work",
-			desc: item.subtitle ?? item.description ?? "",
-			href: item.url,
-			kind: item.role,
-			name: shortWorkName(item.title),
+			desc: project.subtitle ?? project.description ?? "",
+			href: project.url,
+			kind: project.kind ?? "project",
+			name: project.title,
 			slug: pick.slug,
 			tiles: pick.tiles,
-			when: workYears(item.startDate, item.endDate),
+			when: project.year ? String(project.year) : "",
 		},
 	];
 }
 
-/** every row of the wall with its entries' text filled in from content.
-    an entry whose page is gone (unpublished, renamed) drops out; `only`
-    keeps one area's entries */
-export function listWall(only?: WallEntry["area"]): WallEntry[][] {
+/** every row of the wall with its entries' text filled in from content. an
+    entry whose page is gone (unpublished, renamed) drops out. the wall is
+    projects only: things ekaksh made on his own (statement 7). a role's
+    screens sit with the role, in the work ledger (WORK_SCREENS) */
+export function listWall(): WallEntry[][] {
 	const projects: Projects = new Map(listProjects().map((p) => [p.slug, p]));
-	const work: Work = new Map(listWork().map((w) => [w.slug, w]));
 	return ROWS.map((row) =>
-		row
-			.filter((pick) => !only || pick.area === only)
-			.flatMap((pick) => entryFor(pick, projects, work))
+		row.flatMap((pick) => entryFor(pick, projects))
 	).filter((row) => row.length > 0);
 }
+
+/** a role's app as it looks, shown beside the role in the work ledger */
+export interface WorkScreen {
+	alt: string;
+	caption: string;
+	src: WorkImageAsset;
+}
+
+const WORK_SCREENS: Record<string, WorkScreen[]> = {
+	"digital-domi": [
+		{
+			alt: "digital domi's inbox: scanned mail with an open mail action",
+			caption: "inbox",
+			src: {
+				dark: "/images/domi/domi_two_dark.webp",
+				light: "/images/domi/domi_two.webp",
+			},
+		},
+		{
+			alt: "digital domi's dashboard: mailers, scan mail and balance",
+			caption: "dashboard",
+			src: {
+				dark: "/images/domi/domi_three_dark.webp",
+				light: "/images/domi/domi_three.webp",
+			},
+		},
+	],
+	"fpv-labs": [
+		{
+			alt: "stera by fpv labs: collect multimodal data",
+			caption: "capture home",
+			src: {
+				dark: "/images/fpv-labs/fpv_one_dark.webp",
+				light: "/images/fpv-labs/fpv_one.webp",
+			},
+		},
+		{
+			alt: "stera's library: nothing in queue, and every uploaded session with its length",
+			caption: "upload library",
+			src: {
+				dark: "/images/fpv-labs/fpv_five_dark.webp",
+				light: "/images/fpv-labs/fpv_five.webp",
+			},
+		},
+	],
+};
+
+export const workScreens = (slug: string): WorkScreen[] =>
+	WORK_SCREENS[slug] ?? [];

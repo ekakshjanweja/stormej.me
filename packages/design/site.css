@@ -1142,6 +1142,25 @@ kbd,
 	color: var(--ink-3);
 }
 
+/* a role with screens: its app sits at the row's end, two small phones on
+   their plates (the work section's own form; the wall is projects only) */
+.row:has(.row-shots) {
+	grid-template-areas: "when main side shots";
+	grid-template-columns: 150px minmax(0, 1fr) auto auto;
+}
+
+.row-shots {
+	display: flex;
+	grid-area: shots;
+	gap: var(--space-2xs);
+	align-self: center;
+}
+
+.row-shot {
+	width: 56px;
+	border-radius: 7px;
+}
+
 a.row:hover .ln,
 a.row:focus-visible .ln {
 	text-decoration-color: var(--ink);
@@ -1816,9 +1835,22 @@ a.post-slip:is(:hover, :focus-visible) .ln {
 }
 
 @media (max-width: 640px) {
-	.row {
+	.row,
+	.row:has(.row-shots) {
 		grid-template-areas: "when side" "main main";
 		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.row:has(.row-shots) {
+		grid-template-areas: "when side" "main main" "shots shots";
+	}
+
+	.row-shots {
+		margin-top: var(--space-xs);
+	}
+
+	.row-shot {
+		width: 64px;
 	}
 
 	.row .when {

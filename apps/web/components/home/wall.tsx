@@ -47,7 +47,7 @@ function Entry({ entry }: { entry: WallEntry }) {
 		"--sum": sum(entry.tiles),
 	} as CSSProperties;
 	return (
-		<li className={`wall-entry a-${entry.area}`} style={style}>
+		<li className="wall-entry a-projects" style={style}>
 			<div className="wall-text">
 				<h3 className="wall-name">
 					<Link href={entry.href}>

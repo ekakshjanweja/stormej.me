@@ -146,13 +146,12 @@ function ProjectsArea() {
 			area="projects"
 			id="projects"
 			label="projects"
-			note="the work, as it looks running. each name sits over its own screens"
+			note="things i made on my own, as they look running. each name sits over its own screens"
 			wide
 		>
 			<div className="area-head">
 				<h2 className="area-title" id="projects-h">
-					a content workspace for instagram, a mac app, a loan planner, an inbox
-					you talk to, and the apps i built at work
+					made on my own
 				</h2>
 				<Link className="ln" href="/projects">
 					every project
