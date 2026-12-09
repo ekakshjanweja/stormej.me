@@ -371,44 +371,37 @@ kbd,
 
 .navlinks a {
 	position: relative;
-	padding: var(--space-xs);
+	padding: var(--space-3xs) var(--space-xs);
 	font-family: var(--font-label);
 	font-size: var(--text-label);
-	color: var(--ink-2);
+	line-height: 1.5;
+	color: var(--on-mark);
 	text-decoration: none;
-	isolation: isolate;
-	transition: color var(--dur-micro) var(--ease-out);
+	background: var(--c);
+	border-radius: 3px;
 }
 
-/* the nav is the colour key, so only the page you're on wears its marker.
-   at rest the others are plain; pointed at, a thin line of their ink
-   draws in under the word */
+/* the nav is the five tabs as small filled chips in their colours
+   (statement 15). the page you're on carries an ink line under its chip,
+   so it isn't told by colour alone; pointed at or focused, the same line
+   draws in from the left */
 .navlinks a::before {
 	position: absolute;
-	right: var(--space-xs);
-	bottom: var(--space-2xs);
-	left: var(--space-xs);
-	z-index: -1;
-	height: 100%;
+	right: 0;
+	bottom: calc(-1 * var(--space-2xs));
+	left: 0;
+	height: 2px;
 	content: "";
-	background: var(--c);
-	border-radius: var(--radius-swipe);
-	transform: skewX(-7deg) scale(0, 0.08);
-	transform-origin: left bottom;
+	background: var(--ink);
+	border-radius: 1px;
+	transform: scaleX(0);
+	transform-origin: left center;
 	transition: transform var(--dur-short) var(--ease-out);
 }
 
-.navlinks a:hover,
-.navlinks a[aria-current] {
-	color: var(--ink);
-}
-
-.navlinks a:is(:hover, :focus-visible)::before {
-	transform: skewX(-7deg) scale(1, 0.08);
-}
-
+.navlinks a:is(:hover, :focus-visible)::before,
 .navlinks a[aria-current]::before {
-	transform: skewX(-7deg) rotate(-1deg) scale(1, 0.78);
+	transform: scaleX(1);
 }
 
 .masthead-tools {
@@ -571,7 +564,6 @@ kbd,
 	gap: var(--space-sm) var(--space-md);
 	justify-items: start;
 	padding: 0;
-	color: var(--ink);
 	margin: 0;
 	list-style: none;
 }
@@ -579,6 +571,7 @@ kbd,
 /* the index is running text, not a tag: plain words with the quiet line */
 .colo-index .mark {
 	padding: 0;
+	color: var(--ink);
 	background-image:
 		linear-gradient(var(--ink), var(--ink)),
 		linear-gradient(
@@ -2416,7 +2409,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .prose-hl [role="tab"][data-state="active"],
 .prose-hl [role="tab"][aria-selected="true"] {
-	color: var(--on-mark);
+	color: var(--ink);
 	box-shadow: inset 0 -3px 0 var(--c, var(--ink-pencil));
 }
 
@@ -2426,7 +2419,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .prose-hl .fd-step::before {
 	font-family: var(--font-label);
-	color: var(--ink);
+	color: var(--on-mark);
 	background: var(--c, var(--ink-pencil));
 }
 
