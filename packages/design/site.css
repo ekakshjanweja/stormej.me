@@ -2697,3 +2697,186 @@ a.outcome:focus-visible .ln {
 	line-height: 1.5;
 	color: var(--ink-2);
 }
+
+/* ───────── index pages ───────── */
+.page-head {
+	row-gap: var(--space-md);
+	padding-top: var(--space-2xl);
+	padding-bottom: var(--space-2xl);
+}
+
+.page-title {
+	max-width: 22ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: -0.028em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+.page-section {
+	row-gap: var(--space-sm);
+	padding-bottom: var(--space-2xl);
+}
+
+.page-section + .page-section {
+	padding-top: var(--space-xl);
+	border-top: 1px solid var(--rule);
+}
+
+.page-section .area-side .note {
+	padding-top: var(--space-2xs);
+}
+
+/* the gear list: a ledger of label and value */
+.ledger {
+	margin: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.ledger div {
+	display: grid;
+	grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+	gap: var(--space-lg);
+	align-items: baseline;
+	padding: var(--space-md) 0;
+	border-bottom: 1px solid var(--rule);
+}
+
+.ledger dt {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.ledger dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+/* ───────── states: empty, loading, error ───────── */
+.empty {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+	padding: var(--space-xl) var(--space-lg);
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	border: 1px dashed var(--rule-2);
+	border-radius: var(--radius-plate);
+}
+
+.empty p {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	color: var(--ink);
+}
+
+.empty-stroke {
+	display: block;
+	width: 72px;
+	height: 12px;
+	background: var(--c, var(--ink-pencil));
+	border-radius: var(--radius-swipe);
+	transform: rotate(-1.1deg) skewX(-7deg);
+}
+
+.skeleton {
+	display: grid;
+	gap: var(--space-md);
+}
+
+.skeleton-bar {
+	height: 14px;
+	background: var(--ink-pencil);
+	border-radius: var(--radius-swipe);
+	transform: skewX(-7deg);
+	transform-origin: left center;
+}
+
+.skeleton-bar.wide {
+	width: 70%;
+}
+
+.skeleton-bar.mid {
+	width: 46%;
+}
+
+.skeleton-bar.short {
+	width: 24%;
+}
+
+.skeleton-bar.title {
+	width: 58%;
+	height: 40px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.skeleton-bar {
+		animation: skeleton-draw 1.4s var(--ease-in-out) infinite alternate;
+	}
+}
+
+@keyframes skeleton-draw {
+	from {
+		transform: skewX(-7deg) scaleX(0.35);
+		opacity: 0.6;
+	}
+
+	to {
+		transform: skewX(-7deg) scaleX(1);
+		opacity: 1;
+	}
+}
+
+.state {
+	row-gap: var(--space-lg);
+	padding-top: var(--space-3xl);
+	padding-bottom: var(--space-3xl);
+}
+
+.state .page-title {
+	max-width: 16ch;
+}
+
+.state-code {
+	font-family: var(--font-display);
+	font-size: var(--text-figure);
+	line-height: 0.9;
+	color: var(--ink);
+	letter-spacing: -0.04em;
+}
+
+.state-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	align-items: center;
+	margin-top: var(--space-xl);
+	font-size: var(--text-small);
+}
+
+@media (max-width: 640px) {
+	.ledger div {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2xs);
+	}
+}
+
+.papers {
+	display: grid;
+	gap: var(--space-2xl);
+}
+
+.page-section .pub {
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+}

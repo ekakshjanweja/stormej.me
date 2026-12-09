@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PostRows } from "@/components/site/lists";
+import { PageHead, PageSection } from "@/components/site/page-head";
 import { listBlogs } from "@/lib/blog";
 
 const description = "writing on mobile development, side projects, and life";
@@ -31,34 +32,18 @@ export const metadata: Metadata = {
 
 export default function Blog() {
 	const blogs = listBlogs();
-
 	return (
-		<main>
-			<h1 className="sr-only">writing</h1>
-			<ul className="flex flex-col gap-5">
-				{blogs.map((blog) => (
-					<li key={blog.slug}>
-						<Link
-							className="group flex flex-col gap-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-							href={blog.url}
-						>
-							<div className="flex min-w-0 flex-col gap-0.5">
-								<span className="link-underline-hover font-medium text-[14px] text-foreground sm:truncate">
-									{blog.title}
-								</span>
-								{blog.description && (
-									<span className="font-light text-[12px] text-muted-foreground leading-snug sm:line-clamp-1">
-										{blog.description}
-									</span>
-								)}
-							</div>
-							<span className="meta-tag shrink-0 whitespace-nowrap">
-								{blog.formattedDate}
-							</span>
-						</Link>
-					</li>
-				))}
-			</ul>
-		</main>
+		<>
+			<PageHead
+				area="blog"
+				label="blog"
+				lede="long posts on mobile, uploads, ar capture and the occasional internship story. what broke, and what fixed it."
+				note={`${blogs.length} posts`}
+				title="writing"
+			/>
+			<PageSection area="blog">
+				<PostRows items={blogs} />
+			</PageSection>
+		</>
 	);
 }

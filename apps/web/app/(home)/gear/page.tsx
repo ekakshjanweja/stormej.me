@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead, PageSection } from "@/components/site/page-head";
 
 const description = "the hardware i use day-to-day";
 
@@ -42,21 +43,24 @@ const gear = [
 
 export default function Gear() {
 	return (
-		<main>
-			<h1 className="section-label mb-8">gear</h1>
-			<ul className="flex flex-col gap-3">
-				{gear.map(({ label, value }) => (
-					<li
-						className="flex items-baseline justify-between gap-4 border-border/40 border-b pb-3 last:border-0"
-						key={label}
-					>
-						<span className="meta-tag">{label}</span>
-						<span className="text-right font-light text-[13px] text-foreground">
-							{value}
-						</span>
-					</li>
-				))}
-			</ul>
-		</main>
+		<>
+			<PageHead
+				area="pencil"
+				label="gear"
+				lede="the hardware i use day to day."
+				note={`${gear.length} things on the desk`}
+				title="what's on the desk"
+			/>
+			<PageSection area="pencil">
+				<dl className="ledger">
+					{gear.map(({ label, value }) => (
+						<div key={label}>
+							<dt>{label}</dt>
+							<dd>{value}</dd>
+						</div>
+					))}
+				</dl>
+			</PageSection>
+		</>
 	);
 }

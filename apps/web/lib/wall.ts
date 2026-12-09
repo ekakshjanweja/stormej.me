@@ -195,12 +195,15 @@ const ROWS: WallPick[][] = [
 
 /** every row of the wall with its entries' text filled in from content.
     an entry whose page is gone (unpublished, renamed) drops out */
-export function listWall(): WallEntry[][] {
+export function listWall(only?: WallEntry["area"]): WallEntry[][] {
 	const projects = new Map(listProjects().map((p) => [p.slug, p]));
 	const work = new Map(listWork().map((w) => [w.slug, w]));
 
 	return ROWS.map((row) =>
 		row.flatMap((pick): WallEntry[] => {
+			if (only && pick.area !== only) {
+				return [];
+			}
 			if (pick.area === "projects") {
 				const project = projects.get(pick.slug);
 				if (!project) {

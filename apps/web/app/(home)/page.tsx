@@ -1,35 +1,28 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Wall } from "@/components/home/wall";
 import { YearGraph } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
 import { DrawOn } from "@/components/site/draw-on";
-import { Plate } from "@/components/site/plate";
+import {
+	Films,
+	Paper,
+	Pieces,
+	PostRows,
+	WorkRows,
+} from "@/components/site/lists";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { listBlogs } from "@/lib/blog";
 import { cal, mailTo, resume } from "@/lib/constants/links";
 import { ELSEWHERE } from "@/lib/elsewhere";
 import { homeContents, padCount } from "@/lib/home";
-import { formatDownloadsCompact } from "@/lib/huggingface";
 import { listPublications, withHuggingFaceDownloads } from "@/lib/publication";
-import { readingMinutes } from "@/lib/reading";
 import { buildProfilePageSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
 import { listTrove } from "@/lib/trove";
-import {
-	formatVideoDuration,
-	listVideos,
-	videoHref,
-	videoThumbnailUrl,
-} from "@/lib/videos";
+import { listVideos } from "@/lib/videos";
 import { listWall } from "@/lib/wall";
-import {
-	listWork,
-	listWorkForHome,
-	shortWorkName,
-	workYears,
-} from "@/lib/work";
+import { listWork, listWorkForHome } from "@/lib/work";
 
 export const metadata: Metadata = {
 	alternates: { canonical: "/" },
@@ -128,7 +121,6 @@ function Hero() {
 
 function WorkArea() {
 	const all = listWork();
-	const home = listWorkForHome();
 	const first = Math.min(...all.map((item) => item.startDate.getFullYear()));
 	return (
 		<AreaSection
@@ -138,26 +130,7 @@ function WorkArea() {
 			note={`${all.length} roles, ${first} to now`}
 			title="mostly mobile, from the first hire up"
 		>
-			<ol className="rows">
-				{home.map((item) => (
-					<li key={item.slug}>
-						<Link className="row" href={item.url}>
-							<span className="when">
-								{workYears(item.startDate, item.endDate)}
-							</span>
-							<span className="main">
-								<span className="name">
-									<span className="ln">{shortWorkName(item.title)}</span>
-								</span>
-								{item.description ? (
-									<span className="desc">{item.description}</span>
-								) : null}
-							</span>
-							<span className="side">{item.role}</span>
-						</Link>
-					</li>
-				))}
-			</ol>
+			<WorkRows items={listWorkForHome()} />
 			<p className="area-more">
 				<Link className="ln" href="/work">
 					all {all.length} roles
@@ -192,8 +165,6 @@ function ProjectsArea() {
 }
 
 function BlogArea() {
-	const posts = listBlogs().slice(0, HOME_POSTS);
-	const [lead, ...rest] = posts;
 	return (
 		<AreaSection
 			area="blog"
@@ -201,43 +172,7 @@ function BlogArea() {
 			label="blog"
 			note="what broke, and what fixed it"
 		>
-			<ol className="rows">
-				{lead ? (
-					<li>
-						<Link className="row row-lead" href={lead.url}>
-							<span className="when">{lead.shortDate}</span>
-							<span className="main">
-								<span className="name">
-									<span className="ln">{lead.title}</span>
-								</span>
-								{lead.description ? (
-									<span className="desc">{lead.description}</span>
-								) : null}
-							</span>
-							<span className="side mono">
-								{readingMinutes(lead.words)} min
-							</span>
-						</Link>
-					</li>
-				) : null}
-			</ol>
-			<ol className="rows rows-compact">
-				{rest.map((post) => (
-					<li key={post.slug}>
-						<Link className="row" href={post.url}>
-							<span className="when">{post.shortDate}</span>
-							<span className="main">
-								<span className="name">
-									<span className="ln">{post.title}</span>
-								</span>
-							</span>
-							<span className="side mono">
-								{readingMinutes(post.words)} min
-							</span>
-						</Link>
-					</li>
-				))}
-			</ol>
+			<PostRows items={listBlogs().slice(0, HOME_POSTS)} />
 			<p className="area-more">
 				<Link className="ln" href="/blog">
 					every post
@@ -263,54 +198,7 @@ async function PublicationArea() {
 					.join(", ")
 					.toLowerCase()}
 			>
-				<div className="pub">
-					{paper.downloads === undefined ? (
-						<p className="numeral numeral-quiet">
-							<b className="numeral-n">dataset</b>
-							<span className="numeral-cap">
-								downloads load from hugging face
-							</span>
-						</p>
-					) : (
-						<p className="numeral">
-							<b className="numeral-n">
-								{formatDownloadsCompact(paper.downloads)}
-							</b>
-							<span className="numeral-cap">
-								dataset downloads, live from hugging face
-							</span>
-						</p>
-					)}
-					<div>
-						<h2 className="pub-title" id="publication-h">
-							<Link href={`/publications/${paper.slug}`}>{paper.title}</Link>
-						</h2>
-						<p className="pub-by">{paper.authors.join(", ").toLowerCase()}</p>
-						<p className="pub-links">
-							<a
-								className="ln"
-								href={paper.paperUrl}
-								rel="noopener noreferrer"
-								target="_blank"
-							>
-								read on arxiv
-							</a>
-							{paper.huggingfaceUrl ? (
-								<a
-									className="ln"
-									href={paper.huggingfaceUrl}
-									rel="noopener noreferrer"
-									target="_blank"
-								>
-									{paper.huggingface?.[0]?.label ?? "the dataset"} dataset
-								</a>
-							) : null}
-							<Link className="ln" href={`/publications/${paper.slug}`}>
-								the paper, in short
-							</Link>
-						</p>
-					</div>
-				</div>
+				<Paper paper={paper} />
 			</AreaSection>
 		</div>
 	);
@@ -329,35 +217,7 @@ function TroveArea() {
 			note="copy them, no package to install"
 			title="flutter pieces, free to take"
 		>
-			<ul className="pieces">
-				{pieces.map((piece) => (
-					<li key={piece.slug}>
-						<div className="piece">
-							<p className="piece-file">
-								<span className="piece-path">
-									{piece.sourceFile ?? "llms.txt"}
-								</span>
-								<span>
-									{piece.lines ? `${piece.lines} lines` : "agent prompt"}
-								</span>
-							</p>
-							<span className="name">
-								<Link href={piece.url}>
-									<span className="ln">{piece.title}</span>
-								</Link>
-							</span>
-							<p className="desc">{piece.description}</p>
-							<span className="tags">
-								{piece.tech.slice(0, 3).map((tech) => (
-									<span className="tag" key={tech}>
-										{tech}
-									</span>
-								))}
-							</span>
-						</div>
-					</li>
-				))}
-			</ul>
+			<Pieces items={pieces} />
 			<p className="area-more">
 				<Link className="ln" href="/trove">
 					the whole trove
@@ -368,7 +228,7 @@ function TroveArea() {
 }
 
 function WatchArea() {
-	const films = listVideos().slice(0, HOME_FILMS);
+	const films = listVideos();
 	return (
 		<AreaSection
 			area="watch"
@@ -378,36 +238,10 @@ function WatchArea() {
 			title="if you'd rather watch than read"
 			wide
 		>
-			<ul className="films">
-				{films.map((film) => (
-					<li key={film.id}>
-						<a
-							className="film"
-							href={videoHref(film.id)}
-							rel="noopener noreferrer"
-							target="_blank"
-						>
-							<Plate>
-								<Image
-									alt=""
-									height={360}
-									src={videoThumbnailUrl(film.id)}
-									width={480}
-								/>
-								<span className="film-run">
-									{formatVideoDuration(film.durationSeconds)}
-								</span>
-							</Plate>
-							<span className="name">
-								<span className="ln">{film.title.toLowerCase()}</span>
-							</span>
-						</a>
-					</li>
-				))}
-			</ul>
+			<Films items={films.slice(0, HOME_FILMS)} />
 			<p className="area-more">
 				<Link className="ln" href="/watch">
-					all {listVideos().length} videos
+					all {films.length} videos
 				</Link>
 			</p>
 		</AreaSection>
