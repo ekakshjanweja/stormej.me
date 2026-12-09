@@ -29,17 +29,6 @@
 	--on-plate: oklch(93% 0.011 85);
 	--on-plate-2: oklch(76% 0.011 80);
 
-	/* the blackbody colours from 2500k to 9900k, for the lumen remote's
-	   slider: data about light, the same in both themes */
-	--kelvin-ramp: linear-gradient(
-		to right,
-		#ff9b3c,
-		#ffd6aa,
-		#fff4ea,
-		#dbe6ff,
-		#b4c8ff
-	);
-
 	/* the seven inks, as a highlighter leaves them on paper */
 	--ink-work: oklch(89.5% 0.155 98);
 	--ink-projects: oklch(83.5% 0.095 232);

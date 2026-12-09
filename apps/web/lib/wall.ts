@@ -28,14 +28,6 @@ export type WallTile =
 			wideOnly?: true;
 			poster: string;
 			src: string;
-	  }
-	| {
-			alt: string;
-			aspect: number;
-			caption: string;
-			id: "lumen-remote";
-			kind: "live";
-			wideOnly?: true;
 	  };
 
 export interface WallEntry {
