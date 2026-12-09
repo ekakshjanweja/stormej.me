@@ -32,14 +32,14 @@ const LAB = process.env.LAB_URL ?? "http://localhost:3001";
 const ROUTES: Route[] = [
 	{ app: "web", name: "home", path: "/" },
 	{ app: "web", name: "work", path: "/work" },
-	{ app: "web", name: "work-detail", path: "/work/zuai" },
+	{ app: "web", name: "work-detail", path: "/work/fpv-labs" },
 	{ app: "web", name: "projects", path: "/projects" },
-	{ app: "web", name: "project-detail", path: "/projects/burrow" },
+	{ app: "web", name: "project-detail", path: "/projects/lumen" },
 	{ app: "web", name: "blog", path: "/blog" },
 	{
 		app: "web",
 		name: "blog-detail",
-		path: "/blog/large-file-upload-system-flutter",
+		path: "/blog/mobile-ar-recorder-end-to-end",
 	},
 	{ app: "web", name: "publications", path: "/publications" },
 	{
@@ -48,7 +48,7 @@ const ROUTES: Route[] = [
 		path: "/publications/mobileego-anywhere",
 	},
 	{ app: "web", name: "trove", path: "/trove" },
-	{ app: "web", name: "trove-detail", path: "/trove/app-button" },
+	{ app: "web", name: "trove-detail", path: "/trove/app-bottom-sheet" },
 	{ app: "web", name: "watch", path: "/watch" },
 	{ app: "web", name: "gear", path: "/gear" },
 	{ app: "web", name: "about", path: "/about" },
@@ -62,6 +62,7 @@ const ROUTES: Route[] = [
 		name: "not-found",
 		path: "/this-page-does-not-exist",
 	},
+	{ app: "web", name: "dev-states", path: "/dev/states" },
 	{ app: "lab", name: "lab", path: "/experiments/lab" },
 	{ app: "lab", name: "strip", path: "/experiments/strip?spotify=demo" },
 	{
@@ -74,11 +75,6 @@ const ROUTES: Route[] = [
 
 const WIDTHS = [390, 1440] as const;
 const SCHEMES: Scheme[] = ["light", "dark"];
-/* tall pages are cut here so a sheet stays readable */
-const MAX_HEIGHT: Record<(typeof WIDTHS)[number], number> = {
-	390: 3200,
-	1440: 3600,
-};
 const SETTLE_MS = 1200;
 const SHEET_COLUMN = 520;
 
@@ -177,6 +173,18 @@ async function shoot(
 		report.errors.push({ error: `goto: ${String(error).slice(0, 160)}`, shot });
 	}
 	await page.waitForTimeout(SETTLE_MS);
+	/* walk the page once so lazy images and in-view reveals load before the
+	   full-page shot, then come back to the top */
+	await page.evaluate(async () => {
+		const step = window.innerHeight * 0.8;
+		for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+			window.scrollTo(0, y);
+			// biome-ignore lint/performance/noAwaitInLoops: one screen at a time, in order
+			await new Promise((resolve) => setTimeout(resolve, 120));
+		}
+		window.scrollTo(0, 0);
+	});
+	await page.waitForTimeout(SETTLE_MS);
 
 	const spill = await page.evaluate(
 		() => document.documentElement.scrollWidth - window.innerWidth
@@ -186,20 +194,9 @@ async function shoot(
 	}
 	report.header.push({ shot, ...(await readHeader(page)) });
 
-	const height = await page.evaluate(
-		() => document.documentElement.scrollHeight
-	);
 	const file = join(out, `${shot}.png`);
-	await page.screenshot({
-		clip: {
-			height: Math.min(height, MAX_HEIGHT[width as 390 | 1440]),
-			width,
-			x: 0,
-			y: 0,
-		},
-		fullPage: true,
-		path: file,
-	});
+	/* the whole page: the panel judges everything a visitor can scroll to */
+	await page.screenshot({ fullPage: true, path: file });
 	report.shots.push({ file, name: route.name, scheme, width });
 	await context.close();
 }
@@ -262,9 +259,17 @@ async function main() {
 	}
 	await browser.close();
 	await writeFile(join(out, "report.json"), JSON.stringify(report, null, 2));
+	const expected = routes.length * WIDTHS.length * SCHEMES.length;
 	console.log(
-		`${report.shots.length} shots, ${report.overflow.length} overflowing, ${report.errors.length} errors -> ${out}`
+		`${report.shots.length} of ${expected} shots, ${report.overflow.length} overflowing, ${report.errors.length} errors -> ${out}`
 	);
+	for (const spill of report.overflow) {
+		console.log(`overflow: ${spill.shot} by ${spill.by}px`);
+	}
+	/* a sideways scroll or a missing shot fails the run */
+	if (report.overflow.length > 0 || report.shots.length !== expected) {
+		process.exitCode = 1;
+	}
 }
 
 await main();
