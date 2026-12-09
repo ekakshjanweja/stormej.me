@@ -1867,6 +1867,36 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	color: var(--ink-2);
 }
 
+/* the year's days, quiet: ink mixed into the paper in four steps, with
+   the paper itself (barely) for a day with none */
+.year-texture {
+	display: block;
+	flex: 1 1 100%;
+	width: 100%;
+	height: auto;
+	margin-top: var(--space-sm);
+}
+
+.yt-0 {
+	fill: color-mix(in oklab, var(--ink) 4%, var(--paper));
+}
+
+.yt-1 {
+	fill: color-mix(in oklab, var(--ink) 9%, var(--paper));
+}
+
+.yt-2 {
+	fill: color-mix(in oklab, var(--ink) 14%, var(--paper));
+}
+
+.yt-3 {
+	fill: color-mix(in oklab, var(--ink) 20%, var(--paper));
+}
+
+.yt-4 {
+	fill: color-mix(in oklab, var(--ink) 27%, var(--paper));
+}
+
 .year-figure b {
 	font-family: var(--font-display);
 	font-size: var(--text-h2);
