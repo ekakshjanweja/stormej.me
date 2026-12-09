@@ -113,10 +113,11 @@ export function SoundEffects({
 
 	useEffect(() => {
 		setAvailable(typeof window.AudioContext === "function");
-		const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 		const restore = () => {
 			const saved = readSfxPreferences();
-			const next = { ...saved, enabled: saved.enabled && !reduced.matches };
+			/* off unless the visitor turned it on; turned on, it plays even
+			   with less motion asked for (the visitor chose sound) */
+			const next = saved;
 			setPreferences(next);
 			interfaceAudio.configure(next, theme);
 		};
@@ -126,10 +127,8 @@ export function SoundEffects({
 			}
 		};
 		restore();
-		reduced.addEventListener("change", restore);
 		window.addEventListener("storage", onStorage);
 		return () => {
-			reduced.removeEventListener("change", restore);
 			window.removeEventListener("storage", onStorage);
 			interfaceAudio.dispose();
 		};
@@ -223,6 +222,68 @@ export function SoundEffects({
 	return <SfxContext value={value}>{children}</SfxContext>;
 }
 
+/** the header's sound switch, the same one stormej.me's header carries
+    (apps/web/components/site/sound-button.tsx): on strip it drives the
+    sound effects above; on the lab's other pages, which make no sound, it
+    still flips the one shared setting */
+export function HeaderSound() {
+	const settings = useContext(SfxContext);
+	const [saved, setSaved] = useState(false);
+
+	useEffect(() => {
+		if (settings) {
+			return;
+		}
+		const sync = () => setSaved(readSfxPreferences().enabled);
+		const onStorage = (event: StorageEvent) => {
+			if (event.key === SFX_STORAGE_KEY || event.key === null) {
+				sync();
+			}
+		};
+		sync();
+		window.addEventListener("storage", onStorage);
+		return () => window.removeEventListener("storage", onStorage);
+	}, [settings]);
+
+	const flip = useCallback(() => {
+		const next = !saved;
+		saveSfxPreferences({ enabled: next, volume: SFX_VOLUME });
+		setSaved(next);
+	}, [saved]);
+
+	const on = settings ? settings.enabled : saved;
+	return (
+		<button
+			aria-label="sound"
+			aria-pressed={on}
+			className="sound-btn"
+			data-sfx-control=""
+			disabled={settings ? !settings.available : false}
+			onClick={settings ? settings.toggle : flip}
+			title={on ? "sound on" : "sound off"}
+			type="button"
+		>
+			<svg
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				strokeWidth="1.6"
+				viewBox="0 0 24 24"
+			>
+				<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+				{on ? (
+					<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+				) : (
+					<path d="M16 9.5l5 5M21 9.5l-5 5" />
+				)}
+			</svg>
+		</button>
+	);
+}
+
+/* the old pill switch, still used by the archived experiments */
 /** sound effects, on or off. on is full volume; there's nothing to set */
 export function SfxControl() {
 	const settings = useContext(SfxContext);

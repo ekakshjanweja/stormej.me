@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { SfxControl } from "@/components/sfx";
 import { LINKS } from "@/lib/profile";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
@@ -9,7 +8,8 @@ import { ThemePicker } from "./theme-picker";
 
 /** what the strip used to keep in its header and its phone menu, set just
     above the colophon on the home: where else to find me (email opens the
-    card), the sound switch and the style picker, in the page's flow. a
+    card) and the style picker, in the page's flow. the sound switch is in
+    the header, as on stormej.me. a
     lost page ends on the colophon alone */
 export function StripTools() {
 	const pathname = usePathname();
@@ -32,7 +32,6 @@ export function StripTools() {
 					</ExternalLink>
 					<EmailPopover className="ln a-pencil" />
 				</p>
-				<SfxControl />
 				<ThemePicker />
 			</div>
 		</aside>

@@ -411,17 +411,6 @@ dialog.film:not([open]) {
 	font-size: var(--text-small);
 }
 
-.s-tools .sfx-control {
-	color: var(--ink-2);
-	border-color: var(--rule-2);
-	border-radius: var(--radius-control);
-}
-
-.s-tools .sfx-control button {
-	min-height: 36px;
-	padding-inline: var(--space-sm);
-}
-
 /* the colophon follows straight on: one rule between them, not two */
 .s-tools + .colophon {
 	margin-top: var(--space-xl);

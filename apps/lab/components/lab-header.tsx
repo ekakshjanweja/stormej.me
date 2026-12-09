@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { withBase } from "@/lib/base";
 import { LINKS, SITE } from "@/lib/profile";
+import { HeaderSound } from "./sfx";
 import { ThemeButton } from "./theme-button";
 
 const navItems = AREAS.filter((area) => NAV_AREAS.includes(area.id));
@@ -110,7 +111,10 @@ export function LabHeader({ className }: { className?: string }) {
 						</a>
 					))}
 				</nav>
-				<ThemeButton />
+				<div className="masthead-tools">
+					<HeaderSound />
+					<ThemeButton />
+				</div>
 			</div>
 		</header>
 	);
