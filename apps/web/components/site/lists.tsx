@@ -69,91 +69,29 @@ function RoleScreens({ slug }: { slug: string }) {
 	);
 }
 
-/** the home's posts: every one the same, two to a row like a pinned stack
-    of slips, so the blog reads apart from the work ledger above it by its
-    form, not by one post set larger */
-function PostSlips({ items }: { items: BlogListItem[] }) {
-	return (
-		<ol className="post-slips">
-			{items.map((post) => (
-				<li key={post.slug}>
-					<Link className="post-slip" href={post.url}>
-						<span className="when">
-							{post.shortDate} · {readingMinutes(post.words)} min
-						</span>
-						<span className="name">
-							<span className="ln">{post.title}</span>
-						</span>
-					</Link>
-				</li>
-			))}
-		</ol>
-	);
-}
-
-export function PostRows({
-	items,
-	lead = true,
-	slips = false,
-}: {
-	items: BlogListItem[];
-	/** the newest post set larger with its line */
-	lead?: boolean;
-	/** every post the same, as slips (the home) */
-	slips?: boolean;
-}) {
+/** the posts, every one the same and simple (ekaksh: "the blog one should
+    be simple one max two line texts"): the title, held to two lines, and
+    its date and reading time as a quiet line beside it. no description, no
+    larger first post, no marker. the same form on the home and on /blog */
+export function PostRows({ items }: { items: BlogListItem[] }) {
 	if (items.length === 0) {
 		return (
 			<Empty area="blog" line="nothing written here yet. soon, probably." />
 		);
 	}
-	if (slips) {
-		return <PostSlips items={items} />;
-	}
-	const [first, ...rest] = items;
-	const compact = lead ? rest : items;
 	return (
-		<>
-			{lead && first ? (
-				<ol className="rows">
-					<li>
-						<Link className="row row-lead" href={first.url}>
-							<span className="when">{first.shortDate}</span>
-							<span className="main">
-								<span className="name">
-									<span className="ln">{first.title}</span>
-								</span>
-								{first.description ? (
-									<span className="desc">{first.description}</span>
-								) : null}
-							</span>
-							<span className="side mono">
-								{readingMinutes(first.words)} min
-							</span>
-						</Link>
-					</li>
-				</ol>
-			) : null}
-			{compact.length > 0 ? (
-				<ol className="rows rows-compact">
-					{compact.map((post) => (
-						<li key={post.slug}>
-							<Link className="row" href={post.url}>
-								<span className="when">{post.shortDate}</span>
-								<span className="main">
-									<span className="name">
-										<span className="ln">{post.title}</span>
-									</span>
-								</span>
-								<span className="side mono">
-									{readingMinutes(post.words)} min
-								</span>
-							</Link>
-						</li>
-					))}
-				</ol>
-			) : null}
-		</>
+		<ol className="post-lines">
+			{items.map((post) => (
+				<li key={post.slug}>
+					<Link className="post-line" href={post.url}>
+						<span className="t">{post.title}</span>
+						<span className="m">
+							{post.shortDate} · {readingMinutes(post.words)} min
+						</span>
+					</Link>
+				</li>
+			))}
+		</ol>
 	);
 }
 

@@ -791,12 +791,12 @@ kbd,
 		transform: translateX(1px);
 	}
 
-	.post-slip,
+	.post-line,
 	.row {
 		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	a.post-slip:active,
+	a.post-line:active,
 	a.row:active {
 		transform: translateY(1px);
 	}
@@ -1204,57 +1204,61 @@ a.row:focus-visible .ln {
 	text-underline-offset: 0.16em;
 }
 
-/* the home's posts as slips: two to a row, each the same, a short rule of
-   the blog's ink along its top edge (an edge, not a highlight) */
-.post-slips {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space-lg);
+/* the posts: one simple line each, two at most. the title in the text
+   face, held to two lines; its date and reading time quiet in mono beside
+   it. a thin line of the blog ink under the title on hover, nothing at
+   rest (no marker on titles) */
+.post-lines {
 	padding: 0;
 	margin: 0;
 	list-style: none;
 }
 
-.post-slip {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-xs);
-	height: 100%;
-	padding: var(--space-md) 0 var(--space-lg);
-	color: var(--ink);
-	text-decoration: none;
+.post-lines > li {
 	border-top: 1px solid var(--rule);
-	box-shadow: inset 0 2px 0 var(--c);
 }
 
-.post-slip .when {
+.post-lines > li:last-child {
+	border-bottom: 1px solid var(--rule);
+}
+
+.post-line {
+	display: flex;
+	gap: var(--space-lg);
+	align-items: baseline;
+	justify-content: space-between;
+	padding: var(--space-sm) 0;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.post-line .t {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	text-wrap: pretty;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.26em;
+	transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.post-line .m {
+	flex: none;
 	font-family: var(--font-label);
 	font-size: var(--text-label);
 	font-variant-numeric: tabular-nums;
 	color: var(--ink-3);
+	white-space: nowrap;
 }
 
-.post-slip .name {
-	font-family: var(--font-display);
-	font-size: var(--text-h3);
-	line-height: 1.25;
-	letter-spacing: -0.012em;
-	text-wrap: pretty;
+a.post-line:is(:hover, :focus-visible) .t {
+	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
 }
 
-a.post-slip:is(:hover, :focus-visible) .ln {
-	text-decoration-color: var(--ink);
-	text-underline-offset: 0.16em;
-}
-
-@media (max-width: 640px) {
-	.post-slips {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0;
-	}
-}
-
-/* the lead row: the newest piece, set larger with its line */
 .row-lead .name {
 	font-size: var(--text-h2);
 	line-height: 1.12;
@@ -3248,6 +3252,6 @@ a.outcome:focus-visible .ln {
 }
 
 /* the blog speaks lowercase, older posts' titles included */
-.a-blog :is(.row .name, .post-slip .name, .post-title, .post-end .t) {
+.a-blog :is(.row .name, .post-line .t, .post-title, .post-end .t) {
 	text-transform: lowercase;
 }
