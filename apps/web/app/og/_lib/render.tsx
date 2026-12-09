@@ -147,12 +147,21 @@ export async function renderOg({ kind, meta, title }: RenderOgOptions) {
 						style={{
 							backgroundColor: INKS[kind],
 							borderRadius: "4px 10px 6px 12px",
+							display: "flex",
 							fontSize: 26,
 							padding: "4px 14px",
 							transform: "rotate(-1.1deg) skewX(-7deg)",
 						}}
 					>
-						{label}
+						{/* the stroke is skewed like a marker swipe; the type stays upright */}
+						<span
+							style={{
+								display: "flex",
+								transform: "skewX(7deg) rotate(1.1deg)",
+							}}
+						>
+							{label}
+						</span>
 					</span>
 				</div>
 				<div
