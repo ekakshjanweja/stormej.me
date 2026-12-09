@@ -7,6 +7,17 @@ const workerUrl = (
 		: "https://stormej.jekaksh.workers.dev")
 ).replace(/\/$/, "");
 
+/* the lab (apps/lab) lives under /experiments/*. in production vercel.json
+   routes those paths to it, so the two apps are one origin. in dev, the
+   same is done here: /experiments/<anything> is proxied to the lab's dev
+   server (STORMEJ_LAB_ORIGIN, default http://localhost:3001), so the whole
+   site browses from this origin as it does live. /experiments itself is
+   this app's own page, as in production */
+const dev = process.env.NODE_ENV === "development";
+const labOrigin = (
+	process.env.STORMEJ_LAB_ORIGIN ?? "http://localhost:3001"
+).replace(/\/$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	compress: true,
@@ -42,6 +53,14 @@ const nextConfig = {
 
 	async rewrites() {
 		return [
+			...(dev
+				? [
+						{
+							destination: `${labOrigin}/experiments/:path+`,
+							source: "/experiments/:path+",
+						},
+					]
+				: []),
 			{
 				destination: `${workerUrl}/files/:path*`,
 				source: "/files/:path*",
