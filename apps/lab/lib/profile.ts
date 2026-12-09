@@ -100,7 +100,7 @@ export const WORK: Job[] = [
 		tech: ["flutter", "dart"],
 	},
 	{
-		company: "merlin ai",
+		company: "merlin",
 		end: "2024-10",
 		href: `${SITE}/work/merlin`,
 		image: withBase("/media/merlin-tools.webp"),
@@ -123,7 +123,7 @@ export const WORK: Job[] = [
 		tech: ["react native", "skia", "firebase"],
 	},
 	{
-		company: "professor curious",
+		company: "professor curious (fka zuai)",
 		end: "2022-01",
 		href: `${SITE}/work/zuai`,
 		image: withBase("/media/professor-curious.webp"),
@@ -188,8 +188,7 @@ export const PROJECTS: Project[] = [
 		orientation: "landscape",
 		slug: "burrow",
 		stack: ["swift", "swiftui", "appkit", "ssh"],
-		summary:
-			"a tiny native mac app for developers. clean, understand, back up.",
+		summary: "tiny native mac app for developers.",
 		title: "burrow",
 		video: withBase("/media/burrow.mp4"),
 		year: 2026,
@@ -201,7 +200,7 @@ export const PROJECTS: Project[] = [
 		orientation: "landscape",
 		slug: "aarthiqai",
 		stack: ["tanstack start", "hono", "workers", "pipecat"],
-		summary: "plan a home loan by chatting or talking to an ai advisor.",
+		summary: "conversational home-loan planner for india.",
 		title: "aarthiq",
 		video: withBase("/media/aarthiq.mp4"),
 		year: 2026,
@@ -472,6 +471,10 @@ export const monthsWorked = (now: Date = new Date()) => {
 
 /** worked out at build time; the pages are static */
 export const yearsShipping = () => Math.round(monthsWorked() / MONTHS_PER_YEAR);
+
+/** the year the first role started, as stormej.me counts "2021 to now" */
+export const firstYear = () =>
+	Math.min(...WORK.map((item) => Number(item.start.slice(0, 4))));
 
 export const STATS = {
 	contributions2025: 3509,

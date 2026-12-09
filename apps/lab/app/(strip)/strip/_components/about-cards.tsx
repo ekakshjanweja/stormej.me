@@ -1,11 +1,4 @@
-import {
-	LINKS,
-	PERSON,
-	STACK,
-	STATS,
-	WORK,
-	yearsShipping,
-} from "@/lib/profile";
+import { firstYear, LINKS, PERSON, STACK, STATS, WORK } from "@/lib/profile";
 import { ExternalLink } from "./external-link";
 import type { FaceCard } from "./faces";
 
@@ -48,7 +41,7 @@ export const PRACTICE_CARD: FaceCard = {
 				))}
 			</ul>
 			<p className="face-card-meta">
-				{STATS.startups} teams · {yearsShipping()} years shipping ·{" "}
+				{STATS.startups} roles, {firstYear()} to now ·{" "}
 				{STATS.contributions2025.toLocaleString("en-US")} contributions in 2025
 			</p>
 		</>

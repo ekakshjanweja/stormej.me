@@ -9,7 +9,7 @@ import {
 } from "react";
 import { withBase } from "@/lib/base";
 import type { YearTotal } from "@/lib/github-activity";
-import { STATS, WORK, yearsShipping } from "@/lib/profile";
+import { firstYear, STATS, WORK } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import { useMovable } from "../_lib/movable";
 import { StripArea } from "./area";
@@ -191,12 +191,12 @@ export function WorkTabs({ github }: { github: YearTotal | null }) {
 				<div className="s-glance-col" data-process-index="">
 					<dl className="s-stats">
 						<div>
-							<dt>years shipping</dt>
-							<dd>{yearsShipping()}</dd>
+							<dt>roles</dt>
+							<dd>{STATS.startups}</dd>
 						</div>
 						<div>
-							<dt>teams</dt>
-							<dd>{STATS.startups}</dd>
+							<dt>since</dt>
+							<dd>{firstYear()}</dd>
 						</div>
 					</dl>
 					<GithubActivity latest={github} />

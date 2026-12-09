@@ -19,7 +19,7 @@ import { ProgressiveImage } from "./progressive-image";
    (and opens into its film); one without gets a card of its own name and
    what it's made with, with any stills dropped loosely on top */
 
-const PICKS = ["burrow", "aarthiqai", "better-auth-flutter"]
+const PICKS = ["umber", "burrow", "aarthiqai"]
 	.map((slug) => PROJECTS.find((project) => project.slug === slug))
 	.filter((project): project is Project => project !== undefined);
 
