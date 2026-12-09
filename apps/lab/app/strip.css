@@ -129,6 +129,13 @@ em {
 	z-index: 40;
 	pointer-events: none;
 	mix-blend-mode: difference;
+	transition: opacity var(--dur-short) var(--ease-out);
+}
+
+/* the line measures the sideways ride; once the ride is over and the page
+   runs on down into the chat and the footer, it has nothing left to say */
+.progress[data-done] {
+	opacity: 0;
 }
 
 .progress[data-axis="x"] {

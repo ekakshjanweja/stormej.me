@@ -12,7 +12,7 @@ import {
 	useEntrance,
 } from "../_lib/gsap";
 import { type Along, at } from "../_lib/reveals";
-import { PRACTICE_CARD, STACK_CARD } from "./about-cards";
+import { INTRO_CARD, PRACTICE_CARD, STACK_CARD } from "./about-cards";
 import { StripArea } from "./area";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
@@ -24,18 +24,19 @@ import { Magnetic, MagneticFace } from "./magnetic";
 import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
 
-/* near the end: two faces. stacked they sit in a row in the margin;
-   sideways they scatter about the panel, away from the words */
-/* reached for, each opens a card of what the about page said */
+/* about's faces: three, in a row under its tag, in every layout. reached
+   for, each opens a card of what the about page said */
 const END_FACES: FacePhoto[] = [
+	{ ...PORTRAITS.elevator, card: INTRO_CARD },
 	{ ...PORTRAITS.shimla, card: PRACTICE_CARD },
 	{ ...PORTRAITS.rooftop, card: STACK_CARD },
 ];
-/* two spots, well apart and clear of the slogan, so one face's card never
-   covers the other face. which face lands where still changes each visit */
+/* the faces sit in a row under the about tag (reading.css), so a spot only
+   gives each one its size and tilt, dealt afresh each visit */
 const END_SPOTS: Spot[] = [
-	{ left: "8%", size: 4.75, tilt: -7, top: "52%" },
-	{ right: "9%", size: 4.25, tilt: 6, top: "16%" },
+	{ size: 4.75, tilt: -7 },
+	{ size: 4.25, tilt: 6 },
+	{ size: 4.5, tilt: -4 },
 ];
 
 const WORDS = ["mobile", "ai", "native", "full stack"] as const;
@@ -124,7 +125,7 @@ const reveals = (along: Along) => {
 		});
 	}
 
-	signOff(along);
+	signOff();
 };
 
 /* arriving at "let's have a chat" signs the page off: the five tab
@@ -134,11 +135,11 @@ const reveals = (along: Along) => {
    either direction, and never under reduced motion (reveals don't run
    then), where the strokes are simply there */
 const SIGN_OFF_COOLDOWN_MS = 4000;
-/* sideways it fires once the panel is well onto the screen; stacked, once
-   its top is a little above the middle */
-const SIGN_OFF_AT = { sideways: "40%", stacked: "55%" } as const;
+/* it sits below the sideways ride in both layouts, so it fires once its
+   top is a little above the middle */
+const SIGN_OFF_AT = "55%";
 
-const signOff = (along: Along) => {
+const signOff = () => {
 	const strokes = gsap.utils.toArray<HTMLElement>("[data-sign-off] > span");
 	const panel = strokes[0]?.closest("section");
 	if (!panel) {
@@ -168,7 +169,7 @@ const signOff = (along: Along) => {
 		onEnter: fire,
 		onEnterBack: fire,
 		trigger: panel,
-		...at(along, along ? SIGN_OFF_AT.sideways : SIGN_OFF_AT.stacked),
+		...at(undefined, SIGN_OFF_AT),
 	});
 };
 
@@ -255,46 +256,47 @@ export function Home({ github }: { github: YearTotal | null }) {
 
 				{/* the music closes the strip, just before the chat */}
 				<HomeMore />
-
-				<StripArea
-					area="pencil"
-					aria-labelledby="outro-title"
-					className="s-outro"
-					label="contact"
-				>
-					<h2 className="statement" id="outro-title">
-						let's have a chat
-					</h2>
-					<span aria-hidden="true" className="s-sign-off" data-sign-off="">
-						{(["work", "projects", "blog", "trove", "about"] as const).map(
-							(area) => (
-								<span className={`a-${area}`} key={area} />
-							)
-						)}
-					</span>
-					<div className="actions">
-						<Magnetic>
-							<EmailPopover className="btn btn-solid">
-								<MagneticFace>{PERSON.email}</MagneticFace>
-							</EmailPopover>
-						</Magnetic>
-						<Magnetic>
-							<ExternalLink className="ln a-pencil" href={LINKS.cal}>
-								<MagneticFace>book a call</MagneticFace>
-							</ExternalLink>
-						</Magnetic>
-						<Magnetic>
-							<button
-								className="ln a-pencil s-link-button"
-								onClick={backToStart}
-								type="button"
-							>
-								<MagneticFace>back to the start</MagneticFace>
-							</button>
-						</Magnetic>
-					</div>
-				</StripArea>
 			</Sideways>
+			{/* the ride ends on the music; the chat follows it down the page,
+			    straight into the footer, so the last screen is never empty */}
+			<StripArea
+				area="pencil"
+				aria-labelledby="outro-title"
+				className="s-outro"
+				label="contact"
+			>
+				<h2 className="statement" id="outro-title">
+					let's have a chat
+				</h2>
+				<span aria-hidden="true" className="s-sign-off" data-sign-off="">
+					{(["work", "projects", "blog", "trove", "about"] as const).map(
+						(area) => (
+							<span className={`a-${area}`} key={area} />
+						)
+					)}
+				</span>
+				<div className="actions">
+					<Magnetic>
+						<EmailPopover className="btn btn-solid">
+							<MagneticFace>{PERSON.email}</MagneticFace>
+						</EmailPopover>
+					</Magnetic>
+					<Magnetic>
+						<ExternalLink className="ln a-pencil" href={LINKS.cal}>
+							<MagneticFace>book a call</MagneticFace>
+						</ExternalLink>
+					</Magnetic>
+					<Magnetic>
+						<button
+							className="ln a-pencil s-link-button"
+							onClick={backToStart}
+							type="button"
+						>
+							<MagneticFace>back to the start</MagneticFace>
+						</button>
+					</Magnetic>
+				</div>
+			</StripArea>
 		</div>
 	);
 }

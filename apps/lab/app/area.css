@@ -742,17 +742,12 @@ dialog.film:not([open]) {
 		width: min(50vw, 44rem);
 	}
 
-	.sw-track .s-contact .statement,
-	.sw-track .s-outro .statement {
+	.sw-track .s-contact .statement {
 		font-size: min(var(--text-display), 11vh);
 	}
 
 	.sw-track .ab-spin {
 		padding-right: 14vw;
-	}
-
-	.sw-track > .s-outro {
-		width: 100vw;
 	}
 
 	.sw-track .area-title {

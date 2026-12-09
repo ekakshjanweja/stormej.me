@@ -207,41 +207,36 @@
 	}
 }
 
-/* stacked, or no room to scatter them: a small loose row in the margin
-   instead, under the mark. a card opens under the row, as wide as there's
-   room for, since beside a face it would run off a narrow screen */
-@media (max-width: 1279px),
-	not all and (min-width: 1200px) and (min-height: 600px) and (
-		hover: hover
-	) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.faces {
-		position: relative;
-		display: flex;
-		gap: 0.9rem;
-		width: fit-content;
-		max-width: 100%;
-		margin-bottom: 1.5rem;
-	}
+/* the faces sit in a small loose row in the margin, under the tag, in
+   every layout: scattered across a panel they read as strays. a card opens
+   under the row, as wide as there's room for */
+.faces {
+	position: relative;
+	display: flex;
+	gap: 0.9rem;
+	width: fit-content;
+	max-width: 100%;
+	margin-bottom: 1.5rem;
+}
 
-	.face-spot {
-		position: static;
-		inset: auto !important;
-	}
+.face-spot {
+	position: static;
+	inset: auto !important;
+}
 
-	.face {
-		position: relative;
-	}
+.face {
+	position: relative;
+}
 
-	.face-card,
-	.face-spot[data-side="left"] .face-card,
-	.face-spot[data-lift="up"] .face-card {
-		top: calc(100% + 0.75rem);
-		right: auto;
-		bottom: auto;
-		left: 0;
-		width: min(20rem, calc(100vw - 2 * var(--pad)));
-		transform-origin: left top;
-	}
+.face-card,
+.face-spot[data-side="left"] .face-card,
+.face-spot[data-lift="up"] .face-card {
+	top: calc(100% + 0.75rem);
+	right: auto;
+	bottom: auto;
+	left: 0;
+	width: min(20rem, calc(100vw - 2 * var(--pad)));
+	transform-origin: left top;
 }
 
 @media (prefers-reduced-motion: reduce) {

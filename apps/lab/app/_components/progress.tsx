@@ -31,6 +31,14 @@ export function Progress() {
 			const max = document.documentElement.scrollHeight - window.innerHeight;
 			const progress = max > 0 ? window.scrollY / max : 0;
 			bar.style.transform = `${axis}(${progress})`;
+			/* sideways, the ride is over once its pinned screen starts to
+			   scroll away */
+			const pin = document.querySelector(".sw-pin");
+			const done =
+				sideways &&
+				pin !== null &&
+				pin.getBoundingClientRect().bottom < window.innerHeight - 1;
+			bar.parentElement?.toggleAttribute("data-done", done);
 		};
 		update();
 		/* lenis drives the real window scroll, so this hears it too. a new
