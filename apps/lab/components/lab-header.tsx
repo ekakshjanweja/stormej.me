@@ -4,7 +4,7 @@ import { AREAS, NAV_AREAS } from "@stormej/design/areas";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { withBase } from "@/lib/base";
-import { LINKS, SITE } from "@/lib/profile";
+import { HOME, LINKS, SITE } from "@/lib/profile";
 import { HeaderSound } from "./sfx";
 import { ThemeButton } from "./theme-button";
 
@@ -62,7 +62,7 @@ export function LabHeader({ className }: { className?: string }) {
 			const key = event.key.toLowerCase();
 			const path = SHORTCUT_PATHS[key];
 			if (path) {
-				window.location.assign(`${SITE}${path === "/" ? "" : path}`);
+				window.location.assign(path);
 				return;
 			}
 			if (key === "t") {
@@ -88,7 +88,7 @@ export function LabHeader({ className }: { className?: string }) {
 					aria-label="stormej, home"
 					className="brand"
 					data-site-brand
-					href={SITE}
+					href={HOME}
 				>
 					<Image
 						alt=""

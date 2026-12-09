@@ -1,7 +1,7 @@
 import { AREAS } from "@stormej/design/areas";
 import Image from "next/image";
 import { LAB_INDEX, withBase } from "@/lib/base";
-import { LINKS, SITE } from "@/lib/profile";
+import { HOME, LINKS, SITE } from "@/lib/profile";
 import { Clock } from "./clock";
 import { TintSwitch } from "./tint-switch";
 
@@ -33,7 +33,7 @@ export function LabFooter() {
 	return (
 		<footer className="wrap cols colophon">
 			<div className="colo-mark">
-				<a aria-label="stormej, home" className="brand" href={SITE}>
+				<a aria-label="stormej, home" className="brand" href={HOME}>
 					<Image
 						alt=""
 						height={30}

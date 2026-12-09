@@ -1,10 +1,20 @@
 /* the facts every experiment draws on, copied from apps/web/content and
-   the stormej.studio instagram so the lab stays standalone. links point at
-   the live site; media paths already carry the base path */
+   the stormej.studio instagram so the lab stays standalone. links to the
+   main site are same-origin paths; media paths already carry the base
+   path */
 
 import { withBase } from "./base";
 
-export const SITE = "https://www.stormej.me";
+/** stormej.me as a full url, only where a full url is required (metadata,
+    a link shared elsewhere). links use SITE below */
+export const SITE_URL = "https://www.stormej.me";
+/** the main site's pages, as same-origin paths ("" + "/work"): in
+    production both apps are one origin (vercel.json), and in dev the
+    rewrites in both next configs join them. plain anchors, never
+    next/link, so the lab's basePath can't prefix them */
+export const SITE = "";
+/** the main site's home */
+export const HOME = "/";
 export const INSTAGRAM = "https://www.instagram.com/stormej.studio/";
 
 export const PERSON = {

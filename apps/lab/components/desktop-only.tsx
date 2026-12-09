@@ -2,7 +2,7 @@
 
 import { Activity, type ReactNode, useSyncExternalStore } from "react";
 import { DESKTOP } from "@/lib/desktop";
-import { SITE } from "@/lib/profile";
+import { HOME } from "@/lib/profile";
 import "./desktop-only.css";
 
 const useMatches = (query: string) =>
@@ -48,7 +48,7 @@ export function DesktopOnly({ children }: { children: ReactNode }) {
 							meanwhile.
 						</p>
 						<p className="actions">
-							<a className="btn btn-solid a-about" href={SITE}>
+							<a className="btn btn-solid a-about" href={HOME}>
 								see the portfolio <span aria-hidden="true">→</span>
 							</a>
 						</p>
