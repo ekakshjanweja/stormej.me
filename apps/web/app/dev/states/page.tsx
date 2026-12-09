@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { YearUnavailable } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import {
@@ -23,8 +24,11 @@ export const metadata: Metadata = {
 /** every empty, loading and error state the site can show, fed empty
     lists and a failed fetch, so they can be looked at side by side. dev
     only: production 404s unless SHOW_DEV_STATES=1 (the capture's server) */
-export default function StatesPage() {
-	/* production 404s, unless a capture's own server opts in to show it */
+export default async function StatesPage() {
+	/* production 404s, unless a capture's own server opts in to show it. the
+	   flag is read per request: prerendered at build, the build's env (no
+	   flag) would bake the 404 in, whatever the server is started with */
+	await connection();
 	if (
 		process.env.NODE_ENV === "production" &&
 		process.env.SHOW_DEV_STATES !== "1"
