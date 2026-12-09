@@ -618,6 +618,12 @@ dialog.film:not([open]) {
 		padding-bottom: var(--space-2xl);
 	}
 
+	/* on a phone the reel is the first thing past the words, and fills the
+	   column, so both its edges sit on the text's */
+	.s-hero-reels .hr {
+		width: 100%;
+	}
+
 	.s-work-panel {
 		gap: var(--space-lg);
 	}
@@ -671,11 +677,14 @@ dialog.film:not([open]) {
 		position: static;
 	}
 
+	/* the hero keeps the header's edges: the words on its left edge, the
+	   reel's right edge on its right */
 	.sw-track > .s-intro {
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 6vw;
 		align-items: center;
 		width: 100vw;
+		padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
 		border-left: 0;
 	}
 
@@ -684,10 +693,15 @@ dialog.film:not([open]) {
 		grid-column: auto;
 	}
 
-	/* the clip sets the figure's width, so its caption wraps under it */
+	/* the clip sets the figure's width, so its caption wraps under it, and
+	   the reel fills it: big enough to carry the first screen */
 	.sw-track .s-hero-figure {
-		width: calc(min(58vh, 34rem) * min(0.9, var(--clip-ratio)));
+		width: calc(min(70vh, 40rem) * min(0.9, var(--clip-ratio)));
 		max-width: none;
+	}
+
+	.sw-track .s-hero-reels .hr {
+		width: 100%;
 	}
 
 	.sw-track .s-intro .statement {
