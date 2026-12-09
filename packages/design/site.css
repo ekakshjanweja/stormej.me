@@ -500,9 +500,9 @@ kbd,
 /* the index in three even rows of three, so nothing is left alone */
 .colo-index ul {
 	display: grid;
-	grid-template-columns: repeat(3, max-content);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--space-sm) var(--space-md);
-	justify-content: start;
+	justify-items: start;
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -3110,4 +3110,31 @@ a.outcome:focus-visible .ln {
 
 :root:not(.dark) .plate-live .temp {
 	color: var(--ink-2);
+}
+
+/* when the live number doesn't come back, the paper's quiet figure sits
+   at the top of its column, not floating at the foot of an empty one */
+.numeral-quiet {
+	align-self: start;
+}
+
+/* a year line that opens its area needs no rule above it */
+.area-body > .year:first-child {
+	padding-top: 0;
+	margin-top: 0;
+	border-top: 0;
+}
+
+/* a solid button waiting for input reads as an outline, not a grey wash */
+.btn-solid:disabled,
+.btn-solid[aria-disabled="true"] {
+	color: var(--ink-3);
+	background: transparent;
+	border-color: var(--rule-2);
+	opacity: 1;
+}
+
+/* the blog speaks lowercase, older posts' titles included */
+.a-blog :is(.row .name, .post-title, .post-end .t) {
+	text-transform: lowercase;
 }

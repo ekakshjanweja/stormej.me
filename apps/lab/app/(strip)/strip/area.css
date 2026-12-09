@@ -863,11 +863,11 @@ dialog.film:not([open]) {
 	z-index: 2;
 }
 
-/* the scroll progress keeps to the left edge: the right one carries the
-   site's thumb index */
+/* stacked, strip is a page like any other and the site's thumb index tells
+   where you are; its own vertical progress rule would only be a stray line
+   beside the text. sideways, the horizontal progress stays */
 .progress[data-axis="y"] {
-	right: auto;
-	left: var(--space-md);
+	display: none;
 }
 
 /* media lies flat on the page, as on the main site */
