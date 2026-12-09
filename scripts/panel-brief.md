@@ -1,0 +1,48 @@
+# design panel brief: stormej.me, the highlighter rebuild
+
+you are one seat on a three-seat design panel. score the rendered site out of 10, on your own, from the screenshots named below. you will not see the other seats' scores and you should not guess them.
+
+## what the owner asked for, verbatim, in order
+
+1. "i want to improve my website main goal is to have a unified design language and a very mature polished design go accross the web see what type of website do engineers similar to me have. also here are few directions i like https://www.dhruvdeora.com/ https://www.yashsehgal.com/ https://www.aniketpawar.com/ [...] i would like you do go radical take bold decisions and come up with something unique as well as of my taste"
+2. "another thing we can experiment with colors as well"
+3. "can i see what is being changed on my mac simultaneously"
+4. "okay i dont like the direction you are going in keep the logo the same and build things from scratch no need to take inspiration from current site"
+
+statement 4 governs. resemblance to the owner's previous site earns nothing; if anything in the shots looks like the old site (sage/green paper, a heavy black grotesk name, a green github-squares motif as the signature, italic serif section labels), count it against the score.
+
+## the direction it is judged against ("highlighter")
+
+the owner chose this direction from four comps. judge the build against it, not against your own taste for a different direction:
+
+- spec comp, read the files and look at the shots: `/home/stormej/.factory/directions/r2/a/index.html`, `inner.html`, `site.css`, and `/home/stormej/.factory/directions/r2/a/shots/*.png` (home and a blog post, 1440 and 390, light and dark).
+- the idea: a well-set book someone took seven markers to. warm paper (light #f8f5f0, dark #120e0b), Erode serif for statements and headings, Schibsted Grotesk for text, Fragment Mono for labels and figures. seven marker inks, one per area (work, projects, blog, publication, trove, watch, about), used as highlighter strokes under links and as area tags; a thumb index of ink tabs on the right edge; a contents list with dotted leaders and counts in the hero.
+- one addition from a second comp: a "work wall", a justified wall of real project media (screens, clips, a live lumen remote tile) where an entry and its tiles light each other up, set in the highlighter language. it has to make sense without hover and on a phone.
+- known weak spots of the comp that the build was asked to fix, not copy: every section below the hero repeating one template, and dark product screenshots fighting the paper.
+
+## the three sites the owner likes (look at all six images at full size)
+
+`/home/stormej/.factory/evidence/bae328d1/build-1/research/ref-dhruvdeora-com-1440.png`, `-390.png`, `ref-yashsehgal-com-1440.png`, `-390.png`, `ref-aniketpawar-com-1440.png`, `-390.png`. what they share: content first, quiet confidence, craft in small details, colour in small deliberate doses, work shown visually. the build should match their level of restraint and finish while having its own idea. (do not open `ref-stormej-me-*`: that is the rejected old site.)
+
+## hard constraints (beat any preference of yours)
+
+- the logo is unchanged: the black rounded tile with the white bolt. do not ask for it to be redrawn or recoloured.
+- one design language across every route of the main site and the lab (`/experiments/...`): one set of tokens, type, spacing, motion, header and footer.
+- light and dark both designed; WCAG AA text contrast; 390 and 1440 with no sideways scroll; visible keyboard focus; reduced motion respected; loading, empty and error states designed.
+- no emoji; only real content (work, projects, posts, the publication and numbers come from the repo or a live fetch).
+
+## what to look at
+
+the capture folder is given in your task message. it holds one png per route, width and scheme (`<route>-<1440|390>-<light|dark>.png`, full page) and a contact sheet per route in `sheets/` (desktop light, desktop dark, phone light, phone dark side by side). start with the sheets for an overview, then open the full-size shots for anything you judge. every route counts: home, work, a work case study, projects, a project, blog, a blog post, publications, the publication, trove, a trove piece, watch, gear, about, privacy, terms, vault, experiments, a 404, a dev states page (empty, loading and error states), the lab index, the lab's strip experiment and its 404.
+
+## how to score
+
+one number out of 10 for the whole site as it renders, where 10 is a site you would put next to the three references without hesitation and 7 is competent but generic. weigh: (1) fidelity to the highlighter spec and its signature devices, (2) one unified language across every route and both apps, (3) typographic hierarchy, spacing rhythm and alignment, (4) polish of details, states and both themes, (5) phone layouts, (6) the work wall, (7) distinctiveness without loudness.
+
+answer in this shape and nothing else:
+
+```
+score: <number with one decimal>/10
+strongest: <three short bullets>
+weakest: <the three changes that would raise your score most, most important first, each naming the route(s) and what exactly is wrong>
+```
