@@ -1374,7 +1374,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
    film or still per project, large, on a mat tinted with an ink of its
    own, the words kept to a name, one line, year and kind, and the way in.
    the first runs the column, the next two share a row. the frame has one
-   shape (16:10), so a cover swapped in the content file never moves the
+   shape (16:9, a film's), so a cover swapped in the content file never moves the
    layout; the media fills it. in dark the mat is the ink deep on black,
    still a step off the page so a dark app screen keeps its edge */
 .features {
@@ -1427,7 +1427,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .feature-frame {
 	width: 100%;
-	aspect-ratio: 16 / 10;
+	aspect-ratio: 16 / 9;
 	box-shadow:
 		inset 0 0 0 1px var(--plate-rule),
 		0 24px 48px -30px

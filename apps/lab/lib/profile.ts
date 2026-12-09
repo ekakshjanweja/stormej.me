@@ -156,8 +156,8 @@ export const PROJECTS: Project[] = [
 		stack: ["typescript", "swiftui", "tauri", "hono"],
 		summary: "drop in your clips, get a reel in your voice.",
 		title: "umber",
-		/* no clip until umber's launch film is in: its old walkthrough shows
-		   the look before the redesign */
+		/* a silent 10 s cut of umber's launch film */
+		video: withBase("/media/umber.mp4"),
 		year: 2026,
 	},
 	{
