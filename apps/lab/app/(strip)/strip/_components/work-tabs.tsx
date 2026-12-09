@@ -11,6 +11,7 @@ import { withBase } from "@/lib/base";
 import { STATS, WORK, yearsShipping } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import { useMovable } from "../_lib/movable";
+import { StripArea } from "./area";
 import { GithubActivity } from "./github-activity";
 import { PageLink } from "./page-link";
 import { ProgressiveImage } from "./progressive-image";
@@ -174,97 +175,100 @@ export function WorkTabs() {
 	const logo = LOGOS[job.slug];
 
 	return (
-		<section
+		<StripArea
+			area="work"
 			aria-labelledby="glance-title"
 			className="s-process s-work"
 			data-process=""
+			label="work"
+			note="at a glance"
 		>
-			<div className="s-glance-col" data-process-index="">
-				<p className="s-index">03/ at a glance</p>
-				<h2 className="s-glance-title" id="glance-title">
-					right now: {NOW?.role ?? "building"} at{" "}
-					<em>{NOW?.company ?? "bullzeye"}</em>.
-				</h2>
-				<dl className="s-stats">
-					<div>
-						<dt>years shipping</dt>
-						<dd>{yearsShipping()}</dd>
-					</div>
-					<div>
-						<dt>teams</dt>
-						<dd>{STATS.startups}</dd>
-					</div>
-				</dl>
-				<GithubActivity />
-				<p className="s-tabs-hint">pick a team</p>
-				<div
-					aria-label="teams"
-					className="s-logos"
-					onKeyDown={onKeyDown}
-					ref={tabsRef}
-					role="tablist"
-				>
-					{WORK.map((item) => (
-						<LogoTab
-							active={item.slug === selected}
-							company={item.company}
-							id={id}
-							key={item.slug}
-							onPick={setSelected}
-							slug={item.slug}
-						/>
-					))}
-				</div>
-			</div>
-
-			<div
-				aria-labelledby={`${id}-${job.slug}`}
-				className="s-process-body s-work-panel"
-				id={`${id}-panel`}
-				key={job.slug}
-				role="tabpanel"
-			>
-				<div className="s-shots" data-process-shot="">
-					{screens.length > 0 ? (
-						<ShotCycle alt={`the ${job.company} app`} screens={screens} />
-					) : (
-						<span className="cycle cycle-empty">
-							{logo ? (
-								<span className="cycle-logo">
-									<ProgressiveImage
-										alt=""
-										fill
-										sizes="160px"
-										src={withBase(logo)}
-									/>
-								</span>
-							) : null}
-							<span className="cycle-note">screens coming soon</span>
-						</span>
-					)}
-				</div>
-				<div className="s-process-meta">
-					<p className="s-caption">
-						<span>{years(job.start, job.end)}</span>
-						<span>{job.role}</span>
-					</p>
-					<h3 className="s-process-title" data-process-title="">
-						<span>{job.company}</span>
-						<span>
-							<em>{PRODUCT[job.slug] ?? job.tech.slice(0, 2).join(" · ")}</em>
-						</span>
-					</h3>
-					<p className="s-process-text">{job.summary}</p>
-					<PageLink
-						className="s-detail"
-						data-cursor="nav"
-						href={job.href}
-						label={job.company}
+			<h2 className="area-title s-glance-title" id="glance-title">
+				right now: {NOW?.role ?? "building"} at {NOW?.company ?? "bullzeye"}.
+			</h2>
+			<div className="s-work-grid">
+				<div className="s-glance-col" data-process-index="">
+					<dl className="s-stats">
+						<div>
+							<dt>years shipping</dt>
+							<dd>{yearsShipping()}</dd>
+						</div>
+						<div>
+							<dt>teams</dt>
+							<dd>{STATS.startups}</dd>
+						</div>
+					</dl>
+					<GithubActivity />
+					<p className="s-tabs-hint">pick a team</p>
+					<div
+						aria-label="teams"
+						className="s-logos"
+						onKeyDown={onKeyDown}
+						ref={tabsRef}
+						role="tablist"
 					>
-						view details <span aria-hidden="true">→</span>
-					</PageLink>
+						{WORK.map((item) => (
+							<LogoTab
+								active={item.slug === selected}
+								company={item.company}
+								id={id}
+								key={item.slug}
+								onPick={setSelected}
+								slug={item.slug}
+							/>
+						))}
+					</div>
+				</div>
+
+				<div
+					aria-labelledby={`${id}-${job.slug}`}
+					className="s-process-body s-work-panel"
+					id={`${id}-panel`}
+					key={job.slug}
+					role="tabpanel"
+				>
+					<div className="s-shots" data-process-shot="">
+						{screens.length > 0 ? (
+							<ShotCycle alt={`the ${job.company} app`} screens={screens} />
+						) : (
+							<span className="cycle cycle-empty">
+								{logo ? (
+									<span className="cycle-logo">
+										<ProgressiveImage
+											alt=""
+											fill
+											sizes="160px"
+											src={withBase(logo)}
+										/>
+									</span>
+								) : null}
+								<span className="cycle-note">screens coming soon</span>
+							</span>
+						)}
+					</div>
+					<div className="s-process-meta">
+						<p className="s-caption">
+							<span>{years(job.start, job.end)}</span>
+							<span>{job.role}</span>
+						</p>
+						<h3 className="s-process-title" data-process-title="">
+							<span>{job.company}</span>
+							<span className="s-process-sub">
+								{PRODUCT[job.slug] ?? job.tech.slice(0, 2).join(" · ")}
+							</span>
+						</h3>
+						<p className="s-process-text">{job.summary}</p>
+						<PageLink
+							className="btn btn-line btn-sm s-detail"
+							data-cursor="nav"
+							href={job.href}
+							label={job.company}
+						>
+							view details <span aria-hidden="true">→</span>
+						</PageLink>
+					</div>
 				</div>
 			</div>
-		</section>
+		</StripArea>
 	);
 }

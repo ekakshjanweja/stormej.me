@@ -8,8 +8,9 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const GROW_TO = 110;
 const MIN_HOLD_MS = 220;
 
-/* hover drops ink where the pointer comes in; the drops grow and fuse
-   through a goo filter until the button is full. leaving drains them */
+/* a .btn that fills with liquid ink: hover drops ink where the pointer
+   comes in; the drops grow and fuse through a goo filter until the button
+   is full. leaving drains them. with less motion asked for it just fills */
 export function LiquidButton({
 	children,
 	href,
@@ -68,7 +69,7 @@ export function LiquidButton({
 
 	return (
 		<PageLink
-			className="liquid"
+			className="btn btn-line liquid"
 			data-cursor="cta"
 			href={href}
 			label={label}

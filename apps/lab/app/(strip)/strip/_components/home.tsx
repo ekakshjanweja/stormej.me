@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import { LINKS, PERSON, PLAYABLE_REELS, PORTRAITS, SITE } from "@/lib/profile";
+import { LINKS, PERSON, PORTRAITS, PROJECTS, SITE } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import {
 	gsap,
@@ -11,39 +11,41 @@ import {
 	useEntrance,
 } from "../_lib/gsap";
 import { type Along, at } from "../_lib/reveals";
-import { letters } from "../_lib/split";
 import { PRACTICE_CARD, STACK_CARD } from "./about-cards";
-import { DragReel } from "./drag-photo";
+import { StripArea } from "./area";
+import { DragPhoto } from "./drag-photo";
+import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { type FacePhoto, Faces, type Spot } from "./faces";
 import { HomeBuilds, HomeMore } from "./home-more";
 import { LiquidButton } from "./liquid-button";
-import { Magnetic, PillFace } from "./magnetic";
+import { Magnetic, MagneticFace } from "./magnetic";
 import { ReelCycle } from "./reel-cycle";
 import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
 
-/* the desk reel, "one green square at a time", stands in for a portrait */
-/* near the end: two faces in the open space above the giant name, away
-   from the slogan */
+/* near the end: two faces. stacked they sit in a row in the margin;
+   sideways they scatter about the panel, away from the words */
 /* reached for, each opens a card of what the about page said */
 const END_FACES: FacePhoto[] = [
 	{ ...PORTRAITS.shimla, card: PRACTICE_CARD },
 	{ ...PORTRAITS.rooftop, card: STACK_CARD },
 ];
-/* two spots, well apart, so one face's card never covers the other face.
-   which face lands where still changes each visit */
+/* two spots, well apart and clear of the slogan, so one face's card never
+   covers the other face. which face lands where still changes each visit */
 const END_SPOTS: Spot[] = [
-	{ left: "28%", size: 4.75, tilt: -7, top: "24%" },
-	{ right: "9%", size: 4.25, tilt: 6, top: "30%" },
+	{ left: "8%", size: 4.75, tilt: -7, top: "52%" },
+	{ right: "9%", size: 4.25, tilt: 6, top: "16%" },
 ];
 
-const HERO_REEL =
-	PLAYABLE_REELS.find((reel) => reel.cover.includes("DejyibXiKjs")) ??
-	PLAYABLE_REELS[0];
+const WORDS = ["mobile", "ai", "native", "full stack"] as const;
+
+/* the hero's picture, the one you can drag: a real clip of a real build,
+   on the site's plate */
+const LUMEN = PROJECTS.find((project) => project.slug === "lumen");
 
 /* the hero, once the preloader or curtain lifts: masked lines rise and
-   un-squash, the photo springs up */
+   un-squash, the clip springs up */
 const heroEntrance = () => {
 	const lines = (selector: string, delay: number) => {
 		for (const [index, element] of gsap.utils
@@ -126,69 +128,26 @@ const reveals = (along: Along) => {
 		});
 	}
 
-	const contact = document.querySelector("[data-contact]");
-	if (contact) {
-		gsap
-			.timeline({ scrollTrigger: { trigger: contact, ...at(along, "80%") } })
-			.from("[data-role] > span", {
-				duration: 0.9,
-				ease: "power3.out",
-				stagger: 0.08,
-				yPercent: 110,
-			})
-			.from(
-				"[data-giant] > span",
-				{ duration: 1.1, ease: "expo.out", stagger: 0.06, yPercent: 100 },
-				0.1
-			);
-	}
-
-	const gradient = document.querySelector("[data-gradient]");
-	if (gradient && along) {
-		gsap.fromTo(
-			gradient,
-			{ scaleX: 0.05 },
-			{
-				ease: "none",
-				scaleX: 1.02,
-				scrollTrigger: {
-					containerAnimation: along,
-					end: "right 60%",
-					scrub: true,
-					start: "left right",
-					trigger: gradient,
-				},
-				transformOrigin: "left center",
-			}
-		);
-	}
-
 	cameraFlash(along);
 };
 
-/* the orb, nearly full, goes off like a camera flash: it charges, a soft
-   white bloom opens around it with a faint streak across, and a warm
-   afterimage burns off back into the dusk. the page stays readable through
+/* arriving at "let's have a chat" sets off a camera flash over it: a
+   charge, a soft bloom of light with a faint streak across, and an
+   afterimage of the ink that burns off. the page stays readable through
    it. it fires arriving from either direction, and never under reduced
    motion (reveals don't run then) */
-const ORB_FILTER = "blur(40px) saturate(0.85) brightness(1)";
 const FLASH_COOLDOWN_MS = 4000;
 /* the flash cue whines for this long before it pops */
 const FLASH_CHARGE = 0.27;
-/* sideways it fires as the orb's panel nears the left edge. stacked it
-   fires once the panel's top is this far down, which puts the orb's hot
-   band in the middle of the screen instead of halfway off the top */
-const FLASH_AT = { sideways: "8%", stacked: "25%" } as const;
-/* how far down the orb its hot centre sits. sideways it's the middle;
-   stacked, the dusk runs downwards and the light is the upper band, with
-   the night below it */
-const HOT_Y = { sideways: 0.5, stacked: 0.42 } as const;
+/* sideways it fires once the panel is well onto the screen; stacked, once
+   its top is a little above the middle */
+const FLASH_AT = { sideways: "40%", stacked: "55%" } as const;
 
 const cameraFlash = (along: Along) => {
 	const flash = document.querySelector<HTMLElement>("[data-flash]");
-	const orb = document.querySelector<HTMLElement>("[data-gradient]");
-	const panel = orb?.parentElement;
-	if (!(flash && orb && panel)) {
+	const target = document.querySelector<HTMLElement>("[data-flash-target]");
+	const panel = target?.closest("section");
+	if (!(flash && target && panel)) {
 		return;
 	}
 	const white = flash.querySelector("[data-flash-white]");
@@ -202,36 +161,21 @@ const cameraFlash = (along: Along) => {
 			return;
 		}
 		last = now;
-		/* the burst sits on the orb's hot centre, and follows it: stacked, the
-		   page keeps scrolling under the flash, and a bloom left where the
-		   orb was would end up over the outro's text */
+		/* the burst sits on the words and follows them, since the page can
+		   keep moving under the flash */
 		const follow = () => {
-			const box = orb.getBoundingClientRect();
+			const box = target.getBoundingClientRect();
 			flash.style.setProperty("--fx", `${box.left + box.width * 0.5}px`);
-			const hot = along ? HOT_Y.sideways : HOT_Y.stacked;
-			flash.style.setProperty("--fy", `${box.top + box.height * hot}px`);
+			flash.style.setProperty("--fy", `${box.top + box.height * 0.5}px`);
 		};
 		follow();
 		playSfx("flash");
 
 		const pop = FLASH_CHARGE;
 		gsap
-			.timeline({
-				onComplete: () => gsap.set(orb, { clearProps: "filter" }),
-				onUpdate: follow,
-			})
+			.timeline({ onUpdate: follow })
 			.set(flash, { visibility: "visible" })
-			/* the charge: the orb heats up */
-			.fromTo(
-				orb,
-				{ filter: ORB_FILTER },
-				{
-					duration: pop,
-					ease: "power2.in",
-					filter: "blur(40px) saturate(0.85) brightness(1.35)",
-				},
-				0
-			)
+			/* the charge */
 			.fromTo(
 				burn,
 				{ opacity: 0 },
@@ -247,11 +191,6 @@ const cameraFlash = (along: Along) => {
 				pop
 			)
 			.to(burn, { duration: 0.08, opacity: 0.45 }, pop)
-			.to(
-				orb,
-				{ duration: 0.08, filter: "blur(40px) saturate(0.85) brightness(2)" },
-				pop
-			)
 			.set(streak, { opacity: 0.35, scaleX: 0.2 }, pop)
 			.to(streak, { duration: 0.4, ease: "expo.out", scaleX: 1.1 }, pop)
 			/* the bloom draws straight back in, then the burn lingers and fades */
@@ -263,11 +202,6 @@ const cameraFlash = (along: Along) => {
 			.to(white, { duration: 0.7, ease: "power2.out", opacity: 0 }, pop + 0.06)
 			.to(streak, { duration: 0.5, ease: "power2.out", opacity: 0 }, pop + 0.06)
 			.to(burn, { duration: 1.5, ease: "power2.out", opacity: 0 }, pop + 0.1)
-			.to(
-				orb,
-				{ duration: 1.4, ease: "power2.out", filter: ORB_FILTER },
-				pop + 0.1
-			)
 			.set(flash, { visibility: "hidden" });
 	};
 
@@ -292,142 +226,123 @@ export function Home() {
 	return (
 		<div className="home" ref={rootRef}>
 			<Sideways reveal={reveals}>
-				<section aria-labelledby="hero-name" className="s-intro">
-					<div className="s-intro-left">
-						<p className="s-index">01/</p>
-						<p className="s-note">
-							from delhi,
-							<br />
-							with good coffee
+				<section aria-labelledby="hero-name" className="wrap cols hero s-intro">
+					<div className="hero-copy">
+						<p className="s-kicker">
+							<span className="mark a-pencil">strip</span>
+							<span className="note">from delhi, with good coffee</span>
 						</p>
-						<h1 className="s-name" data-hero-title="" id="hero-name">
-							{PERSON.first}
-							<br />
-							{PERSON.last}
+						<h1 className="statement" data-hero-title="" id="hero-name">
+							{PERSON.name}, {PERSON.role}.
 						</h1>
-					</div>
-					<div className="s-intro-right">
-						<p className="s-role" data-hero-title="">
-							early-stage
-							<br />
-							<em>engineer</em>
+						<p className="lede" data-hero-sub="">
+							based in delhi, building products from idea to production.
 						</p>
-						<div className="s-intro-row">
-							<div className="s-based">
-								<span aria-hidden="true" className="s-arrow">
-									→
-								</span>
-								<p data-hero-sub="">
-									based in delhi, building
-									<br />
-									products from idea
-									<br />
-									to production.
-								</p>
-							</div>
-							<div className="s-photo" data-hero-photo="">
-								<DragReel
-									alt="ekaksh's desk, a github contribution graph above the monitors: one green square at a time"
-									reel={HERO_REEL}
-								/>
-							</div>
+						<div className="actions">
+							<LiquidButton href={`${SITE}/work`} label="work">
+								see the work
+							</LiquidButton>
+							<ExternalLink className="ln a-about" href={LINKS.resume}>
+								resume
+							</ExternalLink>
 						</div>
 					</div>
+					{LUMEN?.video && LUMEN.image ? (
+						<DragPhoto
+							alt={`${LUMEN.title}, ${LUMEN.summary}`}
+							caption={
+								<>
+									<a className="ln a-projects" href={LUMEN.href}>
+										{LUMEN.title}
+									</a>{" "}
+									/ {LUMEN.summary}
+								</>
+							}
+							poster={LUMEN.image}
+							video={LUMEN.video}
+						/>
+					) : null}
 				</section>
 
-				<section aria-labelledby="expert-title" className="s-expert">
-					<div className="s-expert-left">
-						<p className="s-index">02/</p>
-						<h2 className="s-small-title" id="expert-title">
-							i build the product,
-							<br />
-							and the plumbing behind it
-						</h2>
-						<ReelCycle />
-					</div>
-					<div className="s-expert-right">
-						<ul aria-label="what i do" className="s-words">
-							<li className="s-word-mask">
-								<span data-strip-word="">mobile</span>
+				<StripArea
+					area="about"
+					aria-labelledby="expert-title"
+					className="s-expert"
+					label="what i do"
+				>
+					<h2 className="area-title" id="expert-title">
+						i build the product, and the plumbing behind it
+					</h2>
+					<ul aria-label="what i do" className="s-words">
+						{WORDS.map((word) => (
+							<li className="s-word-mask" key={word}>
+								<span data-strip-word="">{word}</span>
 							</li>
-							<li className="s-word-mask">
-								<em data-strip-word="">ai</em>
-							</li>
-							<li className="s-word-mask">
-								<span data-strip-word="">native</span>
-							</li>
-							<li className="s-word-mask">
-								<span data-strip-word="">full stack</span>
-							</li>
-						</ul>
-						<LiquidButton href={`${SITE}/work`} label="work">
-							see the work
-						</LiquidButton>
-					</div>
-				</section>
+						))}
+					</ul>
+					<ReelCycle />
+				</StripArea>
 
 				<WorkTabs />
 
 				<HomeBuilds />
 
-				<section
+				<StripArea
+					area="about"
 					aria-labelledby="contact-title"
 					className="s-contact"
-					data-contact=""
+					label="about"
+					note="early-stage engineer + problem solver"
+					side={
+						<Faces
+							className="faces-home"
+							photos={END_FACES}
+							spots={END_SPOTS}
+						/>
+					}
 				>
-					<Faces className="faces-home" photos={END_FACES} spots={END_SPOTS} />
-					<p className="s-index">04/</p>
-					<p className="s-role-line" data-role="">
-						<span>early-stage engineer</span>
-						<span>+ problem solver</span>
-					</p>
-					<h2 className="s-slogan" id="contact-title">
-						turning messy ideas
-						<br />
-						into fast, polished software
+					<h2 className="statement s-slogan" id="contact-title">
+						turning messy ideas into fast, polished software
 					</h2>
-					<p aria-hidden="true" className="s-giant" data-giant="">
-						{letters(PERSON.first).map(({ char, key }) => (
-							<span key={key}>{char}</span>
-						))}
-					</p>
-				</section>
+				</StripArea>
 
 				{/* the music closes the strip, just before the chat */}
 				<HomeMore />
 
-				<div aria-hidden="true" className="s-gradient">
-					<span className="s-orb" data-gradient="" />
-				</div>
-
-				<section aria-labelledby="outro-title" className="s-outro">
-					<h2 className="s-chat" id="outro-title">
-						let's have
-						<br />
-						<em>a chat</em>
+				<StripArea
+					area="about"
+					aria-labelledby="outro-title"
+					className="s-outro"
+					label="contact"
+				>
+					<h2 className="statement" data-flash-target="" id="outro-title">
+						let's have a chat
 					</h2>
-					<span aria-hidden="true" className="s-rule" />
-					<div className="s-pills">
+					<div className="actions">
 						<Magnetic>
-							<a className="pill" href={`mailto:${PERSON.email}`}>
-								<PillFace>{PERSON.email}</PillFace>
-							</a>
+							<EmailPopover className="btn btn-solid">
+								<MagneticFace>{PERSON.email}</MagneticFace>
+							</EmailPopover>
 						</Magnetic>
 						<Magnetic>
-							<ExternalLink className="pill" href={LINKS.cal}>
-								<PillFace>book a call</PillFace>
+							<ExternalLink className="btn btn-line" href={LINKS.cal}>
+								<MagneticFace>book a call</MagneticFace>
 							</ExternalLink>
 						</Magnetic>
 						<Magnetic>
-							<button className="pill" onClick={backToStart} type="button">
-								<PillFace>← back to the start</PillFace>
+							<button
+								className="btn btn-line"
+								onClick={backToStart}
+								type="button"
+							>
+								<MagneticFace>back to the start</MagneticFace>
 							</button>
 						</Magnetic>
 					</div>
-				</section>
+				</StripArea>
 			</Sideways>
 
-			{/* the orb's camera flash, over everything while it fires */}
+			{/* the camera flash, over everything while it fires */}
 			<div aria-hidden="true" className="s-flash" data-flash="">
 				<span className="s-flash-white" data-flash-white="" />
 				<span className="s-flash-burn" data-flash-burn="" />

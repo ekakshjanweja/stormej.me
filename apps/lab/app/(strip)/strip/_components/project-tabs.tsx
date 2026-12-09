@@ -187,7 +187,7 @@ export function ProjectTabs() {
 					})}
 				</div>
 				<PageLink
-					className="s-more-link"
+					className="ln a-projects s-more-link"
 					data-cursor="nav"
 					href={`${SITE}/projects`}
 					label="projects"

@@ -7,25 +7,26 @@ const REACH = 0.7;
 const PULL = 0.3;
 const TEXT_PULL = 0.15;
 
-/* a pill that leans toward the pointer when it's close, its label leaning
-   a little further, and fills from below on hover */
+/* a button that leans toward the pointer when it's close, its label
+   leaning a little further, and fills with ink from below on hover. a
+   mouse only, and never with less motion asked for */
 export function Magnetic({ children }: { children: ReactNode }) {
 	const rootRef = useRef<HTMLSpanElement>(null);
 
 	useEffect(() => {
 		const root = rootRef.current;
-		const pill = root?.firstElementChild as HTMLElement | null;
-		const text = pill?.querySelector<HTMLElement>("[data-text]");
-		const fill = pill?.querySelector<HTMLElement>("[data-fill]");
+		const button = root?.firstElementChild as HTMLElement | null;
+		const text = button?.querySelector<HTMLElement>("[data-text]");
+		const fill = button?.querySelector<HTMLElement>("[data-fill]");
 		const fine = window.matchMedia("(pointer: fine)").matches;
-		if (!(root && pill && text && fill && fine) || reducedMotion()) {
+		if (!(root && button && text && fill && fine) || reducedMotion()) {
 			return;
 		}
-		const pillX = gsap.quickTo(pill, "x", {
+		const buttonX = gsap.quickTo(button, "x", {
 			duration: 0.8,
 			ease: "power3.out",
 		});
-		const pillY = gsap.quickTo(pill, "y", {
+		const buttonY = gsap.quickTo(button, "y", {
 			duration: 0.8,
 			ease: "power3.out",
 		});
@@ -43,8 +44,8 @@ export function Magnetic({ children }: { children: ReactNode }) {
 			const dx = event.clientX - (box.left + box.width / 2);
 			const dy = event.clientY - (box.top + box.height / 2);
 			const near = Math.hypot(dx, dy) < box.width * REACH;
-			pillX(near ? dx * PULL : 0);
-			pillY(near ? dy * PULL : 0);
+			buttonX(near ? dx * PULL : 0);
+			buttonY(near ? dy * PULL : 0);
 			textX(near ? dx * TEXT_PULL : 0);
 			textY(near ? dy * TEXT_PULL : 0);
 		};
@@ -65,12 +66,12 @@ export function Magnetic({ children }: { children: ReactNode }) {
 			});
 		};
 		window.addEventListener("pointermove", onMove, { passive: true });
-		pill.addEventListener("pointerenter", onEnter);
-		pill.addEventListener("pointerleave", onLeave);
+		button.addEventListener("pointerenter", onEnter);
+		button.addEventListener("pointerleave", onLeave);
 		return () => {
 			window.removeEventListener("pointermove", onMove);
-			pill.removeEventListener("pointerenter", onEnter);
-			pill.removeEventListener("pointerleave", onLeave);
+			button.removeEventListener("pointerenter", onEnter);
+			button.removeEventListener("pointerleave", onLeave);
 		};
 	}, []);
 
@@ -81,12 +82,13 @@ export function Magnetic({ children }: { children: ReactNode }) {
 	);
 }
 
-/** the inside of a pill: the fill and the label the magnet moves */
-export function PillFace({ children }: { children: ReactNode }) {
+/** the inside of a magnetic button: the ink fill and the label the magnet
+    moves */
+export function MagneticFace({ children }: { children: ReactNode }) {
 	return (
 		<>
-			<span aria-hidden="true" className="pill-fill" data-fill="" />
-			<span className="pill-text" data-text="">
+			<span aria-hidden="true" className="magnetic-fill" data-fill="" />
+			<span className="magnetic-text" data-text="">
 				{children}
 			</span>
 		</>

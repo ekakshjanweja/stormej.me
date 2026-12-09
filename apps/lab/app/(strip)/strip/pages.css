@@ -823,21 +823,6 @@
 
 /* ─── on rotation: the month's top five as a crate of records ─── */
 
-.rec-head {
-	display: flex;
-	flex-direction: column;
-	gap: 0.9rem;
-}
-
-.rec-heading {
-	max-width: 14ch;
-	font-family: var(--font-serif);
-	font-size: clamp(2.25rem, 4.2vw, 3.75rem);
-	font-weight: 400;
-	line-height: 1;
-	letter-spacing: -0.02em;
-}
-
 /* playing right now: a quiet pill over the crate, the record turning in
    it and the time ticking along in one small line */
 .np {
@@ -1015,14 +1000,6 @@
 .rec-tag {
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
-	color: var(--ink-soft);
-}
-
-/* a very small note under the heading */
-.rec-note {
-	max-width: 17rem;
-	font-size: 0.75rem;
-	line-height: 1.5;
 	color: var(--ink-soft);
 }
 
@@ -1214,30 +1191,6 @@
 /* stacked, a slid record mustn't push the page sideways */
 .ab-spin {
 	overflow-x: clip;
-}
-
-@media (min-width: 1200px) and (min-height: 600px) and (hover: hover) and (
-		pointer: fine
-	) and (prefers-reduced-motion: no-preference) {
-	/* the heading to the left, low; the crate beside it, two rows tall */
-	.ab-spin {
-		flex-direction: row;
-		gap: 4rem;
-		align-items: flex-end;
-		width: max-content;
-		overflow-x: visible;
-	}
-
-	.rec-head {
-		width: 19rem;
-	}
-
-	/* everything stands on the floor, the heading's baseline, with a
-	   little less between the two sides and plenty after */
-	.ab-spin {
-		gap: 4.5rem;
-		padding-right: 18vw;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1481,68 +1434,9 @@
 
 /* ─── not found: a misprint ──────────────────────────────── */
 
-.lost-main {
-	gap: 2.5rem;
-	min-height: 100svh;
-	padding-bottom: 7rem;
-	overflow: hidden;
-}
-
-.lost-copy {
-	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-.lost-mark {
-	display: inline-flex;
-	gap: 0.6rem;
-	align-items: center;
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	color: var(--ink-2);
-	letter-spacing: 0.12em;
-}
-
-.lost-reg {
-	width: 1.25rem;
-	height: 1.25rem;
-}
-
-.lost-title {
-	font-family: var(--font-serif);
-	font-size: clamp(3.5rem, 16vw, 7.5rem);
-	font-weight: 400;
-	line-height: 0.9;
-	letter-spacing: -0.03em;
-}
-
-.lost-sub {
-	max-width: 30ch;
-	font-size: 1.0625rem;
-	line-height: 1.5;
-	color: var(--ink-soft);
-}
-
-.lost-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1.25rem 1.75rem;
-	align-items: center;
-}
-
-.lost-stage {
-	display: grid;
-	place-items: center;
-	font-family: var(--font-serif);
-	font-size: clamp(9rem, 56vw, 40rem);
-	line-height: 0.8;
-	letter-spacing: -0.05em;
-	user-select: none;
-}
-
+/* the 404's plates: three inks and the black, stacked in one cell and
+   slipped apart (lost.tsx). the page around them is the site's state page
+   (area.css) */
 .lost-plate {
 	grid-area: 1 / 1;
 	color: var(--plate-ink);
@@ -1572,175 +1466,9 @@
 	translate: 0 0;
 }
 
-.lost-ticker {
-	position: absolute;
-	right: 0;
-	bottom: 2rem;
-	left: 0;
-	padding: 0.6rem 0;
-	overflow: hidden;
-	font-family: var(--font-mono);
-	font-size: 0.6875rem;
-	color: var(--ink-soft);
-	letter-spacing: 0.2em;
-	white-space: nowrap;
-	border-block: 1px solid var(--line);
-}
-
-.lost-ticker-track {
-	display: flex;
-	width: max-content;
-	animation: lost-ticker 40s linear infinite;
-}
-
-.lost-ticker-track > span {
-	padding-right: 3rem;
-}
-
-@keyframes lost-ticker {
-	to {
-		transform: translateX(-50%);
-	}
-}
-
-.lost-side {
-	gap: 3rem;
-}
-
-.lost-spec {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	max-width: 24rem;
-}
-
-.lost-plates {
-	list-style: none;
-	border-top: 1px solid var(--line);
-}
-
-.lost-plates li {
-	display: grid;
-	grid-template-columns: 1.75rem 3.5rem minmax(0, 1fr);
-	gap: 0.75rem;
-	align-items: center;
-	padding: 0.6rem 0;
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	border-bottom: 1px solid var(--line);
-}
-
-.lost-swatch {
-	width: 1.75rem;
-	height: 0.9rem;
-	border-radius: var(--radius-swipe);
-	transform: rotate(-4deg) skewX(-10deg);
-}
-
-/* the black plate's swatch needs an edge on black paper */
-.dark .lost-plates li:last-child .lost-swatch {
-	box-shadow: 0 0 0 1px var(--rule-2);
-}
-
-.lost-plate-off {
-	color: var(--ink-soft);
-	text-align: right;
-}
-
-.lost-register {
-	align-self: flex-start;
-	padding: 0.75rem 1.25rem;
-	font-size: 0.875rem;
-	border: 1px solid var(--ink);
-	border-radius: 999px;
-	transition:
-		background-color 300ms var(--ease-out),
-		color 300ms var(--ease-out);
-}
-
-.lost-register:hover,
-.lost-register[aria-pressed="true"] {
-	color: var(--paper);
-	background: var(--ink);
-}
-
-.lost-note {
-	font-family: var(--font-serif);
-	font-size: 1.25rem;
-	font-style: italic;
-	line-height: 1.2;
-	color: var(--ink-soft);
-}
-
-.lost-elsewhere {
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
-}
-
-.lost-elsewhere ul {
-	list-style: none;
-}
-
-.lost-elsewhere a {
-	font-family: var(--font-serif);
-	font-size: clamp(2.25rem, 10vw, 3.5rem);
-	line-height: 1.05;
-	transition: color 300ms var(--ease-out);
-}
-
-.lost-elsewhere a:hover {
-	font-style: italic;
-	color: var(--ink);
-	box-shadow: inset 0 -0.4em 0 var(--accent);
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.lost-plate {
 		transition: none;
-	}
-
-	.lost-ticker-track {
-		animation: none;
-	}
-}
-
-@media (min-width: 1200px) and (min-height: 600px) and (hover: hover) and (
-		pointer: fine
-	) and (prefers-reduced-motion: no-preference) {
-	.lost-main {
-		display: grid;
-		grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
-		column-gap: 3vw;
-		align-items: center;
-		width: 100vw;
-		min-height: 0;
-		padding-bottom: 9rem;
-	}
-
-	.lost-title {
-		font-size: clamp(3.5rem, min(6.5vw, 13vh), 8rem);
-	}
-
-	.lost-stage {
-		font-size: min(33vw, 64vh);
-	}
-
-	.lost-ticker {
-		bottom: 5rem;
-	}
-
-	.lost-side {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 4vw;
-		align-items: end;
-		width: clamp(40rem, 56vw, 54rem);
-		padding-right: 6vw;
-	}
-
-	.lost-elsewhere a {
-		font-size: clamp(2rem, 6vh, 3.5rem);
 	}
 }
 

@@ -1,43 +1,47 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import type { Reel } from "@/lib/profile";
+import { type ReactNode, useEffect, useRef } from "react";
 import { playSfx } from "@/lib/sfx";
 import { Draggable, gsap, reducedMotion } from "../_lib/gsap";
 import { FINE_POINTER } from "../_lib/movable";
 import { playingFlags } from "../_lib/playing";
 import { useReel } from "../_lib/sound";
 import { ProgressiveImage } from "./progressive-image";
-import { SoundButton } from "./sound-button";
 
 const TRAIL_STEP = 30;
 const TRAIL_MAX = 10;
 
-/* a reel you can pick up. pressing pulls the frame in and pushes the
-   picture closer; dragging stamps fading stills of whatever frame is
-   playing. it plays muted; the button under it turns the sound on */
-export function DragReel({
+/* a clip you can pick up, on the site's plate. pressing pulls the frame in
+   and pushes the picture closer; dragging stamps fading stills of whatever
+   frame is playing; letting go springs it back to size where it lands. it
+   plays muted while it's on screen, and stays on its first frame with
+   less motion asked for. only a mouse picks it up: on touch a drag is how
+   the page scrolls */
+export function DragPhoto({
 	alt,
-	reel,
+	caption,
+	poster,
+	video,
 }: {
 	alt: string;
-	reel: Reel & { video: string };
+	caption: ReactNode;
+	poster: string;
+	video: string;
 }) {
 	const areaRef = useRef<HTMLDivElement>(null);
 	const frameRef = useRef<HTMLDivElement>(null);
 	const trailRef = useRef<HTMLDivElement>(null);
 	const videoRef = useRef<HTMLVideoElement>(null);
-	const { audible, toggle } = useReel(videoRef);
+	useReel(videoRef);
 
 	useEffect(() => {
 		const frame = frameRef.current;
 		const trail = trailRef.current;
 		const area = areaRef.current;
-		const video = videoRef.current;
+		const clip = videoRef.current;
 		const inner = frame?.querySelector<HTMLElement>("[data-inner]");
-		/* on touch a drag is how the page scrolls, so the reel just plays */
 		if (
-			!(frame && trail && area && video && inner) ||
+			!(frame && trail && area && clip && inner) ||
 			reducedMotion() ||
 			!window.matchMedia(FINE_POINTER).matches
 		) {
@@ -47,7 +51,7 @@ export function DragReel({
 		let lastY = 0;
 		let layer = 1;
 
-		/* a still of the current frame, so the trail moves with the reel */
+		/* a still of the current frame, so the trail moves with the clip */
 		const stamp = (x: number, y: number) => {
 			if (trail.childElementCount >= TRAIL_MAX) {
 				trail.firstElementChild?.remove();
@@ -56,15 +60,15 @@ export function DragReel({
 			still.width = frame.clientWidth;
 			still.height = frame.clientHeight;
 			const context = still.getContext("2d");
-			if (context && video.videoWidth > 0) {
+			if (context && clip.videoWidth > 0) {
 				const scale = Math.max(
-					still.width / video.videoWidth,
-					still.height / video.videoHeight
+					still.width / clip.videoWidth,
+					still.height / clip.videoHeight
 				);
-				const width = video.videoWidth * scale;
-				const height = video.videoHeight * scale;
+				const width = clip.videoWidth * scale;
+				const height = clip.videoHeight * scale;
 				context.drawImage(
-					video,
+					clip,
 					(still.width - width) / 2,
 					(still.height - height) / 2,
 					width,
@@ -116,14 +120,14 @@ export function DragReel({
 	}, []);
 
 	return (
-		<figure className="drag">
+		<figure className="drag s-hero-figure" data-hero-photo="">
 			<div className="drag-area" ref={areaRef}>
 				<span aria-hidden="true" className="drag-label">
-					dr<em>a</em>g me
+					drag me
 				</span>
 				<div aria-hidden="true" className="drag-trail" ref={trailRef} />
 				<div
-					className="drag-frame"
+					className="drag-frame plate"
 					data-cursor="drag"
 					data-cursor-label="drag me"
 					data-frame=""
@@ -137,7 +141,7 @@ export function DragReel({
 							fill
 							loading="eager"
 							sizes="(min-width: 1200px) 22vw, 60vw"
-							src={reel.cover}
+							src={poster}
 						/>
 						<video
 							aria-label={alt}
@@ -147,24 +151,12 @@ export function DragReel({
 							playsInline
 							preload="none"
 							ref={videoRef}
-							src={reel.video}
-						>
-							<track
-								kind="captions"
-								label="english"
-								src={reel.captions}
-								srcLang="en"
-							/>
-						</video>
+							src={video}
+						/>
 					</div>
 				</div>
 			</div>
-			<figcaption className="drag-caption">
-				<SoundButton audible={audible} onToggle={toggle} />
-				<a data-cursor="nav" href={reel.href} rel="noopener" target="_blank">
-					{reel.title} ↗
-				</a>
-			</figcaption>
+			<figcaption className="label s-hero-caption">{caption}</figcaption>
 		</figure>
 	);
 }

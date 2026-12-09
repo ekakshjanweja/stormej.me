@@ -21,11 +21,12 @@ import {
 import { stopClip, toggleClip, useClip } from "../_lib/clip";
 import { getLenis, gsap, reducedMotion, ScrollTrigger } from "../_lib/gsap";
 import { useMovable } from "../_lib/movable";
+import { StripArea } from "./area";
 import { ExternalLink } from "./external-link";
 
-/* what's on the speakers. one poll for the whole visit, shared by the
-   little chip by the footer, the menu and the about page. until spotify
-   answers (and wherever it isn't set up) all of it renders nothing */
+/* what's on the speakers. one poll for the whole visit, read by the
+   home's on-rotation area. until spotify answers (and wherever it isn't
+   set up) it renders nothing */
 
 const SpotifyContext = createContext<SpotifyStatus | null>(null);
 
@@ -49,15 +50,6 @@ function Bars({ on }: { on: boolean }) {
 	);
 }
 
-const whenLine = (status: SpotifyStatus) => {
-	if (status.isPlaying) {
-		return "now playing";
-	}
-	return status.playedAt
-		? `last played · ${playedAgo(status.playedAt)}`
-		: "last played";
-};
-
 function Cover({ sizes, track }: { sizes: string; track: SpotifyTrack }) {
 	if (!track.albumArt) {
 		return <span aria-hidden="true" className="spin-blank" />;
@@ -69,33 +61,6 @@ function Cover({ sizes, track }: { sizes: string; track: SpotifyTrack }) {
 			sizes={sizes}
 			src={track.albumArt}
 		/>
-	);
-}
-
-/** the small one: a chip by the footer on wide screens, a line in the menu */
-export function SpotifyMini({ className }: { className?: string }) {
-	const status = useStatus();
-	const track = status?.track;
-	if (!(status && track)) {
-		return null;
-	}
-	return (
-		<p className={className ? `spin ${className}` : "spin"}>
-			<ExternalLink className="spin-link" data-cursor="nav" href={track.url}>
-				<span className="spin-cover">
-					<Cover sizes="32px" track={track} />
-				</span>
-				<span className="spin-text">
-					<span className="spin-when">
-						<Bars on={status.isPlaying} />
-						{whenLine(status)}
-					</span>
-					<span className="spin-track">
-						{track.title} <span className="spin-by">· {track.artists}</span>
-					</span>
-				</span>
-			</ExternalLink>
-		</p>
 	);
 }
 
@@ -537,17 +502,16 @@ export function SpotifyPanel() {
 		return null;
 	}
 	return (
-		<section aria-labelledby="speakers" className="panel ab-spin">
-			<div className="rec-head">
-				<p className="page-label">on rotation</p>
-				<h2 className="rec-heading" id="speakers">
-					most played, <em>the last four weeks</em>
-				</h2>
-				<p className="rec-note">
-					what's been on while i build, straight from spotify. press a record to
-					hear a bit of it; a song's name opens it there.
-				</p>
-			</div>
+		<StripArea
+			area="pencil"
+			aria-labelledby="speakers"
+			className="ab-spin"
+			label="on rotation"
+			note="what's been on while i build, straight from spotify. press a record to hear a bit of it; a song's name opens it there."
+		>
+			<h2 className="area-title rec-heading" id="speakers">
+				most played, the last four weeks
+			</h2>
 			{/* one column, standing on the same floor as the heading: what's on
 			    now (or was last), then the four most played */}
 			<div className="rec-main">
@@ -572,6 +536,6 @@ export function SpotifyPanel() {
 					</ol>
 				</div>
 			</div>
-		</section>
+		</StripArea>
 	);
 }

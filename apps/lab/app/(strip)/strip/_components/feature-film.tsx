@@ -303,7 +303,7 @@ export function FeatureCaption({ project }: { project: Project }) {
 				{[String(project.year), ...project.stack].join(" · ")}
 			</p>
 			<PageLink
-				className="s-detail hm-feature-more"
+				className="btn btn-line btn-sm hm-feature-more"
 				data-cursor="nav"
 				href={project.href}
 				label={project.title}

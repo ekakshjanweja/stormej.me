@@ -10,9 +10,6 @@ import {
 import { gsap, reducedMotion, useEntrance } from "../_lib/gsap";
 import { PAGES } from "../_lib/pages";
 import { LiquidButton } from "./liquid-button";
-import { PageLink } from "./page-link";
-import { Sideways } from "./sideways";
-import { StripLink } from "./strip-link";
 
 /* a misprint: the 404 laid down in four of stormej.me's inks (three
    markers and the black) that didn't land on top of each other. the
@@ -31,20 +28,8 @@ const PLATES = [
 	{ color: "var(--ink)", depth: 0, name: "ink", x: 0, y: 0 },
 ] as const;
 
-const TICKER = [
-	"404 · page not found",
-	"misprint",
-	"● blog",
-	"● projects",
-	"● work",
-	"● ink",
-	"ekaksh janweja · strip",
-] as const;
-
 /* how far the pointer can push a plate, in px at depth 1 */
-const PUSH = 28;
-
-const em = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(2)}em`;
+const PUSH = 10;
 
 const entrance = () => {
 	gsap
@@ -108,44 +93,20 @@ export function Lost() {
 
 	return (
 		<div className="lost" data-registered={registered} ref={rootRef}>
-			<Sideways>
-				<section aria-labelledby="lost-title" className="panel lost-main">
-					<div className="lost-copy">
-						<p className="lost-mark" data-lost-rise="">
-							<svg
-								aria-hidden="true"
-								className="lost-reg"
-								fill="none"
-								viewBox="0 0 24 24"
-							>
-								<circle cx="12" cy="12" r="7" stroke="currentColor" />
-								<path d="M12 1v22M1 12h22" stroke="currentColor" />
-							</svg>
-							misprint · error 404
-						</p>
-						<h1 className="lost-title" data-lost-rise="" id="lost-title">
-							page <em>not found.</em>
-						</h1>
-						<p className="lost-sub" data-lost-rise="">
-							this one got misprinted. the page doesn't exist; the work does.
-						</p>
-						<div className="lost-actions" data-lost-rise="">
-							<LiquidButton href="/strip" label="home">
-								back to the start
-							</LiquidButton>
-							<StripLink
-								className="page-next-link"
-								data-cursor="nav"
-								href="/strip"
-								label="home"
-							>
-								or start at the beginning →
-							</StripLink>
-						</div>
+			<section
+				aria-labelledby="lost-title"
+				className="wrap cols state a-pencil lost-main"
+			>
+				<div className="area-side">
+					<div className="area-side-in">
+						<span className="mark">not found</span>
+						<p className="note">misprint · error 404</p>
 					</div>
+				</div>
+				<div className="area-body">
 					<div
 						aria-hidden="true"
-						className="lost-stage"
+						className="state-code lost-stage"
 						data-cursor="label"
 						data-cursor-label="misprint"
 						ref={stageRef}
@@ -168,78 +129,45 @@ export function Lost() {
 							</span>
 						))}
 					</div>
-					<div aria-hidden="true" className="lost-ticker">
-						<div className="lost-ticker-track">
-							{TICKER.map((item) => (
-								<span key={`a-${item}`}>{item}</span>
-							))}
-							{TICKER.map((item) => (
-								<span key={`b-${item}`}>{item}</span>
-							))}
-						</div>
+					<h1 className="page-title" data-lost-rise="" id="lost-title">
+						page not found
+					</h1>
+					<p className="post-lede" data-lost-rise="">
+						this one got misprinted. the page doesn't exist; the work does.
+					</p>
+					<div className="state-actions" data-lost-rise="">
+						<LiquidButton href="/strip" label="home">
+							back to the start
+						</LiquidButton>
+						{PAGES.map((page) => (
+							<a
+								className={`ln a-${page.area}`}
+								data-cursor="nav"
+								href={page.href}
+								key={page.href}
+							>
+								{page.label}
+							</a>
+						))}
 					</div>
-				</section>
-
-				<section aria-labelledby="lost-spec" className="panel lost-side">
-					<div className="lost-spec" data-reveal="">
-						<h2 className="page-label" id="lost-spec">
-							print specification
-						</h2>
-						<ul className="lost-plates">
-							{PLATES.map((plate) => (
-								<li key={plate.name}>
-									<span
-										aria-hidden="true"
-										className="lost-swatch"
-										style={{ background: plate.color }}
-									/>
-									<span className="lost-plate-name">{plate.name}</span>
-									<span className="lost-plate-off">
-										{registered || plate.depth === 0
-											? "on register"
-											: `off ${em(plate.x)}, ${em(plate.y)}`}
-									</span>
-								</li>
-							))}
-						</ul>
+					<div className="lost-register-row" data-lost-rise="">
 						<button
 							aria-pressed={registered}
-							className="lost-register"
+							className="btn btn-line btn-sm"
 							data-cursor="nav"
 							onClick={toggle}
 							type="button"
 						>
 							line up the plates
 						</button>
-						<p className="lost-note" role="status">
+						<p className="note" role="status">
 							{registered
 								? "in register. still nothing here, though."
 								: "three plates slipped. move the pointer and they slip further."}
 						</p>
 					</div>
-					<nav aria-label="try instead" className="lost-elsewhere">
-						<p className="page-label">try instead</p>
-						<ul>
-							<li>
-								<StripLink data-cursor="nav" href="/strip" label="home">
-									home
-								</StripLink>
-							</li>
-							{PAGES.map((page) => (
-								<li key={page.href}>
-									<PageLink
-										data-cursor="nav"
-										href={page.href}
-										label={page.label}
-									>
-										{page.label}
-									</PageLink>
-								</li>
-							))}
-						</ul>
-					</nav>
-				</section>
-			</Sideways>
+				</div>
+			</section>
 		</div>
 	);
 }

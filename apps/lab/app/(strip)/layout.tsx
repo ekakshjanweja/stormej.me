@@ -5,8 +5,8 @@ import { DARK_GATE } from "@/lib/theme";
 import { Shell } from "./strip/_components/shell";
 import { LOOK_GATE } from "./strip/_lib/themes";
 import "@stormej/design/tokens.css";
+import "@stormej/design/site.css";
 import "./strip/strip.css";
-import "./strip/blend.css";
 import "./strip/pages.css";
 import "./strip/reading.css";
 import "./strip/home-more.css";
@@ -15,7 +15,7 @@ import "./strip/themes.css";
 import "./strip/texture.css";
 import "./strip/type.css";
 import "./strip/images.css";
-import "./strip/activity.css";
+import "./strip/area.css";
 
 export const metadata: Metadata = {
 	description:

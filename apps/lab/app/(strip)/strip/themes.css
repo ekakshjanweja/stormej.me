@@ -63,17 +63,6 @@
    accent, never in the accent itself. the band sits low and uneven, as a
    highlighter leaves it; clone keeps it on every line a word wraps to */
 .swipe,
-.drag-label em,
-.s-role em,
-.s-word-mask em,
-.s-process-title em,
-.s-glance-title em,
-.s-builds-title em,
-.rec-heading em,
-.face-card-now em,
-.contact-word:last-child,
-.lost-title em,
-.s-chat em,
 .preloader-mask:last-child .preloader-word,
 .menu-layer li a[aria-current="page"],
 .hm-card-title,
@@ -95,7 +84,6 @@
 /* on the night the letters stay light and the ink runs under them as a
    thick stroke: dark ink letters reaching past a band would vanish into
    the dark, and light letters on a pale band would wash out */
-.s-chat em,
 .preloader-mask:last-child .preloader-word,
 .menu-layer li a[aria-current="page"],
 .hm-card-title,
@@ -112,7 +100,6 @@
 }
 
 /* the ones that are blocks get a swipe as long as the word, not the line */
-.s-word-mask em,
 .preloader-mask:last-child .preloader-word,
 .menu-layer li a[aria-current="page"],
 .hm-card-title,

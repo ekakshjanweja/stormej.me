@@ -10,6 +10,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { LabFooter } from "@/components/lab-footer";
 import { playSfx } from "@/lib/sfx";
 import { DARK_GATE } from "@/lib/theme";
 import {
@@ -27,12 +28,12 @@ import { ClickBurst } from "./click-burst";
 import { Cursor } from "./cursor";
 import { Curtain, type CurtainHandle } from "./curtain";
 import { FluidTrail } from "./fluid-trail";
-import { Footer } from "./footer";
 import { Nav } from "./nav";
 import { Preloader } from "./preloader";
 import { Progress } from "./progress";
 import { SpotifyProvider } from "./spotify";
 import { NavigateContext } from "./strip-link";
+import { StripTools } from "./strip-tools";
 import { ThemePicker } from "./theme-picker";
 
 const nextFrame = () =>
@@ -182,7 +183,8 @@ export function Shell({ children }: { children: ReactNode }) {
 				<main id="strip-main" tabIndex={-1}>
 					{children}
 				</main>
-				<Footer />
+				<StripTools />
+				<LabFooter />
 				<Progress />
 				<FluidTrail />
 				<Curtain ref={curtainRef} />

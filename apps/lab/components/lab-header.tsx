@@ -36,8 +36,8 @@ const isPlainKey = (event: KeyboardEvent) => {
 /** the main site's header, markup and classes for markup and classes:
     the unchanged logo tile and wordmark, the five areas on their inks, the
     theme switch. the lab is a separate app, so every link is a plain <a>
-    to stormej.me */
-export function LabHeader() {
+    to stormej.me. strip adds its own class for the way it moves */
+export function LabHeader({ className }: { className?: string }) {
 	const ref = useRef<HTMLElement>(null);
 
 	useEffect(() => {
@@ -77,7 +77,11 @@ export function LabHeader() {
 	}, []);
 
 	return (
-		<header className="masthead" data-site-header ref={ref}>
+		<header
+			className={className ? `masthead ${className}` : "masthead"}
+			data-site-header
+			ref={ref}
+		>
 			<div className="wrap masthead-in">
 				<a
 					aria-label="stormej, home"
