@@ -50,9 +50,48 @@ interface WallPick {
 const PHONE = 1170 / 2532;
 const WIDE = 1280 / 720;
 const BURROW_SHOT = 1280 / 860;
+const UMBER_SHOT = 1280 / 840;
 
 /* rows of the wall, in reading order; entries in one row share its height */
 const ROWS: WallPick[][] = [
+	[
+		{
+			area: "projects",
+			slug: "umber",
+			tiles: [
+				{
+					alt: "umber's walkthrough: a chat that turns a portfolio reel into a carousel, then drafts, the calendar and design",
+					aspect: 960 / 630,
+					caption: "walkthrough",
+					kind: "video",
+					poster: "/videos/umber/preview-poster.jpg",
+					src: "/videos/umber/preview.mp4",
+				},
+				{
+					alt: "umber's chat: a carousel drafted in your voice, its hook, five slides and a caption beside the conversation",
+					aspect: UMBER_SHOT,
+					caption: "chat",
+					kind: "image",
+					src: {
+						dark: "/images/umber/chat-dark.webp",
+						light: "/images/umber/chat-light.webp",
+					},
+					wideOnly: true,
+				},
+				{
+					alt: "umber's calendar: a month of planned, recorded and scheduled posts, with drafts not on the calendar yet",
+					aspect: UMBER_SHOT,
+					caption: "calendar",
+					kind: "image",
+					src: {
+						dark: "/images/umber/calendar-dark.webp",
+						light: "/images/umber/calendar-light.webp",
+					},
+					wideOnly: true,
+				},
+			],
+		},
+	],
 	[
 		{
 			area: "projects",

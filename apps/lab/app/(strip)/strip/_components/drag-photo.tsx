@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { playSfx } from "@/lib/sfx";
 import { Draggable, gsap, reducedMotion } from "../_lib/gsap";
 import { FINE_POINTER } from "../_lib/movable";
@@ -21,11 +21,14 @@ export function DragPhoto({
 	alt,
 	caption,
 	poster,
+	ratio = 9 / 16,
 	video,
 }: {
 	alt: string;
 	caption: ReactNode;
 	poster: string;
+	/** the clip's width / height; the frame takes its shape */
+	ratio?: number;
 	video: string;
 }) {
 	const areaRef = useRef<HTMLDivElement>(null);
@@ -120,7 +123,11 @@ export function DragPhoto({
 	}, []);
 
 	return (
-		<figure className="drag s-hero-figure" data-hero-photo="">
+		<figure
+			className="drag s-hero-figure"
+			data-hero-photo=""
+			style={{ "--clip-ratio": ratio } as CSSProperties}
+		>
 			<div className="drag-area" ref={areaRef}>
 				<span aria-hidden="true" className="drag-label">
 					drag me

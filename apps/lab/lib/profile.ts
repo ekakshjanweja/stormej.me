@@ -149,6 +149,17 @@ export interface Project {
 /* in the order stormej.me/projects lists them */
 export const PROJECTS: Project[] = [
 	{
+		href: `${SITE}/projects/umber`,
+		image: withBase("/media/umber.webp"),
+		orientation: "landscape",
+		slug: "umber",
+		stack: ["typescript", "swiftui", "tauri", "hono"],
+		summary: "a local content workspace for instagram.",
+		title: "umber",
+		video: withBase("/media/umber.mp4"),
+		year: 2026,
+	},
+	{
 		href: `${SITE}/projects/lumen`,
 		image: withBase("/media/lumen.webp"),
 		orientation: "portrait",

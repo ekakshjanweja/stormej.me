@@ -54,11 +54,15 @@ dialog.film:not([open]) {
 	max-width: 16ch;
 }
 
+/* the clip's own width / height (drag-photo.tsx sets it): a portrait clip
+   stands 15rem wide, a landscape one takes up to the same area's width */
 .s-hero-figure {
+	--clip-ratio: 0.5625;
+
 	grid-column: 9 / span 4;
 	justify-self: end;
 	width: 100%;
-	max-width: 15rem;
+	max-width: calc(26.67rem * min(1, var(--clip-ratio)));
 	margin: 0;
 }
 
@@ -66,7 +70,7 @@ dialog.film:not([open]) {
    page, leaving fading stills behind it */
 .drag-area {
 	position: relative;
-	aspect-ratio: 9 / 16;
+	aspect-ratio: var(--clip-ratio);
 }
 
 .drag-label {
@@ -702,7 +706,6 @@ dialog.film:not([open]) {
 
 	.s-hero-figure {
 		justify-self: start;
-		max-width: 15rem;
 	}
 
 	.s-tools-label {
@@ -784,12 +787,8 @@ dialog.film:not([open]) {
 
 	/* the clip sets the figure's width, so its caption wraps under it */
 	.sw-track .s-hero-figure {
-		width: calc(min(58vh, 34rem) * 9 / 16);
+		width: calc(min(58vh, 34rem) * min(0.9, var(--clip-ratio)));
 		max-width: none;
-	}
-
-	.sw-track .drag-area {
-		height: min(58vh, 34rem);
 	}
 
 	.sw-track .s-intro .statement {

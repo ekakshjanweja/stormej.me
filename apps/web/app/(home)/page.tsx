@@ -152,8 +152,8 @@ function ProjectsArea() {
 		>
 			<div className="area-head">
 				<h2 className="area-title" id="projects-h">
-					a light remote, a mac app, a loan planner, an inbox you talk to, and
-					the apps i built at work
+					a content workspace for instagram, a mac app, a loan planner, an inbox
+					you talk to, and the apps i built at work
 				</h2>
 				<Link className="ln" href="/projects">
 					every project

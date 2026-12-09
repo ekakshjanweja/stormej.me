@@ -592,5 +592,18 @@
         "width": 540
       }
     ]
+  },
+  "/media/umber.webp": {
+    "preview": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJaQDH5C0kAAD+8ORG3AAVPv7UUDOxbPpUYyA42hoAAA==",
+    "sources": [
+      {
+        "src": "/media/strip/a4d40566894c8cbe.webp",
+        "width": 320
+      },
+      {
+        "src": "/media/umber.webp",
+        "width": 960
+      }
+    ]
   }
 }

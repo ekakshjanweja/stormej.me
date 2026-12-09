@@ -1,0 +1,90 @@
+---
+title: umber
+subtitle: a local content workspace for instagram
+description: start with a conversation, attach reference images, review your recent posts, and turn an idea into a carousel, a reel script or an image post.
+tech:
+  - typescript
+  - react
+  - tanstack start
+  - swift
+  - swiftui
+  - tauri
+  - hono
+  - cloudflare workers
+website: https://umber.ekaksh.in
+video: /videos/umber/walkthrough.mp4
+videoPoster: /videos/umber/walkthrough-poster.jpg
+# the card loop is a short cut of the walkthrough
+cover: /videos/umber/preview.mp4
+coverPoster: /videos/umber/preview-poster.jpg
+imagesOrientation: landscape
+# the screens live in the spreads; no gallery at the end
+inlineGallery: true
+images:
+  - images/umber/chat-light.webp
+  - images/umber/carousel-light.webp
+  - images/umber/calendar-light.webp
+  - images/umber/drafts-light.webp
+  - images/umber/growth-light.webp
+kind: desktop app
+year: 2026
+status: beta
+icon: /images/umber/icon.png
+platform: macos · linux
+overview: umber runs on your own computer and writes with the ai clis already there (claude code, codex, muse, antigravity), on your own plans. online there's only the umber account, for the invite, sign-in, the download and each person's backup.
+accent: "#131316"
+---
+
+umber opens straight to a chat. ask for ideas, attach reference images, review your recent posts, and refine one idea into a carousel, a reel script or an image post.
+
+## what it does
+
+<Spread label="chat" landscape media={["/images/umber/chat-light.webp"]}>
+
+### chat
+
+every post starts in a chat. ask for reel ideas and umber takes three short steps: the kind of post, your topic, audience and goal, then the sources to research. each idea says its fresh angle, what to make and where it came from.
+
+</Spread>
+
+<Spread label="carousels" landscape media={["/images/umber/carousel-light.webp"]}>
+
+### carousels
+
+a carousel generates its artwork and renders on its own. click a page to change its words, layout or image. undo brings back the earlier version, and download exports the files and the caption.
+
+</Spread>
+
+### reels
+
+a reel plan comes with the script and an exact recording checklist. attach the recordings in chat; umber checks for missing spoken sections and edits the footage. the edit and every revision stay in the conversation.
+
+<Spread label="drafts" landscape media={["/images/umber/drafts-light.webp"]}>
+
+### drafts
+
+save draft keeps a version, and drafts opens every saved one for editing. posts you put up by hand can be marked as posted, so they keep their views and likes.
+
+</Spread>
+
+<Spread label="calendar" landscape media={["/images/umber/calendar-light.webp"]}>
+
+### calendar and posting
+
+the calendar plans the drafts. while umber is open, the scheduler posts what's due one at a time, to instagram, youtube, x and reddit, each with its own words. a post whose time passed more than six hours earlier, while umber was closed, doesn't go out late.
+
+</Spread>
+
+<Spread label="growth" landscape media={["/images/umber/growth-light.webp"]}>
+
+### growth
+
+growth promotes what you've already made: share a post to reddit, x, threads, linkedin and youtube shorts, work through its checklist, and see what each place brought back. umber never sends dms, comments, likes or follows.
+
+</Spread>
+
+## on your own computer
+
+umber for mac is native swift and swiftui, with no web views. it bundles the studio with node, ffmpeg, yt-dlp and headless chromium, and runs it on 127.0.0.1 for the one person signed in. umber for linux is the same studio in a tauri app.
+
+the studio backs itself up to your umber account a little after each change, so signing in on another mac brings it back before it opens.

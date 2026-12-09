@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from "react";
 import type { YearTotal } from "@/lib/github-activity";
-import { LINKS, PERSON, PORTRAITS, SITE } from "@/lib/profile";
+import { LINKS, PERSON, PORTRAITS, PROJECTS, SITE } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import {
 	gsap,
@@ -14,6 +14,7 @@ import {
 import { type Along, at } from "../_lib/reveals";
 import { PRACTICE_CARD, STACK_CARD } from "./about-cards";
 import { StripArea } from "./area";
+import { DragPhoto } from "./drag-photo";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { type FacePhoto, Faces, type Spot } from "./faces";
@@ -39,6 +40,12 @@ const END_SPOTS: Spot[] = [
 ];
 
 const WORDS = ["mobile", "ai", "native", "full stack"] as const;
+
+/* the hero's picture, the one you can drag: a real clip of the newest
+   build, on the site's plate. umber's clip is a desktop app, so it keeps
+   its own landscape shape */
+const HERO = PROJECTS.find((project) => project.slug === "umber");
+const HERO_RATIO = 960 / 630;
 
 /* the hero, once the preloader or curtain lifts: masked lines rise and
    un-squash, the clip springs up */
@@ -243,6 +250,22 @@ export function Home({ github }: { github: YearTotal | null }) {
 							</ExternalLink>
 						</div>
 					</div>
+					{HERO?.video && HERO.image ? (
+						<DragPhoto
+							alt={`${HERO.title}, ${HERO.summary}`}
+							caption={
+								<>
+									<a className="ln a-projects" href={HERO.href}>
+										{HERO.title}
+									</a>{" "}
+									/ {HERO.summary}
+								</>
+							}
+							poster={HERO.image}
+							ratio={HERO_RATIO}
+							video={HERO.video}
+						/>
+					) : null}
 				</section>
 
 				<StripArea
