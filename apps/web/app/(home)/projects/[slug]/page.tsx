@@ -71,6 +71,7 @@ function projectDemo(fm: ProjectFrontmatter): React.ReactNode {
 				<VideoPlayer
 					portrait={portrait}
 					poster={fm.videoPoster}
+					silent={fm.videoSilent}
 					src={fm.video}
 					title={fm.title}
 				/>

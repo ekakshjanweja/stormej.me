@@ -35,6 +35,8 @@ export interface ProjectFrontmatter {
 	video?: string;
 	videoOrientation?: "portrait" | "landscape";
 	videoPoster?: string;
+	/** no sound track in the film */
+	videoSilent?: boolean;
 	website?: string;
 	year?: number;
 	youtube?: string;

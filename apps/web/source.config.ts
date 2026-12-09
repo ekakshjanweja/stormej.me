@@ -61,6 +61,8 @@ const projectFrontmatterSchema = frontmatterSchema.extend({
 	/** a phone recording plays in a tall frame */
 	videoOrientation: z.enum(["portrait", "landscape"]).optional(),
 	videoPoster: z.string().optional(),
+	/** a screen recording with no sound track: its button doesn't offer sound */
+	videoSilent: z.boolean().optional(),
 	website: z.string().optional(),
 	year: z.number().optional(),
 	youtube: z.string().optional(),

@@ -42,13 +42,16 @@ const iconButton =
 /** the preview's one call to action: restart with sound */
 function PreviewOverlay({
 	portrait,
+	silent,
 	duration,
 	onWatch,
 }: {
 	portrait: boolean;
+	silent: boolean;
 	duration: number;
 	onWatch: () => void;
 }) {
+	const label = portrait || silent ? "watch" : "watch with sound";
 	return (
 		<div
 			className={cn(
@@ -58,13 +61,13 @@ function PreviewOverlay({
 			)}
 		>
 			<button
-				aria-label="watch with sound"
+				aria-label={silent ? "watch from the start" : label}
 				className="text-(length:--text-caption) pointer-events-auto inline-flex items-center gap-2 whitespace-nowrap rounded-(--radius-control) bg-(--on-plate) px-4 py-2 font-medium text-(--plate) transition-transform duration-150 hover:scale-[1.03] focus:outline-none focus-visible:ring-(--on-plate)/70 focus-visible:ring-2 active:scale-[0.98] motion-reduce:transition-none"
 				onClick={onWatch}
 				type="button"
 			>
 				<Play aria-hidden className="h-3.5 w-3.5 fill-current" />
-				{portrait ? "watch" : "watch with sound"}
+				{label}
 				{!portrait && duration > 0 && (
 					<span className="text-(--plate) tabular-nums">
 						· {formatTime(duration)}
@@ -190,12 +193,15 @@ export function VideoPlayer({
 	poster,
 	title,
 	portrait = false,
+	silent = false,
 }: {
 	src: string;
 	poster?: string;
 	title: string;
 	/** a phone recording: a tall frame, sized to fit on screen */
 	portrait?: boolean;
+	/** no sound track, so the button doesn't promise one */
+	silent?: boolean;
 }) {
 	const frame = useRef<HTMLElement>(null);
 	const video = useRef<HTMLVideoElement>(null);
@@ -438,6 +444,7 @@ export function VideoPlayer({
 					duration={duration}
 					onWatch={watch}
 					portrait={portrait}
+					silent={silent}
 				/>
 			)}
 
