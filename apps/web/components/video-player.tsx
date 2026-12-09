@@ -55,9 +55,13 @@ function PreviewOverlay({
 	return (
 		<div
 			className={cn(
-				"pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-(--plate)/45 via-transparent to-transparent",
-				// a tall frame can be narrow: a short label, centred
-				portrait ? "justify-center p-3" : "justify-start p-4 sm:p-5"
+				"pointer-events-none absolute inset-0 flex",
+				// a tall frame can be narrow: a short label, centred at its foot.
+				// a wide film keeps its button at the top, clear of the caption
+				// line films carry along their bottom edge
+				portrait
+					? "items-end justify-center bg-gradient-to-t from-(--plate)/45 via-transparent to-transparent p-3"
+					: "items-start justify-start bg-gradient-to-b from-(--plate)/45 via-transparent to-transparent p-4 sm:p-5"
 			)}
 		>
 			<button
