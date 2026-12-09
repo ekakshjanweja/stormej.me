@@ -148,23 +148,58 @@ body {
 	}
 }
 
-/* inline link: a low band of the area's ink that floods on hover */
+/* the marker is for headings and area tags (ekaksh: "reduce the
+   highlight things on text only keep them on headings"). running text
+   links carry a thin line of the area's ink, deepened toward the text so
+   the pale light-theme inks still read; pointed at, it darkens to ink and
+   lifts toward the word */
 .ln {
+	--line: color-mix(in oklab, var(--c, var(--ink-pencil)) 72%, var(--ink));
+
 	color: var(--ink);
-	text-decoration: none;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
-	box-shadow: inset 0 -0.34em 0 var(--c, var(--ink-pencil));
-	transition: box-shadow var(--dur-short) var(--ease-out);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: var(--line);
+	text-underline-offset: 0.26em;
+	transition:
+		text-decoration-color var(--dur-short) var(--ease-out),
+		text-underline-offset var(--dur-short) var(--ease-out);
 }
 
 a.ln:hover,
 a:hover > .ln,
 a:focus-visible > .ln {
-	box-shadow: inset 0 -1.35em 0 var(--c, var(--ink-pencil));
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
-/* tags carry the area's ink as a low stroke */
+/* headings: the marker laid behind the lower half of the words, line by
+   line, in the area's ink. it draws on (thickens up from under the words)
+   as the heading arrives; with less motion, or before scripts, it is
+   simply there. the hero's statement has no area, so it stays plain */
+:is(.area-title, .page-title, .post-title),
+.lab-title:not(:has(.lab-swipe)) {
+	text-decoration-line: underline;
+	text-decoration-thickness: 0.34em;
+	text-decoration-color: var(--c, var(--ink-pencil));
+	text-decoration-skip-ink: none;
+	text-underline-offset: -0.24em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js :is(.area-title, .page-title, .post-title) {
+		transition:
+			text-decoration-thickness 620ms var(--ease-out),
+			text-decoration-color 380ms var(--ease-out);
+	}
+
+	.js :is(.area-title, .page-title, .post-title):not(.in) {
+		text-decoration-thickness: 0.02em;
+		text-decoration-color: transparent;
+	}
+}
+
+/* tags: a meta line, set plain */
 .tags {
 	display: flex;
 	flex-wrap: wrap;
@@ -177,7 +212,6 @@ a:focus-visible > .ln {
 	line-height: 1.5;
 	color: var(--ink);
 	white-space: nowrap;
-	box-shadow: inset 0 -0.42em 0 var(--c, var(--ink-pencil));
 }
 
 .tag-quiet {
@@ -336,8 +370,9 @@ kbd,
 	transition: color var(--dur-micro) var(--ease-out);
 }
 
-/* at rest each link carries a short stroke of its ink; current or hovered,
-   the stroke covers it */
+/* the nav is the colour key, so only the page you're on wears its marker.
+   at rest the others are plain; pointed at, a thin line of their ink
+   draws in under the word */
 .navlinks a::before {
 	position: absolute;
 	right: var(--space-xs);
@@ -348,7 +383,7 @@ kbd,
 	content: "";
 	background: var(--c);
 	border-radius: var(--radius-swipe);
-	transform: skewX(-7deg) scaleY(0.18);
+	transform: skewX(-7deg) scaleY(0);
 	transform-origin: bottom center;
 	transition: transform var(--dur-short) var(--ease-out);
 }
@@ -358,7 +393,10 @@ kbd,
 	color: var(--ink);
 }
 
-.navlinks a:hover::before,
+.navlinks a:hover::before {
+	transform: skewX(-7deg) scaleY(0.08);
+}
+
 .navlinks a[aria-current]::before {
 	transform: skewX(-7deg) rotate(-1deg) scaleY(0.78);
 }
@@ -508,16 +546,25 @@ kbd,
 	list-style: none;
 }
 
-.colo-index .mark::before {
-	transform: rotate(-1.1deg) skewX(-7deg) scaleY(0.22);
-	transform-origin: bottom center;
-	transition: transform var(--dur-short) var(--ease-out);
+/* the index is running text, not a tag: plain words with the quiet line */
+.colo-index .mark {
+	padding: 0;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+	text-underline-offset: 0.26em;
+	transition:
+		text-decoration-color var(--dur-short) var(--ease-out),
+		text-underline-offset var(--dur-short) var(--ease-out);
 }
 
-.colo-index a:hover .mark::before,
-.colo-index a:focus-visible .mark::before,
-.colo-index a[aria-current] .mark::before {
-	transform: rotate(-1.1deg) skewX(-7deg) scaleY(1);
+.colo-index .mark::before {
+	display: none;
+}
+
+.colo-index a:is(:hover, :focus-visible, [aria-current]) .mark {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 .colo-index a {
@@ -986,7 +1033,8 @@ kbd,
 
 a.row:hover .ln,
 a.row:focus-visible .ln {
-	box-shadow: inset 0 -1.35em 0 var(--c, var(--ink-pencil));
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 /* the lead row: the newest piece, set larger with its line */
@@ -1194,7 +1242,6 @@ a.row:focus-visible .ln {
 .wall-tile .live {
 	color: var(--ink);
 	white-space: nowrap;
-	box-shadow: inset 0 -0.42em 0 var(--c);
 }
 
 /* lighting: an entry under the pointer or the keyboard lights its tiles
@@ -1208,7 +1255,21 @@ a.row:focus-visible .ln {
 	opacity: 0.38;
 }
 
+/* an entry's name is its heading, so it keeps the marker: laid behind the
+   words at rest, flooding them while its tiles are lit */
+.wall-name .ln {
+	text-decoration-color: var(--c);
+	text-decoration-thickness: 0.34em;
+	text-decoration-skip-ink: none;
+	text-underline-offset: -0.24em;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	transition: box-shadow var(--dur-short) var(--ease-out);
+}
+
 .wall-entry:is(:hover, :focus-within) .wall-name .ln {
+	text-decoration-color: var(--c);
+	text-underline-offset: -0.24em;
 	box-shadow: inset 0 -1.35em 0 var(--c);
 }
 
@@ -1372,7 +1433,8 @@ a.row:focus-visible .ln {
 
 .piece:hover .ln,
 .piece:focus-within .ln {
-	box-shadow: inset 0 -1.35em 0 var(--c);
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 /* ───────── watch: a strip of films ───────── */
@@ -1427,7 +1489,8 @@ a.row:focus-visible .ln {
 
 .film:hover .ln,
 .film:focus-visible .ln {
-	box-shadow: inset 0 -1.35em 0 var(--c);
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 .film:focus-visible {
@@ -1476,13 +1539,19 @@ a.row:focus-visible .ln {
 	font-family: var(--font-label);
 	font-size: var(--text-label);
 	overflow-wrap: anywhere;
-	box-shadow: inset 0 -0.4em 0 var(--c);
-	transition: box-shadow var(--dur-short) var(--ease-out);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+	text-underline-offset: 0.26em;
+	transition:
+		text-decoration-color var(--dur-short) var(--ease-out),
+		text-underline-offset var(--dur-short) var(--ease-out);
 }
 
 .elsewhere a:hover .v,
 .elsewhere a:focus-visible .v {
-	box-shadow: inset 0 -1.5em 0 var(--c);
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 /* the year on github, inked in the about ink */
@@ -1736,15 +1805,18 @@ a.row:focus-visible .ln {
 	font-size: var(--text-caption);
 }
 
+/* where you are in the page: a short bar of the ink at the row's left
+   edge, not a swipe over the words (the list is running text) */
 .toc a::before {
 	position: absolute;
-	inset: 1px 0;
-	z-index: -1;
+	top: 0.3em;
+	bottom: 0.3em;
+	left: 0;
+	width: 2px;
 	content: "";
-	background: var(--c, var(--ink-pencil));
-	border-radius: var(--radius-swipe);
-	transform: skewX(-7deg) scaleX(0);
-	transform-origin: left center;
+	background: color-mix(in oklab, var(--c, var(--ink-pencil)) 72%, var(--ink));
+	border-radius: 1px;
+	transform: scaleY(0);
 	transition: transform var(--dur-short) var(--ease-out);
 }
 
@@ -1755,7 +1827,7 @@ a.row:focus-visible .ln {
 
 .toc a:hover::before,
 .toc a[aria-current]::before {
-	transform: skewX(-7deg) rotate(-0.8deg) scaleX(1);
+	transform: scaleY(1);
 }
 
 .post-main {
@@ -1860,7 +1932,8 @@ a.row:focus-visible .ln {
 
 .post-end a:hover .ln,
 .post-end a:focus-visible .ln {
-	box-shadow: inset 0 -1.35em 0 var(--c, var(--ink-pencil));
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 /* ───────── prose ───────── */
@@ -1941,15 +2014,22 @@ a.row:focus-visible .ln {
 
 .prose-hl a:not([class]) {
 	color: var(--ink);
-	text-decoration: none;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
-	box-shadow: inset 0 -0.3em 0 var(--c, var(--ink-pencil));
-	transition: box-shadow var(--dur-short) var(--ease-out);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: color-mix(
+		in oklab,
+		var(--c, var(--ink-pencil)) 72%,
+		var(--ink)
+	);
+	text-underline-offset: 0.26em;
+	transition:
+		text-decoration-color var(--dur-short) var(--ease-out),
+		text-underline-offset var(--dur-short) var(--ease-out);
 }
 
-.prose-hl a:not([class]):hover {
-	box-shadow: inset 0 -1.3em 0 var(--c, var(--ink-pencil));
+.prose-hl a:not([class]):is(:hover, :focus-visible) {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 .prose-hl :where(ul, ol):not([class]) {
@@ -2419,7 +2499,8 @@ a.row:focus-visible .ln {
 
 a.outcome:hover .ln,
 a.outcome:focus-visible .ln {
-	box-shadow: inset 0 -1.35em 0 var(--c, var(--ink-pencil));
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
 }
 
 /* screens on plates */

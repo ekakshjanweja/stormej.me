@@ -1,7 +1,6 @@
 import type { Area } from "@stormej/design/areas";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DrawOn } from "./draw-on";
 import { Toc, type TocItem } from "./toc";
 
 export interface PostFact {
@@ -53,7 +52,6 @@ export function PostLayout({
 }) {
 	return (
 		<div className={`wrap cols post a-${area}`}>
-			<DrawOn />
 			<aside className="post-side">
 				<div className="post-side-in">
 					<div className="post-meta draw">

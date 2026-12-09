@@ -4,7 +4,6 @@ import { Wall } from "@/components/home/wall";
 import { YearGraph } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
-import { DrawOn } from "@/components/site/draw-on";
 import {
 	Films,
 	Paper,
@@ -300,7 +299,6 @@ export default function Home() {
 				dangerouslySetInnerHTML={{ __html: jsonLd(buildProfilePageSchema()) }}
 				type="application/ld+json"
 			/>
-			<DrawOn />
 			<Hero />
 			<WorkArea />
 			<ProjectsArea />

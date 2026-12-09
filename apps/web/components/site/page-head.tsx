@@ -1,6 +1,5 @@
 import type { Area } from "@stormej/design/areas";
 import type { ReactNode } from "react";
-import { DrawOn } from "./draw-on";
 
 /** the top of an index page: the area's mark and a count in the margin,
     a serif title and a line in the measure */
@@ -19,7 +18,6 @@ export function PageHead({
 }) {
 	return (
 		<header className={`wrap cols page-head a-${area}`}>
-			<DrawOn />
 			<div className="area-side draw">
 				<div className="area-side-in">
 					<span className="mark">{label}</span>

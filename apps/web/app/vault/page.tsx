@@ -20,7 +20,6 @@ import {
 	useMemo,
 	useState,
 } from "react";
-import { DrawOn } from "@/components/site/draw-on";
 import { Empty } from "@/components/site/empty";
 import { PageSection } from "@/components/site/page-head";
 import { VaultFileUpload } from "@/components/vault-file-upload";
@@ -250,7 +249,6 @@ function VaultFileRow({
 function VaultHead({ children }: { children?: ReactNode }) {
 	return (
 		<header className="wrap cols page-head a-pencil">
-			<DrawOn />
 			<div className="area-side draw">
 				<div className="area-side-in">
 					<span className="mark">vault</span>

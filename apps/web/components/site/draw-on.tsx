@@ -3,15 +3,18 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** the marker beside each area draws on once, as the area arrives. the css
-    only hides the stroke on scripted pages under no-preference motion, so
-    without this (or with reduced motion) every stroke is simply there */
+/** the marker beside each area, and the one under each heading, draws on
+    once as it arrives. the css only hides the stroke on scripted pages
+    under no-preference motion, so without this (or with reduced motion)
+    every stroke is simply there */
+const STROKES = ":is(.draw, .area-title, .page-title, .post-title):not(.in)";
+
 export function DrawOn() {
 	const pathname = usePathname();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: a new page brings new strokes to watch
 	useEffect(() => {
-		const strokes = document.querySelectorAll(".draw:not(.in)");
+		const strokes = document.querySelectorAll(STROKES);
 		if (strokes.length === 0) {
 			return;
 		}

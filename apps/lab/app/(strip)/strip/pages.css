@@ -1369,7 +1369,10 @@
 
 .contact-row a:hover {
 	color: var(--ink);
-	box-shadow: inset 0 -0.4em 0 var(--accent);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.2em;
 }
 
 .contact-stamp {
