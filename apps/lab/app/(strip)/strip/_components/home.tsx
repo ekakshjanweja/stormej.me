@@ -124,88 +124,51 @@ const reveals = (along: Along) => {
 		});
 	}
 
-	cameraFlash(along);
+	signOff(along);
 };
 
-/* arriving at "let's have a chat" sets off a camera flash over it: a
-   charge, a soft bloom of light with a faint streak across, and an
-   afterimage of the ink that burns off. the page stays readable through
-   it. it fires arriving from either direction, and never under reduced
-   motion (reveals don't run then) */
-const FLASH_COOLDOWN_MS = 4000;
-/* the flash cue whines for this long before it pops */
-const FLASH_CHARGE = 0.27;
+/* arriving at "let's have a chat" signs the page off: the five tab
+   colours draw across under it as short marker strokes, one after the
+   other, with a quiet paper sweep (when sound is on). no tick: it comes
+   from scrolling, and haptics only follow a tap. it fires arriving from
+   either direction, and never under reduced motion (reveals don't run
+   then), where the strokes are simply there */
+const SIGN_OFF_COOLDOWN_MS = 4000;
 /* sideways it fires once the panel is well onto the screen; stacked, once
    its top is a little above the middle */
-const FLASH_AT = { sideways: "40%", stacked: "55%" } as const;
+const SIGN_OFF_AT = { sideways: "40%", stacked: "55%" } as const;
 
-const cameraFlash = (along: Along) => {
-	const flash = document.querySelector<HTMLElement>("[data-flash]");
-	const target = document.querySelector<HTMLElement>("[data-flash-target]");
-	const panel = target?.closest("section");
-	if (!(flash && target && panel)) {
+const signOff = (along: Along) => {
+	const strokes = gsap.utils.toArray<HTMLElement>("[data-sign-off] > span");
+	const panel = strokes[0]?.closest("section");
+	if (!panel) {
 		return;
 	}
-	const white = flash.querySelector("[data-flash-white]");
-	const burn = flash.querySelector("[data-flash-burn]");
-	const streak = flash.querySelector("[data-flash-streak]");
 	let last = Number.NEGATIVE_INFINITY;
-
 	const fire = () => {
 		const now = performance.now();
-		if (now - last < FLASH_COOLDOWN_MS) {
+		if (now - last < SIGN_OFF_COOLDOWN_MS) {
 			return;
 		}
 		last = now;
-		/* the burst sits on the words and follows them, since the page can
-		   keep moving under the flash */
-		const follow = () => {
-			const box = target.getBoundingClientRect();
-			flash.style.setProperty("--fx", `${box.left + box.width * 0.5}px`);
-			flash.style.setProperty("--fy", `${box.top + box.height * 0.5}px`);
-		};
-		follow();
-		playSfx("flash");
-
-		const pop = FLASH_CHARGE;
-		gsap
-			.timeline({ onUpdate: follow })
-			.set(flash, { visibility: "visible" })
-			/* the charge */
-			.fromTo(
-				burn,
-				{ opacity: 0 },
-				{ duration: pop, ease: "power2.in", opacity: 0.12 },
-				0
-			)
-			/* the pop */
-			.call(() => playSfx("shutter"), [], pop)
-			.fromTo(
-				white,
-				{ "--flash-r": "70%", opacity: 0 },
-				{ duration: 0.06, ease: "power2.out", opacity: 0.5 },
-				pop
-			)
-			.to(burn, { duration: 0.08, opacity: 0.45 }, pop)
-			.set(streak, { opacity: 0.35, scaleX: 0.2 }, pop)
-			.to(streak, { duration: 0.4, ease: "expo.out", scaleX: 1.1 }, pop)
-			/* the bloom draws straight back in, then the burn lingers and fades */
-			.to(
-				white,
-				{ "--flash-r": "14%", duration: 0.7, ease: "power3.out" },
-				pop + 0.06
-			)
-			.to(white, { duration: 0.7, ease: "power2.out", opacity: 0 }, pop + 0.06)
-			.to(streak, { duration: 0.5, ease: "power2.out", opacity: 0 }, pop + 0.06)
-			.to(burn, { duration: 1.5, ease: "power2.out", opacity: 0 }, pop + 0.1)
-			.set(flash, { visibility: "hidden" });
+		playSfx("slide");
+		gsap.fromTo(
+			strokes,
+			{ scaleX: 0 },
+			{
+				duration: 0.22,
+				ease: "power2.out",
+				scaleX: 1,
+				stagger: 0.07,
+				transformOrigin: "left center",
+			}
+		);
 	};
-
 	ScrollTrigger.create({
 		onEnter: fire,
 		onEnterBack: fire,
 		trigger: panel,
-		...at(along, along ? FLASH_AT.sideways : FLASH_AT.stacked),
+		...at(along, along ? SIGN_OFF_AT.sideways : SIGN_OFF_AT.stacked),
 	});
 };
 
@@ -299,9 +262,16 @@ export function Home({ github }: { github: YearTotal | null }) {
 					className="s-outro"
 					label="contact"
 				>
-					<h2 className="statement" data-flash-target="" id="outro-title">
+					<h2 className="statement" id="outro-title">
 						let's have a chat
 					</h2>
+					<span aria-hidden="true" className="s-sign-off" data-sign-off="">
+						{(["work", "projects", "blog", "trove", "about"] as const).map(
+							(area) => (
+								<span className={`a-${area}`} key={area} />
+							)
+						)}
+					</span>
 					<div className="actions">
 						<Magnetic>
 							<EmailPopover className="btn btn-solid">
@@ -325,13 +295,6 @@ export function Home({ github }: { github: YearTotal | null }) {
 					</div>
 				</StripArea>
 			</Sideways>
-
-			{/* the camera flash, over everything while it fires */}
-			<div aria-hidden="true" className="s-flash" data-flash="">
-				<span className="s-flash-white" data-flash-white="" />
-				<span className="s-flash-burn" data-flash-burn="" />
-				<span className="s-flash-streak" data-flash-streak="" />
-			</div>
 		</div>
 	);
 }

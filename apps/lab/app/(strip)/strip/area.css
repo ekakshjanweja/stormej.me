@@ -612,73 +612,20 @@ dialog.film:not([open]) {
 	outline-color: var(--ink);
 }
 
-/* ─── the camera flash ───────────────────────────────────── */
-
-/* fixed over the whole frame (under the preloader and skip link) and
-   hidden until it fires. --fx/--fy are the words' centre, set as it goes.
-   the light is the plate's paper white in either theme, and the
-   afterimage is the strip's ink */
-.s-flash {
-	--fx: 50%;
-	--fy: 50%;
-	position: fixed;
-	inset: 0;
-	z-index: 78;
-	visibility: hidden;
-	overflow: hidden;
-	pointer-events: none;
+/* ─── the sign-off: five tab colours, drawn across ─────── */
+.s-sign-off {
+	display: flex;
+	gap: var(--space-xs);
+	margin: var(--space-md) 0 var(--space-lg);
 }
 
-.s-flash > span {
-	position: absolute;
-	inset: 0;
-	opacity: 0;
-}
-
-/* the bloom: hot at the words and soft towards the edges. as it fades it
-   shrinks back in (--flash-r), so the frame recovers from the outside in */
-.s-flash-white {
-	--flash-r: 150%;
-	background: radial-gradient(
-		circle at var(--fx) var(--fy),
-		var(--on-plate) 0%,
-		var(--on-plate) calc(var(--flash-r) * 0.45),
-		color-mix(in oklab, var(--on-plate) 70%, transparent)
-			calc(var(--flash-r) * 0.8),
-		color-mix(in oklab, var(--on-plate) 0%, transparent)
-			calc(var(--flash-r) * 1.25)
-	);
-}
-
-/* the afterimage: the ink, burnt in and slow to leave */
-.s-flash-burn {
-	background: radial-gradient(
-		ellipse 40% 34% at var(--fx) var(--fy),
-		var(--glow-2) 0%,
-		color-mix(in oklab, var(--glow-3) 50%, transparent) 42%,
-		color-mix(in oklab, var(--glow-3) 0%, transparent) 78%
-	);
-	mix-blend-mode: multiply;
-}
-
-.dark .s-flash-burn {
-	mix-blend-mode: screen;
-}
-
-/* an anamorphic streak through the burst */
-.s-flash > .s-flash-streak {
-	top: calc(var(--fy) - 2vh);
-	bottom: auto;
-	height: 4vh;
-	background: radial-gradient(
-		ellipse 50% 50% at var(--fx) 50%,
-		var(--on-plate) 0%,
-		color-mix(in oklab, var(--on-plate) 75%, transparent) 18%,
-		color-mix(in oklab, var(--on-plate) 25%, transparent) 45%,
-		color-mix(in oklab, var(--on-plate) 0%, transparent) 72%
-	);
-	filter: blur(3px);
-	transform-origin: var(--fx) 50%;
+.s-sign-off > span {
+	display: block;
+	width: var(--space-2xl);
+	height: var(--space-xs);
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transform: rotate(-1.1deg) skewX(-7deg);
 }
 
 /* ─── narrower ───────────────────────────────────────────── */
