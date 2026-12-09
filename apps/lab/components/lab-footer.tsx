@@ -1,7 +1,5 @@
 import { AREAS } from "@stormej/design/areas";
-import Image from "next/image";
-import { LAB_INDEX, withBase } from "@/lib/base";
-import { HOME, LINKS, SITE } from "@/lib/profile";
+import { HOME, LINKS, PERSON, SITE } from "@/lib/profile";
 import { Clock } from "./clock";
 import { TintSwitch } from "./tint-switch";
 
@@ -12,6 +10,15 @@ const index = [
 		label: area.id === "publication" ? "publications" : area.label,
 	})),
 	{ className: "a-pencil", href: `${SITE}/gear`, label: "gear" },
+];
+
+/** where else to find me; every one but email opens in a new tab */
+const ELSEWHERE = [
+	{ href: `mailto:${PERSON.email}`, label: "email" },
+	{ href: LINKS.github, label: "github" },
+	{ href: LINKS.linkedin, label: "linkedin" },
+	{ href: LINKS.instagram, label: "instagram" },
+	{ href: LINKS.x, label: "x" },
 ];
 
 /** the single keys LabHeader answers, as the main site lists them */
@@ -34,26 +41,10 @@ export function LabFooter() {
 		<footer className="wrap cols colophon">
 			<div className="colo-mark">
 				<a aria-label="stormej, home" className="brand" href={HOME}>
-					<Image
-						alt=""
-						height={30}
-						src={withBase("/stormej.png")}
-						unoptimized
-						width={30}
-					/>
+					<span aria-hidden="true" className="brand-mark" />
 					<span className="wordmark">stormej</span>
 				</a>
-				<p>© {new Date().getFullYear()} ekaksh janweja</p>
-				<p className="colo-small">
-					<a href={LINKS.github} rel="noopener noreferrer" target="_blank">
-						github
-					</a>
-					<a href={withBase(LAB_INDEX)}>experiments</a>
-					<a href={`${SITE}/privacy`}>privacy</a>
-					<a href={`${SITE}/terms`}>terms</a>
-					<a href={`${SITE}/vault`}>vault</a>
-				</p>
-				<TintSwitch />
+				<p>early-stage engineer, building products from idea to production.</p>
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">
@@ -69,11 +60,35 @@ export function LabFooter() {
 					))}
 				</ul>
 			</nav>
+			<div className="colo-elsewhere">
+				<h2 className="colo-h" id="colo-elsewhere">
+					elsewhere
+				</h2>
+				<ul aria-labelledby="colo-elsewhere" className="colo-links">
+					{ELSEWHERE.map((item) => {
+						const external = item.href.startsWith("http");
+						return (
+							<li key={item.label}>
+								<a
+									href={item.href}
+									rel={external ? "noopener noreferrer" : undefined}
+									target={external ? "_blank" : undefined}
+								>
+									{item.label}
+									{external ? (
+										<span className="sr-only"> (opens in a new tab)</span>
+									) : null}
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			</div>
 			<div className="colo-note">
 				<h2 className="colo-h">colophon</h2>
 				<p>
-					set in erode, schibsted grotesk and fragment mono. one ink for each
-					part of the site.
+					set in erode, stormej sans and fragment mono. one ink for each part of
+					the site.
 				</p>
 				<p>
 					new delhi, <Clock />
@@ -85,6 +100,17 @@ export function LabFooter() {
 						</li>
 					))}
 				</ul>
+			</div>
+			<div className="colo-base">
+				<p className="colo-small">
+					<span>© {new Date().getFullYear()} ekaksh janweja</span>
+					<a href={`${SITE}/privacy`}>privacy</a>
+					<a href={`${SITE}/terms`}>terms</a>
+					<a href={`${SITE}/vault`}>vault</a>
+				</p>
+				<div className="colo-settings">
+					<TintSwitch />
+				</div>
 			</div>
 		</footer>
 	);

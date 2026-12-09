@@ -2,7 +2,6 @@
 "use client";
 
 import { AREAS, areaForPath, NAV_AREAS } from "@stormej/design/areas";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -12,6 +11,7 @@ import { resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
 import { switchTheme } from "@/lib/theme-switch";
 import { TROVE_ENABLED } from "@/lib/trove-config";
+import { LayoutButton } from "./layout-button";
 import { SoundButton } from "./sound-button";
 import { ThemeButton } from "./theme-button";
 
@@ -141,14 +141,7 @@ export function SiteHeader() {
 					data-site-brand
 					href="/"
 				>
-					<Image
-						alt=""
-						height={30}
-						priority
-						src="/stormej.png"
-						unoptimized
-						width={30}
-					/>
+					<span aria-hidden="true" className="brand-mark" />
 					<span className="wordmark">stormej</span>
 				</Link>
 				<nav aria-label="main" className="navlinks">
@@ -166,6 +159,7 @@ export function SiteHeader() {
 				</nav>
 				{inVault ? null : (
 					<div className="masthead-tools">
+						<LayoutButton />
 						<SoundButton />
 						<ThemeButton />
 					</div>

@@ -1,9 +1,8 @@
 "use client";
 
 import { AREAS, NAV_AREAS } from "@stormej/design/areas";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { withBase } from "@/lib/base";
+import { CLASSIC_HOME } from "@/lib/layout";
 import { HOME, LINKS, SITE } from "@/lib/profile";
 import { HeaderSound } from "./sfx";
 import { ThemeButton } from "./theme-button";
@@ -90,14 +89,7 @@ export function LabHeader({ className }: { className?: string }) {
 					data-site-brand
 					href={HOME}
 				>
-					<Image
-						alt=""
-						height={30}
-						loading="eager"
-						src={withBase("/stormej.png")}
-						unoptimized
-						width={30}
-					/>
+					<span aria-hidden="true" className="brand-mark" />
 					<span className="wordmark">stormej</span>
 				</a>
 				<nav aria-label="main" className="navlinks">
@@ -112,6 +104,26 @@ export function LabHeader({ className }: { className?: string }) {
 					))}
 				</nav>
 				<div className="masthead-tools">
+					<a
+						className="layout-btn"
+						href={CLASSIC_HOME}
+						title="switch to the stacked layout"
+					>
+						<svg
+							aria-hidden="true"
+							fill="none"
+							stroke="currentColor"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							strokeWidth="1.6"
+							viewBox="0 0 24 24"
+						>
+							<rect height="5" rx="1.5" width="16" x="4" y="4" />
+							<rect height="5" rx="1.5" width="16" x="4" y="11" />
+							<path d="M4 18h16" />
+						</svg>
+						<span className="sr-only">switch to the stacked layout</span>
+					</a>
 					<HeaderSound />
 					<ThemeButton />
 				</div>

@@ -1,0 +1,84 @@
+/* the strip's colours: stormej.me's paper, ink and rules
+   (packages/design/tokens.css), light on :root and dark on .dark, plus the
+   work tab's colour as the accent. the accent is never a
+   text colour: it is the swipe behind a word and
+   the glow at the end of the strip.
+
+   the strip's own names stay, so every rule that used them follows:
+   paper-deep, ink-soft and line are the site's paper-2, ink-2 and rule;
+   night is the plate (the warm black every clip sits on) with on-night as
+   its text; accent is the work ink, and the glows are mixed from it */
+
+:root {
+	--accent: var(--ink-work);
+	--paper-deep: var(--paper-2);
+	--ink-soft: var(--ink-2);
+	--line: var(--rule);
+	--night: var(--plate);
+	--night-deep: color-mix(in oklab, var(--on-plate) 7%, var(--plate));
+	--on-night: var(--on-plate);
+	--on-night-soft: var(--on-plate-2);
+	/* the accent as a line or a dot on paper, where the pale ink alone
+	   would vanish */
+	--accent-line: color-mix(in oklab, var(--accent) 55%, var(--ink));
+	--glow-1: color-mix(in oklab, var(--accent) 45%, var(--paper));
+	--glow-2: color-mix(in oklab, var(--accent) 80%, var(--paper));
+	--glow-3: var(--accent);
+	--glow-4: color-mix(in oklab, var(--accent) 30%, var(--plate));
+}
+
+/* dark: the tab colours stay bright on black, so the line drawn from one
+   leans to the light ink instead of the dark */
+.dark {
+	--accent-line: color-mix(in oklab, var(--accent) 45%, var(--ink));
+	--glow-1: color-mix(in oklab, var(--accent) 55%, var(--paper));
+	--glow-2: color-mix(in oklab, var(--accent) 85%, var(--paper));
+}
+
+/* the marker: a word the strip leans on is set in ink on a swipe of the
+   accent, never in the accent itself. the band sits low and uneven, as a
+   highlighter leaves it; clone keeps it on every line a word wraps to */
+.swipe,
+.preloader-mask:last-child .preloader-word,
+.menu-layer li a[aria-current="page"],
+.hm-card-title,
+.c-subtitle,
+.c-type-line[data-tone="mint"] {
+	color: var(--ink);
+	background:
+		linear-gradient(
+			176deg,
+			transparent 0 40%,
+			var(--accent) 40% 92%,
+			transparent 92%
+		)
+		0 0 / 100% 100% no-repeat;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* on the night the letters stay light and the ink runs under them as a
+   thick stroke: dark ink letters reaching past a band would vanish into
+   the dark, and light letters on a pale band would wash out */
+.preloader-mask:last-child .preloader-word,
+.menu-layer li a[aria-current="page"],
+.hm-card-title,
+.c-type-line[data-tone="mint"] {
+	color: var(--on-night);
+	background:
+		linear-gradient(
+			177deg,
+			transparent 0 84%,
+			var(--accent) 84% 97%,
+			transparent 97%
+		)
+		0 0 / 100% 100% no-repeat;
+}
+
+/* the ones that are blocks get a swipe as long as the word, not the line */
+.preloader-mask:last-child .preloader-word,
+.menu-layer li a[aria-current="page"],
+.hm-card-title,
+.c-subtitle {
+	width: fit-content;
+}

@@ -1,17 +1,18 @@
 /* the site's few sounds: paper and pen, made on the spot with web audio
    (no files, nothing licensed). each answers a real action: the theme
    turning like a page, a shortcut's pen tap, a thumb tab's click, a copy's
-   stamp. never on hover, never on load.
+   stamp. a hover gets the quietest of them, a pencil grazing the paper,
+   as strip's hovers do. never on load.
 
    sound is off until the visitor turns it on with the header's switch. the
    choice is kept under strip's key and in its shape (apps/lab/lib/sfx.ts),
-   so stormej.me and its experiments share one sound setting. */
+   so stormej.me and strip share one sound setting. */
 
 export const SOUND_KEY = "lab:sfx";
 /** fired on this tab when the setting changes (storage only fires on others) */
 export const SOUND_EVENT = "stormej:sound";
 
-export type Sound = "dark" | "light" | "jump" | "tab" | "copy";
+export type Sound = "dark" | "light" | "jump" | "tab" | "copy" | "hover";
 
 /** the theme switch, as a pair: falling into dark, rising into light. three
     candidates live on /dev/sounds; THEME_SWITCH is the one the site plays */
@@ -44,6 +45,11 @@ export const SOUNDS: { sound: Sound; name: string; where: string }[] = [
 		name: "stamp",
 		sound: "copy",
 		where: "copying in trove (a prompt, a file)",
+	},
+	{
+		name: "pencil graze",
+		sound: "hover",
+		where: "the pointer reaching a link or button",
 	},
 ];
 
@@ -200,6 +206,10 @@ function render(sound: Sound, candidate: ThemeSwitch): void {
 			tone(210, 150, 0.1, 0.1);
 			brush(0.016, 3800, 1.2, 0.08, 0.02);
 			break;
+		/* a pencil just grazing the paper: the quietest thing the site says */
+		case "hover":
+			brush(0.014, 5200, 1.6, 0.035);
+			break;
 		default:
 			break;
 	}
@@ -226,4 +236,29 @@ export function playSound(
 	} catch {
 		// no audio here (blocked, or no web audio): the action stands on its own
 	}
+}
+
+/** wake audio on a real gesture (a click, a key), if sound is on: browsers
+    only let a page start sound after one, so hovers wait for this */
+export function wakeSound(): void {
+	if (!readSoundOn()) {
+		return;
+	}
+	try {
+		const { context: c } = audio();
+		if (c.state === "suspended") {
+			c.resume().catch(() => undefined);
+		}
+	} catch {
+		// no audio here: the hovers stay quiet
+	}
+}
+
+/** the hover's sound: only once a gesture has woken audio, so looking
+    around never starts sound on its own */
+export function playHoverSound(): void {
+	if (context?.state !== "running") {
+		return;
+	}
+	playSound("hover");
 }

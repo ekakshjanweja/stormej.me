@@ -97,9 +97,7 @@ report(
 /* inlined, so it runs before the first paint, in every root layout */
 for (const [file, name] of [
 	["apps/web/app/layout.tsx", "TINT_GATE"],
-	["apps/lab/app/(home)/layout.tsx", "DARK_GATE"],
-	["apps/lab/app/(strip)/layout.tsx", "DARK_GATE"],
-	["apps/lab/app/global-not-found.tsx", "DARK_GATE"],
+	["apps/lab/app/layout.tsx", "DARK_GATE"],
 ] as const) {
 	const source = readFileSync(join(ROOT, file), "utf8");
 	/* alone, or first in a combined inline script */

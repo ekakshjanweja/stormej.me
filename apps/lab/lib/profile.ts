@@ -347,8 +347,8 @@ export interface Reel {
 	cover: string;
 	date: string;
 	href: string;
-	/** 9:16 reel, 4:5 carousel, or a project's film loop */
-	kind: "reel" | "carousel" | "film";
+	/** 9:16 reel or 4:5 carousel */
+	kind: "reel" | "carousel";
 	/** the caption's first line, cleaned up */
 	title: string;
 	/** the reel itself, with its audio, 540px wide */
@@ -357,6 +357,9 @@ export interface Reel {
 
 /* the reels saved locally, so they can play (with sound) in the page */
 const SAVED = new Set([
+	"Df47XmOSDwd",
+	"DfuyBEqS1YU",
+	"DfkAdcrSwVC",
 	"De695u9iGL5",
 	"DefFgUrC4Si",
 	"DejyibXiKjs",
@@ -381,6 +384,9 @@ const reel = (
 
 /* stormej.studio, newest first */
 export const REELS: Reel[] = [
+	reel("Df47XmOSDwd", "reel", "2026-11-18", "they think i write good prompts"),
+	reel("DfuyBEqS1YU", "reel", "2026-11-14", "what do you even do all day?"),
+	reel("DfkAdcrSwVC", "reel", "2026-11-10", "things i'm building right now"),
 	reel("De695u9iGL5", "reel", "2026-10-25", "the desk is never done"),
 	reel("DewVeY2ixQP", "reel", "2026-10-21", "same code. better coffee."),
 	reel("DerCwzLCNFR", "reel", "2026-10-19", "this is dwarka"),
@@ -414,24 +420,6 @@ export const REELS: Reel[] = [
 export const PLAYABLE_REELS = REELS.filter(
 	(item): item is Reel & { video: string } => item.video !== undefined
 );
-
-/* the current projects' film loops, the home's three, beside the reels */
-const film = (slug: string, title: string): Reel & { video: string } => ({
-	cover: withBase(`/media/${slug === "aarthiqai" ? "aarthiq" : slug}.webp`),
-	date: "",
-	href: `${SITE}/projects/${slug}`,
-	kind: "film",
-	title,
-	video: withBase(`/media/${slug === "aarthiqai" ? "aarthiq" : slug}.mp4`),
-});
-
-/** what strip's first screen plays: the reels, then the project films */
-export const HERO_POOL = [
-	...PLAYABLE_REELS,
-	film("umber", "umber, the launch film"),
-	film("burrow", "burrow"),
-	film("aarthiqai", "aarthiq"),
-];
 
 export const STACK = [
 	"flutter",

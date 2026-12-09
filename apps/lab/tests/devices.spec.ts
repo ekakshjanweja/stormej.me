@@ -1,16 +1,10 @@
 import { expect, type Page, type TestInfo, test } from "@playwright/test";
-import type { Gate } from "../playwright.config";
 
 /* strip opens anywhere: sideways on a desktop that welcomes motion,
-   stacked everywhere else. the lab's index only opens on a desktop;
-   everywhere else a note says why and links to the portfolio.
-   playwright.config.ts lists the screens, the note each should get and
-   whether strip runs sideways; a tour attaches a screenshot of every stop */
+   stacked everywhere else. playwright.config.ts lists the screens and
+   whether strip runs sideways on each; a tour attaches a screenshot of every stop */
 
-const STRIP = "/experiments/strip?spotify=demo&lead=0";
-const LAB = "/experiments/lab";
-/* the main site, as a same-origin path: both apps are one origin */
-const PORTFOLIO = "/";
+const STRIP = "/strip?spotify=demo&lead=0";
 /* a panel may spill this far past the screen before it counts as cut off */
 const TOLERANCE_PX = 2;
 /* long enough for the scrub and a reveal to settle after a jump */
@@ -20,7 +14,6 @@ const MAX_STOPS = 16;
 /* lenis marks the page while it runs */
 const LENIS_CLASS = /\blenis\b/;
 
-const gateFor = (info: TestInfo) => info.project.metadata.gate as Gate;
 const sidewaysFor = (info: TestInfo) =>
 	info.project.metadata.sideways as boolean;
 const reducedFor = (info: TestInfo) =>
@@ -39,25 +32,6 @@ const spillsSideways = (page: Page) =>
 	page.evaluate(
 		() => document.documentElement.scrollWidth > window.innerWidth + 1
 	);
-
-const expectNote = async (page: Page, gate: Exclude<Gate, "none">) => {
-	await expect(
-		page.getByRole("heading", { name: "made for a desktop" })
-	).toBeVisible();
-	/* one reason, the right one */
-	await expect(page.locator(".desktop-only-why:visible")).toHaveCount(1);
-	await expect(page.locator(`p[data-why="${gate}"]`)).toBeVisible();
-	const link = page.getByRole("link", { name: "see the portfolio" });
-	await expect(link).toBeVisible();
-	await expect(link).toHaveAttribute("href", PORTFOLIO);
-	await expect(page.locator(".desktop-only-content")).toBeHidden();
-	expect(await spillsSideways(page), "the note scrolls sideways").toBe(false);
-};
-
-const expectNoNote = async (page: Page) => {
-	await expect(page.locator(".desktop-only-gate")).toBeHidden();
-	await expect(page.locator(".desktop-only-content")).toBeVisible();
-};
 
 /* sideways, the strip is pinned and scrolling slides it along; stacked,
    nothing is pinned and the page scrolls down like any page */
@@ -153,7 +127,6 @@ test("strip runs sideways on a desktop, and stacks anywhere else", async ({
 	page,
 }, info) => {
 	await open(page, STRIP);
-	await expect(page.locator(".desktop-only-gate")).toHaveCount(0);
 	const sideways = sidewaysFor(info);
 	await expectSideways(page, sideways);
 	/* lenis smooths the page unless motion's been turned down */
@@ -213,17 +186,6 @@ test("on touch, nothing on the page holds a swipe", async ({ page }, info) => {
 	await expect(page.locator(".drag-label")).toBeHidden();
 });
 
-test("the lab's index opens on a desktop only", async ({ page }, info) => {
-	await open(page, LAB);
-	const gate = gateFor(info);
-	if (gate !== "none") {
-		await expectNote(page, gate);
-		return;
-	}
-	await expectNoNote(page);
-	await expect(page.getByRole("heading", { name: "the lab" })).toBeVisible();
-});
-
 test("every strip panel fits the screen", async ({ page }, info) => {
 	test.skip(!sidewaysFor(info), "strip stacks here");
 	await open(page, STRIP);
@@ -253,18 +215,4 @@ test("a window resized past the line swaps sideways and stacked", async ({
 
 	await page.setViewportSize({ height: 900, width: 1440 });
 	await expectSideways(page, true);
-});
-
-test.describe("before javascript runs", () => {
-	test.use({ javaScriptEnabled: false });
-
-	test("the index's note already shows", async ({ page }, info) => {
-		const gate = gateFor(info);
-		if (gate === "none") {
-			test.skip(true, "the index opens here");
-			return;
-		}
-		await page.goto(LAB);
-		await expectNote(page, gate);
-	});
 });

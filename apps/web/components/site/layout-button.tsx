@@ -1,0 +1,29 @@
+import { STRIP_HOME } from "@/lib/layout";
+
+/** the switch to strip, the sideways layout. strip is a separate app, so
+    this is a plain link: opening it makes strip this visitor's home until
+    they switch back from strip's own header (lib/layout.ts) */
+export function LayoutButton() {
+	return (
+		<a
+			className="layout-btn"
+			href={STRIP_HOME}
+			title="switch to the sideways layout"
+		>
+			<svg
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				strokeWidth="1.6"
+				viewBox="0 0 24 24"
+			>
+				<rect height="14" rx="1.5" width="5" x="3" y="5" />
+				<rect height="14" rx="1.5" width="5" x="10" y="5" />
+				<path d="M17 5h2.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H17" />
+			</svg>
+			<span className="sr-only">switch to the sideways layout</span>
+		</a>
+	);
+}

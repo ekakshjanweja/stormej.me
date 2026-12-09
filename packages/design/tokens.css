@@ -51,7 +51,7 @@
 
 	--font-display: var(--font-erode), "Iowan Old Style", Georgia, serif;
 	--font-body:
-		var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, sans-serif;
+		var(--font-stormej), ui-sans-serif, system-ui, -apple-system, sans-serif;
 	--font-mono:
 		var(--font-fragment), ui-monospace, "SF Mono", SFMono-Regular, monospace;
 	/* labels are the index tabs, so they are set in the mono */
@@ -160,41 +160,43 @@
 	--ink-pencil: #c1c1c1;
 }
 
-/* cool: a tint of blue in the greys: paper like a screen, slate ink */
+/* cool: a tint of blue in the greys: paper like a screen, slate ink. its
+   cast is held at about warm's strength (oklch chroma 0.008 on the paper,
+   hue 252), so it reads apart from neutral */
 :root[data-tint="cool"]:not(.dark) {
-	--paper: #f8f9fb;
-	--paper-2: #eef0f3;
-	--paper-3: #ebedf0;
-	--ink: #15171a;
-	--ink-2: #474b51;
-	--ink-3: #646971;
-	--rule: #e1e4e9;
-	--rule-2: #c3c6cb;
-	--on-solid: #f8f9fb;
-	--focus: #15171a;
-	--plate: #27292d;
-	--plate-rule: #3a3d43;
-	--on-plate: #eceef1;
-	--on-plate-2: #989da6;
-	--ink-pencil: #bcc0c6;
+	--paper: #f5fafe;
+	--paper-2: #ebf1f7;
+	--paper-3: #e7eef5;
+	--ink: #13171c;
+	--ink-2: #434c56;
+	--ink-3: #606a75;
+	--rule: #dde5ed;
+	--rule-2: #c0c7cf;
+	--on-solid: #f5fafe;
+	--focus: #13171c;
+	--plate: #242a30;
+	--plate-rule: #373e45;
+	--on-plate: #ebeef3;
+	--on-plate-2: #959ea8;
+	--ink-pencil: #b9c1c9;
 }
 
 :root.dark[data-tint="cool"] {
 	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0d0f, a one-line flip */
-	--paper-2: #16181b;
-	--paper-3: #1d2024;
-	--ink: #eceef1;
-	--ink-2: #b4b8bf;
-	--ink-3: #989da6;
-	--rule: #25282d;
-	--rule-2: #3b3e43;
+	--paper-2: #15181c;
+	--paper-3: #1c2025;
+	--ink: #ebeef3;
+	--ink-2: #b2b9c1;
+	--ink-3: #959ea8;
+	--rule: #24282e;
+	--rule-2: #393e45;
 	--on-solid: #000000;
-	--focus: #eceef1;
-	--plate: #16181b;
-	--plate-rule: #25282d;
-	--on-plate: #eceef1;
-	--on-plate-2: #989da6;
-	--ink-pencil: #bcc0c6;
+	--focus: #ebeef3;
+	--plate: #15181c;
+	--plate-rule: #24282e;
+	--on-plate: #ebeef3;
+	--on-plate-2: #959ea8;
+	--ink-pencil: #b9c1c9;
 }
 
 /* every area names its ink once; everything inside reads --c */

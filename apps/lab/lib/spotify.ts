@@ -1,7 +1,7 @@
 /* what i'm listening to. the stormej worker (apps/server, routes/spotify)
-   asks spotify and holds the secrets; the lab reaches it at /api/spotify
-   through a rewrite (next.config.ts). these are the shapes it answers with,
-   kept in step with the worker's */
+   asks spotify and holds the secrets; the lab reaches it through its own
+   /api/spotify route (app/api/spotify/route.ts). these are the shapes it
+   answers with, kept in step with the worker's */
 
 export interface SpotifyTrack {
 	album: string;

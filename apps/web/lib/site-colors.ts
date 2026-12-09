@@ -115,23 +115,23 @@ export const COLOR_PRESETS: {
 		label: "neutral",
 	},
 	{
-		// light: ink 17.0, quiet 5.2 · dark (pitch black): ink 18.1, quiet 7.7
+		// light: ink 17.1, quiet 5.2 · dark (pitch black): ink 18.1, quiet 7.7
 		colors: {
 			dark: mode(
 				"#000000",
-				"#eceef1",
-				"#16181b",
-				"#989da6",
-				"#25282d",
-				"#eceef1"
+				"#ebeef3",
+				"#15181c",
+				"#959ea8",
+				"#24282e",
+				"#ebeef3"
 			),
 			light: mode(
-				"#f8f9fb",
-				"#15171a",
-				"#eef0f3",
-				"#646971",
-				"#e1e4e9",
-				"#15171a"
+				"#f5fafe",
+				"#13171c",
+				"#ebf1f7",
+				"#606a75",
+				"#dde5ed",
+				"#13171c"
 			),
 			version: PALETTE_VERSION,
 		},

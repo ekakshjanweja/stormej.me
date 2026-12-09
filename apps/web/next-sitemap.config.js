@@ -21,7 +21,6 @@ export default {
 		"/og",
 		"/og/*",
 		"/llms.txt",
-		"/experiments",
 		// dev-only fixtures: 404 in production, never advertised
 		"/dev",
 		"/dev/*",

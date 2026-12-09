@@ -1,0 +1,458 @@
+/* strip: a portfolio that runs sideways. stormej.me's paper, faces and
+   marker inks (packages/design/tokens.css, themes.css), on the bones of a
+   horizontal-scroll studio site */
+
+:root {
+	/* the colours live in themes.css */
+	--night-line: color-mix(in oklab, var(--on-night) 15%, transparent);
+
+	/* the site's reading face; the mono is the site's own (--font-mono), and
+	   the display face (--font-serif) and the shout come from type.css */
+	--font-sans: var(--font-body);
+
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--pad: 3rem;
+}
+
+@media (max-width: 767px) {
+	:root {
+		--pad: 1.25rem;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	overflow-x: clip;
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	color: var(--ink);
+	background: var(--paper);
+}
+
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+/* strip smooths its own scrolling (lenis), so the shared site.css's native
+   smooth scroll must not reach it: before lenis starts, it turned every
+   scroll into an animation that a scrolltrigger refresh then cut off at
+   the top, so a scroll in the first moment was lost */
+html {
+	scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+img {
+	display: block;
+}
+
+em {
+	font-style: italic;
+}
+
+::selection {
+	color: var(--on-mark);
+	background: var(--accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+#strip-main:focus {
+	outline: none;
+}
+
+/* ─── chrome ─────────────────────────────────────────────── */
+
+/* the header is stormej.me's (components/lab-header.tsx, site.css's
+   .masthead), sticking to the top as it does there. sideways it's pinned
+   instead, so the panels slide under it (area.css). either way it steps
+   aside going down, and stays under the curtain and preloader */
+.nav {
+	z-index: 40;
+}
+
+/* stacked, scrolling down sends the chrome off the edges and scrolling up
+   brings it back (useChromeAway in nav.tsx). focus inside brings it back
+   too, so tabbing to it never lands somewhere you can't see */
+.nav {
+	transition: translate 420ms var(--ease-out);
+}
+
+:root[data-chrome-away] .nav:not(:focus-within) {
+	translate: 0 -100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nav {
+		transition: none;
+	}
+}
+
+.progress {
+	position: fixed;
+	z-index: 40;
+	pointer-events: none;
+	mix-blend-mode: difference;
+}
+
+.progress[data-axis="x"] {
+	bottom: 2.25rem;
+	left: 50%;
+	width: 160px;
+	height: 1px;
+	background: color-mix(in oklab, white 25%, transparent);
+	transform: translateX(-50%);
+}
+
+.progress[data-axis="y"] {
+	top: 50%;
+	right: 1rem;
+	width: 1px;
+	height: 30vh;
+	background: color-mix(in oklab, white 25%, transparent);
+	transform: translateY(-50%);
+}
+
+.progress-bar {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: white; /* check-design-ignore: the bar sits in the difference-blended foot */
+}
+
+.progress[data-axis="x"] .progress-bar {
+	transform: scaleX(0);
+	transform-origin: left;
+}
+
+.progress[data-axis="y"] .progress-bar {
+	transform: scaleY(0);
+	transform-origin: top;
+}
+
+@media (max-width: 1199px) {
+	.progress[data-axis="x"] {
+		display: none;
+	}
+}
+
+.lock {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+}
+
+/* ─── preloader ──────────────────────────────────────────── */
+
+.preloader {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	display: grid;
+	place-items: center;
+	color: var(--on-night);
+	background: var(--night);
+}
+
+html[data-preloader-seen] .preloader {
+	display: none;
+}
+
+.preloader-stage,
+.preloader-card {
+	grid-area: 1 / 1;
+}
+
+.preloader-stage {
+	display: grid;
+}
+
+.preloader-mask {
+	grid-area: 1 / 1;
+	overflow: hidden;
+	text-align: center;
+}
+
+.preloader-word {
+	display: block;
+	font-family: var(--font-serif);
+	font-size: clamp(5rem, 18vw, 16rem);
+	line-height: 1;
+	letter-spacing: -0.03em;
+	transform: translateY(105%);
+}
+
+.preloader-mask:last-child .preloader-word {
+	font-style: italic;
+}
+
+.preloader-card {
+	display: flex;
+	visibility: hidden;
+	flex-direction: column;
+	gap: 1.25rem;
+	align-items: center;
+}
+
+.preloader-name {
+	display: flex;
+	font-family: var(--font-serif);
+	font-size: clamp(3rem, 9vw, 8rem);
+	line-height: 1;
+	letter-spacing: 0.12em;
+}
+
+.preloader-letter-mask {
+	display: inline-block;
+	overflow: hidden;
+}
+
+.preloader-letter-mask > span {
+	display: inline-block;
+}
+
+.preloader-rule {
+	width: min(60vw, 28rem);
+	height: 1px;
+	background: color-mix(in oklab, var(--on-night) 40%, transparent);
+	transform-origin: left;
+}
+
+.preloader-sub-mask {
+	overflow: hidden;
+}
+
+.preloader-sub {
+	display: block;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	color: var(--on-night-soft);
+	letter-spacing: 0.2em;
+}
+
+.preloader-skip {
+	position: absolute;
+	right: var(--pad);
+	bottom: 2rem;
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	color: var(--on-night-soft);
+}
+
+.preloader-skip kbd {
+	padding: 0.1rem 0.4rem;
+	font-family: inherit;
+	border: 1px solid color-mix(in oklab, var(--on-night) 30%, transparent);
+	border-radius: 4px;
+}
+
+.preloader-skip:focus-visible {
+	outline-color: var(--on-night);
+}
+
+/* on the night the focus ring is the night's ink, so it shows in light
+   and dark alike */
+.preloader :focus-visible {
+	outline-color: var(--on-night);
+}
+
+/* ─── curtain ────────────────────────────────────────────── */
+
+.curtain {
+	position: fixed;
+	inset: 0;
+	z-index: 65;
+	display: grid;
+	visibility: hidden;
+	place-items: center;
+	pointer-events: none;
+}
+
+.curtain svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	/* the night, in either light: its word is set in the night's own ink */
+	fill: var(--night);
+}
+
+.curtain-label {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	align-items: flex-start;
+	color: var(--on-night);
+}
+
+.curtain-mask {
+	overflow: hidden;
+}
+
+.curtain-word {
+	display: block;
+	font-family: var(--font-serif);
+	font-size: clamp(2.5rem, 9vw, 8rem);
+	font-style: italic;
+	line-height: 1;
+}
+
+.curtain-rule {
+	width: 100%;
+	height: 1px;
+	background: color-mix(in oklab, var(--on-night) 35%, transparent);
+	transform-origin: left;
+}
+
+/* ─── sideways: the shared pin and track every page sits in ─── */
+
+/* the query is SIDEWAYS in _lib/gsap.ts, word for word. anywhere it
+   doesn't match (narrow, short, touch, reduced motion) the panels stack */
+.sw-track {
+	position: relative;
+}
+
+.sw-track > * {
+	position: relative;
+	flex: none;
+}
+
+@media (min-width: 1200px) and (min-height: 600px) and (hover: hover) and (
+		pointer: fine
+	) and (prefers-reduced-motion: no-preference) {
+	.sw-pin {
+		height: 100dvh;
+		overflow: hidden;
+	}
+
+	.sw-track {
+		display: flex;
+		height: 100%;
+		will-change: transform;
+	}
+
+	.sw-track > * {
+		height: 100dvh;
+	}
+}
+
+/* sound on / off, with bars that dance while it's audible */
+.sound {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	white-space: nowrap;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-control);
+	transition:
+		background-color 200ms var(--ease-out),
+		border-color 200ms var(--ease-out),
+		color 200ms var(--ease-out);
+}
+
+.sound[aria-pressed="true"] {
+	color: var(--on-mark);
+	background: var(--accent);
+	border-color: var(--accent-line);
+}
+
+.sound[data-tone="paper"] {
+	color: var(--on-night);
+	border-color: color-mix(in oklab, var(--on-night) 30%, transparent);
+}
+
+.sound[data-tone="paper"][aria-pressed="true"] {
+	color: var(--ink);
+	background: var(--accent);
+	border-color: var(--accent);
+}
+
+.sound-bars {
+	display: inline-flex;
+	gap: 2px;
+	align-items: flex-end;
+	height: 10px;
+}
+
+.sound-bars span {
+	width: 2px;
+	height: 3px;
+	background: currentColor;
+	border-radius: 1px;
+}
+
+.sound-bars[data-on="true"] span {
+	animation: sound-bar 900ms ease-in-out infinite alternate;
+}
+
+.sound-bars[data-on="true"] span:nth-child(2) {
+	animation-delay: -300ms;
+}
+
+.sound-bars[data-on="true"] span:nth-child(3) {
+	animation-delay: -600ms;
+}
+
+.sound-bars[data-on="true"] span:nth-child(4) {
+	animation-delay: -150ms;
+}
+
+@keyframes sound-bar {
+	from {
+		height: 3px;
+	}
+
+	to {
+		height: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sound-bars[data-on="true"] span {
+		height: 8px;
+		animation: none;
+	}
+}

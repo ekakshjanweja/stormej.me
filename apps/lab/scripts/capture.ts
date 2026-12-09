@@ -57,7 +57,6 @@ const ROUTES: Route[] = [
 	{ app: "web", name: "privacy", path: "/privacy" },
 	{ app: "web", name: "terms", path: "/terms" },
 	{ app: "web", expect: /status of 401/, name: "vault", path: "/vault" },
-	{ app: "web", name: "experiments", path: "/experiments" },
 	{
 		app: "web",
 		expect: /status of 404/,
@@ -66,13 +65,12 @@ const ROUTES: Route[] = [
 		status: 404,
 	},
 	{ app: "web", name: "dev-states", path: "/dev/states" },
-	{ app: "lab", name: "lab", path: "/experiments/lab" },
-	{ app: "lab", name: "strip", path: "/experiments/strip?lead=0" },
+	{ app: "lab", name: "strip", path: "/strip?lead=0" },
 	{
 		app: "lab",
 		expect: /status of 404/,
 		name: "strip-not-found",
-		path: "/experiments/strip/nowhere",
+		path: "/strip/nowhere",
 		status: 404,
 	},
 ];
