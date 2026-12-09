@@ -1037,6 +1037,56 @@ a.row:focus-visible .ln {
 	text-underline-offset: 0.16em;
 }
 
+/* the home's posts as slips: two to a row, each the same, a short rule of
+   the blog's ink along its top edge (an edge, not a highlight) */
+.post-slips {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.post-slip {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+	height: 100%;
+	padding: var(--space-md) 0 var(--space-lg);
+	color: var(--ink);
+	text-decoration: none;
+	border-top: 1px solid var(--rule);
+	box-shadow: inset 0 2px 0 var(--c);
+}
+
+.post-slip .when {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-3);
+}
+
+.post-slip .name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.012em;
+	text-wrap: pretty;
+}
+
+a.post-slip:is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+@media (max-width: 640px) {
+	.post-slips {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+}
+
 /* the lead row: the newest piece, set larger with its line */
 .row-lead .name {
 	font-size: var(--text-h2);
@@ -3029,6 +3079,6 @@ a.outcome:focus-visible .ln {
 }
 
 /* the blog speaks lowercase, older posts' titles included */
-.a-blog :is(.row .name, .post-title, .post-end .t) {
+.a-blog :is(.row .name, .post-slip .name, .post-title, .post-end .t) {
 	text-transform: lowercase;
 }

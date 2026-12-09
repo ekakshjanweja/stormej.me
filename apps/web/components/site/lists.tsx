@@ -47,18 +47,46 @@ export function WorkRows({ items }: { items: WorkListItem[] }) {
 	);
 }
 
+/** the home's posts: every one the same, two to a row like a pinned stack
+    of slips, so the blog reads apart from the work ledger above it by its
+    form, not by one post set larger */
+function PostSlips({ items }: { items: BlogListItem[] }) {
+	return (
+		<ol className="post-slips">
+			{items.map((post) => (
+				<li key={post.slug}>
+					<Link className="post-slip" href={post.url}>
+						<span className="when">
+							{post.shortDate} · {readingMinutes(post.words)} min
+						</span>
+						<span className="name">
+							<span className="ln">{post.title}</span>
+						</span>
+					</Link>
+				</li>
+			))}
+		</ol>
+	);
+}
+
 export function PostRows({
 	items,
 	lead = true,
+	slips = false,
 }: {
 	items: BlogListItem[];
 	/** the newest post set larger with its line */
 	lead?: boolean;
+	/** every post the same, as slips (the home) */
+	slips?: boolean;
 }) {
 	if (items.length === 0) {
 		return (
 			<Empty area="blog" line="nothing written here yet. soon, probably." />
 		);
+	}
+	if (slips) {
+		return <PostSlips items={items} />;
 	}
 	const [first, ...rest] = items;
 	const compact = lead ? rest : items;

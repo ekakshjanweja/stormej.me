@@ -171,7 +171,7 @@ function BlogArea() {
 			label="blog"
 			note="what broke, and what fixed it"
 		>
-			<PostRows items={listBlogs().slice(0, HOME_POSTS)} />
+			<PostRows items={listBlogs().slice(0, HOME_POSTS)} slips />
 			<p className="area-more">
 				<Link className="ln" href="/blog">
 					every post
