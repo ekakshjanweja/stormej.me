@@ -1,0 +1,139 @@
+/* stormej.me, the highlighter language: a well-set book someone took seven
+   markers to. paper and ink do the reading, and each part of the site owns
+   one ink that tells you where you are. one file for apps/web and apps/lab.
+
+   light is on :root, dark on .dark (next-themes writes the class in web,
+   the pre-paint gate writes it in the lab). inks are strokes and fills
+   behind ink text, never a text colour. */
+
+:root {
+	--paper: oklch(97.2% 0.007 85);
+	--paper-2: oklch(94.4% 0.009 85);
+	--paper-3: oklch(91.5% 0.011 85);
+	--ink: oklch(21% 0.012 70);
+	--ink-2: oklch(41% 0.012 70);
+	--ink-3: oklch(50% 0.012 70);
+	--rule: oklch(88.5% 0.01 80);
+	--rule-2: oklch(80% 0.012 80);
+	--on-solid: oklch(97.2% 0.007 85);
+	/* the one mark that has to be seen on any paper: focus */
+	--focus: oklch(21% 0.012 70);
+
+	/* the mount every screenshot and clip sits on: the same warm black in
+	   both themes, so dark product ui reads as a print on a board, not a
+	   hole in the page */
+	--plate: oklch(22% 0.01 70);
+	--plate-rule: oklch(30% 0.01 70);
+	--on-plate: oklch(93% 0.011 85);
+	--on-plate-2: oklch(76% 0.011 80);
+
+	/* the seven inks, as a highlighter leaves them on paper */
+	--ink-work: oklch(89.5% 0.155 98);
+	--ink-projects: oklch(83.5% 0.095 232);
+	--ink-blog: oklch(85% 0.09 355);
+	--ink-publication: oklch(83% 0.085 300);
+	--ink-trove: oklch(84% 0.12 66);
+	--ink-watch: oklch(87% 0.095 172);
+	--ink-about: oklch(90% 0.15 126);
+	--ink-pencil: oklch(88% 0.012 80);
+
+	--font-display: var(--font-erode), "Iowan Old Style", Georgia, serif;
+	--font-body:
+		var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono:
+		var(--font-fragment), ui-monospace, "SF Mono", SFMono-Regular, monospace;
+	/* labels are the index tabs, so they are set in the mono */
+	--font-label: var(--font-mono);
+
+	--text-display: clamp(2.5rem, 1.1rem + 4.4vw, 5rem);
+	--text-h1: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+	--text-h2: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+	--text-h3: 1.375rem;
+	--text-lede: 1.1875rem;
+	--text-body: 1.0625rem;
+	--text-small: 0.9375rem;
+	--text-label: 0.78125rem;
+	--text-figure: clamp(4rem, 2rem + 6vw, 7rem);
+
+	--space-3xs: 2px;
+	--space-2xs: 4px;
+	--space-xs: 8px;
+	--space-sm: 12px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--space-2xl: 64px;
+	--space-3xl: 96px;
+	--space-4xl: 144px;
+
+	--container: 1200px;
+	--gutter: clamp(16px, 4vw, 40px);
+	--header-h: 64px;
+	--radius-plate: 10px;
+	--radius-inner: 6px;
+	--radius-control: 6px;
+	/* a marker swipe: uneven ends */
+	--radius-swipe: 3px 7px 4px 9px / 7px 3px 8px 4px;
+
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--dur-micro: 120ms;
+	--dur-short: 220ms;
+	--dur-long: 420ms;
+	color-scheme: light;
+}
+
+/* dark: ink on black paper. the inks drop to a deep stain, so they read as
+   colour and never as neon */
+.dark {
+	--paper: oklch(16.5% 0.008 70);
+	--paper-2: oklch(20.5% 0.009 70);
+	--paper-3: oklch(24% 0.01 70);
+	--ink: oklch(93% 0.011 85);
+	--ink-2: oklch(78% 0.011 80);
+	--ink-3: oklch(68% 0.011 80);
+	--rule: oklch(28% 0.01 70);
+	--rule-2: oklch(36% 0.012 70);
+	--on-solid: oklch(16.5% 0.008 70);
+	--focus: oklch(93% 0.011 85);
+
+	--plate: oklch(12.5% 0.008 70);
+	--plate-rule: oklch(30% 0.01 70);
+
+	--ink-work: oklch(46% 0.095 95);
+	--ink-projects: oklch(42% 0.085 240);
+	--ink-blog: oklch(42% 0.1 355);
+	--ink-publication: oklch(41% 0.1 300);
+	--ink-trove: oklch(45% 0.1 62);
+	--ink-watch: oklch(43% 0.075 172);
+	--ink-about: oklch(46% 0.1 128);
+	--ink-pencil: oklch(32% 0.01 70);
+	color-scheme: dark;
+}
+
+/* every area names its ink once; everything inside reads --c */
+.a-work {
+	--c: var(--ink-work);
+}
+.a-projects {
+	--c: var(--ink-projects);
+}
+.a-blog {
+	--c: var(--ink-blog);
+}
+.a-publication {
+	--c: var(--ink-publication);
+}
+.a-trove {
+	--c: var(--ink-trove);
+}
+.a-watch {
+	--c: var(--ink-watch);
+}
+.a-about {
+	--c: var(--ink-about);
+}
+.a-pencil {
+	--c: var(--ink-pencil);
+}

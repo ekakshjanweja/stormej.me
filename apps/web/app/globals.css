@@ -1,160 +1,76 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+/* the shared language, from packages/design (tailwind resolves css by path) */
+@import "../../../packages/design/tokens.css";
+@import "../../../packages/design/site.css";
 @source "../node_modules/fumadocs-ui/dist/**/*.js";
 
-@theme {
-	--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-	--font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-	--font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-	--font-garamond: var(--font-garamond), ui-serif, Georgia, serif;
-	--font-handjet: var(--font-handjet), ui-monospace, monospace;
-	--font-space-mono: var(--font-space-mono), ui-monospace, monospace;
+/* the highlighter tokens (packages/design/tokens.css) are the only colours.
+   tailwind utilities that are still used inside the heavier widgets (video
+   player, flutter demo, vault forms, fumadocs blocks) read these names, so
+   each one points at a token and nothing keeps a colour of its own */
+
+/* tailwind's --font-mono is the token's own name, and the unlayered token
+   wins over tailwind's theme layer, so only sans and serif need pointing */
+@theme inline {
+	--font-sans: var(--font-body);
+	--font-serif: var(--font-display);
 }
 
-:root {
-	/* width of the overview panel on detail pages (StoryLayout) */
-	--story-panel: clamp(26rem, 40vw, 38rem);
-	/* sage; the vault can override these six per mode (lib/site-colors.ts) */
-	--background: #f5f6f2;
-	--foreground: #1a1d1a;
-	--card: #ebede7;
-	--card-foreground: #1a1d1a;
-	--popover: #f5f6f2;
-	--popover-foreground: #1a1d1a;
-	--primary: #1a1d1a;
-	--primary-foreground: #f5f6f2;
-	--secondary: #ebede7;
-	--secondary-foreground: #1a1d1a;
-	--muted: #ebede7;
-	--muted-foreground: #646c63;
-	--accent: #ebede7;
-	--accent-foreground: #1a1d1a;
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: #e0e3dc;
-	--input: #e0e3dc;
-	--ring: #3d6a4c;
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
-	--radius: 0.5rem;
-	--sidebar: oklch(0.96 0.01 250);
-	--sidebar-foreground: oklch(0.3 0.015 250);
-	--sidebar-primary: oklch(0.45 0.02 250);
-	--sidebar-primary-foreground: oklch(0.99 0.005 250);
-	--sidebar-accent: oklch(0.92 0.012 250);
-	--sidebar-accent-foreground: oklch(0.35 0.015 250);
-	--sidebar-border: oklch(0.88 0.015 250);
-	--sidebar-ring: oklch(0.6 0.02 250);
-	--highlight: #3d6a4c;
-	--text-highlight: #3d6a4c;
+:root,
+.dark {
+	--background: var(--paper);
+	--foreground: var(--ink);
+	--card: var(--paper-2);
+	--card-foreground: var(--ink);
+	--popover: var(--paper);
+	--popover-foreground: var(--ink);
+	--primary: var(--ink);
+	--primary-foreground: var(--on-solid);
+	--secondary: var(--paper-2);
+	--secondary-foreground: var(--ink);
+	--muted: var(--paper-2);
+	--muted-foreground: var(--ink-3);
+	--accent: var(--paper-3);
+	--accent-foreground: var(--ink);
+	--destructive: oklch(52% 0.17 28);
+	--border: var(--rule);
+	--input: var(--rule-2);
+	--ring: var(--focus);
+	--radius: var(--radius-control);
 
-	/* font roles */
-	--font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
-	--font-label: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-	--font-lede: var(--font-display);
-	--display-weight: 400;
-	--display-tracking: -0.01em;
-	--lede-weight: 400;
-	--lede-tracking: -0.005em;
-
-	/* quiet and quick: short fades, eased out */
-	--motion-duration: 160ms;
-	--motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
-
-	--contribution-0: #ebede7;
-	--contribution-1: color-mix(in oklab, #3d6a4c 30%, #f5f6f2);
-	--contribution-2: color-mix(in oklab, #3d6a4c 55%, #f5f6f2);
-	--contribution-3: color-mix(in oklab, #3d6a4c 80%, #f5f6f2);
-	--contribution-4: #3d6a4c;
-
-	/* Map Fumadocs UI tokens onto our existing palette so its components
-     inherit the editorial colors. */
-	--color-fd-background: var(--background);
-	--color-fd-foreground: var(--foreground);
-	--color-fd-card: var(--card);
-	--color-fd-card-foreground: var(--card-foreground);
-	--color-fd-popover: var(--popover);
-	--color-fd-popover-foreground: var(--popover-foreground);
-	--color-fd-primary: var(--primary);
-	--color-fd-primary-foreground: var(--primary-foreground);
-	--color-fd-secondary: var(--secondary);
-	--color-fd-secondary-foreground: var(--secondary-foreground);
-	--color-fd-muted: var(--muted);
-	--color-fd-muted-foreground: var(--muted-foreground);
-	--color-fd-accent: var(--accent);
-	--color-fd-accent-foreground: var(--accent-foreground);
-	--color-fd-border: var(--border);
-	--color-fd-ring: var(--ring);
+	--color-fd-background: var(--paper);
+	--color-fd-foreground: var(--ink);
+	--color-fd-card: var(--paper-2);
+	--color-fd-card-foreground: var(--ink);
+	--color-fd-popover: var(--paper);
+	--color-fd-popover-foreground: var(--ink);
+	--color-fd-primary: var(--ink);
+	--color-fd-primary-foreground: var(--on-solid);
+	--color-fd-secondary: var(--paper-2);
+	--color-fd-secondary-foreground: var(--ink);
+	--color-fd-muted: var(--paper-2);
+	--color-fd-muted-foreground: var(--ink-3);
+	--color-fd-accent: var(--paper-3);
+	--color-fd-accent-foreground: var(--ink);
+	--color-fd-border: var(--rule);
+	--color-fd-ring: var(--focus);
+	--color-fd-info: var(--ink-projects);
+	--color-fd-warning: var(--ink-trove);
+	--color-fd-error: var(--ink-blog);
+	--color-fd-success: var(--ink-about);
 }
 
 .dark {
-	--background: #111311;
-	--foreground: #e7ebe6;
-	--card: #1b1e1b;
-	--card-foreground: #e7ebe6;
-	--popover: #111311;
-	--popover-foreground: #e7ebe6;
-	--primary: #e7ebe6;
-	--primary-foreground: #111311;
-	--secondary: #1b1e1b;
-	--secondary-foreground: #e7ebe6;
-	--muted: #1b1e1b;
-	--muted-foreground: #949b93;
-	--accent: #1b1e1b;
-	--accent-foreground: #e7ebe6;
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: #262a26;
-	--input: #262a26;
-	--ring: #8fc09d;
-	--chart-1: oklch(0.488 0.243 264.376);
-	--chart-2: oklch(0.696 0.17 162.48);
-	--chart-3: oklch(0.769 0.188 70.08);
-	--chart-4: oklch(0.627 0.265 303.9);
-	--chart-5: oklch(0.645 0.246 16.439);
-	--sidebar: oklch(0.18 0.01 250);
-	--sidebar-foreground: oklch(0.9 0.008 250);
-	--sidebar-primary: oklch(0.65 0.025 250);
-	--sidebar-primary-foreground: oklch(0.9 0.008 250);
-	--sidebar-accent: oklch(0.3 0.015 250);
-	--sidebar-accent-foreground: oklch(0.9 0.008 250);
-	--sidebar-border: oklch(0.35 0.015 250);
-	--sidebar-ring: oklch(0.5 0.02 250);
-	--highlight: #8fc09d;
-	--text-highlight: #8fc09d;
-
-	--contribution-0: #1b1e1b;
-	--contribution-1: color-mix(in oklab, #8fc09d 30%, #111311);
-	--contribution-2: color-mix(in oklab, #8fc09d 55%, #111311);
-	--contribution-3: color-mix(in oklab, #8fc09d 80%, #111311);
-	--contribution-4: #8fc09d;
-
-	/* Fumadocs token mapping (dark) — inherit dark variants. */
-	--color-fd-background: var(--background);
-	--color-fd-foreground: var(--foreground);
-	--color-fd-card: var(--card);
-	--color-fd-card-foreground: var(--card-foreground);
-	--color-fd-popover: var(--popover);
-	--color-fd-popover-foreground: var(--popover-foreground);
-	--color-fd-primary: var(--primary);
-	--color-fd-primary-foreground: var(--primary-foreground);
-	--color-fd-secondary: var(--secondary);
-	--color-fd-secondary-foreground: var(--secondary-foreground);
-	--color-fd-muted: var(--muted);
-	--color-fd-muted-foreground: var(--muted-foreground);
-	--color-fd-accent: var(--accent);
-	--color-fd-accent-foreground: var(--accent-foreground);
-	--color-fd-border: var(--border);
-	--color-fd-ring: var(--ring);
+	--destructive: oklch(72% 0.14 28);
 }
 
 @theme inline {
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
+	--radius-sm: calc(var(--radius) - 2px);
+	--radius-md: var(--radius);
+	--radius-lg: var(--radius-plate);
+	--radius-xl: calc(var(--radius-plate) + 4px);
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -173,635 +89,10 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
-	--color-sidebar: var(--sidebar);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-highlight: var(--highlight);
 }
 
-/* Smooth scrolling */
-html {
-	scroll-behavior: smooth;
-}
-
-/* Text selection */
-::selection {
-	color: var(--background);
-	background-color: var(--text-highlight);
-}
-::-moz-selection {
-	color: var(--background);
-	background-color: var(--text-highlight);
-}
-
-/* Section heading — a quiet line of text above each list. */
-.section-label {
-	font-family: var(--font-sans);
-	font-size: 0.875rem;
-	font-weight: 500;
-	color: var(--foreground);
-	letter-spacing: -0.005em;
-}
-
-/* Small caption — dates, tags, "view all" and other quiet details. */
-.meta-tag {
-	font-family: var(--font-sans);
-	font-size: 0.75rem;
-	font-weight: 400;
-	font-variant-numeric: tabular-nums;
-	color: var(--muted-foreground);
-}
-
-/* Editorial headline — serif display.
-   Used for hero, blog titles, page-level statements. */
-.headline {
-	font-family: var(--font-display);
-	font-weight: 400;
-	line-height: 1.25;
-	color: var(--foreground);
-	letter-spacing: -0.01em;
-}
-
-.headline em,
-.headline i {
-	font-style: italic;
-	font-weight: 300;
-}
-
-/* Hero lede — Geist sans with Instrument Serif drops for emphasis. */
-.hero-lede {
-	font-family: var(--font-lede);
-	font-weight: 400;
-	line-height: 1.25;
-	color: var(--foreground);
-	letter-spacing: -0.01em;
-}
-.hero-lede em,
-.hero-lede i {
-	font-family: var(--font-display);
-	font-style: italic;
-	font-weight: 300;
-}
-
-/* Long-form prose — Garamond for blog body. */
-.prose-serif {
-	font-family: var(--font-garamond), ui-serif, Georgia, serif;
-	font-size: 1.0625rem;
-	line-height: 1.7;
-	color: var(--foreground);
-}
-
-/* Editorial MDX article body — sans body, Instrument Serif headings.
-   Code blocks defer to Fumadocs <CodeBlock> styling. */
-.prose-fuma {
-	font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-	font-size: 1rem;
-	line-height: 1.75;
-	color: var(--foreground);
-}
-/* Wide pages, readable lines: running text stops near 70 characters while
-   images, code, diagrams and callouts keep the full column. */
-.prose-fuma > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
-	max-width: 70ch;
-}
-
-.prose-fuma > * + * {
-	margin-top: 1.1em;
-}
-.prose-fuma h1,
-.prose-fuma h2,
-.prose-fuma h3,
-.prose-fuma h4,
-.prose-fuma h5,
-.prose-fuma h6 {
-	margin-top: 2em;
-	margin-bottom: 0.6em;
-	font-family: var(--font-display);
-	font-weight: 500;
-	line-height: 1.25;
-	color: var(--foreground);
-	letter-spacing: -0.01em;
-	scroll-margin-top: 5rem;
-}
-.prose-fuma a {
-	color: var(--text-highlight);
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 3px;
-	transition: opacity 150ms ease;
-}
-.prose-fuma a:hover {
-	opacity: 0.65;
-}
-.prose-fuma h1 a,
-.prose-fuma h2 a,
-.prose-fuma h3 a,
-.prose-fuma h4 a,
-.prose-fuma h5 a,
-.prose-fuma h6 a {
-	color: inherit;
-	text-decoration: none;
-}
-.prose-fuma h1 {
-	font-size: clamp(22px, 2.4vw, 30px);
-}
-.prose-fuma h2 {
-	font-size: clamp(20px, 2vw, 24px);
-}
-.prose-fuma h3 {
-	font-size: clamp(17px, 1.6vw, 20px);
-}
-.prose-fuma h4 {
-	font-size: 1rem;
-	font-weight: 600;
-}
-.prose-fuma p {
-	font-size: 1rem;
-	line-height: 1.75;
-}
-.prose-fuma strong {
-	font-weight: 600;
-	color: var(--foreground);
-}
-.prose-fuma em {
-	font-style: italic;
-}
-.prose-fuma ul,
-.prose-fuma ol {
-	padding-left: 1.4em;
-}
-.prose-fuma ul {
-	list-style: disc;
-}
-.prose-fuma ol {
-	list-style: decimal;
-}
-.prose-fuma li {
-	margin-top: 0.35em;
-}
-.prose-fuma li::marker {
-	color: var(--muted-foreground);
-}
-.prose-fuma blockquote {
-	padding-left: 1em;
-	font-style: italic;
-	color: var(--muted-foreground);
-	border-left: 2px solid var(--border);
-}
-.prose-fuma hr {
-	margin: 2.5em 0;
-	border: 0;
-	border-top: 1px solid var(--border);
-}
-/* Inline code only — code fences use Fumadocs CodeBlock so Shiki keeps token colors. */
-.prose-fuma :not(pre) > code {
-	padding: 0.15em 0.35em;
-	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 0.875em;
-	color: var(--foreground);
-	background: var(--muted);
-	border-radius: 4px;
-}
-/* Editorial overrides for Fumadocs <CodeBlock>.
-   Targets figure.shiki rendered by `pre: <CodeBlock><Pre/></CodeBlock>` mapping. */
-.prose-fuma figure.shiki {
-	margin: 1.5em 0;
-	background: var(--muted);
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	box-shadow: none;
-}
-.prose-fuma figure.shiki > div:first-child:has(> .flex-1) {
-	/* Title bar — small mono uppercase. */
-	height: 2.25rem;
-	/* Title bar — small mono uppercase. */
-	font-family: var(--font-space-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
-	color: var(--muted-foreground);
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	border-bottom: 1px solid var(--border);
-}
-.prose-fuma figure.shiki pre {
-	margin: 0;
-	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 0.8125rem;
-	line-height: 1.65;
-	background: transparent !important;
-}
-.prose-fuma figure.shiki pre code {
-	padding: 0;
-	font-size: inherit;
-	color: inherit;
-	background: transparent;
-	border-radius: 0;
-}
-
-.prose-fuma img {
-	border: 1px solid var(--border);
-	border-radius: 8px;
-}
-.prose-fuma figure {
-	margin: 1.5em 0;
-}
-.prose-fuma figcaption {
-	margin-top: 0.5em;
-	font-family: var(--font-space-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
-	color: var(--muted-foreground);
-	text-align: center;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-}
-.prose-fuma table {
-	width: 100%;
-	font-size: 0.95rem;
-	border-collapse: collapse;
-}
-.prose-fuma th,
-.prose-fuma td {
-	padding: 0.5em 0.75em;
-	text-align: left;
-	border-bottom: 1px solid var(--border);
-}
-.prose-fuma th {
-	font-family: var(--font-space-mono), ui-monospace, monospace;
-	font-size: 0.75rem;
-	font-weight: 400;
-	color: var(--muted-foreground);
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-}
-
-/* Display accent — used sparingly (footer brand, decorative). */
-.display-accent {
-	font-family: var(--font-handjet), ui-monospace, monospace;
-	letter-spacing: 0.04em;
-}
-
-/* Subtle dim hover for editorial text links and icons. */
-.hover-dim {
-	transition: opacity 150ms ease;
-}
-.hover-dim:hover {
-	opacity: 0.45;
-}
-
-/* Screen reader only utility */
-.sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	white-space: nowrap;
-	border-width: 0;
-	clip: rect(0, 0, 0, 0);
-}
-
-.sr-only:focus,
-.sr-only:focus-visible,
-.focus\:not-sr-only:focus {
-	position: static;
-	width: auto;
-	height: auto;
-	padding: inherit;
-	margin: inherit;
-	overflow: visible;
-	white-space: normal;
-	clip: auto;
-}
-
-/* Focus visible improvements */
-*:focus-visible {
-	outline: 2px solid var(--ring);
-	outline-offset: 2px;
-}
-
-/* Reduce motion for users who prefer it */
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-
-	/* biome-ignore lint/style/noDescendingSpecificity: a deliberate reduced-motion reset for everything */
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
-	}
-}
-
-/* Custom Scrollbar */
-.custom-scrollbar {
-	scrollbar-color: var(--border) transparent;
-	scrollbar-width: thin;
-}
-.custom-scrollbar::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-	background: transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-	background-color: var(--border);
-	background-clip: content-box;
-	border: 2px solid transparent;
-	border-radius: 9999px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-	background-color: var(--muted-foreground);
-}
-.custom-scrollbar::-webkit-scrollbar-button {
-	display: none;
-}
-
-.contribution-grid rect[data-level] {
-	cursor: pointer;
-	transition: opacity 150ms;
-}
-.contribution-grid rect[data-level]:hover {
-	opacity: 0.9;
-}
-.contribution-grid rect[data-level="0"] {
-	fill: var(--contribution-0) !important;
-}
-.contribution-grid rect[data-level="1"] {
-	fill: var(--contribution-1) !important;
-}
-.contribution-grid rect[data-level="2"] {
-	fill: var(--contribution-2) !important;
-}
-.contribution-grid rect[data-level="3"] {
-	fill: var(--contribution-3) !important;
-}
-.contribution-grid rect[data-level="4"] {
-	fill: var(--contribution-4) !important;
-}
-
-.contribution-grid .legend-block[data-level="0"] {
-	background-color: var(--contribution-0) !important;
-}
-.contribution-grid .legend-block[data-level="1"] {
-	background-color: var(--contribution-1) !important;
-}
-.contribution-grid .legend-block[data-level="2"] {
-	background-color: var(--contribution-2) !important;
-}
-.contribution-grid .legend-block[data-level="3"] {
-	background-color: var(--contribution-3) !important;
-}
-.contribution-grid .legend-block[data-level="4"] {
-	background-color: var(--contribution-4) !important;
-}
-
-/* Live Cursor Animations */
-@keyframes cursor-pulse {
-	0%,
-	100% {
-		opacity: 1;
-		transform: scale(1);
-	}
-	50% {
-		opacity: 0.85;
-		transform: scale(1.05);
-	}
-}
-
-@keyframes cursor-glow {
-	0%,
-	100% {
-		filter: drop-shadow(0 0 4px currentColor);
-	}
-	50% {
-		filter: drop-shadow(0 0 8px currentColor);
-	}
-}
-
-/* Smooth cursor movement */
-.cursor-smooth {
-	transition: transform 50ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Showcase cards: picture-first project and work cards on home. */
-.showcase-fill {
-	transition: transform 520ms var(--motion-ease);
-}
-
-@media (hover: hover) {
-	.showcase-card:hover .showcase-fill {
-		transform: scale(1.02);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.showcase-fill {
-		transition: none;
-	}
-}
-
-/* Card tint: a little of the brand colour over the muted surface, so it
-   reads in both themes. */
-.showcase-card__media[style*="--card-accent"] {
-	background-color: color-mix(in oklab, var(--card-accent) 14%, var(--muted));
-}
-
-/* Logo reveal: the logo rests in the middle; hover, keyboard focus, or (on
-   touch) scrolling the card to the centre lifts it away and the screens
-   rise in from below, staggered. Offsets are in phone widths/heights. */
-.logo-reveal {
-	position: absolute;
-	inset: 0;
-	/* screens size off the card's height (cqh), so they nearly fill it */
-	container-type: size;
-}
-
-.logo-reveal__logo {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 44%;
-	height: 30%;
-	transform: translate(-50%, -50%);
-	transition:
-		transform 520ms var(--motion-ease),
-		opacity 260ms ease-out;
-}
-
-.logo-reveal__screen {
-	--rx: 0%;
-	--ry: 12%;
-	--delay: 0ms;
-	position: absolute;
-	top: 100%;
-	left: 50%;
-	/* tall enough to reach just under the top edge and run off the bottom */
-	width: min(38%, calc(100cqh * 0.5));
-	aspect-ratio: 1170 / 2532;
-	overflow: hidden;
-	background: var(--background);
-	border-radius: 9% / 4.2%;
-	box-shadow:
-		0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
-		0 18px 36px -18px rgb(0 0 0 / 0.35);
-	opacity: 0;
-	transform: translate(calc(-50% + var(--rx)), 8%);
-	transition:
-		transform 620ms var(--motion-ease) var(--delay),
-		opacity 240ms ease-out var(--delay);
-}
-
-.logo-reveal__screen[data-slot="center"] {
-	z-index: 2;
-}
-.logo-reveal__screen[data-slot="left"] {
-	--rx: -104%;
-	--ry: 20%;
-	--delay: 70ms;
-}
-.logo-reveal__screen[data-slot="right"] {
-	--rx: 104%;
-	--ry: 20%;
-	--delay: 140ms;
-}
-
-.logo-reveal[data-reveal][data-active] .logo-reveal__logo,
-.showcase-card:focus-visible .logo-reveal[data-reveal] .logo-reveal__logo {
-	opacity: 0;
-	transform: translate(-50%, -110%) scale(0.85);
-}
-.logo-reveal[data-active] .logo-reveal__screen,
-.showcase-card:focus-visible .logo-reveal__screen {
-	opacity: 1;
-	transform: translate(calc(-50% + var(--rx)), calc(-100% + var(--ry)));
-}
-
-@media (hover: hover) {
-	.showcase-card:hover .logo-reveal[data-reveal] .logo-reveal__logo {
-		opacity: 0;
-		transform: translate(-50%, -110%) scale(0.85);
-	}
-	.showcase-card:hover .logo-reveal__screen {
-		opacity: 1;
-		transform: translate(calc(-50% + var(--rx)), calc(-100% + var(--ry)));
-	}
-	/* a card with no screens yet still answers the pointer */
-	.showcase-card:hover .logo-reveal:not([data-reveal]) .logo-reveal__logo {
-		transform: translate(-50%, -50%) scale(1.06);
-	}
-}
-
-/* reduced motion: the same swap, as a crossfade in place */
-@media (prefers-reduced-motion: reduce) {
-	.logo-reveal__logo,
-	.logo-reveal__screen {
-		transition: opacity 200ms ease-out;
-	}
-	.logo-reveal__screen {
-		transform: translate(calc(-50% + var(--rx)), calc(-100% + var(--ry)));
-	}
-	.logo-reveal[data-reveal][data-active] .logo-reveal__logo,
-	.showcase-card:focus-visible .logo-reveal[data-reveal] .logo-reveal__logo,
-	.showcase-card:hover .logo-reveal[data-reveal] .logo-reveal__logo,
-	.showcase-card:hover .logo-reveal:not([data-reveal]) .logo-reveal__logo {
-		transform: translate(-50%, -50%);
-	}
-	.logo-reveal[data-active] .logo-reveal__screen,
-	.showcase-card:focus-visible .logo-reveal__screen,
-	.showcase-card:hover .logo-reveal__screen {
-		transform: translate(calc(-50% + var(--rx)), calc(-100% + var(--ry)));
-	}
-}
-
-/* Story flow: the story column reads top to bottom; text keeps a
-   comfortable line length, screens use the column's full width. */
-.story-flow > :not(.spread) {
-	max-width: 40rem;
-}
-
-.story-shot--portrait {
-	width: min(44%, 270px);
-	aspect-ratio: 1170 / 2532;
-	border-radius: 9% / 4.2%;
-}
-
-.story-shot--landscape {
-	width: 100%;
-	aspect-ratio: 1280 / 860;
-}
-
-/* a pair of phones steps down left to right */
-.story-media--pair > :first-child {
-	translate: 0 -5%;
-}
-.story-media--pair > :last-child {
-	translate: 0 5%;
-}
-
-/* a youtube player rendered full size and scaled down to cover its card
-   (the scale is set inline from the card's size) */
-.youtube-clip {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	width: 1280px;
-	max-width: none;
-	height: 720px;
-	pointer-events: none;
-	border: 0;
-	transform-origin: center;
-}
-
-/* a quiet dot grid behind a monogram, fading out from the middle */
-.dot-field {
-	position: absolute;
-	inset: 0;
-	background-image: radial-gradient(
-		color-mix(in oklab, var(--foreground) 16%, transparent) 1px,
-		transparent 1.4px
-	);
-	background-position: center;
-	background-size: 12px 12px;
-	mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
-}
-
-/* a project card without a demo: its logo leans in a little on hover */
-.project-logo {
-	transition: transform 420ms var(--motion-ease);
-}
-
-@media (hover: hover) {
-	.showcase-card:hover .project-logo {
-		transform: scale(1.06);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.project-logo {
-		transition: none;
-	}
-}
-
-/* Video player scrubber: a thin track that fills white as the film plays,
-   thickening a little under the pointer. --progress is set inline. */
+/* the video player's scrubber: a thin track that fills as the film plays,
+   on the dark plate. --progress is set inline */
 .video-scrubber {
 	height: 1rem;
 	appearance: none;
@@ -813,22 +104,21 @@ html {
 	height: 3px;
 	background: linear-gradient(
 		to right,
-		rgb(255 255 255 / 0.95) var(--progress, 0%),
-		rgb(255 255 255 / 0.25) var(--progress, 0%)
+		var(--on-plate) var(--progress, 0%),
+		color-mix(in oklab, var(--on-plate) 25%, transparent) var(--progress, 0%)
 	);
 	border-radius: 999px;
-	transition: height 150ms ease-out;
 }
 
 .video-scrubber::-moz-range-track {
 	height: 3px;
-	background: rgb(255 255 255 / 0.25);
+	background: color-mix(in oklab, var(--on-plate) 25%, transparent);
 	border-radius: 999px;
 }
 
 .video-scrubber::-moz-range-progress {
 	height: 3px;
-	background: rgb(255 255 255 / 0.95);
+	background: var(--on-plate);
 	border-radius: 999px;
 }
 
@@ -837,25 +127,16 @@ html {
 	height: 12px;
 	margin-top: -4.5px;
 	appearance: none;
-	background: white;
+	background: var(--on-plate);
 	border-radius: 999px;
-	box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
 }
 
 .video-scrubber::-moz-range-thumb {
 	width: 12px;
 	height: 12px;
-	background: white;
+	background: var(--on-plate);
 	border: 0;
 	border-radius: 999px;
-}
-
-.video-scrubber:hover::-webkit-slider-runnable-track {
-	height: 5px;
-}
-
-.video-scrubber:hover::-webkit-slider-thumb {
-	margin-top: -3.5px;
 }
 
 .video-scrubber:focus-visible {
@@ -863,35 +144,11 @@ html {
 }
 
 .video-scrubber:focus-visible::-webkit-slider-thumb {
-	box-shadow:
-		0 0 0 3px rgb(255 255 255 / 0.5),
-		0 1px 4px rgb(0 0 0 / 0.4);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--on-plate) 50%, transparent);
 }
 
-/* Lenis (components/smooth-scroll.tsx): the bits of its stylesheet the site
-   needs. Its iframe rule is left out on purpose, it would make embeds
-   unclickable whenever smoothing is on. */
-html.lenis,
-html.lenis body {
-	height: auto;
-}
-
-/* Lenis moves the page itself each frame; the browser's own smoothing on
-   top would make it lag behind and jitter */
-html.lenis {
-	scroll-behavior: auto;
-}
-
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-	overflow: clip;
-}
-
-.lenis [data-lenis-prevent] {
-	overscroll-behavior: contain;
-}
-
-/* mermaid sizes each label box before the page's prose styles reach it, so
-   inside a diagram the labels keep mermaid's own type or they get clipped */
+/* mermaid sizes each label box before the prose styles reach it, so inside
+   a diagram the labels keep mermaid's own type or they get clipped */
 .mermaid-diagram foreignObject :is(p, span, div) {
 	margin: 0;
 	font-size: inherit;

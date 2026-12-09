@@ -1,55 +1,45 @@
-import {
-	EB_Garamond,
-	Geist,
-	Geist_Mono,
-	Handjet,
-	Instrument_Serif,
-	Space_Mono,
-} from "next/font/google";
+import { Fragment_Mono, Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
-const geistSans = Geist({
-	subsets: ["latin"],
-	variable: "--font-geist-sans",
+/* the three faces of the highlighter language, the same in apps/lab
+   (lib/fonts.ts): erode for statements and headings, schibsted grotesk for
+   reading, fragment mono for labels and figures. erode is a fontshare face,
+   so its files live in packages/design/fonts */
+
+const erode = localFont({
+	adjustFontFallback: "Times New Roman",
+	src: [
+		{
+			path: "../../../packages/design/fonts/Erode-Regular.woff2",
+			style: "normal",
+			weight: "400",
+		},
+		{
+			path: "../../../packages/design/fonts/Erode-Italic.woff2",
+			style: "italic",
+			weight: "400",
+		},
+		{
+			path: "../../../packages/design/fonts/Erode-Medium.woff2",
+			style: "normal",
+			weight: "500",
+		},
+	],
+	variable: "--font-erode",
 });
 
-const geistMono = Geist_Mono({
+const schibsted = Schibsted_Grotesk({
 	subsets: ["latin"],
-	variable: "--font-geist-mono",
-});
-
-const spaceMono = Space_Mono({
-	style: ["italic", "normal"],
-	subsets: ["latin"],
-	variable: "--font-space-mono",
-	weight: ["400", "700"],
-});
-
-const ebGaramond = EB_Garamond({
-	subsets: ["latin"],
-	variable: "--font-garamond",
+	variable: "--font-schibsted",
 	weight: ["400", "500"],
 });
 
-const handjet = Handjet({
+const fragment = Fragment_Mono({
 	subsets: ["latin"],
-	variable: "--font-handjet",
-	weight: ["400", "500"],
+	variable: "--font-fragment",
+	weight: "400",
 });
 
-const instrumentSerif = Instrument_Serif({
-	style: ["italic", "normal"],
-	subsets: ["latin"],
-	variable: "--font-instrument-serif",
-	weight: ["400"],
-});
-
-export const fontVariables = [
-	geistSans,
-	geistMono,
-	spaceMono,
-	ebGaramond,
-	handjet,
-	instrumentSerif,
-]
+export const fontVariables = [erode, schibsted, fragment]
 	.map((font) => font.variable)
 	.join(" ");

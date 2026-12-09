@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./site.css";
 import { RootProvider } from "fumadocs-ui/provider/next";
-import { SiteCurtain } from "@/components/curtain/site-curtain";
-import { PRE_COVER_SCRIPT } from "@/components/curtain/state";
-import Footer from "@/components/footer";
-import { Navbar } from "@/components/navbar";
-import { SiteChrome } from "@/components/site-chrome";
+import { Colophon } from "@/components/site/colophon";
+import { SiteHeader } from "@/components/site/site-header";
+import { ThumbIndex } from "@/components/site/thumb-index";
 import { PostHogProvider } from "@/lib/providers/posthog-provider";
 import { RealtimeProvider } from "@/lib/providers/realtime-provider";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
@@ -82,6 +79,18 @@ export const metadata: Metadata = {
 	},
 };
 
+export const viewport: Viewport = {
+	themeColor: [
+		{ color: "#f8f5f0", media: "(prefers-color-scheme: light)" },
+		{ color: "#120e0b", media: "(prefers-color-scheme: dark)" },
+	],
+};
+
+/* marks the page as scripted before the first paint, so the marker strokes
+   that draw on as each area arrives start undrawn only when a script will
+   draw them */
+const JS_GATE = `document.documentElement.classList.add("js")`;
+
 export default async function RootLayout({
 	children,
 }: Readonly<{
@@ -91,17 +100,10 @@ export default async function RootLayout({
 
 	return (
 		<html className={fontVariables} lang="en" suppressHydrationWarning>
-			<body
-				className="antialiased"
-				style={{
-					fontFamily: "var(--font-sans)",
-				}}
-				suppressHydrationWarning
-			>
-				{/* runs before the first paint, so a first visit opens covered */}
+			<body suppressHydrationWarning>
 				<script
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed inline script from components/curtain/state.ts, no user input
-					dangerouslySetInnerHTML={{ __html: PRE_COVER_SCRIPT }}
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed one-line gate, no user input
+					dangerouslySetInnerHTML={{ __html: JS_GATE }}
 				/>
 				<style
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: generated from validated #rrggbb colours only (lib/site-colors.ts)
@@ -123,21 +125,19 @@ export default async function RootLayout({
 						enableSystem
 						storageKey="stormej.theme"
 					>
-						{/* Skip to content link for accessibility */}
-						<a
-							className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-							href="#main-content"
-						>
-							Skip to main content
+						<a className="skip" href="#main-content">
+							skip to content
 						</a>
 						<RootProvider theme={{ enabled: false }}>
 							<RealtimeProvider>
-								<div className="min-h-screen bg-background">
-									<SiteChrome footer={<Footer />} nav={<Navbar />}>
+								<ThumbIndex />
+								<div className="site">
+									<SiteHeader />
+									<main className="site-main" id="main-content" tabIndex={-1}>
 										{children}
-									</SiteChrome>
+									</main>
+									<Colophon />
 								</div>
-								<SiteCurtain />
 							</RealtimeProvider>
 						</RootProvider>
 					</ThemeProvider>
