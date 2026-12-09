@@ -813,3 +813,21 @@
 		transition: none;
 	}
 }
+
+/* on /experiments the dock sits under the page head, in the flow, so it
+   never covers the page it plays over; its list opens downward */
+.lab-dock-slot {
+	padding-bottom: var(--space-xl);
+}
+
+.lab-dock-slot .lab-dock {
+	position: static;
+	justify-content: flex-start;
+	padding-inline: 0;
+	pointer-events: auto;
+}
+
+.lab-dock-slot .lab-menu {
+	top: calc(100% + var(--space-xs));
+	bottom: auto;
+}

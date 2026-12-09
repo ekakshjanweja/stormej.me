@@ -197,7 +197,9 @@ export function LoaderLab() {
 	const { Component } = current;
 	const counter = `${String(index + 1).padStart(2, "0")}/${String(LOADERS.length).padStart(2, "0")}`;
 
-	return createPortal(
+	/* the loader and its skip button play over the whole page; the dock sits
+	   in the page's flow under its head, so it never covers the content */
+	const overlay = createPortal(
 		<>
 			{playing ? <Component key={run} onDone={finish} /> : null}
 
@@ -210,7 +212,13 @@ export function LoaderLab() {
 					skip <kbd>esc</kbd>
 				</button>
 			) : null}
+		</>,
+		document.body
+	);
 
+	return (
+		<>
+			{overlay}
 			<div className="lab-dock" data-hidden={playing ? "" : undefined}>
 				<div className="lab-dock-in" ref={dock}>
 					{menuOpen ? (
@@ -304,7 +312,6 @@ export function LoaderLab() {
 					</div>
 				</div>
 			</div>
-		</>,
-		document.body
+		</>
 	);
 }
