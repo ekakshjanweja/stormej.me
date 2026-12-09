@@ -47,9 +47,16 @@ const mode = (
 ): ModeColors => ({ accent, background, border, foreground, muted, surface });
 
 /**
- * Ready-made palettes for the vault. Each passes WCAG AA for ink and quiet
- * ink against its paper in both modes (ratios in the comments). The first
- * is tokens.css itself, to the hex.
+ * Ready-made palettes for the vault: the site's three tints (statement 15),
+ * with dark paper pitch black as tokens.css has it. Each passes WCAG AA for
+ * ink and quiet ink against its paper in both modes (ratios in the
+ * comments). The first, warm, is tokens.css itself, to the hex, and the
+ * site's default.
+ *
+ * Precedence: a palette published from the vault sets the site's default
+ * (its :root:not(.dark) / :root.dark override beats the plain tokens); a
+ * visitor's saved tint wins over it (tokens.css keys the tints on
+ * data-tint, one attribute more specific).
  */
 export const COLOR_PRESETS: {
 	colors: SiteColors;
@@ -58,83 +65,83 @@ export const COLOR_PRESETS: {
 	label: string;
 }[] = [
 	{
-		// light: ink 16.4, quiet 5.5 · dark (pitch black): ink 17.6, quiet 6.8
+		// light: ink 17.0, quiet 5.2 · dark (pitch black): ink 17.8, quiet 7.6
 		colors: {
 			dark: mode(
 				"#000000",
-				"#ebebeb",
-				"#121212",
-				"#929292",
-				"#222222",
-				"#ebebeb"
+				"#eeece8",
+				"#191817",
+				"#9f9b94",
+				"#292725",
+				"#eeece8"
 			),
 			light: mode(
-				"#f8f5f1",
-				"#1c1712",
-				"#efece6",
-				"#68625c",
-				"#ddd8d2",
-				"#1c1712"
+				"#fbfaf7",
+				"#191816",
+				"#f2f0eb",
+				"#6c6962",
+				"#e6e3dc",
+				"#191816"
 			),
 			version: PALETTE_VERSION,
 		},
-		hint: "warm paper, near-black ink: the highlighter default",
-		id: "paper",
-		label: "paper",
+		hint: "off-white paper with a little warmth: the default",
+		id: "warm",
+		label: "warm",
 	},
 	{
-		// light: ink 14.4, quiet 5.9 · dark: ink 13.6, quiet 6.9
+		// light: ink 17.3, quiet 5.1 · dark (pitch black): ink 17.9, quiet 7.6
 		colors: {
 			dark: mode(
-				"#191815",
-				"#e4e1d9",
-				"#23221e",
-				"#a4a199",
-				"#373531",
-				"#e4e1d9"
+				"#000000",
+				"#ededed",
+				"#171717",
+				"#9c9c9c",
+				"#272727",
+				"#ededed"
 			),
 			light: mode(
-				"#edeae1",
-				"#1d1a15",
-				"#e3e0d6",
-				"#5c5751",
-				"#cfccc3",
-				"#1d1a15"
+				"#fafafa",
+				"#161616",
+				"#f0f0f0",
+				"#6b6b6b",
+				"#e4e4e4",
+				"#161616"
 			),
 			version: PALETTE_VERSION,
 		},
-		hint: "a greyer, softer sheet, like newsprint",
-		id: "newsprint",
-		label: "newsprint",
+		hint: "pure grey, no cast: the five tab colours are the colour",
+		id: "neutral",
+		label: "neutral",
 	},
 	{
-		// light: ink 19.4, quiet 8.0 · dark: ink 19.0, quiet 9.2
+		// light: ink 17.0, quiet 5.2 · dark (pitch black): ink 18.1, quiet 7.7
 		colors: {
 			dark: mode(
-				"#040403",
-				"#f9f6f2",
-				"#0d0b09",
-				"#b1ada8",
-				"#24211f",
-				"#f9f6f2"
+				"#000000",
+				"#eceef1",
+				"#16181b",
+				"#989da6",
+				"#25282d",
+				"#eceef1"
 			),
 			light: mode(
-				"#fefdfb",
-				"#0e0a07",
-				"#f5f4f0",
-				"#534f4a",
-				"#dddad6",
-				"#0e0a07"
+				"#f8f9fb",
+				"#15171a",
+				"#eef0f3",
+				"#646971",
+				"#e1e4e9",
+				"#15171a"
 			),
 			version: PALETTE_VERSION,
 		},
-		hint: "white paper, black ink: the most contrast",
-		id: "stark",
-		label: "stark",
+		hint: "a tint of blue in the greys: paper like a screen, slate ink",
+		id: "cool",
+		label: "cool",
 	},
 ];
 
-/** the highlighter paper; tokens.css carries the same values */
+/** the warm tint; tokens.css carries the same values */
 export const DEFAULT_COLORS: SiteColors = (
 	COLOR_PRESETS[0] as (typeof COLOR_PRESETS)[number]
 ).colors;
@@ -195,15 +202,16 @@ const mix = (colour: string, share: number, base: string) =>
    these shares between the six, in both modes, so a custom palette keeps
    the same ladder */
 const INK_2_SHARE = 66;
-const PAPER_3_SHARE = 50;
+/* paper-3 sits nearer the surface in light, so quiet ink keeps AA on it */
+const PAPER_3_SHARE = { dark: 50, light: 75 } as const;
 const RULE_2_SHARE = 87;
 
-function modeVariables(colors: ModeColors) {
+function modeVariables(colors: ModeColors, theme: "dark" | "light") {
 	const { accent, background, border, foreground, muted, surface } = colors;
 	return [
 		`--paper:${background}`,
 		`--paper-2:${surface}`,
-		`--paper-3:${mix(surface, PAPER_3_SHARE, border)}`,
+		`--paper-3:${mix(surface, PAPER_3_SHARE[theme], border)}`,
 		`--ink:${foreground}`,
 		`--ink-2:${mix(muted, INK_2_SHARE, foreground)}`,
 		`--ink-3:${muted}`,
@@ -221,6 +229,6 @@ function modeVariables(colors: ModeColors) {
  */
 export const colorsCss = (colors: SiteColors) =>
 	[
-		`:root:not(.dark){${modeVariables(colors.light)}}`,
-		`:root.dark{${modeVariables(colors.dark)}}`,
+		`:root:not(.dark){${modeVariables(colors.light, "light")}}`,
+		`:root.dark{${modeVariables(colors.dark, "dark")}}`,
 	].join("\n");
