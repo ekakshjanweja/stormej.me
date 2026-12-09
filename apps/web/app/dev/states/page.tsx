@@ -22,9 +22,13 @@ export const metadata: Metadata = {
 
 /** every empty, loading and error state the site can show, fed empty
     lists and a failed fetch, so they can be looked at side by side. dev
-    only: production 404s */
+    only: production 404s unless SHOW_DEV_STATES=1 (the capture's server) */
 export default function StatesPage() {
-	if (process.env.NODE_ENV === "production") {
+	/* production 404s, unless a capture's own server opts in to show it */
+	if (
+		process.env.NODE_ENV === "production" &&
+		process.env.SHOW_DEV_STATES !== "1"
+	) {
 		notFound();
 	}
 	const [paper] = listPublications();
