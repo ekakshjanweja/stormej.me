@@ -235,7 +235,6 @@ export function Home({ github }: { github: YearTotal | null }) {
 				<section aria-labelledby="hero-name" className="wrap cols hero s-intro">
 					<div className="hero-copy">
 						<p className="s-kicker">
-							<span className="mark a-pencil">strip</span>
 							<span className="note">from delhi, with good coffee</span>
 						</p>
 						<h1 className="statement" data-hero-title="" id="hero-name">

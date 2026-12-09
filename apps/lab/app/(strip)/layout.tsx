@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 	description:
 		"early-stage engineer building products from idea to production. an experiment: a portfolio that runs sideways.",
 	robots: { follow: false, index: false },
-	title: "ekaksh janweja · strip",
+	title: "ekaksh janweja",
 };
 
 export const viewport: Viewport = {
