@@ -44,7 +44,7 @@ export default function Projects() {
 			<PageHead
 				area="projects"
 				label="projects"
-				lede="built and shipped on my own: apps, packages and the odd experiment. point at one to light its screens."
+				lede="built and shipped on my own: apps, packages and the odd experiment, each name over its own screens."
 				note={`${active.length} live, ${archived.length} archived`}
 				title="things i made"
 			/>

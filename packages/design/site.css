@@ -1056,9 +1056,16 @@ a.row:focus-visible .ln {
 }
 
 /* ───────── the work wall ───────── */
-/* each entry is its text above its own strip of tiles; entries that share
-   a row share its height, every strip justifies to its true ratios */
+/* each entry is its text above its own strip of tiles. every tile sits on
+   a paper mat whose bottom edge carries the entry's ink, so the pairing
+   reads at rest. a row justifies to the column: each tile is grown by its
+   aspect from a basis of its mat, and each entry from a basis of its mats
+   and inner gaps, so every tile in a row ends up one height and the last
+   one meets the column edge. grow factors are scaled up because flex hands
+   out only part of the free space when they sum below 1 */
 .wall {
+	--mat: var(--space-xs);
+	--strip-gap: var(--space-xs);
 	display: grid;
 	gap: var(--space-2xl);
 	padding: 0;
@@ -1079,10 +1086,12 @@ a.row:focus-visible .ln {
 }
 
 .wall-entry {
-	display: grid;
-	flex: var(--sum) 1 0;
+	display: flex;
+	flex: calc(var(--sum) * 100) 0
+		calc(var(--n) * 2 * var(--mat) + (var(--n) - 1) * var(--strip-gap));
+	flex-direction: column;
 	gap: var(--space-md);
-	align-content: start;
+	justify-content: flex-end;
 	min-width: 0;
 	transition: opacity var(--dur-short) var(--ease-out);
 }
@@ -1125,14 +1134,15 @@ a.row:focus-visible .ln {
 
 .wall-strip {
 	display: flex;
-	gap: var(--space-xs);
+	gap: var(--strip-gap);
+	align-items: start;
 	padding: 0;
 	margin: 0;
 	list-style: none;
 }
 
 .wall-strip > li {
-	flex: var(--a) 1 0;
+	flex: calc(var(--a) * 100) 0 calc(2 * var(--mat));
 	min-width: 0;
 }
 
@@ -1140,13 +1150,36 @@ a.row:focus-visible .ln {
 	margin: 0;
 }
 
-.wall-tile .plate {
+/* the mat: a paper board with a hairline edge, the entry's ink along its
+   foot, and the screen set into it */
+.wall-mat {
+	padding: var(--mat);
+	background: var(--paper-2);
+	border-radius: var(--radius-plate);
+	box-shadow:
+		inset 0 0 0 1px var(--rule),
+		inset 0 -3px 0 var(--c);
+}
+
+.wall-mat .plate {
 	aspect-ratio: var(--a);
+	border-radius: var(--radius-inner);
+}
+
+/* on dark paper the mat lifts a step, and light screens are dimmed a touch
+   so they sit in the page instead of glaring out of it */
+.dark .wall-mat {
+	background: var(--paper-3);
+}
+
+.dark .wall-mat .plate > :is(img, video) {
+	filter: brightness(0.86);
 }
 
 .wall-tile figcaption {
 	display: flex;
-	gap: var(--space-sm);
+	gap: 0 var(--space-sm);
+	align-items: baseline;
 	min-width: 0;
 	padding-top: var(--space-xs);
 	font-family: var(--font-label);
@@ -1738,10 +1771,23 @@ a.row:focus-visible .ln {
 		gap: var(--space-lg) var(--space-md);
 	}
 
-	/* phones: two tiles per entry at most, so the wall stays a page and
-	   not a scroll of tall screens */
+	/* phones: two tiles per entry at most, two portrait screens side by side
+	   or one landscape screen across, so the wall stays a page and not a
+	   scroll of tall screens. captions wrap rather than cut off */
+	.wall {
+		--mat: var(--space-2xs);
+	}
+
 	.wall-strip > li[data-wide-only] {
 		display: none;
+	}
+
+	.wall-tile figcaption {
+		flex-wrap: wrap;
+	}
+
+	.tile-path {
+		white-space: normal;
 	}
 
 	.book .mark {

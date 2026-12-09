@@ -4,21 +4,8 @@ import { Plate, PlateClip, PlateImage } from "@/components/site/plate";
 import type { WallEntry, WallTile } from "@/lib/wall";
 import { LumenRemote } from "./lumen-remote";
 
-const EXTENSION = /\.[a-z0-9]+$/i;
-const SEPARATORS = /[_-]/g;
-
 const sum = (tiles: WallTile[]) =>
 	tiles.reduce((total, tile) => total + tile.aspect, 0);
-
-/** what a tile is, for its caption: "preview", "color", "try it" */
-function tileName(tile: WallTile) {
-	if (tile.kind === "live") {
-		return "remote";
-	}
-	const src = typeof tile.src === "string" ? tile.src : tile.src.light;
-	const file = src.split("/").pop() ?? "";
-	return file.replace(EXTENSION, "").replace(SEPARATORS, " ");
-}
 
 function Tile({ entry, tile }: { entry: WallEntry; tile: WallTile }) {
 	const style = { "--a": tile.aspect } as CSSProperties;
@@ -36,10 +23,12 @@ function Tile({ entry, tile }: { entry: WallEntry; tile: WallTile }) {
 	return (
 		<li data-wide-only={tile.wideOnly ? "" : undefined} style={style}>
 			<figure className="wall-tile">
-				<Plate>{media}</Plate>
+				<div className="wall-mat">
+					<Plate>{media}</Plate>
+				</div>
 				<figcaption>
 					<span className="tile-path">
-						{entry.name} / {tileName(tile)}
+						{entry.name} / {tile.caption}
 					</span>
 					{status ? <span className="live">{status}</span> : null}
 				</figcaption>
@@ -49,7 +38,10 @@ function Tile({ entry, tile }: { entry: WallEntry; tile: WallTile }) {
 }
 
 function Entry({ entry }: { entry: WallEntry }) {
-	const style = { "--sum": sum(entry.tiles) } as CSSProperties;
+	const style = {
+		"--n": entry.tiles.length,
+		"--sum": sum(entry.tiles),
+	} as CSSProperties;
 	return (
 		<li className={`wall-entry a-${entry.area}`} style={style}>
 			<div className="wall-text">
@@ -68,16 +60,17 @@ function Entry({ entry }: { entry: WallEntry }) {
 			</div>
 			<ul className="wall-strip">
 				{entry.tiles.map((tile) => (
-					<Tile entry={entry} key={tileName(tile)} tile={tile} />
+					<Tile entry={entry} key={tile.caption} tile={tile} />
 				))}
 			</ul>
 		</li>
 	);
 }
 
-/** the work as pictures: every entry's text sits over its own screens, so
-    the pairing reads without a pointer, and pointing at an entry (or
-    tabbing into it) lights its tiles and quiets the rest */
+/** the work as pictures: every entry's text sits over its own screens,
+    each mounted on a mat that carries the entry's ink, so the pairing reads
+    without a pointer; pointing at an entry (or tabbing into it) lights its
+    tiles and quiets the rest */
 export function Wall({ rows }: { rows: WallEntry[][] }) {
 	return (
 		<ul className="wall">

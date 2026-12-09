@@ -147,7 +147,7 @@ function ProjectsArea() {
 			area="projects"
 			id="projects"
 			label="projects"
-			note="the work, as it looks running. point at an entry to light its screens"
+			note="the work, as it looks running. each name sits over its own screens"
 			wide
 		>
 			<div className="area-head">

@@ -4,14 +4,16 @@ import { listWork, shortWorkName, workYears } from "./work";
 
 /* the work wall: ekaksh's real screens and clips, grouped by the entry they
    belong to. which media to show is an editorial pick, so it is written
-   here once; names, kinds, years and lines come from the content files.
-   aspects are the files' own width / height (checked by
-   scripts/check-wall.ts) */
+   here once, with a short caption saying what each screen shows; names,
+   kinds, years and lines come from the content files. aspects are the
+   files' own width / height. a wideOnly tile drops out on phones, where an
+   entry shows two portrait screens side by side or one landscape one */
 
 export type WallTile =
 	| {
 			alt: string;
 			aspect: number;
+			caption: string;
 			kind: "image";
 			wideOnly?: true;
 			src: WorkImageAsset;
@@ -19,6 +21,7 @@ export type WallTile =
 	| {
 			alt: string;
 			aspect: number;
+			caption: string;
 			kind: "video";
 			wideOnly?: true;
 			poster: string;
@@ -27,6 +30,7 @@ export type WallTile =
 	| {
 			alt: string;
 			aspect: number;
+			caption: string;
 			id: "lumen-remote";
 			kind: "live";
 			wideOnly?: true;
@@ -64,6 +68,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "lumen's white mode: a warm light dimmed and cooled with one slider",
 					aspect: 540 / 960,
+					caption: "white mode",
 					kind: "video",
 					poster: "/videos/lumen/preview-poster.jpg",
 					src: "/videos/lumen/preview.mp4",
@@ -71,6 +76,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "lumen's colour screen: a colour wheel and a brightness pill",
 					aspect: LUMEN_SHOT,
+					caption: "colour wheel",
 					kind: "image",
 					src: "/images/lumen/color.webp",
 					wideOnly: true,
@@ -78,6 +84,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "lumen's effects screen: ambient and emergency presets",
 					aspect: LUMEN_SHOT,
+					caption: "effects",
 					kind: "image",
 					src: "/images/lumen/effects.webp",
 					wideOnly: true,
@@ -85,6 +92,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "a working copy of lumen's white controls: colour temperature and brightness",
 					aspect: 0.62,
+					caption: "the remote",
 					id: "lumen-remote",
 					kind: "live",
 				},
@@ -97,8 +105,9 @@ const ROWS: WallPick[][] = [
 			slug: "burrow",
 			tiles: [
 				{
-					alt: "burrow: storage is getting full, you can probably clear 23.36 gb",
+					alt: "burrow's cleanup preview: 38.78 gb in 543 items, previewed with nothing removed",
 					aspect: WIDE,
+					caption: "cleanup preview",
 					kind: "video",
 					poster: "/videos/burrow/preview-poster.jpg",
 					src: "/videos/burrow/preview.mp4",
@@ -106,8 +115,10 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "burrow's overview: a storage headline with numbered suggestions",
 					aspect: BURROW_SHOT,
+					caption: "storage overview",
 					kind: "image",
 					src: "/images/burrow/overview.webp",
+					wideOnly: true,
 				},
 			],
 		},
@@ -118,8 +129,9 @@ const ROWS: WallPick[][] = [
 			slug: "aarthiqai",
 			tiles: [
 				{
-					alt: "aarthiq's landing: need a home loan? just tell aarthiq",
+					alt: "aarthiq: need a home loan? just ask. a four-minute call, from the landing page to a loan report",
 					aspect: WIDE,
+					caption: "the call, landing to report",
 					kind: "video",
 					poster: "/videos/aarthiq/preview-poster.jpg",
 					src: "/videos/aarthiq/preview.mp4",
@@ -133,6 +145,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "turi's agent workflow: input, an intent check, gmail tools, then text and audio streamed back",
 					aspect: 1800 / 1888,
+					caption: "agent workflow",
 					kind: "image",
 					src: "/images/turi/agent-workflow.webp",
 				},
@@ -147,6 +160,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "stera by fpv labs: collect multimodal data",
 					aspect: PHONE,
+					caption: "capture home",
 					kind: "image",
 					src: {
 						dark: "/images/fpv-labs/fpv_one_dark.webp",
@@ -154,14 +168,14 @@ const ROWS: WallPick[][] = [
 					},
 				},
 				{
-					alt: "stera sign in: build with multimodal data",
+					alt: "stera's library: nothing in queue, and every uploaded session with its length",
 					aspect: PHONE,
+					caption: "upload library",
 					kind: "image",
 					src: {
-						dark: "/images/fpv-labs/fpv_two_dark.webp",
-						light: "/images/fpv-labs/fpv_two.webp",
+						dark: "/images/fpv-labs/fpv_five_dark.webp",
+						light: "/images/fpv-labs/fpv_five.webp",
 					},
-					wideOnly: true,
 				},
 			],
 		},
@@ -172,6 +186,7 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "digital domi's inbox: scanned mail with an open mail action",
 					aspect: PHONE,
+					caption: "inbox",
 					kind: "image",
 					src: {
 						dark: "/images/domi/domi_two_dark.webp",
@@ -181,12 +196,12 @@ const ROWS: WallPick[][] = [
 				{
 					alt: "digital domi's dashboard: mailers, scan mail and balance",
 					aspect: PHONE,
+					caption: "dashboard",
 					kind: "image",
 					src: {
 						dark: "/images/domi/domi_three_dark.webp",
 						light: "/images/domi/domi_three.webp",
 					},
-					wideOnly: true,
 				},
 			],
 		},
