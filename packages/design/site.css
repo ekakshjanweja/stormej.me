@@ -719,6 +719,98 @@ kbd,
 .no-tx *,
 .no-tx *::before,
 .no-tx *::after {
+/* ───────── small physical answers ─────────
+   paper and pen: a button presses in, a link's line lifts (see .ln), a
+   wall tile's mat rises to the pointer, the theme switch turns its sun or
+   moon in, a thumb tab gives a little as it's pulled, a contents row nudges
+   toward its count. none of it runs with less motion asked for */
+@media (prefers-reduced-motion: no-preference) {
+	.btn {
+		transition:
+			background-color var(--dur-micro) var(--ease-out),
+			color var(--dur-micro) var(--ease-out),
+			border-color var(--dur-micro) var(--ease-out),
+			transform var(--dur-micro) var(--ease-out);
+	}
+
+	.btn:active {
+		transform: translateY(1px) scale(0.98);
+	}
+
+	.wall-mat {
+		transition:
+			transform var(--dur-short) var(--ease-out),
+			box-shadow var(--dur-short) var(--ease-out);
+	}
+
+	.wall-entry:is(:hover, :focus-within) .wall-mat {
+		transform: translateY(-3px);
+	}
+
+	.wall-tile:active .wall-mat {
+		transform: translateY(-1px) scale(0.995);
+	}
+
+	:is(.theme-btn, .sound-btn) svg {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	:is(.theme-btn, .sound-btn):hover svg {
+		transform: rotate(-10deg);
+	}
+
+	:is(.theme-btn, .sound-btn):active svg {
+		transform: rotate(-10deg) scale(0.86);
+	}
+
+	/* whichever of sun and moon shows turns in as it arrives */
+	.theme-btn :is(.sun, .moon) {
+		animation: turn-in var(--dur-long) var(--ease-out);
+	}
+
+	@media (hover: hover) and (min-width: 901px) {
+		.thumbs a:active {
+			transform: translateX(-4px);
+			transition-duration: var(--dur-micro);
+		}
+	}
+
+	.book .what,
+	.book .n {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	.book a:is(:hover, :focus-visible) .what {
+		transform: translateX(3px);
+	}
+
+	.book a:active .what {
+		transform: translateX(1px);
+	}
+
+	.post-slip,
+	.row {
+		transition: transform var(--dur-short) var(--ease-out);
+	}
+
+	a.post-slip:active,
+	a.row:active {
+		transform: translateY(1px);
+	}
+}
+
+@keyframes turn-in {
+	from {
+		opacity: 0;
+		transform: rotate(-60deg) scale(0.7);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
 	transition: none !important;
 }
 
