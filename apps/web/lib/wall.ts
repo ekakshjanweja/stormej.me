@@ -193,51 +193,56 @@ const ROWS: WallPick[][] = [
 	],
 ];
 
-/** every row of the wall with its entries' text filled in from content.
-    an entry whose page is gone (unpublished, renamed) drops out */
-export function listWall(only?: WallEntry["area"]): WallEntry[][] {
-	const projects = new Map(listProjects().map((p) => [p.slug, p]));
-	const work = new Map(listWork().map((w) => [w.slug, w]));
+type Projects = Map<string, ReturnType<typeof listProjects>[number]>;
+type Work = Map<string, ReturnType<typeof listWork>[number]>;
 
+/** one pick with its text filled in from content; none when its page is gone */
+function entryFor(pick: WallPick, projects: Projects, work: Work): WallEntry[] {
+	if (pick.area === "projects") {
+		const project = projects.get(pick.slug);
+		if (!project) {
+			return [];
+		}
+		return [
+			{
+				area: "projects",
+				desc: project.subtitle ?? project.description ?? "",
+				href: project.url,
+				kind: project.kind ?? "project",
+				name: project.title,
+				slug: pick.slug,
+				tiles: pick.tiles,
+				when: project.year ? String(project.year) : "",
+			},
+		];
+	}
+	const item = work.get(pick.slug);
+	if (!item) {
+		return [];
+	}
+	return [
+		{
+			area: "work",
+			desc: item.subtitle ?? item.description ?? "",
+			href: item.url,
+			kind: item.role,
+			name: shortWorkName(item.title),
+			slug: pick.slug,
+			tiles: pick.tiles,
+			when: workYears(item.startDate, item.endDate),
+		},
+	];
+}
+
+/** every row of the wall with its entries' text filled in from content.
+    an entry whose page is gone (unpublished, renamed) drops out; `only`
+    keeps one area's entries */
+export function listWall(only?: WallEntry["area"]): WallEntry[][] {
+	const projects: Projects = new Map(listProjects().map((p) => [p.slug, p]));
+	const work: Work = new Map(listWork().map((w) => [w.slug, w]));
 	return ROWS.map((row) =>
-		row.flatMap((pick): WallEntry[] => {
-			if (only && pick.area !== only) {
-				return [];
-			}
-			if (pick.area === "projects") {
-				const project = projects.get(pick.slug);
-				if (!project) {
-					return [];
-				}
-				return [
-					{
-						area: "projects",
-						desc: project.subtitle ?? project.description ?? "",
-						href: project.url,
-						kind: project.kind ?? "project",
-						name: project.title,
-						slug: pick.slug,
-						tiles: pick.tiles,
-						when: project.year ? String(project.year) : "",
-					},
-				];
-			}
-			const item = work.get(pick.slug);
-			if (!item) {
-				return [];
-			}
-			return [
-				{
-					area: "work",
-					desc: item.subtitle ?? item.description ?? "",
-					href: item.url,
-					kind: item.role,
-					name: shortWorkName(item.title),
-					slug: pick.slug,
-					tiles: pick.tiles,
-					when: workYears(item.startDate, item.endDate),
-				},
-			];
-		})
+		row
+			.filter((pick) => !only || pick.area === only)
+			.flatMap((pick) => entryFor(pick, projects, work))
 	).filter((row) => row.length > 0);
 }
