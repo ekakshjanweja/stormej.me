@@ -722,9 +722,15 @@ kbd,
 	}
 }
 
+/* an arrow that leans toward where it goes (see the answers below) */
+.go-arrow {
+	display: inline-block;
+	transition: transform var(--dur-short) var(--ease-out);
+}
+
 /* ───────── small physical answers ─────────
    paper and pen: a button presses in, a link's line lifts (see .ln), a
-   wall tile's mat rises to the pointer, the theme switch turns its sun or
+   project's frame rises to the pointer, the theme switch turns its sun or
    moon in, a thumb tab gives a little as it's pulled, a contents row nudges
    toward its count. none of it runs with less motion asked for */
 @media (prefers-reduced-motion: no-preference) {
@@ -740,17 +746,19 @@ kbd,
 		transform: translateY(1px) scale(0.98);
 	}
 
-	.wall-mat {
-		transition:
-			transform var(--dur-short) var(--ease-out),
-			box-shadow var(--dur-short) var(--ease-out);
+	.feature-frame {
+		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	.wall-entry:is(:hover, :focus-within) .wall-mat {
-		transform: translateY(-3px);
+	.feature-link:is(:hover, :focus-visible) .feature-frame {
+		transform: translateY(-4px);
 	}
 
-	.wall-tile:active .wall-mat {
+	.feature-link:is(:hover, :focus-visible) .go-arrow {
+		transform: translateX(4px);
+	}
+
+	.feature-link:active .feature-frame {
 		transform: translateY(-1px) scale(0.995);
 	}
 
@@ -1320,184 +1328,107 @@ a.post-line:is(:hover, :focus-visible) .t {
 	display: block !important;
 }
 
-/* ───────── the work wall ───────── */
-/* each entry is its text above its own strip of tiles. every tile sits on
-   a paper mat whose bottom edge carries the entry's ink, so the pairing
-   reads at rest. a row justifies to the column: each tile is grown by its
-   aspect from a basis of its mat, and each entry from a basis of its mats
-   and inner gaps, so every tile in a row ends up one height and the last
-   one meets the column edge. grow factors are scaled up because flex hands
-   out only part of the free space when they sum below 1 */
-.wall {
-	--mat: var(--space-xs);
-	--strip-gap: var(--space-xs);
+/* ───────── projects: three features ─────────
+   few things, each given room (after the three sites ekaksh named): one
+   film or still per project, large, on a mat tinted with an ink of its
+   own, the words kept to a name, one line, year and kind, and the way in.
+   the first runs the column, the next two share a row. the frame has one
+   shape (16:10), so a cover swapped in the content file never moves the
+   layout; the media fills it. in dark the mat is the ink deep on black,
+   still a step off the page so a dark app screen keeps its edge */
+.features {
 	display: grid;
-	gap: var(--space-2xl);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3xl) var(--space-xl);
 	padding: 0;
 	margin: 0;
 	list-style: none;
 }
 
-.wall > li {
-	min-width: 0;
+.feature-lead {
+	grid-column: 1 / -1;
 }
 
-.wall-row {
-	display: flex;
-	gap: var(--space-lg);
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-
-.wall-entry {
-	display: flex;
-	flex: calc(var(--sum) * 100) 0
-		calc(var(--n) * 2 * var(--mat) + (var(--n) - 1) * var(--strip-gap));
-	flex-direction: column;
+.feature-link {
+	display: grid;
 	gap: var(--space-md);
-	justify-content: flex-end;
-	min-width: 0;
-	transition: opacity var(--dur-short) var(--ease-out);
-}
-
-.wall-text {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-3xs) var(--space-md);
-	align-items: baseline;
-	max-width: 64ch;
-}
-
-.wall-name {
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: var(--text-h2);
-	font-weight: 400;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
-}
-
-.wall-name a {
 	color: var(--ink);
 	text-decoration: none;
+	border-radius: var(--radius-plate);
 }
 
-.wall-name a::after {
-	position: absolute;
-	inset: 0;
-	content: "";
+.feature-mat {
+	--m: var(--ink-pencil);
+
+	display: grid;
+	place-items: center;
+	padding: clamp(var(--space-md), 7%, var(--space-3xl));
+	background: color-mix(in oklab, var(--m) 34%, var(--paper));
+	border-radius: 14px;
 }
 
-.wall-desc {
-	flex-basis: 100%;
+.feature-lead .feature-mat {
+	padding: clamp(var(--space-md), 8%, var(--space-4xl));
+}
+
+.dark .feature-mat {
+	background: color-mix(in oklab, var(--m) 30%, var(--paper-2));
+}
+
+.feature-frame {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	box-shadow:
+		inset 0 0 0 1px var(--plate-rule),
+		0 24px 48px -30px
+		color-mix(in oklab, var(--night, var(--ink)) 55%, transparent);
+}
+
+.feature-frame > :is(img, video) {
+	object-fit: cover;
+	object-position: top center;
+}
+
+.feature-text {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+}
+
+.feature-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.feature-lead .feature-name {
+	font-size: var(--text-h2);
+}
+
+.feature-meta {
+	margin: 0;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+
+.feature-line {
+	max-width: 52ch;
 	margin: 0;
 	font-size: var(--text-small);
 	color: var(--ink-2);
 	text-wrap: pretty;
 }
 
-.wall-strip {
-	display: flex;
-	gap: var(--strip-gap);
-	align-items: start;
-	padding: 0;
+.feature-go {
 	margin: 0;
-	list-style: none;
-}
-
-.wall-strip > li {
-	flex: calc(var(--a) * 100) 0 calc(2 * var(--mat));
-	min-width: 0;
-}
-
-.wall-tile {
-	margin: 0;
-}
-
-/* the mat: a paper board with a hairline edge, the entry's ink along its
-   foot, and the screen set into it */
-.wall-mat {
-	padding: var(--mat);
-	background: var(--paper-2);
-	border-radius: var(--radius-plate);
-	box-shadow:
-		inset 0 0 0 1px var(--rule),
-		inset 0 -3px 0 var(--c);
-}
-
-.wall-mat .plate {
-	aspect-ratio: var(--a);
-	border-radius: var(--radius-inner);
-}
-
-/* on dark paper the mat lifts a step, and light screens are dimmed a touch
-   so they sit in the page instead of glaring out of it */
-.dark .wall-mat {
-	background: var(--paper-3);
-}
-
-.dark .wall-mat .plate > :is(img, video) {
-	filter: brightness(0.86);
-}
-
-.wall-tile figcaption {
-	display: flex;
-	gap: 0 var(--space-sm);
-	align-items: baseline;
-	min-width: 0;
-	padding-top: var(--space-xs);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	line-height: 1.4;
-	color: var(--ink-3);
-}
-
-.tile-path {
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.wall-tile .live {
+	font-size: var(--text-small);
 	color: var(--ink);
 	white-space: nowrap;
-}
-
-/* lighting: an entry under the pointer or the keyboard lights its tiles
-   and quiets the rest of the wall */
-.wall-text {
-	position: relative;
-}
-
-.wall:has(.wall-entry:is(:hover, :focus-within))
-	.wall-entry:not(:hover, :focus-within) {
-	opacity: 0.38;
-}
-
-/* an entry's name is its heading, so it keeps the marker: laid behind the
-   words at rest, flooding them while its tiles are lit */
-.wall-name .ln {
-	white-space: nowrap;
-	text-decoration-color: var(--c);
-	text-decoration-thickness: 0.34em;
-	text-decoration-skip-ink: none;
-	text-underline-offset: -0.24em;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
-	transition: box-shadow var(--dur-short) var(--ease-out);
-}
-
-.wall-entry:is(:hover, :focus-within) .wall-name .ln {
-	white-space: nowrap;
-	text-decoration-color: var(--c);
-	text-underline-offset: -0.24em;
-	box-shadow: inset 0 -1.35em 0 var(--c);
-}
-
-.wall-entry:is(:hover, :focus-within) .plate::after {
-	box-shadow: inset 0 0 0 2px var(--c);
 }
 
 /* ───────── publication: one paper, one number, on its own band ───────── */
@@ -1866,17 +1797,6 @@ a.post-line:is(:hover, :focus-visible) .t {
 	}
 }
 
-@media (max-width: 760px) {
-	.wall-row {
-		flex-direction: column;
-		gap: var(--space-2xl);
-	}
-
-	.wall-entry {
-		flex: none;
-	}
-}
-
 @media (max-width: 640px) {
 	.row {
 		grid-template-areas: "when side" "main main";
@@ -1902,23 +1822,17 @@ a.post-line:is(:hover, :focus-visible) .t {
 		gap: var(--space-lg) var(--space-md);
 	}
 
-	/* phones: two tiles per entry at most, two portrait screens side by side
-	   or one landscape screen across, so the wall stays a page and not a
-	   scroll of tall screens. captions wrap rather than cut off */
-	.wall {
-		--mat: var(--space-2xs);
+	.features {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2xl);
 	}
 
-	.wall-strip > li[data-wide-only] {
-		display: none;
+	.feature-text {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.wall-tile figcaption {
-		flex-wrap: wrap;
-	}
-
-	.tile-path {
-		white-space: normal;
+	.feature-meta {
+		grid-row: 2;
 	}
 
 	.book .mark {
@@ -3215,18 +3129,6 @@ a.outcome:focus-visible .ln {
    speak in the site's lowercase */
 .a-publication .prose-hl :is(h1, h2, h3, h4) {
 	text-transform: lowercase;
-}
-
-/* dark media on light paper: the wall's own live tile and line drawings
-   don't need a black mount, so in the light theme they lie on paper. the
-   product screens that are dark by design keep the plate */
-:root:not(.dark) .plate-drawing {
-	background: var(--paper);
-}
-
-:root:not(.dark) .plate-drawing img {
-	mix-blend-mode: multiply;
-	filter: invert(1) hue-rotate(180deg);
 }
 
 /* when the live number doesn't come back, the paper's quiet figure sits

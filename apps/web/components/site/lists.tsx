@@ -5,6 +5,7 @@ import { formatDownloadsCompact } from "@/lib/huggingface";
 import type { ProjectListItem } from "@/lib/projects";
 import type { PublicationListItem } from "@/lib/publication";
 import { readingMinutes } from "@/lib/reading";
+import { workScreens } from "@/lib/showcase";
 import type { TroveListItem } from "@/lib/trove";
 import {
 	formatVideoDuration,
@@ -12,7 +13,6 @@ import {
 	videoHref,
 	videoThumbnailUrl,
 } from "@/lib/videos";
-import { workScreens } from "@/lib/wall";
 import { shortWorkName, type WorkListItem, workYears } from "@/lib/work";
 import { Empty } from "./empty";
 import { Plate, PlateImage } from "./plate";

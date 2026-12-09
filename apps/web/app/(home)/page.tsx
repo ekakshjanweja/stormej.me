@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Wall } from "@/components/home/wall";
+import { Features } from "@/components/home/features";
 import { YearGraph } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
@@ -18,9 +18,9 @@ import { ELSEWHERE } from "@/lib/elsewhere";
 import { homeContents, padCount } from "@/lib/home";
 import { listPublications, withHuggingFaceDownloads } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
+import { listFeatures } from "@/lib/showcase";
 import { listTrove } from "@/lib/trove";
 import { listVideos } from "@/lib/videos";
-import { listWall } from "@/lib/wall";
 import { listWork, listWorkForHome } from "@/lib/work";
 
 export const metadata: Metadata = {
@@ -140,13 +140,13 @@ function WorkArea() {
 }
 
 function ProjectsArea() {
-	const rows = listWall();
+	const features = listFeatures();
 	return (
 		<AreaSection
 			area="projects"
 			id="projects"
 			label="projects"
-			note="things i made on my own, as they look running. each name sits over its own screens"
+			note="things i made on my own. three here; every one on the projects page"
 			wide
 		>
 			<div className="area-head">
@@ -157,7 +157,7 @@ function ProjectsArea() {
 					every project
 				</Link>
 			</div>
-			<Wall rows={rows} />
+			<Features items={features} />
 		</AreaSection>
 	);
 }
