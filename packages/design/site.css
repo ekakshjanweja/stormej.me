@@ -1145,23 +1145,57 @@ kbd,
 	color: var(--ink-3);
 }
 
-/* a role with screens: its app sits at the row's end, two small phones on
-   their plates (the work section's own form; the wall is projects only) */
-.row:has(.row-shots) {
-	grid-template-areas: "when main side shots";
-	grid-template-columns: 150px minmax(0, 1fr) auto auto;
+/* a role's app, on hover (ekaksh: "in the work section show images on
+   over"): its two screens appear in the empty margin to the row's left,
+   so they never cover the row being read or run off the screen. keyboard
+   focus shows the same; with a pointer on the row, its preview is the
+   only one up. nothing loads until it's shown (display: none until then).
+   no hover, or no margin to show it in: the row is a link to the role's
+   page, where the screens are */
+.row {
+	position: relative;
 }
 
-.row-shots {
-	display: flex;
-	grid-area: shots;
-	gap: var(--space-2xs);
-	align-self: center;
+.row-preview {
+	display: none;
 }
 
-.row-shot {
-	width: 56px;
-	border-radius: 7px;
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+	.row-preview {
+		position: absolute;
+		top: 50%;
+		right: calc(100% + var(--space-lg));
+		z-index: 3;
+		gap: var(--space-2xs);
+		pointer-events: none;
+		opacity: 0;
+		transform: translate(6px, -50%);
+		transition:
+			opacity var(--dur-short) var(--ease-out),
+			transform var(--dur-short) var(--ease-out),
+			display var(--dur-short) allow-discrete;
+	}
+
+	a.row:is(:hover, :focus-visible) .row-preview {
+		display: flex;
+		opacity: 1;
+		transform: translate(0, -50%);
+	}
+
+	.rows:has(a.row:hover) a.row:focus-visible:not(:hover) .row-preview {
+		display: none;
+	}
+
+	@starting-style {
+		a.row:is(:hover, :focus-visible) .row-preview {
+			opacity: 0;
+			transform: translate(6px, -50%);
+		}
+	}
+}
+
+.row-peek {
+	width: 72px;
 }
 
 a.row:hover .ln,
@@ -1840,22 +1874,9 @@ a.post-slip:is(:hover, :focus-visible) .ln {
 }
 
 @media (max-width: 640px) {
-	.row,
-	.row:has(.row-shots) {
+	.row {
 		grid-template-areas: "when side" "main main";
 		grid-template-columns: minmax(0, 1fr) auto;
-	}
-
-	.row:has(.row-shots) {
-		grid-template-areas: "when side" "main main" "shots shots";
-	}
-
-	.row-shots {
-		margin-top: var(--space-xs);
-	}
-
-	.row-shot {
-		width: 64px;
 	}
 
 	.row .when {

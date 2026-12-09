@@ -49,20 +49,20 @@ export function WorkRows({ items }: { items: WorkListItem[] }) {
 	);
 }
 
-/** the app a role shipped, as it looks: two phone screens set in the
-    ledger row beside the role, small, the work section's own form (the
-    projects wall is for things made on my own). the role's page has them
-    large, so here they're pictures in the link, not extra names for it */
+/** the app a role shipped, as it looks: its two screens, shown in the
+    margin when the row is pointed at or focused (the css places and shows
+    them). the role's page has them large, so here they're pictures in the
+    link, not extra names for it */
 function RoleScreens({ slug }: { slug: string }) {
 	const screens = workScreens(slug);
 	if (screens.length === 0) {
 		return null;
 	}
 	return (
-		<div aria-hidden="true" className="row-shots">
+		<div aria-hidden="true" className="row-preview">
 			{screens.map((screen) => (
-				<Plate aspect={1170 / 2532} className="row-shot" key={screen.caption}>
-					<PlateImage alt="" sizes="96px" src={screen.src} />
+				<Plate aspect={1170 / 2532} className="row-peek" key={screen.caption}>
+					<PlateImage alt="" sizes="144px" src={screen.src} />
 				</Plate>
 			))}
 		</div>
