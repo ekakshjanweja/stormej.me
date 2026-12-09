@@ -46,39 +46,41 @@ export function ShotCycle({
 	}, [visible, next, screens.length]);
 
 	return (
-		<button
-			aria-label={`${alt}: screen ${shown + 1} of ${screens.length}, show the next`}
-			className="cycle"
-			data-cursor="view"
-			data-cursor-label="next"
-			onClick={next}
-			ref={frameRef}
-			type="button"
-		>
-			{screens.map((src, index) => (
-				<span
-					aria-hidden="true"
-					className="cycle-screen"
-					data-shown={index === shown ? "" : undefined}
-					key={src}
-				>
-					<ProgressiveImage
-						alt=""
-						fill
-						loadFull={
-							index === shown ||
-							(visible && index === (shown + 1) % screens.length)
-						}
-						sizes="(min-width: 1200px) 24vh, 50vw"
-						src={src}
-					/>
-				</span>
-			))}
+		<>
+			<button
+				aria-label={`${alt}: screen ${shown + 1} of ${screens.length}, show the next`}
+				className="cycle"
+				data-cursor="view"
+				data-cursor-label="next"
+				onClick={next}
+				ref={frameRef}
+				type="button"
+			>
+				{screens.map((src, index) => (
+					<span
+						aria-hidden="true"
+						className="cycle-screen"
+						data-shown={index === shown ? "" : undefined}
+						key={src}
+					>
+						<ProgressiveImage
+							alt=""
+							fill
+							loadFull={
+								index === shown ||
+								(visible && index === (shown + 1) % screens.length)
+							}
+							sizes="(min-width: 1200px) 24vh, 50vw"
+							src={src}
+						/>
+					</span>
+				))}
+			</button>
 			<span aria-hidden="true" className="cycle-dots">
 				{screens.map((src, index) => (
 					<span data-on={index === shown ? "" : undefined} key={src} />
 				))}
 			</span>
-		</button>
+		</>
 	);
 }

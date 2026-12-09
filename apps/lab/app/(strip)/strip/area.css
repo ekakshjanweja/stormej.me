@@ -242,9 +242,11 @@ dialog.film:not([open]) {
 }
 
 .s-shots {
+	position: relative;
 	flex: none;
 	width: clamp(150px, 16vw, 220px);
 	aspect-ratio: 1170 / 2532;
+	margin-bottom: 1.5rem;
 }
 
 .s-process-meta {
@@ -829,13 +831,13 @@ dialog.film:not([open]) {
 		height: 36vh;
 	}
 
-	.sw-track .s-builds .hm-list {
-		width: 15rem;
 	.sw-track .s-builds .hm-feature-film {
 		width: 100%;
 		height: auto;
 	}
 
+	.sw-track .s-builds .hm-list {
+		width: 15rem;
 	}
 
 	.sw-track .s-contact .area-body {

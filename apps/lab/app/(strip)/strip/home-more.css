@@ -512,22 +512,21 @@
 	object-position: top;
 }
 
+/* under the phone, on the paper: over the screen they sat on the app's own
+   tab bar */
 .cycle-dots {
 	position: absolute;
-	bottom: 0.75rem;
+	top: calc(100% + 0.75rem);
 	left: 50%;
 	display: flex;
 	gap: 0.3rem;
-	padding: 0.3rem 0.45rem;
-	background: color-mix(in oklab, var(--night) 45%, transparent);
-	border-radius: 999px;
 	transform: translateX(-50%);
 }
 
 .cycle-dots span {
 	width: 0.35rem;
 	height: 0.35rem;
-	background: color-mix(in oklab, var(--paper) 50%, transparent);
+	background: color-mix(in oklab, var(--ink) 25%, transparent);
 	border-radius: 999px;
 	transition:
 		width 300ms var(--ease-out),
@@ -536,7 +535,7 @@
 
 .cycle-dots span[data-on] {
 	width: 1rem;
-	background: var(--paper);
+	background: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
