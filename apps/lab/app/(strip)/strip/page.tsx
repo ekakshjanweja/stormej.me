@@ -1,5 +1,6 @@
+import { getYearTotal } from "@/lib/github-activity";
 import { Home } from "./_components/home";
 
-export default function StripHome() {
-	return <Home />;
+export default async function StripHome() {
+	return <Home github={await getYearTotal()} />;
 }

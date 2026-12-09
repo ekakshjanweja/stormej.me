@@ -69,7 +69,7 @@ export function LiquidButton({
 
 	return (
 		<PageLink
-			className="btn btn-line liquid"
+			className="btn btn-solid liquid"
 			data-cursor="cta"
 			href={href}
 			label={label}

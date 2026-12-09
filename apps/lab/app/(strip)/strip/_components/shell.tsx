@@ -11,6 +11,7 @@ import {
 	useState,
 } from "react";
 import { LabFooter } from "@/components/lab-footer";
+import { LabThumbs } from "@/components/lab-thumbs";
 import { playSfx } from "@/lib/sfx";
 import { DARK_GATE } from "@/lib/theme";
 import {
@@ -34,7 +35,6 @@ import { Progress } from "./progress";
 import { SpotifyProvider } from "./spotify";
 import { NavigateContext } from "./strip-link";
 import { StripTools } from "./strip-tools";
-import { ThemePicker } from "./theme-picker";
 
 const nextFrame = () =>
 	new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -180,6 +180,8 @@ export function Shell({ children }: { children: ReactNode }) {
 					skip to content
 				</a>
 				<Nav />
+				{/* the site's page-edge tabs, as on every other route */}
+				<LabThumbs />
 				<main id="strip-main" tabIndex={-1}>
 					{children}
 				</main>
@@ -191,7 +193,6 @@ export function Shell({ children }: { children: ReactNode }) {
 				<Preloader />
 				<Cursor />
 				<ClickBurst />
-				<ThemePicker />
 				<div aria-hidden="true" className="lock" hidden={!locked} />
 			</SpotifyProvider>
 		</NavigateContext>

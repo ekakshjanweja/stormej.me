@@ -153,7 +153,7 @@ export function Lost() {
 					<div className="lost-register-row" data-lost-rise="">
 						<button
 							aria-pressed={registered}
-							className="btn btn-line btn-sm"
+							className="ln a-pencil s-link-button"
 							data-cursor="nav"
 							onClick={toggle}
 							type="button"

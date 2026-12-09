@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
+import type { YearTotal } from "@/lib/github-activity";
 import { LINKS, PERSON, PORTRAITS, PROJECTS, SITE } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import {
@@ -213,7 +214,7 @@ const cameraFlash = (along: Along) => {
 	});
 };
 
-export function Home() {
+export function Home({ github }: { github: YearTotal | null }) {
 	const rootRef = useRef<HTMLDivElement>(null);
 
 	useEntrance(rootRef, heroEntrance);
@@ -265,7 +266,7 @@ export function Home() {
 				</section>
 
 				<StripArea
-					area="about"
+					area="pencil"
 					aria-labelledby="expert-title"
 					className="s-expert"
 					label="what i do"
@@ -283,7 +284,7 @@ export function Home() {
 					<ReelCycle />
 				</StripArea>
 
-				<WorkTabs />
+				<WorkTabs github={github} />
 
 				<HomeBuilds />
 
@@ -310,7 +311,7 @@ export function Home() {
 				<HomeMore />
 
 				<StripArea
-					area="about"
+					area="pencil"
 					aria-labelledby="outro-title"
 					className="s-outro"
 					label="contact"
@@ -325,13 +326,13 @@ export function Home() {
 							</EmailPopover>
 						</Magnetic>
 						<Magnetic>
-							<ExternalLink className="btn btn-line" href={LINKS.cal}>
+							<ExternalLink className="ln a-pencil" href={LINKS.cal}>
 								<MagneticFace>book a call</MagneticFace>
 							</ExternalLink>
 						</Magnetic>
 						<Magnetic>
 							<button
-								className="btn btn-line"
+								className="ln a-pencil s-link-button"
 								onClick={backToStart}
 								type="button"
 							>

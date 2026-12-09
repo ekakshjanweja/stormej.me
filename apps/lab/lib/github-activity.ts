@@ -75,3 +75,44 @@ export const parseActivity = (value: unknown): ActivityYear[] => {
 			return { days, total, year };
 		});
 };
+
+/* the main site's source and window (apps/web/lib/contributions.ts), so
+   strip and stormej.me print the same count */
+const CONTRIBUTIONS =
+	"https://github-contributions-api.jogruber.de/v4/ekakshjanweja";
+const REVALIDATE_SECONDS = 86_400;
+const TIMEOUT_MS = 8000;
+
+export type YearTotal = Pick<ActivityYear, "total" | "year">;
+
+/** this year's contributions, as the main site picks them: the current
+    year's total, or the latest year's when this one has none yet. null
+    when github's numbers don't come back */
+export const getYearTotal = async (): Promise<YearTotal | null> => {
+	try {
+		const response = await fetch(CONTRIBUTIONS, {
+			next: { revalidate: REVALIDATE_SECONDS },
+			signal: AbortSignal.timeout(TIMEOUT_MS),
+		});
+		if (!response.ok) {
+			return null;
+		}
+		const data: unknown = await response.json();
+		if (!(isRecord(data) && isRecord(data.total))) {
+			return null;
+		}
+		const totals = new Map(
+			Object.entries(data.total).flatMap(([key, count]) =>
+				YEAR.test(key) && typeof count === "number"
+					? [[Number(key), count] as const]
+					: []
+			)
+		);
+		const now = new Date().getFullYear();
+		const year = totals.has(now) ? now : Math.max(...totals.keys());
+		const total = totals.get(year);
+		return total === undefined ? null : { total, year };
+	} catch {
+		return null;
+	}
+};

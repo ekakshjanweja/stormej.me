@@ -854,3 +854,42 @@ dialog.film:not([open]) {
 		margin-bottom: var(--space-lg);
 	}
 }
+
+/* the style picker sits in the elsewhere row, in the page's flow, so it
+   never lands on content; its panel opens upward from there */
+.s-tools .themes {
+	position: relative;
+	inset: auto;
+	z-index: 2;
+}
+
+/* the scroll progress keeps to the left edge: the right one carries the
+   site's thumb index */
+.progress[data-axis="y"] {
+	right: auto;
+	left: var(--space-md);
+}
+
+/* media lies flat on the page, as on the main site */
+.face,
+.hm-loose,
+.themes-toggle {
+	box-shadow: none;
+}
+
+/* a text-link action that is a button (back to the start, line up) */
+.s-link-button {
+	padding: 0;
+	font: inherit;
+	font-size: var(--text-small);
+	font-weight: 500;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+/* the magnetic fill floods a solid button, which clips it; a text link
+   floods its own ink stroke instead, so it keeps the pull but no fill */
+.magnetic .ln .magnetic-fill {
+	display: none;
+}

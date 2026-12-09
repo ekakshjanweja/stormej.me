@@ -8,6 +8,7 @@ import {
 	useState,
 } from "react";
 import { withBase } from "@/lib/base";
+import type { YearTotal } from "@/lib/github-activity";
 import { STATS, WORK, yearsShipping } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import { useMovable } from "../_lib/movable";
@@ -141,7 +142,7 @@ function LogoTab({
 	);
 }
 
-export function WorkTabs() {
+export function WorkTabs({ github }: { github: YearTotal | null }) {
 	const id = useId();
 	const [selected, setSelected] = useState(FIRST);
 	const tabsRef = useRef<HTMLDivElement>(null);
@@ -198,7 +199,7 @@ export function WorkTabs() {
 							<dd>{STATS.startups}</dd>
 						</div>
 					</dl>
-					<GithubActivity />
+					<GithubActivity latest={github} />
 					<p className="s-tabs-hint">pick a team</p>
 					<div
 						aria-label="teams"
@@ -259,7 +260,7 @@ export function WorkTabs() {
 						</h3>
 						<p className="s-process-text">{job.summary}</p>
 						<PageLink
-							className="btn btn-line btn-sm s-detail"
+							className="ln a-work s-detail"
 							data-cursor="nav"
 							href={job.href}
 							label={job.company}
