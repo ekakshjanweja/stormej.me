@@ -64,7 +64,7 @@ const ROUTES: Route[] = [
 	},
 	{ app: "web", name: "dev-states", path: "/dev/states" },
 	{ app: "lab", name: "lab", path: "/experiments/lab" },
-	{ app: "lab", name: "strip", path: "/experiments/strip?spotify=demo" },
+	{ app: "lab", name: "strip", path: "/experiments/strip" },
 	{
 		app: "lab",
 		expect: /status of 404/,
