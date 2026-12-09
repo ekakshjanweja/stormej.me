@@ -16,7 +16,6 @@ const LABELS = [
 	"bullzeye",
 	"fpv labs",
 	"digital domi",
-	"lumen",
 	"burrow",
 	"aarthiq",
 	"turi",

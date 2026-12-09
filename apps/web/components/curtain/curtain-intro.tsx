@@ -17,7 +17,6 @@ const LOG = [
 	"work/bullzeye",
 	"work/fpv-labs",
 	"work/digital-domi",
-	"projects/lumen",
 	"projects/burrow",
 	"projects/aarthiq",
 	"projects/turi",

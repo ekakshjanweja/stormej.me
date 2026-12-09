@@ -32,7 +32,7 @@ const BOOT: [string, string][] = [
 	["resolving 2,147 pub dependencies", "ok"],
 	["warming up shaders", "ok"],
 	["linking bullzeye.so fpv_labs.so digital_domi.so", "ok"],
-	["compiling lumen · burrow · aarthiq · turi", "ok"],
+	["compiling burrow · aarthiq · turi", "ok"],
 	["checking for bugs", "0 found"],
 	["shipping to production", "fail"],
 ];

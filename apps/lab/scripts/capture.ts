@@ -34,7 +34,7 @@ const ROUTES: Route[] = [
 	{ app: "web", name: "work", path: "/work" },
 	{ app: "web", name: "work-detail", path: "/work/fpv-labs" },
 	{ app: "web", name: "projects", path: "/projects" },
-	{ app: "web", name: "project-detail", path: "/projects/lumen" },
+	{ app: "web", name: "project-detail", path: "/projects/burrow" },
 	{ app: "web", name: "blog", path: "/blog" },
 	{
 		app: "web",

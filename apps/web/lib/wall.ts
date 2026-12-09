@@ -56,51 +56,11 @@ interface WallPick {
 }
 
 const PHONE = 1170 / 2532;
-const LUMEN_SHOT = 585 / 1266;
 const WIDE = 1280 / 720;
 const BURROW_SHOT = 1280 / 860;
 
 /* rows of the wall, in reading order; entries in one row share its height */
 const ROWS: WallPick[][] = [
-	[
-		{
-			area: "projects",
-			slug: "lumen",
-			tiles: [
-				{
-					alt: "lumen's white mode: a warm light dimmed and cooled with one slider",
-					aspect: 540 / 960,
-					caption: "white mode",
-					kind: "video",
-					poster: "/videos/lumen/preview-poster.jpg",
-					src: "/videos/lumen/preview.mp4",
-				},
-				{
-					alt: "lumen's colour screen: a colour wheel and a brightness pill",
-					aspect: LUMEN_SHOT,
-					caption: "colour wheel",
-					kind: "image",
-					src: "/images/lumen/color.webp",
-					wideOnly: true,
-				},
-				{
-					alt: "lumen's effects screen: ambient and emergency presets",
-					aspect: LUMEN_SHOT,
-					caption: "effects",
-					kind: "image",
-					src: "/images/lumen/effects.webp",
-					wideOnly: true,
-				},
-				{
-					alt: "a working copy of lumen's white controls: colour temperature and brightness",
-					aspect: 0.62,
-					caption: "the remote",
-					id: "lumen-remote",
-					kind: "live",
-				},
-			],
-		},
-	],
 	[
 		{
 			area: "projects",
