@@ -476,9 +476,7 @@ function DemoStage({
 						aria-hidden
 						className="size-4 animate-spin text-muted-foreground"
 					/>
-					<p className="font-light text-[12px] text-muted-foreground">
-						starting the demo
-					</p>
+					<p className="label">starting the demo</p>
 				</div>
 			)}
 		</>

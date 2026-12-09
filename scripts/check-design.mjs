@@ -4,11 +4,16 @@
    a tailwind arbitrary pixel size, a raw tailwind palette colour or a px or rem
    spacing literal. packages/design/tokens.css is the one place those live.
 
+   it also keeps the highlighter language clean: no face, colour or class
+   from the old look, and no area ink used as a text colour (inks are
+   strokes behind ink text, see tokens.css).
+
    node scripts/check-design.mjs [base]       files changed since base
    node scripts/check-design.mjs --all        every scanned file
 
    scripts/check-design.allow lists files that may hold literals, one per
-   line as `<glob>  # reason`. no deps, node 22. */
+   line as `<glob>  # reason`, or `<glob> [rule, rule]  # reason` to excuse
+   only the named rules there. no deps, node 22. */
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -22,6 +27,18 @@ const SCANNED = /^(apps\/(web|lab)|packages\/design)\/.*\.(css|tsx|ts|jsx)$/;
 const IGNORED = /(^|\/)(archive|node_modules|\.next|scripts|tests|public)\//;
 
 const RULES = [
+	{
+		name: "old face",
+		test: /\b(?:Geist|Instrument[ _]Serif|EB[ _]Garamond|Handjet|Space[ _]Mono|Inter[ _]Tight|Anton)\b|--font-(?:geist|instrument-serif|garamond|handjet|space-mono|inter-tight|anton)\b/,
+	},
+	{
+		name: "old look",
+		test: /#(?:3d6a4c|8fc09d|f5f6f2|111311|1a1d1a|e7ebe6)\b|--(?:text-)?highlight\b|\b(?:section-label|meta-tag|hero-lede|display-accent|hover-dim|prose-fuma|story-flow|showcase-card|logo-reveal|link-underline(?:-hover)?)\b/,
+	},
+	{
+		name: "ink as text colour",
+		test: /(?<![\w-])color\s*:\s*var\(--(?:c|ink-(?:work|projects|blog|publication|trove|watch|about|pencil))\)|text-\(--(?:c|ink-(?:work|projects|blog|publication|trove|watch|about|pencil))\)/,
+	},
 	{
 		name: "colour literal",
 		test: /#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(\s*[\d.]|(?:color|background(?:-color)?|fill|stroke|border(?:-[a-z]+)?-color)\s*:\s*(?:white|black)\b/,
@@ -50,6 +67,7 @@ const GLOBSTAR = /\*\*\/?/g;
 const STAR = /\*/g;
 const GLOBSTAR_MARK = /@@/g;
 const REASON = /\s+#\s*/;
+const SCOPED = /^(\S+)\s+\[([^\]]+)\]$/;
 const IGNORE = /check-design-ignore:\s*\S/;
 
 function globToRegExp(glob) {
@@ -71,12 +89,32 @@ function allowlist() {
 		.map((line) => line.trim())
 		.filter((line) => line && !line.startsWith("#"))
 		.map((line) => {
-			const [glob, reason] = line.split(REASON);
+			const [entry, reason] = line.split(REASON);
 			if (!reason) {
-				throw new Error(`check-design.allow: "${glob}" has no reason`);
+				throw new Error(`check-design.allow: "${entry}" has no reason`);
 			}
-			return globToRegExp(glob.trim());
+			const scoped = entry.trim().match(SCOPED);
+			const glob = scoped ? scoped[1] : entry.trim();
+			const rules = scoped
+				? scoped[2].split(",").map((rule) => rule.trim())
+				: null;
+			return { pattern: globToRegExp(glob), rules };
 		});
+}
+
+/* the rules a file is held to: all of them, minus any its allow line names */
+function rulesFor(path, allowedFiles) {
+	let rules = RULES;
+	for (const entry of allowedFiles) {
+		if (!entry.pattern.test(path)) {
+			continue;
+		}
+		if (!entry.rules) {
+			return [];
+		}
+		rules = rules.filter((rule) => !entry.rules.includes(rule.name));
+	}
+	return rules;
 }
 
 function files(options) {
@@ -120,9 +158,12 @@ for (const path of files(args)) {
 		path === TOKENS ||
 		!SCANNED.test(path) ||
 		IGNORED.test(path) ||
-		allowed.some((pattern) => pattern.test(path)) ||
 		!existsSync(join(ROOT, path))
 	) {
+		continue;
+	}
+	const rules = rulesFor(path, allowed);
+	if (rules.length === 0) {
 		continue;
 	}
 	scanned += 1;
@@ -134,7 +175,7 @@ for (const path of files(args)) {
 		if (IGNORE.test(raw[index] ?? "")) {
 			return;
 		}
-		for (const rule of RULES) {
+		for (const rule of rules) {
 			const match = line.match(rule.test);
 			if (match) {
 				problems.push(

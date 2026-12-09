@@ -81,8 +81,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
 	themeColor: [
-		{ color: "#f8f5f0", media: "(prefers-color-scheme: light)" },
-		{ color: "#120e0b", media: "(prefers-color-scheme: dark)" },
+		// the browser chrome reads a literal: these are --paper in each theme
+		{ color: "#f8f5f0", media: "(prefers-color-scheme: light)" }, // check-design-ignore: --paper, light
+		{ color: "#120e0b", media: "(prefers-color-scheme: dark)" }, // check-design-ignore: --paper, dark
 	],
 };
 

@@ -16,6 +16,8 @@
 	--rule: oklch(88.5% 0.01 80);
 	--rule-2: oklch(80% 0.012 80);
 	--on-solid: oklch(97.2% 0.007 85);
+	/* a destructive action or a failed one, as text */
+	--danger: oklch(52% 0.17 28);
 	/* the one mark that has to be seen on any paper: focus */
 	--focus: oklch(21% 0.012 70);
 
@@ -53,6 +55,9 @@
 	--text-body: 1.0625rem;
 	--text-small: 0.9375rem;
 	--text-label: 0.78125rem;
+	--text-caption: 0.8125rem;
+	--text-micro: 0.6875rem;
+	--text-prose: 1.125rem;
 	--text-figure: clamp(4rem, 2rem + 6vw, 7rem);
 
 	--space-3xs: 2px;
@@ -97,6 +102,7 @@
 	--rule-2: oklch(36% 0.012 70);
 	--on-solid: oklch(16.5% 0.008 70);
 	--focus: oklch(93% 0.011 85);
+	--danger: oklch(72% 0.14 28);
 
 	--plate: oklch(12.5% 0.008 70);
 	--plate-rule: oklch(30% 0.01 70);

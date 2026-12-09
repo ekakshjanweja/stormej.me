@@ -37,7 +37,7 @@ function formatTime(seconds: number) {
 }
 
 const iconButton =
-	"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60";
+	"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-(--on-plate) transition-colors hover:bg-(--on-plate)/15 hover:text-(--on-plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--on-plate)/60";
 
 /** the preview's one call to action: restart with sound */
 function PreviewOverlay({
@@ -52,21 +52,21 @@ function PreviewOverlay({
 	return (
 		<div
 			className={cn(
-				"pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/45 via-transparent to-transparent",
+				"pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-(--plate)/45 via-transparent to-transparent",
 				// a tall frame can be narrow: a short label, centred
 				portrait ? "justify-center p-3" : "justify-start p-4 sm:p-5"
 			)}
 		>
 			<button
 				aria-label="watch with sound"
-				className="pointer-events-auto inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 px-4 py-2 font-medium text-[13px] text-black shadow-[0_8px_24px_-8px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-[0.98] motion-reduce:transition-none"
+				className="text-(length:--text-caption) pointer-events-auto inline-flex items-center gap-2 whitespace-nowrap rounded-(--radius-control) bg-(--on-plate) px-4 py-2 font-medium text-(--plate) transition-transform duration-150 hover:scale-[1.03] focus:outline-none focus-visible:ring-(--on-plate)/70 focus-visible:ring-2 active:scale-[0.98] motion-reduce:transition-none"
 				onClick={onWatch}
 				type="button"
 			>
 				<Play aria-hidden className="h-3.5 w-3.5 fill-current" />
 				{portrait ? "watch" : "watch with sound"}
 				{!portrait && duration > 0 && (
-					<span className="text-black/50 tabular-nums">
+					<span className="text-(--plate) tabular-nums">
 						· {formatTime(duration)}
 					</span>
 				)}
@@ -105,7 +105,7 @@ function ControlBar({
 	return (
 		<div
 			className={cn(
-				"absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3 pt-10 pb-3 transition-opacity duration-300 sm:gap-3 sm:px-4",
+				"absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-(--plate)/70 via-(--plate)/30 to-transparent px-3 pt-10 pb-3 transition-opacity duration-300 sm:gap-3 sm:px-4",
 				visible ? "opacity-100" : "pointer-events-none opacity-0"
 			)}
 		>
@@ -123,7 +123,7 @@ function ControlBar({
 			</button>
 			<span
 				className={cn(
-					"shrink-0 font-mono text-[11px] text-white/80 tabular-nums",
+					"text-(length:--text-micro) shrink-0 font-mono text-(--on-plate) tabular-nums",
 					!portrait && "w-[3.75rem]"
 				)}
 			>
@@ -143,7 +143,7 @@ function ControlBar({
 			/>
 			{/* a tall frame is too narrow for both times and a usable scrubber */}
 			{!portrait && (
-				<span className="w-[3.75rem] shrink-0 text-right font-mono text-[11px] text-white/60 tabular-nums">
+				<span className="text-(length:--text-micro) w-[3.75rem] shrink-0 text-right font-mono text-(--on-plate-2) tabular-nums">
 					{formatTime(duration)}
 				</span>
 			)}
@@ -400,7 +400,7 @@ export function VideoPlayer({
 		<figure
 			aria-label={`${title} demo video`}
 			className={cn(
-				"video-player group relative isolate overflow-hidden rounded-xl border border-border/60 bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+				"video-player group relative isolate overflow-hidden rounded-(--radius-plate) border border-(--plate-rule) bg-(--plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
 				// a tall film sizes by height on desktop: whatever the pinned panel
 				// has left under the overview, so the panel never has to scroll
 				portrait
@@ -445,9 +445,9 @@ export function VideoPlayer({
 			)}
 
 			{mode === "watching" && ended && (
-				<div className="absolute inset-0 flex items-center justify-center bg-black/40">
+				<div className="absolute inset-0 flex items-center justify-center bg-(--plate)/40">
 					<button
-						className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-medium text-[13px] text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+						className="text-(length:--text-caption) inline-flex items-center gap-2 rounded-(--radius-control) bg-(--on-plate) px-4 py-2 font-medium text-(--plate) focus:outline-none focus-visible:ring-(--on-plate)/70 focus-visible:ring-2"
 						onClick={toggle}
 						type="button"
 					>

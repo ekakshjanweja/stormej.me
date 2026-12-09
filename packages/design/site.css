@@ -191,7 +191,7 @@ kbd,
 	min-width: 20px;
 	padding: 0 var(--space-2xs);
 	font-family: var(--font-mono);
-	font-size: 0.6875rem;
+	font-size: var(--text-micro);
 	line-height: 1.5;
 	color: var(--ink-2);
 	text-align: center;
@@ -313,7 +313,7 @@ kbd,
 
 .wordmark {
 	font-family: var(--font-display);
-	font-size: 1.375rem;
+	font-size: var(--text-h3);
 	font-weight: 400;
 	line-height: 1;
 	letter-spacing: -0.02em;
@@ -340,9 +340,9 @@ kbd,
    the stroke covers it */
 .navlinks a::before {
 	position: absolute;
-	right: 6px;
-	bottom: 5px;
-	left: 6px;
+	right: var(--space-xs);
+	bottom: var(--space-2xs);
+	left: var(--space-xs);
 	z-index: -1;
 	height: 100%;
 	content: "";
@@ -543,7 +543,7 @@ kbd,
 /* figures in the mono, so the colon sits tight between the digits */
 .clock {
 	font-family: var(--font-mono);
-	font-size: 0.9em;
+	font-size: var(--text-small);
 	color: var(--ink);
 	letter-spacing: 0;
 }
@@ -646,7 +646,7 @@ kbd,
 
 	.navlinks a {
 		padding: var(--space-xs);
-		font-size: 0.8125rem;
+		font-size: var(--text-caption);
 	}
 }
 
@@ -676,7 +676,7 @@ kbd,
 	gap: var(--space-2xs) var(--space-sm);
 	padding: 0;
 	margin: var(--space-2xs) 0 0;
-	font-size: 0.8125rem;
+	font-size: var(--text-caption);
 	color: var(--ink-3);
 	list-style: none;
 }
@@ -1010,7 +1010,7 @@ a.row:focus-visible .ln {
 }
 
 .rows-compact .row .name {
-	font-size: 1.1875rem;
+	font-size: var(--text-lede);
 }
 
 /* ───────── plates: every screenshot and clip sits on one mount ───────── */
@@ -1098,7 +1098,7 @@ a.row:focus-visible .ln {
 .wall-name {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: 1.625rem;
+	font-size: var(--text-h2);
 	font-weight: 400;
 	line-height: 1.1;
 	letter-spacing: -0.02em;
@@ -1150,7 +1150,7 @@ a.row:focus-visible .ln {
 	min-width: 0;
 	padding-top: var(--space-xs);
 	font-family: var(--font-label);
-	font-size: 0.71875rem;
+	font-size: var(--text-label);
 	line-height: 1.4;
 	color: var(--ink-3);
 }
@@ -1189,6 +1189,15 @@ a.row:focus-visible .ln {
 
 /* ───────── the lumen remote, a live tile ───────── */
 .remote {
+	/* the blackbody colours of 2500k to 9900k: data about light, not paint */
+	--kelvin-ramp: linear-gradient(
+		to right,
+		#ff9b3c,
+		#ffd6aa,
+		#fff4ea,
+		#dbe6ff,
+		#b4c8ff
+	); /* check-design-ignore: colour temperatures the slider sets */
 	--k-rgb: 255 214 170;
 	--level: 0.8;
 	position: absolute;
@@ -1243,7 +1252,7 @@ a.row:focus-visible .ln {
 	font-size: var(--text-label);
 	line-height: 1.45;
 	color: var(--on-plate);
-	text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+	text-shadow: 0 1px 2px color-mix(in oklab, var(--plate) 70%, transparent);
 }
 
 .pill {
@@ -1309,40 +1318,26 @@ a.row:focus-visible .ln {
 
 .temp input::-webkit-slider-runnable-track {
 	height: 6px;
-	background: linear-gradient(
-		to right,
-		#ff9b3c,
-		#ffd6aa,
-		#fff4ea,
-		#dbe6ff,
-		#b4c8ff
-	);
+	background: var(--kelvin-ramp);
 	border-radius: 999px;
 }
 
 .temp input::-moz-range-track {
 	height: 6px;
-	background: linear-gradient(
-		to right,
-		#ff9b3c,
-		#ffd6aa,
-		#fff4ea,
-		#dbe6ff,
-		#b4c8ff
-	);
+	background: var(--kelvin-ramp);
 	border-radius: 999px;
 }
 
 .temp input::-webkit-slider-thumb {
 	width: 18px;
 	height: 18px;
-	margin-top: -6px;
+	margin-top: -6px; /* check-design-ignore: centres an 18px thumb on a 6px track */
 	appearance: none;
 	background: var(--on-plate);
 	border-radius: 50%;
 	box-shadow:
 		0 0 0 3px rgb(var(--k-rgb)),
-		0 1px 4px rgb(0 0 0 / 0.5);
+		0 1px 4px color-mix(in oklab, var(--plate) 60%, transparent);
 }
 
 .temp input::-moz-range-thumb {
@@ -1561,7 +1556,7 @@ a.row:focus-visible .ln {
 
 .film .name {
 	font-family: var(--font-display);
-	font-size: 1.1875rem;
+	font-size: var(--text-lede);
 	line-height: 1.25;
 	letter-spacing: -0.01em;
 	text-wrap: balance;
@@ -1778,7 +1773,7 @@ a.row:focus-visible .ln {
 
 .year-graph text {
 	font-family: var(--font-mono);
-	font-size: 9px;
+	font-size: var(--text-micro);
 	fill: var(--ink-3);
 }
 
@@ -1799,9 +1794,9 @@ a.row:focus-visible .ln {
 	display: grid;
 	gap: var(--space-xl);
 	max-height: calc(100dvh - var(--header-h) - var(--space-xl));
-	padding: 4px 4px var(--space-lg) 0;
-	padding-left: 4px;
-	margin-left: -4px;
+	padding: var(--space-2xs) var(--space-2xs) var(--space-lg) 0;
+	padding-left: var(--space-2xs);
+	margin-left: calc(-1 * var(--space-2xs));
 	overflow-y: auto;
 	scrollbar-width: none;
 }
@@ -1881,7 +1876,7 @@ a.row:focus-visible .ln {
 
 .toc .toc-sub a {
 	margin-left: var(--space-xs);
-	font-size: 0.875rem;
+	font-size: var(--text-caption);
 }
 
 .toc a::before {
@@ -1955,7 +1950,7 @@ a.row:focus-visible .ln {
 	gap: var(--space-md);
 	padding: 0;
 	margin: 0;
-	font-size: 0.875rem;
+	font-size: var(--text-caption);
 	line-height: 1.45;
 	color: var(--ink-2);
 	list-style: none;
@@ -1967,9 +1962,9 @@ a.row:focus-visible .ln {
 }
 
 .post-notes .n {
-	padding-top: 2px;
+	padding-top: var(--space-3xs);
 	font-family: var(--font-mono);
-	font-size: 0.6875rem;
+	font-size: var(--text-micro);
 	color: var(--ink-3);
 }
 
@@ -2015,7 +2010,7 @@ a.row:focus-visible .ln {
 .prose-hl {
 	padding-top: var(--space-xl);
 	margin-top: var(--space-2xl);
-	font-size: 1.125rem;
+	font-size: var(--text-prose);
 	line-height: 1.7;
 	color: var(--ink);
 	border-top: 1px solid var(--rule);
@@ -2046,14 +2041,14 @@ a.row:focus-visible .ln {
 .prose-hl h2 {
 	margin-top: var(--space-2xl);
 	margin-bottom: 0;
-	font-size: 1.875rem;
+	font-size: var(--text-h2);
 	line-height: 1.15;
 	letter-spacing: -0.02em;
 }
 
 .prose-hl h1 ~ h2 {
 	margin-top: var(--space-xl);
-	font-size: 1.5rem;
+	font-size: var(--text-h3);
 	line-height: 1.2;
 }
 
@@ -2066,7 +2061,7 @@ a.row:focus-visible .ln {
 
 .prose-hl h4 {
 	margin-top: var(--space-lg);
-	font-size: 1.1875rem;
+	font-size: var(--text-lede);
 	line-height: 1.3;
 }
 
@@ -2153,7 +2148,7 @@ a.row:focus-visible .ln {
 	margin-right: 0;
 	margin-left: 0;
 	font-family: var(--font-display);
-	font-size: 1.375rem;
+	font-size: var(--text-h3);
 	line-height: 1.35;
 	color: var(--ink);
 	border-left: 2px solid var(--ink);
@@ -2172,7 +2167,7 @@ a.row:focus-visible .ln {
 .prose-hl :not(pre) > code {
 	padding: 0.1em 0.3em;
 	font-family: var(--font-mono);
-	font-size: 0.84em;
+	font-size: var(--text-small);
 	color: var(--ink);
 	overflow-wrap: anywhere;
 	background: var(--paper-2);
@@ -2198,7 +2193,7 @@ a.row:focus-visible .ln {
 .prose-hl figure.shiki pre {
 	margin: 0;
 	font-family: var(--font-mono);
-	font-size: 0.84375rem;
+	font-size: var(--text-caption);
 	line-height: 1.7;
 	background: transparent !important;
 }
@@ -2273,7 +2268,7 @@ a.row:focus-visible .ln {
 }
 
 .callout-body {
-	font-size: 1.0625rem;
+	font-size: var(--text-body);
 	line-height: 1.6;
 }
 
@@ -2401,7 +2396,7 @@ a.row:focus-visible .ln {
 	}
 
 	.prose-hl {
-		font-size: 1.0625rem;
+		font-size: var(--text-body);
 	}
 
 	.post-meta {
@@ -2468,7 +2463,7 @@ a.row:focus-visible .ln {
 .notable-title {
 	margin: 0 0 var(--space-sm);
 	font-family: var(--font-display);
-	font-size: 1.375rem;
+	font-size: var(--text-h3);
 	font-weight: 400;
 	line-height: 1.25;
 	letter-spacing: -0.012em;
@@ -2666,7 +2661,7 @@ a.outcome:focus-visible .ln {
 }
 
 .figures .numeral-n {
-	font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+	font-size: var(--text-figure);
 }
 
 .agent-setup {
@@ -2694,7 +2689,7 @@ a.outcome:focus-visible .ln {
 
 .prose-hl [data-card] h3 {
 	margin: 0 0 var(--space-2xs);
-	font-size: 1.1875rem;
+	font-size: var(--text-lede);
 	line-height: 1.25;
 }
 
