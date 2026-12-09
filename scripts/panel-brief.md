@@ -10,6 +10,13 @@ you are one seat on a three-seat design panel. score the rendered site out of 10
 4. "okay i dont like the direction you are going in keep the logo the same and build things from scratch no need to take inspiration from current site"
 5. "in darkmode use a pitch black theme, also make sure we archive lumen and add umber as a project"
 6. "also reduce the highlight things on text only keep them on headings maybe and in the blogs section in home keep every entry of the same size maybe add some sounds and micro interactions that will go with the website"
+7. "also keep work and projects separate try not to highlight long lines of text"
+8. "in the work section show images on over and the blog one should be simple one max two line texts"
+9. "show images on hover for merlin and other as well"
+10. "also for projects only keep burrow umber and aarthiqai on homepage archive turi as well make sure they are displayed on the homepage in a much better way look at the examples i gave you"
+11. "also add haptics"
+12. "small thing umber's look landing everything has been updated please go to umber's landing page or the actual app to grab new screenshots, you can also use the umber mcp to create a new launch video for umber which can be managed through umber's projected and then finally pushed on its github and also its landing etc and also updated on my portfolio"
+13. "change the sound on theme switch add haptics and more microinteractions"
 
 statement 4 governs. resemblance to the owner's previous site earns nothing; if anything in the shots looks like the old site (sage/green paper, a heavy black grotesk name, a green github-squares motif as the signature, italic serif section labels), count it against the score.
 
@@ -18,8 +25,8 @@ statement 4 governs. resemblance to the owner's previous site earns nothing; if 
 the owner chose this direction from four comps. judge the build against it, not against your own taste for a different direction:
 
 - spec comp, read the files and look at the shots: `/home/stormej/.factory/directions/r2/a/index.html`, `inner.html`, `site.css`, and `/home/stormej/.factory/directions/r2/a/shots/*.png` (home and a blog post, 1440 and 390, light and dark).
-- the idea: a well-set book someone took seven markers to. warm paper in light (#f8f5f0), pitch black paper in dark (#000000, statement 5), Erode serif for statements and headings, Schibsted Grotesk for text, Fragment Mono for labels and figures. seven marker inks, one per area (work, projects, blog, publication, trove, watch, about), used as highlighter strokes on headings and as area tags (statement 6: running text links stay quiet); a thumb index of ink tabs on the right edge; a contents list with dotted leaders and counts in the hero.
-- one addition from a second comp: a "work wall", a justified wall of real project media (screens, clips, a live lumen remote tile) where an entry and its tiles light each other up, set in the highlighter language. it has to make sense without hover and on a phone.
+- the idea: a well-set book someone took seven markers to. warm paper in light (#f8f5f0), pitch black paper in dark (#000000, statement 5), Erode serif for statements and headings, Schibsted Grotesk for text, Fragment Mono for labels and figures. seven marker inks, one per area (work, projects, blog, publication, trove, watch, about), used as highlighter strokes on short headings and names and as area tags (statements 6 and 7: running text and long lines stay unmarked); a thumb index of ink tabs on the right edge; a contents list with dotted leaders and counts in the hero.
+- the home's projects (statement 10, replacing the second comp's "work wall"): three matted project features (umber, burrow, aarthiq), each with one film or still, large, on a mat tinted from the site's inks, and only a name, one line, year and kind, and the way into the case study. it has to make sense without hover and on a phone.
 - known weak spots of the comp that the build was asked to fix, not copy: every section below the hero repeating one template, and dark product screenshots fighting the paper.
 
 ## the three sites the owner likes (look at all six images at full size)
