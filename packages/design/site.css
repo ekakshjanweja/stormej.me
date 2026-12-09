@@ -690,13 +690,6 @@ kbd,
 	align-items: center;
 }
 
-/* the lab only opens on a wide screen with a fine pointer */
-@media (max-width: 1199px), (pointer: coarse) {
-	.desktop-link {
-		display: none;
-	}
-}
-
 /* ───────── hero ───────── */
 .hero {
 	row-gap: var(--space-2xl);

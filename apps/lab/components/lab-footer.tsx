@@ -47,9 +47,7 @@ export function LabFooter() {
 					<a href={LINKS.github} rel="noopener noreferrer" target="_blank">
 						github
 					</a>
-					<a className="desktop-link" href={withBase(LAB_INDEX)}>
-						experiments
-					</a>
+					<a href={withBase(LAB_INDEX)}>experiments</a>
 					<a href={`${SITE}/privacy`}>privacy</a>
 					<a href={`${SITE}/terms`}>terms</a>
 					<a href={`${SITE}/vault`}>vault</a>

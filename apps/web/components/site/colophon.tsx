@@ -45,11 +45,9 @@ export function Colophon() {
 						github
 					</a>
 					{/* the lab is a separate app behind the /experiments rewrite,
-					    so a plain link and a full page load. its experiments only
-					    open on a desktop, so phones don't get the link */}
-					<a className="desktop-link" href="/experiments/lab">
-						experiments
-					</a>
+					    so a plain link and a full page load. the footer is the same
+					    at every width: on a phone the lab says what it needs */}
+					<a href="/experiments/lab">experiments</a>
 					<Link href="/privacy">privacy</Link>
 					<Link href="/terms">terms</Link>
 					<Link href="/vault">vault</Link>
