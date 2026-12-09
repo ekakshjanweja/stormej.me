@@ -1081,8 +1081,8 @@ a.row:focus-visible .ln {
 }
 
 .wall-text {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
+	display: flex;
+	flex-wrap: wrap;
 	gap: var(--space-3xs) var(--space-md);
 	align-items: baseline;
 	max-width: 64ch;
@@ -1108,12 +1108,8 @@ a.row:focus-visible .ln {
 	content: "";
 }
 
-.wall-text .tags {
-	justify-content: end;
-}
-
 .wall-desc {
-	grid-column: 1 / -1;
+	flex-basis: 100%;
 	margin: 0;
 	font-size: var(--text-small);
 	color: var(--ink-2);
@@ -1514,7 +1510,7 @@ a.row:focus-visible .ln {
 /* ───────── watch: a strip of films ───────── */
 .films {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--space-xl) var(--space-lg);
 	padding: 0;
 	margin: 0;
@@ -1662,19 +1658,19 @@ a.row:focus-visible .ln {
 }
 
 .year-graph [data-l="1"] {
-	fill: color-mix(in oklab, var(--ink-about) 45%, var(--paper-3));
-}
-
-.year-graph [data-l="2"] {
-	fill: color-mix(in oklab, var(--ink-about) 75%, var(--paper-3));
-}
-
-.year-graph [data-l="3"] {
 	fill: var(--ink-about);
 }
 
+.year-graph [data-l="2"] {
+	fill: color-mix(in oklab, var(--ink-about) 72%, var(--ink));
+}
+
+.year-graph [data-l="3"] {
+	fill: color-mix(in oklab, var(--ink-about) 48%, var(--ink));
+}
+
 .year-graph [data-l="4"] {
-	fill: color-mix(in oklab, var(--ink-about) 70%, var(--ink));
+	fill: color-mix(in oklab, var(--ink-about) 25%, var(--ink));
 }
 
 .year-scroll {
@@ -1717,6 +1713,10 @@ a.row:focus-visible .ln {
 	.pub {
 		grid-template-columns: minmax(0, 1fr);
 	}
+
+	.films {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 760px) {
@@ -1745,7 +1745,8 @@ a.row:focus-visible .ln {
 		font-size: var(--text-label);
 	}
 
-	.pieces {
+	.pieces,
+	.films {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -1758,15 +1759,6 @@ a.row:focus-visible .ln {
 	   not a scroll of tall screens */
 	.wall-strip > li[data-wide-only] {
 		display: none;
-	}
-
-	.wall-text {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.wall-text .tags {
-		justify-content: start;
-		order: -1;
 	}
 
 	.book .mark {

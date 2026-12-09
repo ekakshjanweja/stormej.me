@@ -258,7 +258,10 @@ async function PublicationArea() {
 				area="publication"
 				id="publication"
 				label="publication"
-				note={[paper.venue, paper.year].filter(Boolean).join(", ")}
+				note={[paper.venue, paper.year]
+					.filter(Boolean)
+					.join(", ")
+					.toLowerCase()}
 			>
 				<div className="pub">
 					{paper.downloads === undefined ? (
