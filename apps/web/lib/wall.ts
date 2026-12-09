@@ -218,6 +218,39 @@ const WORK_SCREENS: Record<string, WorkScreen[]> = {
 			},
 		},
 	],
+	merlin: [
+		{
+			alt: "merlin's home: how can i help, with image, search and research shortcuts",
+			caption: "home",
+			src: {
+				dark: "/images/merlin/merlin_two_dark.webp",
+				light: "/images/merlin/merlin_two.webp",
+			},
+		},
+		{
+			alt: "merlin's model picker: claude, gemini, gpt and others with their costs",
+			caption: "models",
+			src: {
+				dark: "/images/merlin/merlin_six_dark.webp",
+				light: "/images/merlin/merlin_six.webp",
+			},
+		},
+	],
+	/* professor curious's screens exist in light only */
+	zuai: [
+		{
+			alt: "professor curious: scan and clear your doubts, a solved geometry question",
+			caption: "scan a doubt",
+			src: "/images/zuai/zuai_one.webp",
+		},
+		{
+			alt: "professor curious: learn one on one with the professor",
+			caption: "the professor",
+			src: "/images/zuai/zuai_two.webp",
+		},
+	],
+	/* bullzeye and team black box have only their logos, no screens of the
+	   work, so their rows show no preview */
 };
 
 export const workScreens = (slug: string): WorkScreen[] =>
