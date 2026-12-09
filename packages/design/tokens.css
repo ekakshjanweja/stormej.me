@@ -100,32 +100,37 @@
 	color-scheme: light;
 }
 
-/* dark: ink on black paper. the inks drop to a deep stain, so they read as
-   colour and never as neon */
+/* dark: pitch black paper (#000000, ekaksh's call), every neutral above it a
+   plain grey with no warm cast, so raised surfaces and rules step up from
+   true black. the inks sit at the brightest stain that still carries light
+   ink text at AA (scripts/check-contrast.mjs), so they read as marker on
+   black, not as mud and never as neon */
 .dark {
-	--paper: oklch(16.5% 0.008 70);
-	--paper-2: oklch(20.5% 0.009 70);
-	--paper-3: oklch(24% 0.01 70);
-	--ink: oklch(93% 0.011 85);
-	--ink-2: oklch(78% 0.011 80);
-	--ink-3: oklch(68% 0.011 80);
-	--rule: oklch(28% 0.01 70);
-	--rule-2: oklch(36% 0.012 70);
-	--on-solid: oklch(16.5% 0.008 70);
-	--focus: oklch(93% 0.011 85);
+	--paper: oklch(0% 0 0);
+	--paper-2: oklch(18% 0 0);
+	--paper-3: oklch(22.5% 0 0);
+	--ink: oklch(94% 0 0);
+	--ink-2: oklch(78% 0 0);
+	--ink-3: oklch(66% 0 0);
+	--rule: oklch(25% 0 0);
+	--rule-2: oklch(34% 0 0);
+	--on-solid: oklch(0% 0 0);
+	--focus: oklch(94% 0 0);
 	--danger: oklch(72% 0.14 28);
 
-	--plate: oklch(12.5% 0.008 70);
-	--plate-rule: oklch(30% 0.01 70);
+	--plate: oklch(17% 0 0);
+	--plate-rule: oklch(28% 0 0);
+	--on-plate: oklch(94% 0 0);
+	--on-plate-2: oklch(78% 0 0);
 
-	--ink-work: oklch(46% 0.095 95);
-	--ink-projects: oklch(42% 0.085 240);
-	--ink-blog: oklch(42% 0.1 355);
-	--ink-publication: oklch(41% 0.1 300);
-	--ink-trove: oklch(45% 0.1 62);
-	--ink-watch: oklch(43% 0.075 172);
-	--ink-about: oklch(46% 0.1 128);
-	--ink-pencil: oklch(32% 0.01 70);
+	--ink-work: oklch(52% 0.105 95);
+	--ink-projects: oklch(51.5% 0.115 240);
+	--ink-blog: oklch(53% 0.16 355);
+	--ink-publication: oklch(51% 0.16 300);
+	--ink-trove: oklch(52.5% 0.12 62);
+	--ink-watch: oklch(50.5% 0.095 172);
+	--ink-about: oklch(51% 0.13 128);
+	--ink-pencil: oklch(36% 0 0);
 	color-scheme: dark;
 }
 

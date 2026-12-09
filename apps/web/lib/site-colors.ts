@@ -58,15 +58,15 @@ export const COLOR_PRESETS: {
 	label: string;
 }[] = [
 	{
-		// light: ink 16.4, quiet 5.5 · dark: ink 15.6, quiet 6.7
+		// light: ink 16.4, quiet 5.5 · dark (pitch black): ink 17.6, quiet 6.8
 		colors: {
 			dark: mode(
-				"#110e0b",
-				"#ebe7e0",
-				"#1a1713",
-				"#9c9891",
-				"#2c2824",
-				"#ebe7e0"
+				"#000000",
+				"#ebebeb",
+				"#121212",
+				"#929292",
+				"#222222",
+				"#ebebeb"
 			),
 			light: mode(
 				"#f8f5f1",

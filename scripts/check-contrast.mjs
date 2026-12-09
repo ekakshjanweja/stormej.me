@@ -40,6 +40,10 @@ const PAIRS = [
 	["danger", "paper-2", TEXT],
 	["focus", "paper", UI],
 	["focus", "paper-2", UI],
+	/* the ring and errors also land on raised cards, which pitch black
+	   paper sets further apart from the page */
+	["focus", "paper-3", UI],
+	["danger", "paper-3", TEXT],
 ];
 
 const OKLCH = /oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)/;
