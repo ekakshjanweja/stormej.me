@@ -11,8 +11,8 @@ import { SpotifyMini } from "./spotify";
 
 const ITEMS = [{ href: "/strip", label: "home" }, ...PAGES] as const;
 
-/* under 1200px the nav folds into "menu": a dark layer wipes down and the
-   links rise in, big */
+/* under 1200px the elsewhere links fold into "menu": a night layer wipes
+   down and the pages and links rise in, big */
 export function MobileMenu({ pathname }: { pathname: string }) {
 	const [open, setOpen] = useState(false);
 	const [mounted, setMounted] = useState(false);
@@ -91,7 +91,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
 			>
 				{open ? "close" : "menu"}
 			</button>
-			{/* portalled out of the blended header */}
+			{/* portalled out of the fixed header, so it covers the page */}
 			{mounted
 				? createPortal(
 						<div

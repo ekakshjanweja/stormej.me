@@ -5,7 +5,8 @@ import { reducedMotion } from "../_lib/gsap";
 
 /* a stable-fluids sim (advect, divergence, a few jacobi steps, subtract
    the gradient) on a 256px grid. the cursor stirs it; the display pass
-   turns speed into a faint sage wake that multiplies over the page */
+   turns speed into a faint wake of the chosen ink that multiplies over the
+   paper (and screens over it in the dark) */
 
 const SIM_RESOLUTION = 256;
 const PRESSURE_ITERATIONS = 4;
@@ -127,9 +128,9 @@ void main () {
 	float edge = clamp((abs(sr - sl) + abs(st - sb)) / 120.0, 0.0, 1.0);
 	float spark = smoothstep(0.55, 1.0, sin(vUv.x * 90.0 + time * 3.0) * sin(vUv.y * 70.0 - time * 2.0)) * speed;
 	float alpha = clamp(speed * 0.9 + edge * 0.6 + spark * 0.35, 0.0, 0.85);
-	/* the palette's own colours: its light glow in the slow middle, its
-	   accent as the wake quickens and along its edges, so the trail always
-	   reads as the colour that's chosen (green, orange, orchid) */
+	/* the ink's own colours: its light glow in the slow middle, the ink as
+	   the wake quickens and along its edges, so the trail always reads as
+	   the ink that's chosen */
 	vec3 tint = mix(mix(tintA, tintC, speed), tintC, edge);
 	outColor = vec4(tint * alpha, alpha);
 }`;
@@ -271,36 +272,48 @@ const createDouble = (
     browser can't render to half-float textures */
 type Rgb = [number, number, number];
 
-/* lilac, peach, orange: what the trail is tinted with if a theme's glows
-   can't be read */
+/* the work ink, a deeper yellow and an ochre: what the trail is tinted
+   with if the ink can't be read */
 const FALLBACK_TINTS: Rgb[] = [
-	[0.91, 0.71, 0.96],
-	[0.94, 0.62, 0.54],
-	[0.89, 0.38, 0.18],
+	[0.98, 0.93, 0.7],
+	[0.96, 0.86, 0.4],
+	[0.85, 0.7, 0.2],
 ];
 
-const HEX = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
-
-const rgbOf = (value: string, fallback: Rgb): Rgb => {
-	const match = HEX.exec(value.trim());
-	if (!match) {
-		return fallback;
-	}
-	const [, r = "0", g = "0", b = "0"] = match;
-	return [
-		Number.parseInt(r, 16) / 255,
-		Number.parseInt(g, 16) / 255,
-		Number.parseInt(b, 16) / 255,
-	];
+/* the tints are oklch and color-mix, so the browser resolves them: a probe
+   takes each as its colour, and a one-pixel canvas reads that back as rgb */
+const resolveTints = (names: string[]): Rgb[] => {
+	const context = document
+		.createElement("canvas")
+		.getContext("2d", { willReadFrequently: true });
+	const probe = document.createElement("span");
+	probe.hidden = true;
+	document.body.append(probe);
+	const tints = names.map((name, index): Rgb => {
+		const fallback = FALLBACK_TINTS[index] ?? [1, 1, 1];
+		if (!context) {
+			return fallback;
+		}
+		probe.style.color = `var(${name})`;
+		const before = "#010203";
+		context.fillStyle = before;
+		context.fillStyle = getComputedStyle(probe).color;
+		if (context.fillStyle === before) {
+			return fallback;
+		}
+		context.clearRect(0, 0, 1, 1);
+		context.fillRect(0, 0, 1, 1);
+		const [r = 0, g = 0, b = 0] = context.getImageData(0, 0, 1, 1).data;
+		return [r / 255, g / 255, b / 255];
+	});
+	probe.remove();
+	return tints;
 };
 
-/** the palette's light glow, mid glow and accent, as the shader wants them */
-const readTints = (): Rgb[] => {
-	const style = getComputedStyle(document.documentElement);
-	return ["--glow-1", "--glow-2", "--sage"].map((name, index) =>
-		rgbOf(style.getPropertyValue(name), FALLBACK_TINTS[index] ?? [1, 1, 1])
-	);
-};
+/** the ink's light glow, mid glow and the ink itself, as the shader wants
+    them */
+const readTints = (): Rgb[] =>
+	resolveTints(["--glow-1", "--glow-2", "--accent"]);
 
 const startFluid = (canvas: HTMLCanvasElement) => {
 	const gl = canvas.getContext("webgl2", {
@@ -464,13 +477,13 @@ const startFluid = (canvas: HTMLCanvasElement) => {
 		velocity.swap();
 	};
 
-	/* the trail follows the colour theme, and changes when it does */
+	/* the trail follows the ink and light or dark, and changes when they do */
 	let tints = readTints();
 	const themeWatch = new MutationObserver(() => {
 		tints = readTints();
 	});
 	themeWatch.observe(document.documentElement, {
-		attributeFilter: ["data-theme"],
+		attributeFilter: ["data-ink", "class"],
 		attributes: true,
 	});
 

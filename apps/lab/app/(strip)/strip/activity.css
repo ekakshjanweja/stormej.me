@@ -2,10 +2,11 @@
 	/* the main site's ramp: a neutral empty day, then the accent at 30, 55,
 	   80 and 100% */
 	--ga-zero: var(--paper-deep);
-	--ga-one: color-mix(in oklab, var(--sage) 30%, var(--paper));
-	--ga-two: color-mix(in oklab, var(--sage) 55%, var(--paper));
-	--ga-three: color-mix(in oklab, var(--sage) 80%, var(--paper));
-	--ga-four: var(--sage);
+	/* the site's year graph: the ink, then the ink running into the type */
+	--ga-one: var(--accent);
+	--ga-two: color-mix(in oklab, var(--accent) 72%, var(--ink));
+	--ga-three: color-mix(in oklab, var(--accent) 48%, var(--ink));
+	--ga-four: color-mix(in oklab, var(--accent) 25%, var(--ink));
 	width: 100%;
 	min-width: 0;
 	max-width: 22rem;

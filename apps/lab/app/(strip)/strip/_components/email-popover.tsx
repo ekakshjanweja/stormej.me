@@ -6,7 +6,7 @@ import { PERSON } from "@/lib/profile";
 import { playSfx } from "@/lib/sfx";
 import { gsap, reducedMotion } from "../_lib/gsap";
 
-/* "email" opens a little card that grows out of a grid of sage cells,
+/* "email" opens a little card that grows out of a grid of cells in the ink,
    fused by a goo filter. esc or a click outside closes it */
 
 /* 3 × 5 */
@@ -96,8 +96,7 @@ export function EmailPopover() {
 			>
 				email
 			</button>
-			{/* portalled: the header blends with "difference", which would
-			    invert the card */}
+			{/* portalled out of the fixed header, so it stacks over the page */}
 			{open
 				? createPortal(
 						<div

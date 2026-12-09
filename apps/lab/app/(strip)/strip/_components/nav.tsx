@@ -1,12 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect } from "react";
 import { SfxControl } from "@/components/sfx";
-import { LINKS, PERSON } from "@/lib/profile";
+import { ThemeButton } from "@/components/theme-button";
+import { withBase } from "@/lib/base";
+import { LINKS } from "@/lib/profile";
 import { gsap, reducedMotion, SIDEWAYS } from "../_lib/gsap";
 import { currentFor, PAGES } from "../_lib/pages";
-import { letters } from "../_lib/split";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { MobileMenu } from "./mobile-menu";
@@ -100,7 +102,6 @@ const useChromeAway = () => {
 export function Nav() {
 	useChromeAway();
 	const pathname = usePathname();
-	const surnameRef = useRef<HTMLSpanElement>(null);
 
 	const onPageEnter = useCallback(
 		(event: React.PointerEvent<HTMLAnchorElement>) => {
@@ -109,59 +110,43 @@ export function Nav() {
 		[]
 	);
 
-	const showSurname = useCallback((show: boolean) => {
-		const chars = surnameRef.current?.querySelectorAll("span");
-		if (!chars || reducedMotion()) {
-			return;
-		}
-		gsap.to(chars, {
-			duration: 0.55,
-			ease: show ? "power3.out" : "power3.in",
-			overwrite: true,
-			stagger: { each: 0.04, from: show ? "start" : "end" },
-			y: 0,
-			yPercent: show ? 0 : 120,
-		});
-	}, []);
-	const onLogoEnter = useCallback(() => showSurname(true), [showSurname]);
-	const onLogoLeave = useCallback(() => showSurname(false), [showSurname]);
-
+	/* stormej.me's masthead: the unchanged logo tile and wordmark, the pages
+	   on their inks in the mono, the light and dark switch */
 	return (
-		<header className="nav">
+		<header className="nav" data-site-header>
 			<Wobble />
 			<StripLink
-				aria-label={`${PERSON.name}, home`}
+				aria-label="stormej, home"
 				className="nav-logo"
 				data-cursor="nav"
+				data-site-brand
 				href="/strip"
 				label="home"
-				onBlur={onLogoLeave}
-				onFocus={onLogoEnter}
-				onPointerEnter={onLogoEnter}
-				onPointerLeave={onLogoLeave}
 			>
-				<span>{PERSON.first}</span>
-				<span aria-hidden="true" className="nav-surname" ref={surnameRef}>
-					{letters(PERSON.last).map(({ char, key }) => (
-						<span key={key}>{char}</span>
-					))}
-				</span>
+				<Image
+					alt=""
+					height={30}
+					loading="eager"
+					src={withBase("/stormej.png")}
+					unoptimized
+					width={30}
+				/>
+				<span className="nav-wordmark">stormej</span>
 			</StripLink>
 
 			<nav aria-label="pages" className="nav-pages">
-				{PAGES.map((page, index) => (
-					<span key={page.href}>
-						<PageLink
-							aria-current={currentFor(pathname, page.href)}
-							data-cursor="nav"
-							href={page.href}
-							label={page.label}
-							onPointerEnter={onPageEnter}
-						>
-							{page.label}
-						</PageLink>
-						{index < PAGES.length - 1 ? ", " : null}
-					</span>
+				{PAGES.map((page) => (
+					<PageLink
+						aria-current={currentFor(pathname, page.href)}
+						className={`a-${page.area}`}
+						data-cursor="nav"
+						href={page.href}
+						key={page.href}
+						label={page.label}
+						onPointerEnter={onPageEnter}
+					>
+						{page.label}
+					</PageLink>
 				))}
 			</nav>
 
@@ -176,6 +161,7 @@ export function Nav() {
 					</ExternalLink>
 					<EmailPopover />
 				</nav>
+				<ThemeButton />
 				<MobileMenu pathname={pathname} />
 			</div>
 		</header>

@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ScrollTrigger } from "../_lib/gsap";
 import {
-	DEFAULT_THEME,
+	DEFAULT_INK,
 	DEFAULT_TYPE,
-	isTheme,
+	INK_KEY,
+	INKS,
+	type InkId,
+	isInk,
 	isType,
-	THEME_KEY,
-	THEMES,
-	type ThemeId,
 	TYPE_KEY,
 	TYPES,
 	type TypeId,
@@ -20,10 +20,11 @@ const SWITCH_MS = 500;
 const REMEASURE_AFTER_MS = 400;
 
 /* a chip in the corner that opens two settings, chosen apart: a type style
-   and a colour palette. the strip eases over to each choice. until someone
-   picks, a visit opens as cobalt + grotesk; the first pick remembers both */
+   and the ink the strip is marked in. the strip eases over to each choice.
+   until someone picks, a visit opens as erode + the work ink; the first pick
+   remembers both */
 export function ThemePicker() {
-	const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
+	const [ink, setInk] = useState<InkId>(DEFAULT_INK);
 	const [type, setType] = useState<TypeId>(DEFAULT_TYPE);
 	const [open, setOpen] = useState(false);
 	const id = useId();
@@ -33,8 +34,8 @@ export function ThemePicker() {
 	/* the gate in the layout has already applied them; read them back */
 	useEffect(() => {
 		const { dataset } = document.documentElement;
-		if (isTheme(dataset.theme)) {
-			setTheme(dataset.theme);
+		if (isInk(dataset.ink)) {
+			setInk(dataset.ink);
 		}
 		if (isType(dataset.type)) {
 			setType(dataset.type);
@@ -44,7 +45,7 @@ export function ThemePicker() {
 	const remember = useCallback(() => {
 		const { dataset } = document.documentElement;
 		try {
-			localStorage.setItem(THEME_KEY, dataset.theme ?? DEFAULT_THEME);
+			localStorage.setItem(INK_KEY, dataset.ink ?? DEFAULT_INK);
 			localStorage.setItem(TYPE_KEY, dataset.type ?? DEFAULT_TYPE);
 		} catch {
 			/* storage off: the choice still applies for this visit */
@@ -59,16 +60,16 @@ export function ThemePicker() {
 		}, SWITCH_MS);
 	}, []);
 
-	const onTheme = useCallback(
+	const onInk = useCallback(
 		(event: React.MouseEvent<HTMLButtonElement>) => {
-			const next = event.currentTarget.dataset.themeId;
-			if (!isTheme(next)) {
+			const next = event.currentTarget.dataset.inkId;
+			if (!isInk(next)) {
 				return;
 			}
 			ease();
-			document.documentElement.dataset.theme = next;
+			document.documentElement.dataset.ink = next;
 			remember();
-			setTheme(next);
+			setInk(next);
 		},
 		[ease, remember]
 	);
@@ -118,7 +119,7 @@ export function ThemePicker() {
 		};
 	}, [open]);
 
-	const themeName = THEMES.find((item) => item.id === theme)?.name ?? theme;
+	const inkName = INKS.find((item) => item.id === ink)?.name ?? ink;
 	const typeName = TYPES.find((item) => item.id === type)?.name ?? type;
 
 	return (
@@ -148,24 +149,20 @@ export function ThemePicker() {
 						</button>
 					))}
 				</div>
-				<p className="themes-hint">colour</p>
+				<p className="themes-hint">ink</p>
 				<div className="themes-grid">
-					{THEMES.map((item) => (
+					{INKS.map((item) => (
 						<button
-							aria-pressed={item.id === theme}
+							aria-pressed={item.id === ink}
 							className="themes-option"
 							data-cursor="nav"
+							data-ink-id={item.id}
 							data-sfx="swatch"
-							data-theme-id={item.id}
 							key={item.id}
-							onClick={onTheme}
+							onClick={onInk}
 							type="button"
 						>
-							<span
-								aria-hidden="true"
-								className="swatch"
-								data-swatch={item.id}
-							/>
+							<span aria-hidden="true" className={`swatch a-${item.id}`} />
 							{item.name}
 						</button>
 					))}
@@ -174,15 +171,15 @@ export function ThemePicker() {
 			<button
 				aria-controls={id}
 				aria-expanded={open}
-				aria-label={`look: ${typeName}, ${themeName}`}
+				aria-label={`look: ${typeName}, ${inkName} ink`}
 				className="themes-toggle"
 				data-cursor="nav"
 				onClick={toggle}
 				ref={toggleRef}
 				type="button"
 			>
-				<span aria-hidden="true" className="swatch" data-swatch={theme} />
-				{typeName} · {themeName}
+				<span aria-hidden="true" className={`swatch a-${ink}`} />
+				{typeName} · {inkName}
 			</button>
 		</div>
 	);

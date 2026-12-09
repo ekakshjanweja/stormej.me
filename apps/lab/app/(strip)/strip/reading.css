@@ -158,10 +158,6 @@
 	line-height: 1.1;
 }
 
-.face-card-now em {
-	color: var(--sage);
-}
-
 .face-card-list {
 	display: flex;
 	flex-direction: column;

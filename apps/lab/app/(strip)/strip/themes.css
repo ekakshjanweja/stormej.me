@@ -1,97 +1,123 @@
-/* colour palettes to choose from, all light. each sets the colours the
-   strip is painted with (paper and its deeper tone, ink and its softer tone,
-   rules, the accent, still called --sage, and the night sections with their
-   own accent, --mint) plus four glows, light to dark, that the orb, the
-   cursor trail and the click marks are made of.
+/* the strip's colours: stormej.me's paper, ink and rules
+   (packages/design/tokens.css), light on :root and dark on .dark, plus one
+   of the site's seven marker inks, picked in the corner. the ink is never a
+   text colour: it is the swipe behind a word, the wake behind the cursor,
+   the glow at the end of the strip.
 
-   the backgrounds (paper, its deeper tone, rules and the night sections)
-   are the same neutral greys in every palette; only the accents, the ink
-   and the glows carry colour.
+   the strip's own names stay, so every rule that used them follows:
+   paper-deep, ink-soft and line are the site's paper-2, ink-2 and rule;
+   night is the plate (the warm black every clip sits on) with on-night as
+   its text; accent is the chosen ink, and the glows are mixed from it */
 
-   four to choose from: the original sage, cobalt, dusk (from a reference
-   gradient of lilac, peach, orange and maroon) and violet, which goes
-   somewhere else entirely. accents are kept about 18% quieter than their
-   sources. the same rules paint the picker's
-   swatches ([data-swatch]), so a palette lives in exactly one place. cobalt
-   is also :root, the fallback before anything is chosen */
-
-/* the original: a forest green */
-:root[data-theme="sage"],
-[data-swatch="sage"] {
-	--paper: #f5f5f4;
-	--paper-deep: #ebebea;
-	--ink: #1a1d1a;
-	--ink-soft: #646c63;
-	--line: #e0e0de;
-	--sage: #3d6a4c;
-	--night: #121212;
-	--night-deep: #1c1c1c;
-	--mint: #8fc09d;
-	--glow-1: #dbe8dd;
-	--glow-2: #a9c4ae;
-	--glow-3: #3d6a4c;
-	--glow-4: #1c2a20;
+:root {
+	--accent: var(--ink-work);
+	--paper-deep: var(--paper-2);
+	--ink-soft: var(--ink-2);
+	--line: var(--rule);
+	--night: var(--plate);
+	--night-deep: color-mix(in oklab, var(--on-plate) 7%, var(--plate));
+	--on-night: var(--on-plate);
+	--on-night-soft: var(--on-plate-2);
+	/* the accent as a line or a dot on paper, where the pale ink alone
+	   would vanish */
+	--accent-line: color-mix(in oklab, var(--accent) 55%, var(--ink));
+	--glow-1: color-mix(in oklab, var(--accent) 45%, var(--paper));
+	--glow-2: color-mix(in oklab, var(--accent) 80%, var(--paper));
+	--glow-3: var(--accent);
+	--glow-4: color-mix(in oklab, var(--accent) 30%, var(--plate));
 }
 
-/* a burnt orange, lilac in the dark */
-:root[data-theme="dusk"],
-[data-swatch="dusk"] {
-	--paper: #f5f5f4;
-	--paper-deep: #ebebea;
-	--ink: #1b0d0b;
-	--ink-soft: #6f5a55;
-	--line: #e0e0de;
-	--sage: #cc6141;
-	--night: #121212;
-	--night-deep: #1c1c1c;
-	--mint: #e4b7ed;
-	--glow-1: #e4b8ee;
-	--glow-2: #e6a392;
-	--glow-3: #d56b45;
-	--glow-4: #531711;
+:root[data-ink="projects"] {
+	--accent: var(--ink-projects);
 }
 
-/* a klein blue */
-:root,
-:root[data-theme="cobalt"],
-[data-swatch="cobalt"] {
-	--paper: #f5f5f4;
-	--paper-deep: #ebebea;
-	--ink: #0d1233;
-	--ink-soft: #5a6080;
-	--line: #e0e0de;
-	--sage: #2b50e4;
-	--night: #121212;
-	--night-deep: #1c1c1c;
-	--mint: #a1b1f2;
-	--glow-1: #cbd4f8;
-	--glow-2: #94a5f0;
-	--glow-3: #2b50e4;
-	--glow-4: #0e132e;
+:root[data-ink="blog"] {
+	--accent: var(--ink-blog);
 }
 
-/* cobalt's page change, in the blue at full strength. its own rule, apart
-   from the block above, which is also every palette's fallback */
-:root[data-theme="cobalt"] {
-	--curtain: #2340ff;
+:root[data-ink="publication"] {
+	--accent: var(--ink-publication);
 }
 
-/* something else entirely: a grape violet, lavender in the dark */
-:root[data-theme="violet"],
-[data-swatch="violet"] {
-	--paper: #f5f5f4;
-	--paper-deep: #ebebea;
-	--ink: #1a1424;
-	--ink-soft: #655c70;
-	--line: #e0e0de;
-	--sage: #7a3fc0;
-	--night: #121212;
-	--night-deep: #1c1c1c;
-	--mint: #cdb4f0;
-	--glow-1: #e3d6f5;
-	--glow-2: #bf9fe8;
-	--glow-3: #7a3fc0;
-	--glow-4: #2c1545;
+:root[data-ink="trove"] {
+	--accent: var(--ink-trove);
+}
+
+:root[data-ink="watch"] {
+	--accent: var(--ink-watch);
+}
+
+:root[data-ink="about"] {
+	--accent: var(--ink-about);
+}
+
+/* dark: the inks drop to a deep stain, so the line drawn from one leans to
+   the light ink instead of the dark */
+.dark {
+	--accent-line: color-mix(in oklab, var(--accent) 45%, var(--ink));
+	--glow-1: color-mix(in oklab, var(--accent) 55%, var(--paper));
+	--glow-2: color-mix(in oklab, var(--accent) 85%, var(--paper));
+}
+
+/* the marker: a word the strip leans on is set in ink on a swipe of the
+   accent, never in the accent itself. the band sits low and uneven, as a
+   highlighter leaves it; clone keeps it on every line a word wraps to */
+.swipe,
+.drag-label em,
+.s-role em,
+.s-word-mask em,
+.s-process-title em,
+.s-glance-title em,
+.s-builds-title em,
+.rec-heading em,
+.face-card-now em,
+.contact-word:last-child,
+.lost-title em,
+.s-chat em,
+.preloader-mask:last-child .preloader-word,
+.menu-layer li a[aria-current="page"],
+.hm-card-title,
+.c-subtitle,
+.c-type-line[data-tone="mint"] {
+	color: var(--ink);
+	background:
+		linear-gradient(
+			176deg,
+			transparent 0 40%,
+			var(--accent) 40% 92%,
+			transparent 92%
+		)
+		0 0 / 100% 100% no-repeat;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* on the night the letters stay light and the ink runs under them as a
+   thick stroke: dark ink letters reaching past a band would vanish into
+   the dark, and light letters on a pale band would wash out */
+.s-chat em,
+.preloader-mask:last-child .preloader-word,
+.menu-layer li a[aria-current="page"],
+.hm-card-title,
+.c-type-line[data-tone="mint"] {
+	color: var(--on-night);
+	background:
+		linear-gradient(
+			177deg,
+			transparent 0 84%,
+			var(--accent) 84% 97%,
+			transparent 97%
+		)
+		0 0 / 100% 100% no-repeat;
+}
+
+/* the ones that are blocks get a swipe as long as the word, not the line */
+.s-word-mask em,
+.preloader-mask:last-child .preloader-word,
+.menu-layer li a[aria-current="page"],
+.hm-card-title,
+.c-subtitle {
+	width: fit-content;
 }
 
 /* a theme change eases the page over instead of snapping */
@@ -118,27 +144,31 @@
 	display: flex;
 	gap: 0.5rem;
 	align-items: center;
-	padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+	padding: 0.35rem 0.75rem 0.35rem 0.5rem;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
 	color: var(--ink);
 	background: var(--paper);
-	border: 1px solid var(--line);
-	border-radius: 999px;
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-control);
 	box-shadow: 0 10px 24px -16px color-mix(in oklab, var(--ink) 40%, transparent);
+}
+
+.themes-toggle:hover {
+	border-color: var(--ink);
 }
 
 .themes-panel {
 	position: absolute;
 	right: 0;
 	bottom: calc(100% + 0.6rem);
-	width: min(25rem, calc(100vw - 2 * var(--pad)));
+	width: min(22rem, calc(100vw - 2 * var(--pad)));
 	max-height: calc(100dvh - 9rem);
 	padding: 0.6rem;
 	overflow-y: auto;
 	background: var(--paper);
-	border: 1px solid var(--line);
-	border-radius: 18px;
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-plate);
 	box-shadow: 0 24px 50px -24px color-mix(in oklab, var(--ink) 50%, transparent);
 	transform-origin: bottom right;
 	animation: themes-in 260ms var(--ease-out);
@@ -159,29 +189,32 @@
 	padding: 0.35rem 0.4rem 0.4rem;
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
-	color: var(--ink-soft);
+	color: var(--ink-3);
 }
 
 .themes-option {
 	display: flex;
-	gap: 0.5rem;
+	gap: 0.6rem;
 	align-items: center;
 	min-width: 0;
-	padding: 0.4rem;
+	padding: 0.4rem 0.5rem;
 	overflow: hidden;
+	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	color: var(--ink);
+	color: var(--ink-2);
 	text-align: left;
 	white-space: nowrap;
 	border: 1px solid transparent;
-	border-radius: 12px;
+	border-radius: var(--radius-control);
 }
 
 .themes-option:hover {
-	background: var(--paper-deep);
+	color: var(--ink);
+	background: var(--paper-2);
 }
 
 .themes-option[aria-pressed="true"] {
+	color: var(--ink);
 	border-color: var(--ink);
 }
 
@@ -195,57 +228,34 @@
 	font-size: 1rem;
 	line-height: 1;
 	color: var(--ink);
-	background: var(--paper-deep);
-	border-radius: 8px;
+	background: var(--paper-2);
+	border-radius: var(--radius-inner);
 }
 
 .type-sample[data-type-sample="serif"] {
-	font-family: var(--font-instrument-serif), serif;
-	font-size: 1.2rem;
+	font-family: var(--font-display);
+	font-size: 1.15rem;
 }
 
 .type-sample[data-type-sample="grotesk"] {
-	font-family: var(--font-inter-tight), sans-serif;
-	font-weight: 700;
+	font-family: var(--font-body);
+	font-weight: 500;
 	letter-spacing: -0.04em;
 }
 
-/* a swatch: the theme's paper, with its ink and accent dropped on it */
+/* a swatch: a short swipe of the ink, as the marker leaves it */
 .swatch {
-	position: relative;
 	flex: none;
 	width: 1.75rem;
-	height: 1.75rem;
-	overflow: hidden;
-	background: var(--paper);
-	border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
-	border-radius: 50%;
-}
-
-.swatch::before,
-.swatch::after {
-	position: absolute;
-	content: "";
-	border-radius: 50%;
-}
-
-.swatch::before {
-	inset: auto auto 18% 16%;
-	width: 42%;
-	height: 42%;
-	background: var(--sage);
-}
-
-.swatch::after {
-	inset: 16% 14% auto auto;
-	width: 30%;
-	height: 30%;
-	background: var(--ink);
+	height: 0.8rem;
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transform: rotate(-4deg) skewX(-10deg);
 }
 
 .themes-toggle .swatch {
 	width: 1.25rem;
-	height: 1.25rem;
+	height: 0.6rem;
 }
 
 @keyframes themes-in {

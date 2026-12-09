@@ -1,34 +1,32 @@
-/* type styles to choose from: the original serif, or a grotesk after the
-   reference. each sets the display face (--font-serif,
-   kept under its old name so every rule that used the serif follows), how
-   heavy and tight the big words, headlines and small display lines sit,
-   whether emphasis leans (italic) or stands (colour alone), and the face
-   for the one big shout, "let's have a chat".
+/* type styles to choose from, both stormej.me's own faces: erode (the
+   serif the site sets its statements in) or schibsted grotesk (the face it
+   reads in). each sets the display face (--font-serif, kept under its old
+   name so every rule that used it follows), how heavy and tight the big
+   words, headlines and small display lines sit, whether emphasis leans
+   (italic) or stands (the marker alone), and the face for the one big
+   shout, "let's have a chat".
 
-   serif is the original and changes nothing: the rules below only apply
-   to grotesk. serif is :root, the fallback before anything is chosen */
+   erode changes nothing: the rules below only apply to the grotesk. erode
+   is :root, the fallback before anything is chosen */
 
 :root[data-type="grotesk"] {
-	/* a neo-grotesk, after the reference's neue montreal */
-	--font-serif:
-		var(--font-inter-tight), var(--font-geist), ui-sans-serif, system-ui,
-		sans-serif;
-	--font-shout: var(--font-anton), Impact, "Arial Narrow", sans-serif;
-	--big-weight: 700;
+	--font-serif: var(--font-body);
+	--font-shout: var(--font-body);
+	--big-weight: 500;
 	--big-tracking: -0.045em;
-	--mid-weight: 600;
+	--mid-weight: 500;
 	--mid-tracking: -0.03em;
 	--small-weight: 500;
 	--small-tracking: -0.015em;
 	--em-style: normal;
-	--shout-weight: 400;
-	--shout-tracking: -0.01em;
+	--shout-weight: 500;
+	--shout-tracking: -0.05em;
 	--leading: 1;
 }
 
 :root,
 :root[data-type="serif"] {
-	--font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+	--font-serif: var(--font-display);
 }
 
 /* the big words */
@@ -64,7 +62,6 @@
 /* small display: names, titles in lists */
 :root[data-type="grotesk"]
 	:is(
-		.nav-logo,
 		.email-address,
 		.rec-heading,
 		.rec-title,
@@ -79,10 +76,6 @@
 	letter-spacing: var(--small-tracking);
 }
 
-:root[data-type="grotesk"] .nav-pages a[aria-current="page"] {
-	font-weight: var(--mid-weight);
-}
-
 /* emphasis: italic or upright, as the style says */
 :root[data-type="grotesk"]
 	:is(
@@ -94,7 +87,6 @@
 		.s-glance-title,
 		.s-builds-title,
 		.preloader-mask,
-		.nav-pages a[aria-current="page"],
 		.menu-layer li a[aria-current="page"],
 		.curtain-word,
 		.s-chat
@@ -103,7 +95,6 @@
 :root[data-type="grotesk"]
 	:is(
 		.curtain-word,
-		.nav-pages a[aria-current="page"],
 		.menu-layer li a[aria-current="page"],
 		.preloader-mask:last-child .preloader-word
 	) {

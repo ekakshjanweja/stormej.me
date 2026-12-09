@@ -6,7 +6,7 @@ import { reducedMotion } from "../_lib/gsap";
 const INTERACTIVE = "a[href], button, summary, [role='button']";
 
 /* every click leaves a small mark where it landed: a ring that opens and
-   fades, with a spark at its centre. on something you can press it's sage
+   fades, with a spark at its centre. on something you can press it's the ink
    and a little bigger; anywhere else a faint ink ring */
 export function ClickBurst() {
 	useEffect(() => {

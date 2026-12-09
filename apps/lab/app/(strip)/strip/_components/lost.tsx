@@ -14,22 +14,29 @@ import { PageLink } from "./page-link";
 import { Sideways } from "./sideways";
 import { StripLink } from "./strip-link";
 
-/* a misprint: the 404 laid down in four inks that didn't land on top of
-   each other. the pointer pushes the plates further out; a button lines
-   them back up. offsets are in em, so they scale with the type */
+/* a misprint: the 404 laid down in four of stormej.me's inks (three
+   markers and the black) that didn't land on top of each other. the
+   pointer pushes the plates further out; a button lines them back up.
+   offsets are in em, so they scale with the type */
 const PLATES = [
-	{ color: "var(--glow-1)", depth: 1, name: "lilac", x: -0.05, y: 0.03 },
-	{ color: "var(--mint)", depth: 0.7, name: "mint", x: 0.04, y: -0.025 },
-	{ color: "var(--sage)", depth: 0.45, name: "sage", x: 0.02, y: 0.045 },
+	{ color: "var(--ink-blog)", depth: 1, name: "blog", x: -0.05, y: 0.03 },
+	{
+		color: "var(--ink-projects)",
+		depth: 0.7,
+		name: "projects",
+		x: 0.04,
+		y: -0.025,
+	},
+	{ color: "var(--ink-work)", depth: 0.45, name: "work", x: 0.02, y: 0.045 },
 	{ color: "var(--ink)", depth: 0, name: "ink", x: 0, y: 0 },
 ] as const;
 
 const TICKER = [
 	"404 · page not found",
 	"misprint",
-	"● lilac",
-	"● mint",
-	"● sage",
+	"● blog",
+	"● projects",
+	"● work",
 	"● ink",
 	"ekaksh janweja · strip",
 ] as const;
@@ -151,7 +158,7 @@ export function Lost() {
 								key={plate.name}
 								style={
 									{
-										"--plate": plate.color,
+										"--plate-ink": plate.color,
 										"--x": `${plate.x}em`,
 										"--y": `${plate.y}em`,
 									} as CSSProperties

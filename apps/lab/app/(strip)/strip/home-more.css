@@ -18,11 +18,6 @@
 	letter-spacing: -0.02em;
 }
 
-.s-glance-title em,
-.s-builds-title em {
-	color: var(--sage);
-}
-
 .s-more-link {
 	align-self: flex-start;
 	font-size: 0.9375rem;
@@ -154,7 +149,7 @@
 	padding: 0.4rem 0.75rem 0.4rem 0.5rem;
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
-	color: var(--paper);
+	color: var(--on-night);
 	background: color-mix(in oklab, var(--night) 82%, transparent);
 	border-radius: 999px;
 	backdrop-filter: blur(8px);
@@ -169,7 +164,7 @@
 	margin-left: 0.2rem;
 	border-top: 0.3rem solid transparent;
 	border-bottom: 0.3rem solid transparent;
-	border-left: 0.5rem solid var(--mint);
+	border-left: 0.5rem solid var(--accent);
 }
 
 .hm-feature-more {
@@ -227,7 +222,7 @@
 	padding: 0;
 	margin: 0;
 	overflow: hidden;
-	color: var(--paper);
+	color: var(--on-night);
 	background: transparent;
 	border: 0;
 }
@@ -279,7 +274,7 @@
 	left: 0;
 	width: 100%;
 	height: 2px;
-	background: var(--mint);
+	background: var(--accent);
 	transform: scaleX(var(--progress, 0));
 	transform-origin: left;
 	transition: transform 250ms linear;
@@ -302,7 +297,7 @@
 .film-meta {
 	margin-top: 0.4rem;
 	font-size: 0.875rem;
-	color: color-mix(in oklab, var(--paper) 65%, transparent);
+	color: var(--on-night-soft);
 }
 
 .film-actions {
@@ -315,7 +310,7 @@
 .film-more {
 	padding: 0.5rem 1rem;
 	font-size: 0.875rem;
-	color: var(--night);
+	color: var(--ink);
 	background: var(--paper);
 	border-radius: 999px;
 	transition:
@@ -335,7 +330,7 @@
 	align-items: center;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	color: color-mix(in oklab, var(--paper) 75%, transparent);
+	color: var(--on-night-soft);
 }
 
 .film-close kbd {
@@ -347,7 +342,7 @@
 
 @media (hover: hover) {
 	.film-more:hover {
-		background: var(--mint);
+		background: var(--accent);
 	}
 
 	.film-more:hover span {
@@ -355,12 +350,12 @@
 	}
 
 	.film-close:hover {
-		color: var(--paper);
+		color: var(--on-night);
 	}
 }
 
 .film :focus-visible {
-	outline-color: var(--mint);
+	outline-color: var(--on-night);
 }
 
 .hm-list,
@@ -397,7 +392,7 @@
 
 /* where it has no clip: its name, set large on the night */
 .hm-feature-frame[data-kind="card"] {
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night);
 }
 
@@ -415,13 +410,12 @@
 	font-family: var(--font-serif);
 	font-size: clamp(2rem, 4vw, 3.5rem);
 	line-height: 1;
-	color: var(--mint);
 }
 
 .hm-card-stack {
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	color: color-mix(in oklab, var(--paper) 65%, transparent);
+	color: var(--on-night-soft);
 }
 
 /* a card with stills lets them hang over its edge */
@@ -687,7 +681,7 @@
 	padding: 1.5rem 0.6rem 0.5rem;
 	font-size: 0.6875rem;
 	line-height: 1.25;
-	color: var(--paper);
+	color: var(--on-night);
 	background: linear-gradient(
 		to top,
 		color-mix(in oklab, var(--night) 75%, transparent),

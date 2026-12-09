@@ -17,6 +17,13 @@
 	padding-top: 7rem;
 }
 
+/* on a phone the header takes two lines */
+@media (max-width: 640px) {
+	.sw-track > .panel:first-child {
+		padding-top: 8.5rem;
+	}
+}
+
 @media (min-width: 1200px) and (min-height: 600px) and (hover: hover) and (
 		pointer: fine
 	) and (prefers-reduced-motion: no-preference) {
@@ -195,7 +202,6 @@
 	font-size: clamp(1.5rem, 6vw, 3rem);
 	font-style: italic;
 	line-height: 1.05;
-	color: var(--sage);
 }
 
 .c-meta {
@@ -414,7 +420,7 @@
 	min-height: 60svh;
 	padding-inline: 0;
 	overflow: hidden;
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night);
 }
 
@@ -428,18 +434,17 @@
 
 .c-type-line[data-tone="mint"] {
 	font-style: italic;
-	color: var(--mint);
 }
 
 .c-type-line[data-tone="soft"] {
-	color: color-mix(in oklab, var(--paper) 32%, transparent);
+	color: var(--on-night-soft);
 }
 
 .c-next {
 	gap: 1.75rem;
 	justify-content: center;
 	min-height: 100svh;
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night);
 	perspective: 1400px;
 }
@@ -451,7 +456,7 @@
 }
 
 .c-next-label .page-label {
-	color: color-mix(in oklab, var(--paper) 65%, transparent);
+	color: var(--on-night-soft);
 	white-space: nowrap;
 }
 
@@ -489,7 +494,7 @@
 .c-next-title a:hover .c-next-text,
 .c-next-title a:focus-visible .c-next-text {
 	font-style: italic;
-	color: var(--mint);
+	color: var(--on-night);
 }
 
 .c-next-title a:hover .c-next-arrow {
@@ -500,7 +505,7 @@
 	font-family: var(--font-serif);
 	font-size: clamp(1.25rem, 4vw, 1.75rem);
 	font-style: italic;
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: var(--on-night-soft);
 }
 
 .c-next-foot {
@@ -513,16 +518,16 @@
 
 .c-source {
 	font-size: 0.9375rem;
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: var(--on-night-soft);
 	transition: color 200ms var(--ease-out);
 }
 
 .c-source:hover {
-	color: var(--paper);
+	color: var(--on-night);
 }
 
 .c-next :focus-visible {
-	outline-color: var(--mint);
+	outline-color: var(--on-night);
 }
 
 @media (min-width: 1200px) and (min-height: 600px) and (hover: hover) and (
@@ -763,7 +768,7 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(135deg, var(--sage), var(--mint));
+	background: linear-gradient(135deg, var(--accent), var(--accent));
 }
 
 .spin-text {
@@ -784,7 +789,7 @@
 
 .spin-when .sound-bars {
 	height: 8px;
-	color: var(--sage);
+	color: var(--accent-line);
 }
 
 .spin-track {
@@ -802,18 +807,18 @@
 }
 
 .spin-menu .spin-link {
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night-deep);
 	border-color: var(--night-line);
 }
 
 .spin-menu .spin-when,
 .spin-menu .spin-by {
-	color: color-mix(in oklab, var(--paper) 65%, transparent);
+	color: var(--on-night-soft);
 }
 
 .spin-menu .sound-bars {
-	color: var(--mint);
+	color: var(--accent);
 }
 
 /* ─── on rotation: the month's top five as a crate of records ─── */
@@ -831,10 +836,6 @@
 	font-weight: 400;
 	line-height: 1;
 	letter-spacing: -0.02em;
-}
-
-.rec-heading em {
-	color: var(--sage);
 }
 
 /* playing right now: a quiet pill over the crate, the record turning in
@@ -907,11 +908,11 @@
 	align-items: center;
 	font-family: var(--font-mono);
 	font-size: 0.625rem;
-	color: var(--mint);
+	color: var(--on-night-soft);
 }
 
 .np-when .sound-bars {
-	color: var(--mint);
+	color: var(--accent);
 }
 
 /* on the light pill, the small line is quiet ink and the bars the accent */
@@ -920,7 +921,7 @@
 }
 
 .np .np-when .sound-bars {
-	color: var(--sage);
+	color: var(--accent-line);
 }
 
 .np-open {
@@ -943,11 +944,11 @@
 }
 
 .np:hover {
-	border-color: var(--sage);
+	border-color: var(--accent-line);
 }
 
 .np-body:hover .np-open {
-	color: var(--sage);
+	color: var(--ink);
 	transform: translate(2px, -2px);
 }
 
@@ -963,14 +964,14 @@
 	flex: 1;
 	height: 2px;
 	overflow: hidden;
-	background: color-mix(in oklab, var(--paper) 18%, transparent);
+	background: color-mix(in oklab, var(--on-night) 18%, transparent);
 	border-radius: 2px;
 }
 
 .np-bar > span {
 	display: block;
 	height: 100%;
-	background: var(--mint);
+	background: var(--accent);
 	transform-origin: left;
 	transition: transform 1s linear;
 }
@@ -979,7 +980,7 @@
 	flex: none;
 	font-family: var(--font-mono);
 	font-size: 0.625rem;
-	color: color-mix(in oklab, var(--paper) 60%, transparent);
+	color: var(--on-night-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1265,7 +1266,7 @@
 			color-mix(in oklab, var(--night) 82%, transparent) 86%,
 			transparent 88%
 		),
-		conic-gradient(var(--mint) calc(var(--clip, 0) * 1turn), transparent 0);
+		conic-gradient(var(--accent) calc(var(--clip, 0) * 1turn), transparent 0);
 	border-radius: 50%;
 	opacity: 0;
 	transform: translate(-50%, -50%) scale(0.85);
@@ -1340,7 +1341,6 @@
 
 .contact-word:last-child {
 	font-style: italic;
-	color: var(--sage);
 }
 
 .ct-side {
@@ -1402,7 +1402,8 @@
 }
 
 .contact-row a:hover {
-	color: var(--sage);
+	color: var(--ink);
+	box-shadow: inset 0 -0.4em 0 var(--accent);
 }
 
 .contact-stamp {
@@ -1488,7 +1489,7 @@
 	align-items: center;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	color: var(--sage);
+	color: var(--ink-2);
 	letter-spacing: 0.12em;
 }
 
@@ -1503,10 +1504,6 @@
 	font-weight: 400;
 	line-height: 0.9;
 	letter-spacing: -0.03em;
-}
-
-.lost-title em {
-	color: var(--sage);
 }
 
 .lost-sub {
@@ -1535,7 +1532,7 @@
 
 .lost-plate {
 	grid-area: 1 / 1;
-	color: var(--plate);
+	color: var(--plate-ink);
 	mix-blend-mode: multiply;
 	translate: var(--x) var(--y);
 	transition: translate 900ms var(--ease-out);
@@ -1551,6 +1548,11 @@
 
 .lost-plate:nth-child(3) {
 	opacity: 0.7;
+}
+
+/* on black paper the inks add up instead of darkening */
+.dark .lost-plate {
+	mix-blend-mode: screen;
 }
 
 .lost[data-registered="true"] .lost-plate {
@@ -1618,7 +1620,13 @@
 .lost-swatch {
 	width: 1.75rem;
 	height: 0.9rem;
-	border-radius: 3px;
+	border-radius: var(--radius-swipe);
+	transform: rotate(-4deg) skewX(-10deg);
+}
+
+/* the black plate's swatch needs an edge on black paper */
+.dark .lost-plates li:last-child .lost-swatch {
+	box-shadow: 0 0 0 1px var(--rule-2);
 }
 
 .lost-plate-off {
@@ -1670,7 +1678,8 @@
 
 .lost-elsewhere a:hover {
 	font-style: italic;
-	color: var(--sage);
+	color: var(--ink);
+	box-shadow: inset 0 -0.4em 0 var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1799,8 +1808,8 @@
 	padding: 0.3rem 0.6rem;
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
-	color: var(--night);
-	background: var(--mint);
+	color: var(--ink);
+	background: var(--accent);
 	border-radius: 999px;
 	opacity: 0;
 	transform: translateY(6px);
@@ -1830,7 +1839,7 @@
 	max-height: none;
 	padding: 0;
 	margin: 0;
-	color: var(--paper);
+	color: var(--on-night);
 	background: transparent;
 	border: 0;
 }
@@ -1877,7 +1886,7 @@
 .player-date {
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	color: color-mix(in oklab, var(--paper) 60%, transparent);
+	color: var(--on-night-soft);
 }
 
 .player-title {
@@ -1894,12 +1903,12 @@
 
 .player-side a,
 .player-steps button {
-	color: color-mix(in oklab, var(--paper) 75%, transparent);
+	color: var(--on-night-soft);
 }
 
 .player-side a:hover,
 .player-steps button:hover {
-	color: var(--paper);
+	color: var(--on-night);
 }
 
 .player-close {
@@ -1909,7 +1918,7 @@
 	margin-top: 1.5rem;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	color: color-mix(in oklab, var(--paper) 75%, transparent);
+	color: var(--on-night-soft);
 }
 
 .player-close kbd {
@@ -1920,7 +1929,7 @@
 }
 
 .player :focus-visible {
-	outline-color: var(--mint);
+	outline-color: var(--on-night);
 }
 
 @media (max-width: 767px) {
@@ -2082,7 +2091,7 @@
 
 .npx-by {
 	font-size: 0.9375rem;
-	color: color-mix(in oklab, var(--paper) 65%, transparent);
+	color: var(--on-night-soft);
 }
 
 .npx-time {
@@ -2099,14 +2108,14 @@
 
 .npx-link {
 	font-size: 0.875rem;
-	color: color-mix(in oklab, var(--paper) 80%, transparent);
+	color: var(--on-night);
 	text-decoration: underline;
-	text-decoration-color: color-mix(in oklab, var(--paper) 30%, transparent);
+	text-decoration-color: color-mix(in oklab, var(--on-night) 30%, transparent);
 	text-underline-offset: 0.25em;
 }
 
 .npx-link:hover {
-	color: var(--paper);
+	color: var(--on-night);
 }
 
 @media (max-width: 899px) {

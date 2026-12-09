@@ -1,120 +1,122 @@
 import Image from "next/image";
 import { withBase } from "@/lib/base";
 import { ARCHIVED, EXPERIMENTS } from "@/lib/experiments";
-import { LINKS, PERSON, SITE } from "@/lib/profile";
+
+const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
 
 export default function Lab() {
 	return (
-		<main className="lab">
-			<header className="lab-head">
-				<a className="lab-mark" href={SITE}>
-					{PERSON.name}
-				</a>
-				<span className="lab-crumb">/ lab</span>
+		<div className="wrap lab">
+			<header className="cols lab-head">
+				<div className="lab-head-side">
+					<span className="mark a-pencil">experiments</span>
+				</div>
+				<div className="lab-head-body">
+					<h1 className="lab-title">
+						the <span className="lab-swipe">lab</span>
+					</h1>
+					<p className="lede">
+						experiments in how this portfolio could feel. each one borrows the
+						bones of a site i like. one is live; the rest are archived. none of
+						them are the site yet.
+					</p>
+				</div>
 			</header>
 
-			<section aria-labelledby="lab-title" className="lab-intro">
-				<h1 id="lab-title">
-					the <em>lab</em>
-				</h1>
-				<p>
-					experiments in how this portfolio could feel. each one borrows the
-					bones of a site i like and dresses them in mine: sage paper, serif
-					headlines, lowercase everything. one is live; the rest are archived.
-					none of them are the site yet.
-				</p>
-			</section>
-
-			<ol className="lab-list">
-				{EXPERIMENTS.map((experiment, index) => (
-					<li className="lab-row" key={experiment.slug}>
-						<a className="lab-link" href={withBase(experiment.href)}>
-							<span aria-hidden="true" className="lab-index">
-								{String(index + 1).padStart(2, "0")}
-							</span>
-							<span className="lab-title">{experiment.title}</span>
-							<span aria-hidden="true" className="lab-arrow">
-								→
-							</span>
-							<span className="lab-summary">{experiment.summary}</span>
-							<span aria-hidden="true" className="lab-cover">
-								<Image
-									alt=""
-									height={240}
-									src={withBase(experiment.image)}
-									width={180}
-								/>
-							</span>
-						</a>
-						<div className="lab-meta">
-							<nav
-								aria-label={`${experiment.title} pages`}
-								className="lab-pages"
+			<section aria-labelledby="lab-live" className="cols area">
+				<div className="area-side">
+					<div className="area-side-in">
+						<h2 className="mark a-work" id="lab-live">
+							live
+						</h2>
+						<p className="note">
+							opens on a desktop, with a mouse or trackpad.
+						</p>
+					</div>
+				</div>
+				<div className="area-body">
+					<ol className="rows lab-rows">
+						{EXPERIMENTS.map((experiment, index) => (
+							<li
+								className={`lab-live a-${experiment.ink}`}
+								key={experiment.slug}
 							>
-								<ul>
-									{experiment.pages.map((page) => (
-										<li key={page.href}>
-											<a href={withBase(page.href)}>{page.label}</a>
-										</li>
-									))}
-								</ul>
-							</nav>
-							<p className="lab-after">
-								after{" "}
-								<a
-									href={experiment.after.href}
-									rel="noopener noreferrer"
-									target="_blank"
-								>
-									{experiment.after.label}
-									<span className="sr-only"> (opens in a new tab)</span>
-								</a>
-							</p>
-						</div>
-					</li>
-				))}
-			</ol>
-
-			<section aria-labelledby="lab-archived" className="lab-archive">
-				<h2 className="lab-archive-title" id="lab-archived">
-					archived
-				</h2>
-				<ul className="lab-list">
-					{ARCHIVED.map((experiment) => (
-						<li className="lab-row lab-row-archived" key={experiment.slug}>
-							<div className="lab-link">
-								<span aria-hidden="true" className="lab-index">
-									—
-								</span>
-								<h3 className="lab-title">{experiment.title}</h3>
-								<span className="lab-status">not live</span>
-								<p className="lab-summary">{experiment.summary}</p>
-							</div>
-							<div className="lab-meta">
-								<p className="lab-after">
-									after{" "}
-									<a
-										href={experiment.after.href}
-										rel="noopener noreferrer"
-										target="_blank"
-									>
-										{experiment.after.label}
-										<span className="sr-only"> (opens in a new tab)</span>
-									</a>
-								</p>
-							</div>
-						</li>
-					))}
-				</ul>
+								<div className="row row-lead">
+									<span className="when">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<span className="main">
+										<a className="lab-open" href={withBase(experiment.href)}>
+											<span className="name">
+												<span className="ln">{experiment.title}</span>
+											</span>
+											<span className="desc">{experiment.summary}</span>
+										</a>
+										<span className="lab-after">
+											after{" "}
+											<a
+												className="ln"
+												href={experiment.after.href}
+												rel="noopener noreferrer"
+												target="_blank"
+											>
+												{experiment.after.label}
+												{NEW_TAB}
+											</a>
+										</span>
+									</span>
+									<span aria-hidden="true" className="side plate lab-cover">
+										<Image
+											alt=""
+											height={300}
+											src={withBase(experiment.image)}
+											width={240}
+										/>
+									</span>
+								</div>
+							</li>
+						))}
+					</ol>
+				</div>
 			</section>
 
-			<footer className="lab-foot">
-				<a href={SITE}>back to stormej.me</a>
-				<a href={LINKS.instagram} rel="noopener noreferrer" target="_blank">
-					@stormej.studio
-					<span className="sr-only"> on instagram (opens in a new tab)</span>
-				</a>
-			</footer>
-		</main>
+			<section aria-labelledby="lab-archived" className="cols area">
+				<div className="area-side">
+					<div className="area-side-in">
+						<h2 className="mark a-pencil" id="lab-archived">
+							archived
+						</h2>
+						<p className="note">tried, set aside, kept for the record.</p>
+					</div>
+				</div>
+				<div className="area-body">
+					<ul className="rows rows-compact">
+						{ARCHIVED.map((experiment) => (
+							<li className="a-pencil" key={experiment.slug}>
+								<div className="row">
+									<span className="when">not live</span>
+									<span className="main">
+										<h3 className="name lab-name">{experiment.title}</h3>
+										<span className="desc">{experiment.summary}</span>
+									</span>
+									<span className="side mono">
+										after{" "}
+										<a
+											className="ln"
+											href={experiment.after.href}
+											rel="noopener noreferrer"
+											target="_blank"
+										>
+											{experiment.after.label}
+											{NEW_TAB}
+										</a>
+									</span>
+								</div>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		</div>
 	);
 }

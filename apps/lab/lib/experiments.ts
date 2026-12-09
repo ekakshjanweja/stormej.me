@@ -3,14 +3,16 @@
    strip is the one live experiment; orbit and studio are kept in archive/
    and listed here without links (see archive/README.md to bring one back) */
 
+import type { Area } from "@stormej/design/areas";
+
 export interface Experiment {
 	/** what it's after, credited */
 	after: { href: string; label: string };
 	href: string;
-	/** a cover from public/media, shown on hover */
+	/** a cover from public/media */
 	image: string;
-	/** every page the experiment has, home first */
-	pages: { href: string; label: string }[];
+	/** the marker it opens in, so its row in the index wears the same */
+	ink: Exclude<Area, "pencil">;
 	slug: string;
 	summary: string;
 	title: string;
@@ -21,10 +23,10 @@ export const EXPERIMENTS: Experiment[] = [
 		after: { href: "https://douglus.site/", label: "douglus.site" },
 		href: "/strip",
 		image: "/media/ig/DejyibXiKjs.webp",
-		pages: [{ href: "/strip", label: "home" }],
+		ink: "work",
 		slug: "strip",
 		summary:
-			"a portfolio that runs sideways. a preloader, a curtain between pages, a cursor that leaves a sage wake, a photo you can drag.",
+			"a portfolio that runs sideways. a preloader, a curtain between pages, a cursor that leaves a wake of ink, a photo you can drag.",
 		title: "strip",
 	},
 ];

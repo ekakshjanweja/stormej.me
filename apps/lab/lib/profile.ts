@@ -468,7 +468,7 @@ export interface Portrait {
 	width: number;
 }
 
-/* a few photos of me, graded dark and cinematic to sit with the sage paper */
+/* a few photos of me, graded dark and cinematic */
 export const PORTRAITS = {
 	elevator: {
 		alt: "ekaksh taking a mirror selfie in a steel elevator, laptop open in one hand and a green tote bag on his arm",

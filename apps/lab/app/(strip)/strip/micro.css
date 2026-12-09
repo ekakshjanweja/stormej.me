@@ -48,7 +48,7 @@ summary:active {
 	margin: -1.125rem 0 0 -1.125rem;
 	color: var(--glow-1);
 	pointer-events: none;
-	border: 1px solid color-mix(in oklab, var(--sage) 55%, transparent);
+	border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent);
 	border-radius: 50%;
 	animation: burst 520ms var(--ease-out) forwards;
 }
@@ -70,7 +70,7 @@ summary:active {
 	height: 3.5rem;
 	margin: -1.75rem 0 0 -1.75rem;
 	color: var(--glow-1);
-	border: 1.5px solid var(--sage);
+	border: 1.5px solid var(--accent);
 	box-shadow: 0 0 18px -4px var(--glow-2);
 }
 

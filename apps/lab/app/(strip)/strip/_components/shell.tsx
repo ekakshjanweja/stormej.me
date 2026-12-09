@@ -6,10 +6,12 @@ import {
 	type ReactNode,
 	useCallback,
 	useEffect,
+	useLayoutEffect,
 	useRef,
 	useState,
 } from "react";
 import { playSfx } from "@/lib/sfx";
+import { DARK_GATE } from "@/lib/theme";
 import {
 	getLenis,
 	gsap,
@@ -20,6 +22,7 @@ import {
 	setLenis,
 } from "../_lib/gsap";
 import { setPhase } from "../_lib/phase";
+import { LOOK_GATE } from "../_lib/themes";
 import { ClickBurst } from "./click-burst";
 import { Cursor } from "./cursor";
 import { Curtain, type CurtainHandle } from "./curtain";
@@ -54,6 +57,18 @@ export function Shell({ children }: { children: ReactNode }) {
 	pathnameRef.current = pathname;
 	const arrivedRef = useRef<(() => void) | null>(null);
 	const [locked, setLocked] = useState(false);
+
+	/* a page the server couldn't render (next dev draws its 404 on the
+	   client) never ran the layout's gate, so it runs here instead */
+	useLayoutEffect(() => {
+		if (document.documentElement.dataset.ink !== undefined) {
+			return;
+		}
+		const gate = document.createElement("script");
+		gate.textContent = `${DARK_GATE}${LOOK_GATE}`;
+		document.head.append(gate);
+		gate.remove();
+	}, []);
 
 	/* one lenis for the whole visit, on gsap's clock so scrolltrigger and
 	   the smoothing never disagree by a frame */

@@ -1,13 +1,14 @@
-/* strip: a portfolio that runs sideways. stormej.me's sage paper and serif,
-   on the bones of a horizontal-scroll studio site */
+/* strip: a portfolio that runs sideways. stormej.me's paper, faces and
+   marker inks (packages/design/tokens.css, themes.css), on the bones of a
+   horizontal-scroll studio site */
 
 :root {
-	/* the colours live in themes.css; dusk is the default */
-	--night-line: color-mix(in oklab, var(--paper) 15%, transparent);
+	/* the colours live in themes.css */
+	--night-line: color-mix(in oklab, var(--on-night) 15%, transparent);
 
-	--font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-	--font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-	/* the display face (--font-serif) and the shout come from type.css */
+	/* the site's reading face; the mono is the site's own (--font-mono), and
+	   the display face (--font-serif) and the shout come from type.css */
+	--font-sans: var(--font-body);
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--pad: 3rem;
@@ -74,12 +75,12 @@ em {
 }
 
 ::selection {
-	color: var(--paper);
-	background: var(--sage);
+	color: var(--ink);
+	background: var(--accent);
 }
 
 :focus-visible {
-	outline: 2px solid var(--sage);
+	outline: 2px solid var(--focus);
 	outline-offset: 3px;
 	border-radius: 4px;
 }
@@ -121,126 +122,229 @@ em {
 
 /* ─── chrome ─────────────────────────────────────────────── */
 
+/* stormej.me's masthead (packages/design/site.css): the logo tile and the
+   wordmark, the pages in the mono on their inks, the tools at the end. it
+   sits on the paper, so the strip slides under it rather than through it */
 .nav {
 	position: fixed;
 	inset: 0 0 auto;
 	z-index: 40;
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
+	display: flex;
+	gap: var(--space-lg);
 	align-items: center;
-	height: 5rem;
+	/* the masthead's row plus its hairline, and its reading size, so the
+	   two headers stand the same height */
+	height: calc(var(--header-h) + 1px);
 	padding: 0 var(--pad);
-	color: #fff;
-	pointer-events: none;
-	mix-blend-mode: difference;
-}
-
-.nav > * {
-	pointer-events: auto;
+	font-size: var(--text-body);
+	line-height: 1.55;
+	color: var(--ink);
+	background: var(--paper);
+	border-bottom: 1px solid var(--rule);
 }
 
 .nav-logo {
 	display: inline-flex;
-	gap: 0.3em;
-	justify-self: start;
-	font-family: var(--font-serif);
-	font-size: 1.75rem;
+	gap: var(--space-sm);
+	align-items: center;
+	margin-right: auto;
+	color: var(--ink);
+	border-radius: 8px;
+}
+
+.nav-logo img {
+	flex-shrink: 0;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+}
+
+/* on black paper the black tile gets a hairline so it reads */
+.dark .nav-logo img {
+	box-shadow: 0 0 0 1px var(--rule-2);
+}
+
+.nav-wordmark {
+	font-family: var(--font-display);
+	font-size: 1.375rem;
+	font-weight: 400;
 	line-height: 1;
-}
-
-.nav-surname {
-	display: inline-flex;
-	overflow: hidden;
-}
-
-.nav-surname > span {
-	display: inline-block;
-	transform: translateY(120%);
+	letter-spacing: -0.02em;
 }
 
 .nav-pages {
-	font-size: 1.125rem;
-	letter-spacing: -0.01em;
+	display: flex;
+	gap: var(--space-2xs);
+	align-items: center;
 }
 
+/* at rest each page carries a short stroke of its ink; current or hovered,
+   the stroke covers it */
 .nav-pages a {
+	position: relative;
 	display: inline-block;
-	opacity: 0.62;
+	padding: var(--space-xs);
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+	isolation: isolate;
+	transition: color var(--dur-micro) var(--ease-out);
+}
+
+.nav-pages a::before {
+	position: absolute;
+	right: 6px;
+	bottom: 5px;
+	left: 6px;
+	z-index: -1;
+	height: 100%;
+	content: "";
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transform: skewX(-7deg) scaleY(0.18);
+	transform-origin: bottom center;
+	transition: transform var(--dur-short) var(--ease-out);
 }
 
 .nav-pages a:hover,
-.nav-pages a[aria-current="page"] {
-	opacity: 1;
+.nav-pages a:focus-visible,
+.nav-pages a[aria-current] {
+	color: var(--ink);
 }
 
-/* nav links: a hairline draws in under the word from the left, and
-   leaves to the right. it's the text's own colour, since the nav is
-   blended over the page and an accent would come out inverted */
-.nav-pages a,
-.nav-social a,
-.email-trigger {
-	background:
-		linear-gradient(var(--sage), var(--sage)) right bottom / 0 1px no-repeat;
-	transition:
-		opacity 200ms var(--ease-out),
-		background-size 380ms var(--ease-out),
-		transform 160ms var(--ease-out);
-}
-
-@media (hover: hover) {
-	.nav-pages a:hover,
-	.nav-social a:hover,
-	.email-trigger:hover {
-		background-position: left bottom;
-		background-size: 100% 1px;
-	}
-}
-
-.nav-pages a[aria-current="page"] {
-	font-family: var(--font-serif);
-	font-size: 1.375rem;
-	font-style: italic;
+.nav-pages a:hover::before,
+.nav-pages a:focus-visible::before,
+.nav-pages a[aria-current]::before {
+	transform: skewX(-7deg) rotate(-1deg) scaleY(0.78);
 }
 
 .nav-tools {
 	display: flex;
-	gap: 1rem;
+	gap: var(--space-md);
 	align-items: center;
-	justify-self: end;
 }
 
 .nav-social {
 	display: flex;
-	gap: 1rem;
-	justify-self: end;
-	font-size: 0.9375rem;
+	gap: var(--space-md);
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 }
 
+/* the elsewhere links: a low band of the accent that floods on hover */
 .nav-social a,
 .email-trigger {
-	text-decoration-thickness: 1px;
+	color: var(--ink);
+	box-shadow: inset 0 -0.3em 0 var(--accent);
+	transition:
+		color var(--dur-micro) var(--ease-out),
+		box-shadow var(--dur-short) var(--ease-out);
+}
+
+.nav-social a:hover,
+.email-trigger:hover,
+.email-trigger[aria-expanded="true"] {
+	box-shadow: inset 0 -1.3em 0 var(--accent);
+}
+
+.nav .sfx-control {
+	color: var(--ink-2);
+	border-color: var(--rule-2);
+}
+
+/* as tall as the theme switch beside it, border and all */
+.nav .sfx-control button {
+	min-height: 34px;
+}
+
+/* the site's light and dark switch (components/theme-button.tsx) */
+.theme-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin-right: calc(-1 * var(--space-xs));
+	color: var(--ink-2);
+	border-radius: var(--radius-control);
+	transition:
+		color var(--dur-micro) var(--ease-out),
+		background-color var(--dur-micro) var(--ease-out);
+}
+
+.theme-btn:hover {
+	color: var(--ink);
+	background: var(--paper-2);
+}
+
+.theme-btn svg {
+	width: 18px;
+	height: 18px;
+}
+
+.theme-btn .moon,
+.dark .theme-btn .sun {
+	display: none;
+}
+
+.dark .theme-btn .moon {
+	display: block;
 }
 
 .menu-toggle {
 	display: none;
-	justify-self: end;
+	padding: var(--space-xs);
+	margin-right: calc(-1 * var(--space-xs));
 	font-family: var(--font-mono);
-	font-size: 13px;
+	font-size: var(--text-label);
+	color: var(--ink);
 }
 
+/* narrower, the elsewhere links fold into the menu */
 @media (max-width: 1199px) {
-	.nav {
-		grid-template-columns: 1fr auto;
-		height: 4rem;
-	}
-
-	.nav-pages,
 	.nav-social {
 		display: none;
 	}
 
 	.menu-toggle {
 		display: block;
+	}
+}
+
+@media (max-width: 900px) {
+	:root {
+		--header-h: 56px;
+	}
+
+	.nav {
+		gap: var(--space-sm);
+		padding-top: var(--space-2xs);
+	}
+
+	.nav-tools {
+		gap: var(--space-xs);
+	}
+}
+
+/* phones: the pages drop to their own line under the mark, as the site's
+   masthead does */
+@media (max-width: 640px) {
+	.nav {
+		flex-wrap: wrap;
+		row-gap: var(--space-2xs);
+		height: auto;
+		padding-block: var(--space-sm) var(--space-xs);
+	}
+
+	.nav-pages {
+		gap: 0;
+		order: 3;
+		width: 100%;
+		margin-left: calc(-1 * var(--space-xs));
+	}
+
+	.nav-pages a {
+		font-size: 0.8125rem;
 	}
 }
 
@@ -252,7 +356,7 @@ em {
 	flex-direction: column;
 	justify-content: flex-end;
 	padding: 6rem var(--pad) 2.5rem;
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night);
 }
 
@@ -273,13 +377,12 @@ em {
 	font-family: var(--font-serif);
 	font-size: clamp(4rem, 14vw, 10rem);
 	line-height: 0.95;
-	color: var(--mint);
+	color: var(--on-night);
 	letter-spacing: -0.03em;
 }
 
 .menu-layer li a[aria-current="page"] {
 	font-style: italic;
-	color: var(--paper);
 }
 
 .menu-foot {
@@ -288,7 +391,7 @@ em {
 	margin-top: 2rem;
 	font-family: var(--font-mono);
 	font-size: 13px;
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: var(--on-night-soft);
 }
 
 /* stacked, scrolling down sends the chrome off the edges and scrolling up
@@ -345,18 +448,21 @@ body:has(.menu-layer[data-open="true"]) .nav {
 }
 
 .email-cells span {
-	background: var(--sage);
+	background: var(--accent);
 	border-radius: 6px;
 }
 
+/* positioned, so it paints over the filtered cells even when no motion
+   has lifted it into its own layer */
 .email-body {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	grid-area: 1 / 1;
 	gap: 0.75rem;
 	justify-content: center;
 	padding: 1.25rem 1.5rem;
-	color: var(--paper);
+	color: var(--ink);
 }
 
 .email-address {
@@ -375,12 +481,12 @@ body:has(.menu-layer[data-open="true"]) .nav {
 .email-actions button,
 .email-actions a {
 	text-decoration: underline;
-	text-decoration-color: color-mix(in oklab, var(--paper) 40%, transparent);
+	text-decoration-color: color-mix(in oklab, var(--ink) 45%, transparent);
 	text-underline-offset: 3px;
 }
 
 .email-actions :focus-visible {
-	outline-color: var(--paper);
+	outline-color: var(--ink);
 }
 
 .foot {
@@ -466,6 +572,11 @@ body:has(.menu-layer[data-open="true"]) .nav {
 	mix-blend-mode: multiply;
 }
 
+/* on black paper the wake lightens it instead */
+.dark .fluid {
+	mix-blend-mode: screen;
+}
+
 .lock {
 	position: fixed;
 	inset: 0;
@@ -493,7 +604,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 .cursor-ring {
 	width: 28px;
 	height: 28px;
-	border: 1px solid var(--sage);
+	border: 1px solid var(--accent-line);
 	border-radius: 50%;
 	opacity: 0;
 	transition:
@@ -510,12 +621,12 @@ body:has(.menu-layer[data-open="true"]) .nav {
 .cursor-dot {
 	width: 4px;
 	height: 4px;
-	background: var(--sage);
+	background: var(--accent-line);
 	border-radius: 50%;
 	opacity: 0;
 }
 
-/* the word pill: crisp, small, a dot of the palette's accent */
+/* the word pill: crisp, small, a dot of the ink */
 .cursor-pill {
 	display: inline-flex;
 	gap: 0.4rem;
@@ -544,7 +655,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 	width: 6px;
 	height: 6px;
 	content: "";
-	background: var(--sage);
+	background: var(--accent);
 	border-radius: 50%;
 }
 
@@ -561,7 +672,7 @@ body:has(.menu-layer[data-open="true"]) .nav {
 	z-index: 80;
 	display: grid;
 	place-items: center;
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night);
 }
 
@@ -595,7 +706,6 @@ html[data-preloader-seen] .preloader {
 
 .preloader-mask:last-child .preloader-word {
 	font-style: italic;
-	color: var(--mint);
 }
 
 .preloader-card {
@@ -626,7 +736,7 @@ html[data-preloader-seen] .preloader {
 .preloader-rule {
 	width: min(60vw, 28rem);
 	height: 1px;
-	background: color-mix(in oklab, var(--paper) 40%, transparent);
+	background: color-mix(in oklab, var(--on-night) 40%, transparent);
 	transform-origin: left;
 }
 
@@ -638,7 +748,7 @@ html[data-preloader-seen] .preloader {
 	display: block;
 	font-family: var(--font-mono);
 	font-size: 12px;
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: var(--on-night-soft);
 	letter-spacing: 0.2em;
 }
 
@@ -651,18 +761,24 @@ html[data-preloader-seen] .preloader {
 	align-items: center;
 	font-family: var(--font-mono);
 	font-size: 12px;
-	color: color-mix(in oklab, var(--paper) 70%, transparent);
+	color: var(--on-night-soft);
 }
 
 .preloader-skip kbd {
 	padding: 0.1rem 0.4rem;
 	font-family: inherit;
-	border: 1px solid color-mix(in oklab, var(--paper) 30%, transparent);
+	border: 1px solid color-mix(in oklab, var(--on-night) 30%, transparent);
 	border-radius: 4px;
 }
 
 .preloader-skip:focus-visible {
-	outline-color: var(--paper);
+	outline-color: var(--on-night);
+}
+
+/* on the night the focus ring is the night's ink, so it shows in light
+   and dark alike */
+:is(.menu-layer, .s-outro, .preloader) :focus-visible {
+	outline-color: var(--on-night);
 }
 
 /* ─── curtain ────────────────────────────────────────────── */
@@ -682,8 +798,8 @@ html[data-preloader-seen] .preloader {
 	inset: 0;
 	width: 100%;
 	height: 100%;
-	/* a palette can give the page change a colour of its own */
-	fill: var(--curtain, var(--ink));
+	/* the night, in either light: its word is set in the night's own ink */
+	fill: var(--night);
 }
 
 .curtain-label {
@@ -692,7 +808,7 @@ html[data-preloader-seen] .preloader {
 	flex-direction: column;
 	gap: 1rem;
 	align-items: flex-start;
-	color: var(--paper);
+	color: var(--on-night);
 }
 
 .curtain-mask {
@@ -710,7 +826,7 @@ html[data-preloader-seen] .preloader {
 .curtain-rule {
 	width: 100%;
 	height: 1px;
-	background: color-mix(in oklab, var(--paper) 35%, transparent);
+	background: color-mix(in oklab, var(--on-night) 35%, transparent);
 	transform-origin: left;
 }
 
@@ -778,7 +894,8 @@ html[data-preloader-seen] .preloader {
 	font-family: var(--font-serif);
 	font-size: clamp(4.5rem, 9vw, 10rem);
 	font-weight: 400;
-	line-height: 0.85;
+	/* erode's descenders run long; the reveal masks clip at the line box */
+	line-height: 0.98;
 	letter-spacing: -0.03em;
 }
 
@@ -794,10 +911,6 @@ html[data-preloader-seen] .preloader {
 	line-height: 0.85;
 	text-align: right;
 	letter-spacing: -0.03em;
-}
-
-.s-role em {
-	color: var(--sage);
 }
 
 /* the based-in note and the reel share the bottom of the column */
@@ -850,7 +963,6 @@ html[data-preloader-seen] .preloader {
 
 .drag-label em {
 	font-style: normal;
-	color: var(--sage);
 }
 
 .drag-trail,
@@ -939,20 +1051,20 @@ html[data-preloader-seen] .preloader {
 }
 
 .sound[aria-pressed="true"] {
-	color: var(--paper);
-	background: var(--sage);
-	border-color: var(--sage);
+	color: var(--ink);
+	background: var(--accent);
+	border-color: var(--accent-line);
 }
 
 .sound[data-tone="paper"] {
-	color: var(--paper);
-	border-color: color-mix(in oklab, var(--paper) 30%, transparent);
+	color: var(--on-night);
+	border-color: color-mix(in oklab, var(--on-night) 30%, transparent);
 }
 
 .sound[data-tone="paper"][aria-pressed="true"] {
-	color: var(--night);
-	background: var(--mint);
-	border-color: var(--mint);
+	color: var(--ink);
+	background: var(--accent);
+	border-color: var(--accent);
 }
 
 .sound-bars {
@@ -1063,10 +1175,6 @@ html[data-preloader-seen] .preloader {
 	letter-spacing: -0.03em;
 }
 
-.s-word-mask em {
-	color: var(--sage);
-}
-
 .liquid {
 	position: relative;
 	display: inline-flex;
@@ -1157,10 +1265,6 @@ html[data-preloader-seen] .preloader {
 	display: block;
 }
 
-.s-process-title em {
-	color: var(--sage);
-}
-
 .s-process-text {
 	font-size: 0.9375rem;
 	line-height: 1.5;
@@ -1223,7 +1327,7 @@ html[data-preloader-seen] .preloader {
 	justify-content: center;
 	width: 100vw;
 	padding: 7rem var(--pad) 6rem;
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night);
 }
 
@@ -1233,10 +1337,6 @@ html[data-preloader-seen] .preloader {
 	font-weight: 400;
 	line-height: 0.85;
 	letter-spacing: -0.03em;
-}
-
-.s-chat em {
-	color: var(--mint);
 }
 
 .s-rule {
@@ -1261,7 +1361,7 @@ html[data-preloader-seen] .preloader {
 	padding: 1.5rem 2.25rem;
 	overflow: hidden;
 	font-size: 1rem;
-	color: var(--paper);
+	color: var(--on-night);
 	background: var(--night-deep);
 	border-radius: 999px;
 	isolation: isolate;
@@ -1271,7 +1371,7 @@ html[data-preloader-seen] .preloader {
 	position: absolute;
 	inset: -50% -10%;
 	z-index: -1;
-	background: var(--mint);
+	background: var(--accent);
 	border-radius: 50%;
 	transform: translateY(75%);
 }
@@ -1284,7 +1384,7 @@ html[data-preloader-seen] .preloader {
 
 @media (hover: hover) {
 	.pill:hover .pill-text {
-		color: var(--night);
+		color: var(--ink);
 	}
 }
 
@@ -1295,7 +1395,7 @@ html[data-preloader-seen] .preloader {
 }
 
 .pill:focus-visible {
-	outline-color: var(--mint);
+	outline-color: var(--on-night);
 }
 
 /* the strip stacks: under 1200px, on touch, short screens, reduced motion */
@@ -1370,5 +1470,13 @@ html[data-preloader-seen] .preloader {
 	.s-outro {
 		min-height: 100svh;
 		padding: 5rem var(--pad);
+	}
+}
+
+/* stacked on a phone the header takes two lines, so the first panel
+   starts below it */
+@media (max-width: 640px) {
+	.s-intro {
+		padding-top: 8.5rem;
 	}
 }
