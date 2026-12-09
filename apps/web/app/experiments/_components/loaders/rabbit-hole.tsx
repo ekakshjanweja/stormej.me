@@ -19,7 +19,6 @@ const LABELS = [
 	"umber",
 	"burrow",
 	"aarthiq",
-	"turi",
 	"flutter · dart",
 	"riverpod",
 	"idea",

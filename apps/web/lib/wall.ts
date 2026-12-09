@@ -126,19 +126,6 @@ const ROWS: WallPick[][] = [
 				},
 			],
 		},
-		{
-			slug: "turi",
-			tiles: [
-				{
-					alt: "turi's agent workflow: input, an intent check, gmail tools, then text and audio streamed back",
-					aspect: 1800 / 1888,
-					caption: "agent workflow",
-					drawing: true,
-					kind: "image",
-					src: "/images/turi/agent-workflow.webp",
-				},
-			],
-		},
 	],
 ];
 

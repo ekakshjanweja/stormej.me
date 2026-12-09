@@ -20,7 +20,6 @@ const LOG = [
 	"projects/umber",
 	"projects/burrow",
 	"projects/aarthiq",
-	"projects/turi",
 	"blog",
 	"contributions",
 ];
