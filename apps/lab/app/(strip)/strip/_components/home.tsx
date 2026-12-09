@@ -41,11 +41,14 @@ const END_SPOTS: Spot[] = [
 
 const WORDS = ["mobile", "ai", "native", "full stack"] as const;
 
-/* the hero's picture, the one you can drag: a real clip of the newest
-   build, on the site's plate. umber's clip is a desktop app, so it keeps
-   its own landscape shape */
-const HERO = PROJECTS.find((project) => project.slug === "umber");
-const HERO_RATIO = 960 / 630;
+/* the hero's picture, the one you can drag: a real clip of a current
+   build, on the site's plate. the first of the home's featured projects
+   that has a clip of its current look: umber once its launch film is in,
+   aarthiq until then. a desktop clip keeps its own landscape shape */
+const HERO = ["umber", "aarthiqai"]
+	.map((slug) => PROJECTS.find((project) => project.slug === slug))
+	.find((project) => project?.video && project.image);
+const HERO_RATIO = 16 / 9;
 
 /* the hero, once the preloader or curtain lifts: masked lines rise and
    un-squash, the clip springs up */

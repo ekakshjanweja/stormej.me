@@ -19,7 +19,7 @@ function FeatureMedia({ feature }: { feature: Feature }) {
 		<PlateImage
 			alt={label}
 			sizes="(max-width: 900px) 100vw, 60vw"
-			src={cover.src}
+			src={cover.dark ? { dark: cover.dark, light: cover.src } : cover.src}
 		/>
 	);
 }

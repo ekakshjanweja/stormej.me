@@ -154,9 +154,10 @@ export const PROJECTS: Project[] = [
 		orientation: "landscape",
 		slug: "umber",
 		stack: ["typescript", "swiftui", "tauri", "hono"],
-		summary: "a local content workspace for instagram.",
+		summary: "drop in your clips, get a reel in your voice.",
 		title: "umber",
-		video: withBase("/media/umber.mp4"),
+		/* no clip until umber's launch film is in: its old walkthrough shows
+		   the look before the redesign */
 		year: 2026,
 	},
 	{

@@ -2681,6 +2681,12 @@ a.outcome:focus-visible .ln {
 	max-width: 340px;
 }
 
+/* a still standing in for a film: the frame keeps the film's shape, and an
+   app's screen shows from its top bar down */
+.post-still > img {
+	object-position: top center;
+}
+
 @media (max-width: 640px) {
 	.shots {
 		grid-template-columns: repeat(2, minmax(0, 1fr));

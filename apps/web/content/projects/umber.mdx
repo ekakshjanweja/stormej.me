@@ -1,7 +1,7 @@
 ---
 title: umber
-subtitle: a local content workspace for instagram
-description: start with a conversation, attach reference images, review your recent posts, and turn an idea into a carousel, a reel script or an image post.
+subtitle: drop in your clips, get a reel in your voice
+description: umber finds the reels breaking out in your niche, then cuts your clips into a captioned reel on your computer.
 tech:
   - typescript
   - react
@@ -12,81 +12,60 @@ tech:
   - hono
   - cloudflare workers
 website: https://umber.ekaksh.in
-video: /videos/umber/walkthrough.mp4
-videoPoster: /videos/umber/walkthrough-poster.jpg
-# a screen recording with no sound track
-videoSilent: true
-# the card loop is a short cut of the walkthrough
-cover: /videos/umber/preview.mp4
-coverPoster: /videos/umber/preview-poster.jpg
+# the hero: a current still until the launch film is in. to swap, add
+# `video:` (and `videoPoster:`) for the page and set `cover:` to the film's
+# short loop for the home; both frames keep their shape
+cover: /images/umber/edit-light.webp
+coverDark: /images/umber/edit-dark.webp
 imagesOrientation: landscape
 # the screens live in the spreads; no gallery at the end
 inlineGallery: true
 images:
-  - images/umber/chat-light.webp
-  - images/umber/carousel-light.webp
-  - images/umber/calendar-light.webp
-  - images/umber/drafts-light.webp
-  - images/umber/growth-light.webp
+  - images/umber/edit-light.webp
+  - images/umber/cut-light.webp
 kind: desktop app
 year: 2026
-status: beta
+status: private beta
 icon: /images/umber/icon.png
-platform: macos · linux
-overview: umber runs on your own computer and writes with the ai clis already there (claude code, codex, muse, antigravity), on your own plans. online there's only the umber account, for the invite, sign-in, the download and each person's backup.
-accent: "#131316"
+platform: macos · windows · linux
+overview: umber runs on your own computer and writes through your own paid claude, chatgpt or gemini plan, so there's no second ai bill. online there's only the umber account, for the invite, sign-in, the download and each person's backup.
+accent: "#050506"
 ---
 
-umber opens straight to a chat. ask for ideas, attach reference images, review your recent posts, and refine one idea into a carousel, a reel script or an image post.
+umber is for creators who spend hours editing one video. it finds what's working in your niche, writes your version, and cuts your clips into the reel.
 
-## what it does
+## how it works
 
-<Spread label="chat" landscape media={["/images/umber/chat-light.webp"]}>
+### pick what to make
 
-### chat
+add the creators you watch. umber learns each one's usual views and ranks the reels doing 1.5× or more.
 
-every post starts in a chat. ask for reel ideas and umber takes three short steps: the kind of post, your topic, audience and goal, then the sources to research. each idea says its fresh angle, what to make and where it came from.
+### write it in your voice
 
-</Spread>
+one click brings a reel into chat. your ai writes a new angle, the hook, the script and what to record, from your own captions.
 
-<Spread label="carousels" landscape media={["/images/umber/carousel-light.webp"]}>
+<Spread label="the footage" landscape media={[{ light: "/images/umber/cut-light.webp", dark: "/images/umber/cut-dark.webp" }]}>
 
-### carousels
+### drop in your clips
 
-a carousel generates its artwork and renders on its own. click a page to change its words, layout or image. undo brings back the earlier version, and download exports the files and the caption.
-
-</Spread>
-
-### reels
-
-a reel plan comes with the script and an exact recording checklist. attach the recordings in chat; umber checks for missing spoken sections and edits the footage. the edit and every revision stay in the conversation.
-
-<Spread label="drafts" landscape media={["/images/umber/drafts-light.webp"]}>
-
-### drafts
-
-save draft keeps a version, and drafts opens every saved one for editing. posts you put up by hand can be marked as posted, so they keep their views and likes.
+umber cuts them into a reel with captions and original music, and takes out the ums. ask for changes in chat, like "use this shot first," and it re-cuts.
 
 </Spread>
 
-<Spread label="calendar" landscape media={["/images/umber/calendar-light.webp"]}>
+<Spread label="the edit" landscape media={[{ light: "/images/umber/edit-light.webp", dark: "/images/umber/edit-dark.webp" }]}>
 
-### calendar and posting
+### keep control of the edit
 
-the calendar plans the drafts. while umber is open, the scheduler posts what's due one at a time, to instagram, youtube, x and reddit, each with its own words. a post whose time passed more than six hours earlier, while umber was closed, doesn't go out late.
-
-</Spread>
-
-<Spread label="growth" landscape media={["/images/umber/growth-light.webp"]}>
-
-### growth
-
-growth promotes what you've already made: share a post to reddit, x, threads, linkedin and youtube shorts, work through its checklist, and see what each place brought back. umber never sends dms, comments, likes or follows.
+every change is a request you can undo, the timeline shows each shot, and you can export the cut to davinci resolve to finish by hand.
 
 </Spread>
+
+### post it, then check it
+
+carousels render in your style. plan it on your calendar, post to instagram when you press post, then see how it did. umber posts through instagram's official api, and its research never likes, follows, comments or messages.
 
 ## on your own computer
 
-umber for mac is native swift and swiftui, with no web views. it bundles the studio with node, ffmpeg, yt-dlp and headless chromium, and runs it on 127.0.0.1 for the one person signed in. umber for linux is the same studio in a tauri app.
+it runs on a mac with apple silicon, a linux computer, and, in beta, windows. not on phones or intel macs today. umber for mac is native swift and swiftui, with no web views.
 
-the studio backs itself up to your umber account a little after each change, so signing in on another mac brings it back before it opens.
+your sign-ins stay on your computer. the studio backs itself up to your umber account a little after each change, so signing in on another mac brings it back.

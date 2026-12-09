@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
 import { getMDXComponents } from "@/components/mdx";
+import { Plate, PlateImage } from "@/components/site/plate";
 import { type PostFact, PostLayout } from "@/components/site/post-layout";
 import { Shots } from "@/components/site/shots";
 import { YouTubeVideo } from "@/components/video-component";
@@ -62,7 +63,11 @@ export async function generateMetadata({
 	};
 }
 
-/** the demo: our own player for a self-hosted film, else the youtube embed */
+const VIDEO_FILE = /\.(mp4|webm|mov)$/i;
+
+/** the demo: our own player for a self-hosted film, else the youtube embed,
+    else the cover still in the film's frame (16:9), so a film added to the
+    content file later takes the same place without the page moving */
 function projectDemo(fm: ProjectFrontmatter): React.ReactNode {
 	const portrait = fm.videoOrientation === "portrait";
 	if (fm.video) {
@@ -85,6 +90,22 @@ function projectDemo(fm: ProjectFrontmatter): React.ReactNode {
 					title={fm.title}
 					videoId={extractYouTubeVideoId(fm.youtube)}
 				/>
+			</div>
+		);
+	}
+	if (fm.cover && !VIDEO_FILE.test(fm.cover)) {
+		const src = fm.cover.startsWith("/") ? fm.cover : `/${fm.cover}`;
+		const dark = fm.coverDark?.startsWith("/") ? fm.coverDark : undefined;
+		return (
+			<div className="post-film">
+				<Plate aspect={16 / 9} className="post-still">
+					<PlateImage
+						alt={`${fm.title}, as it looks`}
+						priority
+						sizes="(max-width: 900px) 100vw, 60vw"
+						src={dark ? { dark, light: src } : src}
+					/>
+				</Plate>
 			</div>
 		);
 	}

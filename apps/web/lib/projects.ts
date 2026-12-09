@@ -14,6 +14,7 @@ export interface ProjectFrontmatter {
 	accent?: string;
 	archived?: boolean;
 	cover?: string;
+	coverDark?: string;
 	coverPoster?: string;
 	description?: string;
 	github?: string;
@@ -52,7 +53,13 @@ export type ProjectCover =
 			src: string;
 	  }
 	| { kind: "youtube"; id: string; start: number }
-	| { kind: "image"; src: string; style: ProjectCoverStyle };
+	| {
+			/** the still's dark-theme twin, when it has one */
+			dark?: string;
+			kind: "image";
+			src: string;
+			style: ProjectCoverStyle;
+	  };
 
 /** `window` floats a landscape shot inside the tint, `fill` bleeds edge to edge. */
 export type ProjectCoverStyle = "fill" | "window";
@@ -102,7 +109,12 @@ function resolveCover(fm: ProjectFrontmatter): ProjectCover | undefined {
 					poster: fm.coverPoster ?? fm.videoPoster,
 					src,
 				}
-			: { kind: "image", src, style: "window" };
+			: {
+					dark: fm.coverDark ? publicPath(fm.coverDark) : undefined,
+					kind: "image",
+					src,
+					style: "window",
+				};
 	}
 	if (fm.video) {
 		return {
