@@ -9,7 +9,8 @@ import type { Gate } from "../playwright.config";
 
 const STRIP = "/experiments/strip?spotify=demo";
 const LAB = "/experiments/lab";
-const PORTFOLIO = "https://www.stormej.me";
+/* the main site, as a same-origin path: both apps are one origin */
+const PORTFOLIO = "/";
 /* a panel may spill this far past the screen before it counts as cut off */
 const TOLERANCE_PX = 2;
 /* long enough for the scrub and a reveal to settle after a jump */
