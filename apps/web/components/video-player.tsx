@@ -401,11 +401,8 @@ export function VideoPlayer({
 			aria-label={`${title} demo video`}
 			className={cn(
 				"video-player group relative isolate overflow-hidden rounded-(--radius-plate) border border-(--plate-rule) bg-(--plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
-				// a tall film sizes by height on desktop: whatever the pinned panel
-				// has left under the overview, so the panel never has to scroll
-				portrait
-					? "mx-auto aspect-[9/16] w-full max-w-[17.5rem] lg:h-[clamp(12rem,calc(100svh-33rem),30rem)] lg:w-auto lg:max-w-none"
-					: "aspect-video",
+				// a tall film starts on the text edge at a phone's width
+				portrait ? "aspect-[9/16] w-full max-w-[20rem]" : "aspect-video",
 				mode === "watching" && idle && playing && "cursor-none"
 			)}
 			onKeyDown={onKeyDown}

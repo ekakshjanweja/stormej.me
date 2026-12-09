@@ -27,7 +27,7 @@ import { Tldr } from "./mdx/tldr";
 
 // old posts name their callouts note / tip / warning / danger; fumadocs'
 // names are info / warn / error / success. either way the callout is a well
-// with a marker title, and the marker takes an ink that says how loud it is
+// with a marker title in the page's ink; the label says how loud it is
 type CalloutType =
 	| "note"
 	| "tip"
@@ -37,17 +37,6 @@ type CalloutType =
 	| "warn"
 	| "error"
 	| "success";
-
-const CALLOUT_INK: Record<CalloutType, string> = {
-	danger: "a-blog",
-	error: "a-blog",
-	info: "a-projects",
-	note: "a-projects",
-	success: "a-about",
-	tip: "a-about",
-	warn: "a-trove",
-	warning: "a-trove",
-};
 
 const CALLOUT_LABEL: Record<CalloutType, string> = {
 	danger: "careful",
@@ -70,7 +59,8 @@ function MappedCallout({
 	children: React.ReactNode;
 }) {
 	return (
-		<aside className={`callout ${CALLOUT_INK[type] ?? ""}`}>
+		/* the marker takes the page's own ink: one ink per area, even in prose */
+		<aside className="callout">
 			<span className="mark">{title ?? CALLOUT_LABEL[type] ?? "note"}</span>
 			<div className="callout-body">{children}</div>
 		</aside>

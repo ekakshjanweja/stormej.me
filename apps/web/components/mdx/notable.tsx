@@ -20,7 +20,7 @@ export function Notable({
 	links?: NotableLink[];
 }) {
 	return (
-		<section className="callout notable a-publication" id={id}>
+		<section className="callout notable" id={id}>
 			<span className="mark">{label}</span>
 			{title ? <h3 className="notable-title">{title}</h3> : null}
 			{children ? <div className="callout-body">{children}</div> : null}

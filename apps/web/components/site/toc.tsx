@@ -18,23 +18,31 @@ export function Toc({ items }: { items: TocItem[] }) {
 		if (headings.length === 0) {
 			return;
 		}
-		const visible = new Map<Element, boolean>();
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					visible.set(entry.target, entry.isIntersecting);
+		/* the current section is the last heading that has scrolled up to
+		   just under the header; before the first one, none is current */
+		const LINE = 120;
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			let last: string | null = null;
+			for (const heading of headings) {
+				if (heading.getBoundingClientRect().top <= LINE) {
+					last = heading.id;
 				}
-				const first = headings.find((heading) => visible.get(heading));
-				if (first) {
-					setCurrent(first.id);
-				}
-			},
-			{ rootMargin: "-20% 0px -70% 0px" }
-		);
-		for (const heading of headings) {
-			observer.observe(heading);
-		}
-		return () => observer.disconnect();
+			}
+			setCurrent(last);
+		};
+		const onScroll = () => {
+			if (!frame) {
+				frame = requestAnimationFrame(update);
+			}
+		};
+		update();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => {
+			window.removeEventListener("scroll", onScroll);
+			cancelAnimationFrame(frame);
+		};
 	}, [items]);
 
 	if (items.length === 0) {

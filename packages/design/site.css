@@ -454,8 +454,9 @@ kbd,
 	outline-offset: -4px;
 }
 
-/* wide screens have the margin to name the current tab */
-@media (min-width: 1400px) {
+/* only a screen with a margin wider than the tab names the current one;
+   narrower, the tab shows a sliver so it never covers the content */
+@media (min-width: 1600px) {
 	.thumbs a[aria-current] {
 		transform: translateX(0);
 	}
@@ -496,10 +497,12 @@ kbd,
 	grid-column: 4 / span 5;
 }
 
+/* the index in three even rows of three, so nothing is left alone */
 .colo-index ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-xs) var(--space-2xs);
+	display: grid;
+	grid-template-columns: repeat(3, max-content);
+	gap: var(--space-sm) var(--space-md);
+	justify-content: start;
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -3044,4 +3047,32 @@ a.outcome:focus-visible .ln {
 	.post-end {
 		order: 4;
 	}
+}
+
+/* the single keys are for a keyboard; a touch screen gets no legend */
+@media (hover: none), (max-width: 640px) {
+	.keys {
+		display: none;
+	}
+}
+
+/* a case study's links sit in one row on one baseline, with room before
+   the sentence that follows */
+.callout .links ul > li + li {
+	margin-top: 0;
+}
+
+.callout-body > .links,
+.callout-body > .stat {
+	margin-block: var(--space-sm) var(--space-md);
+}
+
+.callout-body > .links ul {
+	margin-top: 0;
+}
+
+/* papers keep their own capitals in the text, but their section heads
+   speak in the site's lowercase */
+.a-publication .prose-hl :is(h1, h2, h3, h4) {
+	text-transform: lowercase;
 }
