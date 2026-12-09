@@ -172,6 +172,10 @@ async function shoot(
 	} catch (error) {
 		report.errors.push({ error: `goto: ${String(error).slice(0, 160)}`, shot });
 	}
+	/* the next dev badge is the server's, not the site's */
+	await page
+		.addStyleTag({ content: "nextjs-portal{display:none!important}" })
+		.catch(() => undefined);
 	await page.waitForTimeout(SETTLE_MS);
 	/* walk the page once so lazy images and in-view reveals load before the
 	   full-page shot, then come back to the top */
