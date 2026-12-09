@@ -540,9 +540,12 @@ kbd,
 	color: var(--ink-3);
 }
 
+/* figures in the mono, so the colon sits tight between the digits */
 .clock {
-	font-variant-numeric: tabular-nums;
+	font-family: var(--font-mono);
+	font-size: 0.9em;
 	color: var(--ink);
+	letter-spacing: 0;
 }
 
 .keys {
@@ -1143,8 +1146,7 @@ a.row:focus-visible .ln {
 
 .wall-tile figcaption {
 	display: flex;
-	gap: var(--space-xs);
-	justify-content: space-between;
+	gap: var(--space-sm);
 	min-width: 0;
 	padding-top: var(--space-xs);
 	font-family: var(--font-label);
@@ -1364,6 +1366,10 @@ a.row:focus-visible .ln {
 
 .band .area {
 	padding-bottom: var(--space-3xl);
+	border-top: 0;
+}
+
+.band + .area {
 	border-top: 0;
 }
 
@@ -2879,4 +2885,33 @@ a.outcome:focus-visible .ln {
 .page-section .pub {
 	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
+}
+
+.legal-part h2 {
+	scroll-margin-top: calc(var(--header-h) + var(--space-lg));
+}
+
+.prose-hl > .legal-part:first-child h2 {
+	margin-top: 0;
+}
+
+/* /dev/states frames a whole-page state inside a section */
+.state-frame {
+	overflow: hidden;
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+}
+
+.state-frame > * {
+	grid-template-columns: minmax(0, 1fr);
+	padding-block: var(--space-xl);
+	padding-inline: var(--space-lg);
+}
+
+.state-frame > * > * {
+	grid-column: 1 / -1;
+}
+
+.state-frame .area-side {
+	display: none;
 }

@@ -51,6 +51,25 @@ function layout(days: ContributionActivity[]) {
 	return { cells, cols, monthCols };
 }
 
+/** what the year shows when github's numbers don't come back */
+export function YearUnavailable() {
+	return (
+		<div className="year">
+			<p className="year-head">
+				<span>github's activity isn't answering right now.</span>
+				<a
+					className="ln"
+					href="https://github.com/ekakshjanweja"
+					rel="noopener noreferrer"
+					target="_blank"
+				>
+					see it on github
+				</a>
+			</p>
+		</div>
+	);
+}
+
 /** the year on github, one square a day, inked in the about ink. a failed
     fetch says so instead of drawing an empty year */
 export async function YearGraph() {
@@ -61,21 +80,7 @@ export async function YearGraph() {
 		data = null;
 	}
 	if (!data) {
-		return (
-			<div className="year">
-				<p className="year-head">
-					<span>github activity isn't answering right now.</span>
-					<a
-						className="ln"
-						href="https://github.com/ekakshjanweja"
-						rel="noopener noreferrer"
-						target="_blank"
-					>
-						see it on github
-					</a>
-				</p>
-			</div>
-		);
+		return <YearUnavailable />;
 	}
 	const year = data.defaultYear;
 	const total = data.totalsByYear[year] ?? 0;
