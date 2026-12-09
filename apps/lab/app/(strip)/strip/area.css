@@ -516,7 +516,7 @@ dialog.film:not([open]) {
 	}
 
 	.btn-solid:hover .magnetic-text {
-		color: var(--ink);
+		color: var(--on-mark);
 	}
 }
 

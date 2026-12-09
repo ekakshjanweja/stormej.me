@@ -11,9 +11,9 @@ import { listProjects, type ProjectCover } from "./projects";
    alike */
 
 const FEATURED: { ink: Exclude<Area, "pencil">; slug: string }[] = [
-	{ ink: "projects", slug: "umber" },
+	{ ink: "work", slug: "umber" },
 	{ ink: "trove", slug: "burrow" },
-	{ ink: "watch", slug: "aarthiqai" },
+	{ ink: "blog", slug: "aarthiqai" },
 ];
 
 export interface Feature {

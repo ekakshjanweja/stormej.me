@@ -43,7 +43,7 @@ body {
 }
 
 ::selection {
-	color: var(--ink);
+	color: var(--on-mark);
 	background: var(--c, var(--ink-work));
 }
 
@@ -118,7 +118,7 @@ body {
 	font-size: var(--text-label);
 	font-weight: 400;
 	line-height: 1.5;
-	color: var(--ink);
+	color: var(--on-mark);
 	letter-spacing: 0;
 	white-space: nowrap;
 	text-decoration: none;
@@ -181,24 +181,31 @@ a:focus-visible > .ln {
    arrives; with less motion, or before scripts, it is simply there.
    scripts/check-design.mjs fails a stroke on anything that may wrap */
 .hl {
+	padding-inline: 0.06em;
+	color: var(--on-mark);
 	white-space: nowrap;
 	background-image: linear-gradient(
 		var(--c, var(--ink-pencil)),
 		var(--c, var(--ink-pencil))
 	);
 	background-repeat: no-repeat;
-	background-position: 0 92%;
-	background-size: 100% 0.36em;
+	background-position: 0 50%;
+	background-size: 100% 88%;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
 }
 
 /* it draws on once, left to right, as the heading arrives */
 @media (prefers-reduced-motion: no-preference) {
 	.js .hl {
-		transition: background-size 200ms var(--ease-out);
+		transition:
+			background-size 200ms var(--ease-out),
+			color 200ms var(--ease-out);
 	}
 
 	.js .hl:not(.in) {
-		background-size: 0% 0.36em;
+		color: var(--ink);
+		background-size: 0% 88%;
 	}
 }
 
@@ -273,7 +280,7 @@ kbd,
 }
 
 .btn-solid:hover {
-	color: var(--ink);
+	color: var(--on-mark);
 	background: var(--c, var(--ink-about));
 }
 
@@ -483,7 +490,7 @@ kbd,
 	padding-left: var(--space-md);
 	font-family: var(--font-label);
 	font-size: var(--text-label);
-	color: var(--ink);
+	color: var(--on-mark);
 	text-decoration: none;
 	background: var(--c);
 	border-radius: 5px 0 0 5px;
@@ -564,6 +571,7 @@ kbd,
 	gap: var(--space-sm) var(--space-md);
 	justify-items: start;
 	padding: 0;
+	color: var(--ink);
 	margin: 0;
 	list-style: none;
 }
@@ -1404,7 +1412,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	display: grid;
 	place-items: center;
 	padding: clamp(var(--space-md), 7%, var(--space-3xl));
-	background: color-mix(in oklab, var(--m) 34%, var(--paper));
+	background: color-mix(in oklab, var(--m) 26%, var(--paper));
 	border-radius: 14px;
 	transition: background-color var(--dur-short) var(--ease-out);
 }
@@ -1414,15 +1422,15 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .dark .feature-mat {
-	background: color-mix(in oklab, var(--m) 30%, var(--paper-2));
+	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
 }
 
 .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: color-mix(in oklab, var(--m) 44%, var(--paper));
+	background: color-mix(in oklab, var(--m) 34%, var(--paper));
 }
 
 .dark .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: color-mix(in oklab, var(--m) 40%, var(--paper-2));
+	background: color-mix(in oklab, var(--m) 24%, var(--paper-2));
 }
 
 .feature-frame {
@@ -2408,7 +2416,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .prose-hl [role="tab"][data-state="active"],
 .prose-hl [role="tab"][aria-selected="true"] {
-	color: var(--ink);
+	color: var(--on-mark);
 	box-shadow: inset 0 -3px 0 var(--c, var(--ink-pencil));
 }
 

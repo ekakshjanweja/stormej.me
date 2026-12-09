@@ -83,7 +83,7 @@ em {
 }
 
 ::selection {
-	color: var(--ink);
+	color: var(--on-mark);
 	background: var(--accent);
 }
 
@@ -499,7 +499,7 @@ html[data-preloader-seen] .preloader {
 }
 
 .sound[aria-pressed="true"] {
-	color: var(--ink);
+	color: var(--on-mark);
 	background: var(--accent);
 	border-color: var(--accent-line);
 }
