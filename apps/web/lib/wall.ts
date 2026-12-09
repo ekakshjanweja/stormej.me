@@ -106,13 +106,15 @@ const ROWS: WallPick[][] = [
 			area: "projects",
 			slug: "burrow",
 			tiles: [
+				/* a still, not the preview film: the film is a zoomed pan, so every
+				   frame is soft and cuts text at the edge. the film plays on
+				   burrow's own page */
 				{
-					alt: "burrow's cleanup preview: 38.78 gb in 543 items, previewed with nothing removed",
-					aspect: WIDE,
-					caption: "cleanup preview",
-					kind: "video",
-					poster: "/videos/burrow/preview-poster.jpg",
-					src: "/videos/burrow/preview.mp4",
+					alt: "burrow's cleanup: developer caches it keeps, and 38.78 gb in 543 items previewed with nothing removed",
+					aspect: BURROW_SHOT,
+					caption: "cleanup",
+					kind: "image",
+					src: "/images/burrow/cleanup.webp",
 				},
 				{
 					alt: "burrow's overview: a storage headline with numbered suggestions",
