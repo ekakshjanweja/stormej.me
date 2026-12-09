@@ -1,4 +1,8 @@
-import { getGithubContributions } from "@/lib/contributions";
+import {
+	closedYearTotal,
+	getGithubContributions,
+	utcToday,
+} from "@/lib/contributions";
 
 /** what the year shows when github's numbers don't come back */
 export function YearUnavailable() {
@@ -32,8 +36,7 @@ export async function YearGraph() {
 	if (!data) {
 		return <YearUnavailable />;
 	}
-	const year = data.defaultYear;
-	const total = data.totalsByYear[year] ?? 0;
+	const { total, year } = closedYearTotal(data.contributions, utcToday());
 	return (
 		<div className="year">
 			<p className="year-figure">

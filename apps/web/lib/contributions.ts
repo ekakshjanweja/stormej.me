@@ -30,13 +30,15 @@ export interface GithubContributionsData {
 	years: number[];
 }
 
-export const getGithubContributions = unstable_cache(
-	async (): Promise<GithubContributionsData> => {
+/* the day the counts are read for, in UTC. it keys the cache, so every
+   app that reads github on the same day reads it fresh that day */
+export const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
+
+const fetchGithubContributions = unstable_cache(
+	async (_day: string): Promise<GithubContributionsData> => {
 		const endpoint = new URL(`/v4/${GITHUB_USERNAME}`, CONTRIBUTIONS_ENDPOINT);
 
-		const response = await fetch(endpoint, {
-			next: { revalidate: 60 * 60 * 24 },
-		});
+		const response = await fetch(endpoint, { cache: "no-store" });
 
 		if (!response.ok) {
 			throw new Error("Failed to fetch GitHub contributions");
@@ -68,6 +70,25 @@ export const getGithubContributions = unstable_cache(
 		tags: ["github-contributions"],
 	}
 );
+
+export const getGithubContributions = () =>
+	fetchGithubContributions(utcToday());
+
+/** the year's count over finished days only (before today, UTC), so it
+    can't move during the day: the lab's strip counts the same way
+    (apps/lab/lib/github-activity.ts) and the two read one figure. on
+    january 1 that's last year's whole count */
+export const closedYearTotal = (
+	contributions: ContributionActivity[],
+	today: string
+) => {
+	const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000);
+	const year = yesterday.getUTCFullYear();
+	const total = contributions
+		.filter((day) => day.date.startsWith(`${year}-`) && day.date < today)
+		.reduce((sum, day) => sum + day.count, 0);
+	return { total, year };
+};
 
 export const selectYearContributions = (
 	contributions: ContributionActivity[],

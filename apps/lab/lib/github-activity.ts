@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+
 export interface ActivityYear {
 	/** January 1 onward, with each day's count and GitHub intensity. */
 	days: [count: number, level: number][];
@@ -76,42 +78,47 @@ export const parseActivity = (value: unknown): ActivityYear[] => {
 		});
 };
 
-/* the main site's source and window (apps/web/lib/contributions.ts), so
-   strip and stormej.me print the same count */
+/* the main site's source and counting (apps/web/lib/contributions.ts):
+   finished days only, read fresh once per UTC day, so strip and
+   stormej.me print one figure whenever each of them asked */
 const CONTRIBUTIONS =
 	"https://github-contributions-api.jogruber.de/v4/ekakshjanweja";
-const REVALIDATE_SECONDS = 86_400;
 const TIMEOUT_MS = 8000;
 
 export type YearTotal = Pick<ActivityYear, "total" | "year">;
 
-/** this year's contributions, as the main site picks them: the current
-    year's total, or the latest year's when this one has none yet. null
-    when github's numbers don't come back */
-export const getYearTotal = async (): Promise<YearTotal | null> => {
-	try {
+const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
+
+/** the year's count over days before today (UTC); on january 1 that's
+    last year's whole count. null when github's numbers don't come back */
+const readYearTotal = unstable_cache(
+	async (today: string): Promise<YearTotal | null> => {
 		const response = await fetch(CONTRIBUTIONS, {
-			next: { revalidate: REVALIDATE_SECONDS },
+			cache: "no-store",
 			signal: AbortSignal.timeout(TIMEOUT_MS),
 		});
 		if (!response.ok) {
-			return null;
+			throw new Error("GitHub contribution history is unavailable");
 		}
 		const data: unknown = await response.json();
-		if (!(isRecord(data) && isRecord(data.total))) {
-			return null;
+		if (!isResponse(data)) {
+			throw new Error("GitHub returned an invalid contribution history");
 		}
-		const totals = new Map(
-			Object.entries(data.total).flatMap(([key, count]) =>
-				YEAR.test(key) && typeof count === "number"
-					? [[Number(key), count] as const]
-					: []
-			)
-		);
-		const now = new Date().getFullYear();
-		const year = totals.has(now) ? now : Math.max(...totals.keys());
-		const total = totals.get(year);
-		return total === undefined ? null : { total, year };
+		const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - DAY_MS);
+		const year = yesterday.getUTCFullYear();
+		const total = data.contributions
+			.filter((day) => day.date.startsWith(`${year}-`) && day.date < today)
+			.reduce((sum, day) => sum + day.count, 0);
+		return { total, year };
+	},
+	["github-year-total"],
+	{ revalidate: 86_400 }
+);
+
+/* a failed read throws inside the cache, so it isn't kept for the day */
+export const getYearTotal = async (): Promise<YearTotal | null> => {
+	try {
+		return await readYearTotal(utcToday());
 	} catch {
 		return null;
 	}
