@@ -3,6 +3,7 @@
 import { Check, ChevronRight, Copy } from "lucide-react";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 type CopyState = "idle" | "copied" | "failed";
@@ -55,6 +56,9 @@ export function CopyFile({
 		if (source) {
 			const ok = await writeToClipboard(source);
 			setState(ok ? "copied" : "failed");
+			if (ok) {
+				playSound("copy");
+			}
 			if (ok) {
 				track("trove_file_copied", { file: fileName });
 			}

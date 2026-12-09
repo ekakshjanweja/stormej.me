@@ -401,7 +401,15 @@ kbd,
 	transform: skewX(-7deg) rotate(-1deg) scaleY(0.78);
 }
 
-.theme-btn {
+.masthead-tools {
+	display: flex;
+	gap: var(--space-3xs);
+	align-items: center;
+}
+
+/* the sound switch is set like the theme switch beside it */
+.theme-btn,
+.sound-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -419,12 +427,23 @@ kbd,
 		background-color var(--dur-micro) var(--ease-out);
 }
 
-.theme-btn:hover {
+.sound-btn {
+	margin-right: 0;
+}
+
+.theme-btn:hover,
+.sound-btn:hover,
+.sound-btn[aria-pressed="true"] {
 	color: var(--ink);
+}
+
+.theme-btn:hover,
+.sound-btn:hover {
 	background: var(--paper-2);
 }
 
-.theme-btn svg {
+.theme-btn svg,
+.sound-btn svg {
 	width: 18px;
 	height: 18px;
 }
@@ -700,25 +719,6 @@ kbd,
 	}
 }
 
-/* reduced motion: changes land at once. zero, not a token 1ms: a 1ms
-   transition still animates layout, and anything that measures mid-way
-   (mermaid sizing its labels) reads the wrong box */
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		transition-duration: 0s !important;
-		transition-delay: 0s !important;
-		animation-duration: 1ms !important;
-		animation-iteration-count: 1 !important;
-		scroll-behavior: auto !important;
-	}
-}
-
-/* the theme swaps in one frame, not as a fade */
-.no-tx *,
-.no-tx *::before,
-.no-tx *::after {
 /* ───────── small physical answers ─────────
    paper and pen: a button presses in, a link's line lifts (see .ln), a
    wall tile's mat rises to the pointer, the theme switch turns its sun or
@@ -811,6 +811,25 @@ kbd,
 	}
 }
 
+/* reduced motion: changes land at once. zero, not a token 1ms: a 1ms
+   transition still animates layout, and anything that measures mid-way
+   (mermaid sizing its labels) reads the wrong box */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0s !important;
+		transition-delay: 0s !important;
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* the theme swaps in one frame, not as a fade */
+.no-tx *,
+.no-tx *::before,
+.no-tx *::after {
 	transition: none !important;
 }
 

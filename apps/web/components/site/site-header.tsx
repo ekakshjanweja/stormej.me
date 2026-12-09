@@ -9,7 +9,9 @@ import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef } from "react";
 import { track } from "@/lib/analytics";
 import { resume } from "@/lib/constants/links";
+import { playSound } from "@/lib/sound";
 import { TROVE_ENABLED } from "@/lib/trove-config";
+import { SoundButton } from "./sound-button";
 import { ThemeButton } from "./theme-button";
 
 const navItems = AREAS.filter(
@@ -83,6 +85,7 @@ export function SiteHeader() {
 		(key: string) => {
 			const path = SHORTCUT_PATHS[key];
 			if (path) {
+				playSound("jump");
 				router.push(path);
 				return;
 			}
@@ -91,6 +94,7 @@ export function SiteHeader() {
 				const next = isDark ? "light" : "dark";
 				track("theme_toggled", { source: "keyboard", to: next });
 				setTheme(next);
+				playSound("page");
 				return;
 			}
 			if (key === "r") {
@@ -159,7 +163,12 @@ export function SiteHeader() {
 						</Link>
 					))}
 				</nav>
-				{inVault ? null : <ThemeButton />}
+				{inVault ? null : (
+					<div className="masthead-tools">
+						<SoundButton />
+						<ThemeButton />
+					</div>
+				)}
 			</div>
 		</header>
 	);

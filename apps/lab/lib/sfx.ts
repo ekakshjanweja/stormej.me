@@ -69,9 +69,10 @@ interface Preferences {
 }
 
 export function readSfxPreferences(): Preferences {
-	/* on unless someone has switched it off. a volume saved by an older
-	   version, from when it could be turned down, is ignored */
-	const fallback = { enabled: true, volume: SFX_VOLUME };
+	/* off until someone turns it on: the one sound setting stormej.me and
+	   strip share (apps/web/lib/sound.ts reads and writes this key). a
+	   volume saved by an older version is ignored */
+	const fallback = { enabled: false, volume: SFX_VOLUME };
 	try {
 		const saved: unknown = JSON.parse(
 			localStorage.getItem(SFX_STORAGE_KEY) ?? "null"
@@ -79,7 +80,7 @@ export function readSfxPreferences(): Preferences {
 		if (!saved || typeof saved !== "object") {
 			return fallback;
 		}
-		const enabled = !("enabled" in saved) || saved.enabled === true;
+		const enabled = "enabled" in saved && saved.enabled === true;
 		return { enabled, volume: SFX_VOLUME };
 	} catch {
 		return fallback;

@@ -4,7 +4,11 @@ import { AREAS, areaForPath } from "@stormej/design/areas";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { playSound } from "@/lib/sound";
 import { TROVE_ENABLED } from "@/lib/trove-config";
+
+/* a tab pulled answers with a marker cap's click, when sound is on */
+const clickTab = () => playSound("tab");
 
 const tabs = AREAS.filter((area) => TROVE_ENABLED || area.id !== "trove");
 
@@ -60,6 +64,7 @@ export function ThumbIndex() {
 							aria-current={current === tab.id ? "true" : undefined}
 							className={`a-${tab.id}`}
 							href={onHome ? `#${tab.id}` : tab.href}
+							onClick={clickTab}
 						>
 							<span>{tab.label}</span>
 						</Link>
