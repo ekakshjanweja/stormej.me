@@ -196,9 +196,12 @@ export function VideoPlayer({
 	src,
 	poster,
 	title,
+	aspect,
 	portrait = false,
 	silent = false,
 }: {
+	/** the frame's shape when it isn't 16:9, e.g. "5 / 4", so the film isn't cropped */
+	aspect?: string;
 	src: string;
 	poster?: string;
 	title: string;
@@ -412,12 +415,15 @@ export function VideoPlayer({
 			className={cn(
 				"video-player group relative isolate overflow-hidden rounded-(--radius-plate) border border-(--plate-rule) bg-(--plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
 				// a tall film starts on the text edge at a phone's width
-				portrait ? "aspect-[9/16] w-full max-w-[20rem]" : "aspect-video",
+				portrait
+					? "aspect-[9/16] w-full max-w-[20rem]"
+					: !aspect && "aspect-video",
 				mode === "watching" && idle && playing && "cursor-none"
 			)}
 			onKeyDown={onKeyDown}
 			onPointerMove={mode === "watching" ? wake : undefined}
 			ref={frame}
+			style={aspect && !portrait ? { aspectRatio: aspect } : undefined}
 			// biome-ignore lint/a11y/noNoninteractiveTabindex: the frame takes keyboard shortcuts like a native player
 			tabIndex={0}
 		>

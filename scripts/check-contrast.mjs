@@ -44,6 +44,8 @@ const PAIRS = [
 	...PAPERS.map((bg) => ["ink", bg, UI]),
 ];
 
+const TINTS = ["warm", "neutral", "cool"];
+
 const HEX = /^#([0-9a-f]{6})$/i;
 const OKLCH = /^oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)$/;
 const VAR = /^var\(--([\w-]+)\)$/;
@@ -124,9 +126,17 @@ function resolve(tokens, name, seen = new Set()) {
 }
 
 const all = rules(readFileSync(FILE, "utf8"));
-const base = block(all, ":root");
-const dark = block(all, ".dark");
-const themes = { dark: { ...base, ...dark }, light: base };
+const base = block(all, ':root, :root[data-tint="warm"]:not(.dark)');
+const dark = block(all, '.dark, :root.dark[data-tint="warm"]');
+const themes = {};
+for (const tint of TINTS) {
+	const light =
+		tint === "warm" ? {} : block(all, `:root[data-tint="${tint}"]:not(.dark)`);
+	const darkTint =
+		tint === "warm" ? {} : block(all, `:root.dark[data-tint="${tint}"]`);
+	themes[`${tint} light`] = { ...base, ...light };
+	themes[`${tint} dark`] = { ...base, ...dark, ...darkTint };
+}
 
 let failures = 0;
 let checked = 0;

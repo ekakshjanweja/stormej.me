@@ -1,6 +1,7 @@
 import { AREAS } from "@stormej/design/areas";
 import { HOME, LINKS, PERSON, SITE } from "@/lib/profile";
 import { Clock } from "./clock";
+import { TintSwitch } from "./tint-switch";
 
 const index = [
 	...AREAS.map((area) => ({
@@ -107,6 +108,7 @@ export function LabFooter() {
 					<a href={`${SITE}/terms`}>terms</a>
 					<a href={`${SITE}/vault`}>vault</a>
 				</p>
+				<TintSwitch />
 			</div>
 		</footer>
 	);

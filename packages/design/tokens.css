@@ -3,16 +3,21 @@
    the ... tabs"). one file for apps/web and apps/lab, the only file with
    colour literals.
 
-   one paper, warm. light is the plain block, dark the .dark one
+   three tints of the paper (statement 15): warm, the default, on :root;
+   neutral and cool keyed on data-tint on <html> (the colophon's switch,
+   saved as stormej.tint). light is the plain block, dark the .dark one
    (next-themes writes the class in web, the pre-paint gate in the lab).
-   the in-between steps (paper-3, ink-2, rule-2) are mixed from the six
-   at the shares lib/site-colors.ts uses, so a vault palette keeps the
-   same ladder. a palette published from the vault overrides these.
+   the in-between steps (paper-3, ink-2, rule-2) are mixed from each
+   tint's six at the shares lib/site-colors.ts uses, so a vault palette
+   keeps the same ladder. a saved tint beats a published vault palette
+   (its selectors carry one more attribute); with none saved, the vault's
+   palette, or warm, applies.
 
    the tab colours are fills and strokes with --on-mark text on them,
    never a text colour, the same in light and dark. */
 
-:root {
+:root,
+:root[data-tint="warm"]:not(.dark) {
 	--paper: #fbfaf7;
 	--paper-2: #f2f0eb;
 	--paper-3: #efede7;
@@ -94,11 +99,12 @@
 	color-scheme: light;
 }
 
-/* dark: pitch black paper (statement 5); the warmth shows through the
-   surfaces, rules, muted ink and ink. the tab colours stay as
+/* dark: pitch black paper in every tint (statement 5); the tint shows
+   through the surfaces, rules, muted ink and ink. the tab colours stay as
    they are, with dark text on them */
-.dark {
-	--paper: #000000; /* pitch black (statement 5); warm's own near-black is #0e0d0c, a one-line flip */
+.dark,
+:root.dark[data-tint="warm"] {
+	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0e0d0c, a one-line flip */
 	--paper-2: #191817;
 	--paper-3: #211f1e;
 	--ink: #eeece8;
@@ -115,6 +121,80 @@
 	--ink-pencil: #c2bfb8;
 	--danger: oklch(72% 0.14 28);
 	color-scheme: dark;
+}
+
+/* neutral: pure grey, no cast */
+:root[data-tint="neutral"]:not(.dark) {
+	--paper: #fafafa;
+	--paper-2: #f0f0f0;
+	--paper-3: #ededed;
+	--ink: #161616;
+	--ink-2: #4c4c4c;
+	--ink-3: #6b6b6b;
+	--rule: #e4e4e4;
+	--rule-2: #c6c6c6;
+	--on-solid: #fafafa;
+	--focus: #161616;
+	--plate: #282828;
+	--plate-rule: #3c3c3c;
+	--on-plate: #ededed;
+	--on-plate-2: #9c9c9c;
+	--ink-pencil: #c1c1c1;
+}
+
+:root.dark[data-tint="neutral"] {
+	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0c0c, a one-line flip */
+	--paper-2: #171717;
+	--paper-3: #1f1f1f;
+	--ink: #ededed;
+	--ink-2: #b7b7b7;
+	--ink-3: #9c9c9c;
+	--rule: #272727;
+	--rule-2: #3d3d3d;
+	--on-solid: #000000;
+	--focus: #ededed;
+	--plate: #171717;
+	--plate-rule: #272727;
+	--on-plate: #ededed;
+	--on-plate-2: #9c9c9c;
+	--ink-pencil: #c1c1c1;
+}
+
+/* cool: a tint of blue in the greys: paper like a screen, slate ink */
+:root[data-tint="cool"]:not(.dark) {
+	--paper: #f8f9fb;
+	--paper-2: #eef0f3;
+	--paper-3: #ebedf0;
+	--ink: #15171a;
+	--ink-2: #474b51;
+	--ink-3: #646971;
+	--rule: #e1e4e9;
+	--rule-2: #c3c6cb;
+	--on-solid: #f8f9fb;
+	--focus: #15171a;
+	--plate: #27292d;
+	--plate-rule: #3a3d43;
+	--on-plate: #eceef1;
+	--on-plate-2: #989da6;
+	--ink-pencil: #bcc0c6;
+}
+
+:root.dark[data-tint="cool"] {
+	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0d0f, a one-line flip */
+	--paper-2: #16181b;
+	--paper-3: #1d2024;
+	--ink: #eceef1;
+	--ink-2: #b4b8bf;
+	--ink-3: #989da6;
+	--rule: #25282d;
+	--rule-2: #3b3e43;
+	--on-solid: #000000;
+	--focus: #eceef1;
+	--plate: #16181b;
+	--plate-rule: #25282d;
+	--on-plate: #eceef1;
+	--on-plate-2: #989da6;
+	--ink-pencil: #bcc0c6;
 }
 
 /* every area names its ink once; everything inside reads --c */

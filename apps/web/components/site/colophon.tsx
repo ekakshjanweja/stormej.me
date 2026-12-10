@@ -9,6 +9,7 @@ import {
 } from "@/lib/constants/links";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { Clock } from "./clock";
+import { TintSwitch } from "./tint-switch";
 
 const index = [
 	...AREAS.filter((area) => TROVE_ENABLED || area.id !== "trove").map(
@@ -19,6 +20,7 @@ const index = [
 		})
 	),
 	{ className: "a-pencil", href: "/gear", label: "gear" },
+	{ className: "a-pencil", href: "/brand", label: "brand" },
 ];
 
 /** where else to find me; every one but email opens in a new tab */
@@ -117,6 +119,7 @@ export function Colophon() {
 					<Link href="/terms">terms</Link>
 					<Link href="/vault">vault</Link>
 				</p>
+				<TintSwitch />
 			</div>
 		</footer>
 	);
