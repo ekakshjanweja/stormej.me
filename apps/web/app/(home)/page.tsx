@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		images: [
 			{
-				alt: `ekaksh janweja — ${SITE_TAGLINE}`,
+				alt: `ekaksh janweja, ${SITE_TAGLINE}`,
 				height: 630,
 				url: "/og/home",
 				width: 1200,
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
 };
 
 const STATEMENT =
-	"early-stage engineer building products from idea to production.";
+	"founding engineer building products from idea to production.";
 const LEDE =
-	"i work across product, and engineering to turn messy ideas into fast, polished software that people actually use.";
+	"i work across product and engineering, turning messy ideas into fast, polished software that people actually use.";
 
 const HOME_POSTS = 4;
 const HOME_PIECES = 2;
@@ -127,7 +127,7 @@ function WorkArea() {
 			id="work"
 			label="work"
 			note={`${all.length} roles, ${first} to now`}
-			title="mostly mobile, from the first hire up"
+			title="from flutter intern to founding engineer"
 		>
 			<WorkRows items={listWorkForHome()} />
 			<p className="area-more">
@@ -146,7 +146,7 @@ function ProjectsArea() {
 			area="projects"
 			id="projects"
 			label="projects"
-			note="things i made on my own. three here; every one on the projects page"
+			note="things i made on my own. three here, the rest on the projects page"
 			wide
 		>
 			<div className="area-head">

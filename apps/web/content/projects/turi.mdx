@@ -1,7 +1,7 @@
 ---
 archived: true
 title: turi
-subtitle: ai powered email client
+subtitle: voice-first email client
 description: "a voice-first email client. ai reads and sends your mail."
 overview: "a flutter app on the phone, bun and hono on cloudflare workers behind it. the model gets gmail tools to read, search and send, and every reply streams back as text and audio."
 tech:
@@ -22,9 +22,11 @@ platform: flutter · cloudflare workers
 inlineGallery: true
 ---
 
+turi is email you talk to. a flutter app on the phone records you, and bun and hono on cloudflare workers run the agent behind it. the model gets gmail tools to read, search and send, and every reply comes back as text and audio.
+
 ## agent workflow
 
-every turn checks if you're done. if not, the model runs with gmail tools, then the reply streams back as text and audio in parallel.
+every turn first checks if you want to end the chat. if not, the model runs with the gmail tools and its answer gets humanized. then the text streams to the app while gemini 2.5 flash generates the audio, and both stream back in parallel.
 
 ```mermaid
 flowchart TB
@@ -42,7 +44,7 @@ flowchart TB
 
 ## voice activity detection
 
-speech gets cut on the phone before upload. it starts above -30 db, stops below -40 db, checked every 100 ms.
+speech gets trimmed on the phone before upload. it counts as started once the level goes above -30 db and as stopped once it drops below -40 db, checked every 100 ms. only the trimmed clip goes up, and gemini 2.5 flash transcribes it.
 
 ```mermaid
 flowchart TB

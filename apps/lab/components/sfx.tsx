@@ -48,6 +48,7 @@ const NAMED = new Set<SfxCue>([
 const HOVERS: [selector: string, cue: SfxCue][] = [
 	[".rec", "slide"],
 	[".face-spot", "pop"],
+	[".s-word", "swatch"],
 ];
 
 const cueFor = (control: Element): SfxCue | null => {

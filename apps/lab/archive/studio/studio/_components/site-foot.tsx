@@ -1,4 +1,4 @@
-import { LAB_INDEX, withBase } from "@/lib/base";
+import { withBase } from "@/lib/base";
 import { LINKS, PERSON } from "@/lib/profile";
 import { ExternalLink } from "./external-link";
 import { SpeakersMini } from "./speakers";
@@ -58,7 +58,7 @@ export function SiteFoot() {
 				<p className="site-foot-label">this experiment</p>
 				<ul>
 					<li>
-						<a href={withBase(LAB_INDEX)}>back to the lab</a>
+						<a href={withBase("/")}>back to strip</a>
 					</li>
 					<li>
 						<ExternalLink href={LINKS.site}>stormej.me</ExternalLink>

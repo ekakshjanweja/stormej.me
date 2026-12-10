@@ -342,23 +342,26 @@ kbd,
 	border-radius: 8px;
 }
 
-.brand img {
+/* the mark: the split tile (brand/logo, direction 1), drawn in the ink
+   through a mask, so it is dark on paper and light on black paper with no
+   second file. the shape is 40 by 44 */
+.brand-mark {
 	display: block;
 	flex-shrink: 0;
-	width: 30px;
+	width: 28px;
 	height: 30px;
-	border-radius: 8px;
+	background: currentColor;
+	mask:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 2 40 44'%3E%3Cpath d='M29.29 2 15.5 27H25L16.85 42H14C8.48 42 4 37.52 4 32V12C4 6.48 8.48 2 14 2ZM19.71 46 33.5 21H24L32.15 6H42C43.26 7.67 44 9.75 44 12V36C44 41.52 39.52 46 34 46Z'/%3E%3C/svg%3E")
+		center / contain no-repeat;
 }
 
-/* on black paper the black tile gets a hairline so it reads */
-.dark .brand img {
-	box-shadow: 0 0 0 1px var(--rule-2);
-}
-
+/* the name beside the mark, set as the brand's lockup sets it: stormej
+   sans, medium, a little tight */
 .wordmark {
-	font-family: var(--font-display);
+	font-family: var(--font-body);
 	font-size: var(--text-h3);
-	font-weight: 400;
+	font-weight: 500;
 	line-height: 1;
 	letter-spacing: -0.02em;
 }
@@ -379,12 +382,18 @@ kbd,
 	text-decoration: none;
 	background: var(--c);
 	border-radius: 3px;
+	transition: opacity var(--dur-short) var(--ease-out);
+}
+
+/* pointed at, a chip only dims a touch; the hover sound does the rest */
+.navlinks a:hover:not([aria-current]) {
+	opacity: 0.85;
 }
 
 /* the nav is the five tabs as small filled chips in their colours
    (statement 15). the page you're on carries an ink line under its chip,
-   so it isn't told by colour alone; pointed at or focused, the same line
-   draws in from the left */
+   so it isn't told by colour alone; focused from the keyboard, the same
+   line draws in from the left */
 .navlinks a::before {
 	position: absolute;
 	right: 0;
@@ -399,7 +408,7 @@ kbd,
 	transition: transform var(--dur-short) var(--ease-out);
 }
 
-.navlinks a:is(:hover, :focus-visible)::before,
+.navlinks a:focus-visible::before,
 .navlinks a[aria-current]::before {
 	transform: scaleX(1);
 }
@@ -410,9 +419,10 @@ kbd,
 	align-items: center;
 }
 
-/* the sound switch is set like the theme switch beside it */
+/* the sound and layout switches are set like the theme switch beside them */
 .theme-btn,
-.sound-btn {
+.sound-btn,
+.layout-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -430,23 +440,27 @@ kbd,
 		background-color var(--dur-micro) var(--ease-out);
 }
 
-.sound-btn {
+.sound-btn,
+.layout-btn {
 	margin-right: 0;
 }
 
 .theme-btn:hover,
 .sound-btn:hover,
+.layout-btn:hover,
 .sound-btn[aria-pressed="true"] {
 	color: var(--ink);
 }
 
 .theme-btn:hover,
-.sound-btn:hover {
+.sound-btn:hover,
+.layout-btn:hover {
 	background: var(--paper-2);
 }
 
 .theme-btn svg,
-.sound-btn svg {
+.sound-btn svg,
+.layout-btn svg {
 	width: 18px;
 	height: 18px;
 }
@@ -476,6 +490,7 @@ kbd,
 }
 
 .thumbs a {
+	position: relative;
 	display: flex;
 	align-items: center;
 	width: 132px;
@@ -489,6 +504,16 @@ kbd,
 	border-radius: 5px 0 0 5px;
 	transform: translateX(calc(100% - 8px));
 	transition: transform var(--dur-short) var(--ease-out);
+}
+
+/* a tucked tab shows only a sliver, too thin to find with a pointer. this
+   widens what answers to it: further in from the edge, and half the gap
+   above and below, so running down the tabs never falls between two */
+.thumbs a::before {
+	position: absolute;
+	inset: calc(var(--space-2xs) / -2) 0 calc(var(--space-2xs) / -2)
+		calc(-1 * var(--space-lg));
+	content: "";
 }
 
 .thumbs a span {
@@ -530,7 +555,7 @@ kbd,
 .colophon {
 	row-gap: var(--space-xl);
 	padding-top: var(--space-2xl);
-	padding-bottom: var(--space-2xl);
+	padding-bottom: var(--space-lg);
 	margin-top: var(--space-3xl);
 	font-size: var(--text-small);
 	color: var(--ink-2);
@@ -549,18 +574,19 @@ kbd,
 	margin-right: 0;
 }
 
-.dark .colophon .brand img {
-	box-shadow: 0 0 0 1px var(--rule-2);
+.colo-mark p {
+	max-width: 24ch;
+	margin: 0;
 }
 
 .colo-index {
-	grid-column: 4 / span 5;
+	grid-column: 4 / span 3;
 }
 
-/* the index in three even rows of three, so nothing is left alone */
+/* the index in two even columns, so no row is left with a hole */
 .colo-index ul {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--space-sm) var(--space-md);
 	justify-items: start;
 	padding: 0;
@@ -603,6 +629,19 @@ kbd,
 	border-radius: 3px;
 }
 
+.colo-elsewhere {
+	grid-column: 7 / span 2;
+}
+
+.colo-links {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
 .colo-note {
 	display: grid;
 	grid-column: 9 / span 4;
@@ -643,7 +682,8 @@ kbd,
 	color: var(--ink-3);
 }
 
-.colo-small a {
+.colo-small a,
+.colo-links a {
 	color: var(--ink-2);
 	text-decoration: none;
 	background-image: linear-gradient(var(--ink), var(--ink));
@@ -655,82 +695,26 @@ kbd,
 		background-size var(--dur-short) var(--ease-out);
 }
 
-.colo-small a:is(:hover, :focus-visible) {
+.colo-small a:is(:hover, :focus-visible),
+.colo-links a:is(:hover, :focus-visible) {
 	color: var(--ink);
 	background-size: 100% 1.5px;
 }
 
-/* the paper's tint, at the foot of every page: three quiet words, the
-   chosen one underlined in ink. each is a 44px target; the radio is the
-   control, the word its label */
-.tint-switch {
+/* the last line: the fine print */
+.colo-base {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 var(--space-sm);
+	grid-column: 1 / -1;
+	gap: var(--space-sm) var(--space-xl);
 	align-items: center;
-	padding: 0;
-	margin: var(--space-xs) 0 0;
-	border: 0;
+	justify-content: space-between;
+	padding-top: var(--space-md);
+	border-top: 1px solid var(--rule);
 }
 
-.tint-label {
-	float: left;
-	padding: 0;
-	margin-right: var(--space-xs);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--ink-3);
-}
-
-.tint-options {
-	display: flex;
-	gap: var(--space-2xs);
-}
-
-.tint-option {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	min-width: 44px;
-	min-height: 44px;
-	padding: 0 var(--space-2xs);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--ink-2);
-	cursor: pointer;
-}
-
-.tint-option input {
-	position: absolute;
-	width: 1px;
-	height: 1px;
+.colo-base .colo-small {
 	margin: 0;
-	opacity: 0;
-	clip-path: inset(50%);
-}
-
-.tint-word {
-	background-image: linear-gradient(var(--ink), var(--ink));
-	background-repeat: no-repeat;
-	background-position: 0 100%;
-	background-size: 0 1.5px;
-	transition: background-size var(--dur-short) var(--ease-out);
-}
-
-.tint-option:hover,
-.tint-option:has(input:checked) {
-	color: var(--ink);
-}
-
-.tint-option:has(input:checked) .tint-word,
-.tint-option:hover .tint-word {
-	background-size: 100% 1.5px;
-}
-
-.tint-option:has(input:focus-visible) {
-	outline: 2px solid var(--focus);
-	outline-offset: 2px;
-	border-radius: var(--radius-control);
 }
 
 /* ───────── responsive chrome ───────── */
@@ -746,6 +730,13 @@ kbd,
 	/* doubled so it outranks each piece's own column span */
 	.cols.cols > * {
 		grid-column: 1 / -1;
+	}
+
+	/* one column: the links run along a line instead of down it */
+	.colo-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs) var(--space-lg);
 	}
 
 	/* the thumb index folds into a ribbon of inks along the top edge */
@@ -770,6 +761,10 @@ kbd,
 		border-radius: 0;
 		transform: scaleY(0.6);
 		transform-origin: top;
+	}
+
+	.thumbs a::before {
+		display: none;
 	}
 
 	.thumbs a span {
@@ -3357,15 +3352,15 @@ a.outcome:focus-visible .ln {
 		transform: translateY(-1px) scale(0.995);
 	}
 
-	:is(.theme-btn, .sound-btn) svg {
+	:is(.theme-btn, .sound-btn, .layout-btn) svg {
 		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	:is(.theme-btn, .sound-btn):hover svg {
+	:is(.theme-btn, .sound-btn, .layout-btn):hover svg {
 		transform: rotate(-10deg);
 	}
 
-	:is(.theme-btn, .sound-btn):active svg {
+	:is(.theme-btn, .sound-btn, .layout-btn):active svg {
 		transform: rotate(-10deg) scale(0.86);
 	}
 
@@ -3382,15 +3377,15 @@ a.outcome:focus-visible .ln {
 	}
 
 	/* the logo tile: the bolt tilts to the pointer, and presses in */
-	.brand img {
+	.brand-mark {
 		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	.brand:is(:hover, :focus-visible) img {
+	.brand:is(:hover, :focus-visible) .brand-mark {
 		transform: rotate(-7deg);
 	}
 
-	.brand:active img {
+	.brand:active .brand-mark {
 		transform: rotate(-7deg) scale(0.93);
 	}
 

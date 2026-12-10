@@ -1,7 +1,5 @@
-/* the lab's index is desktop only: wherever DESKTOP doesn't match, it
-   shows a note and a link to the portfolio instead (components/desktop-only).
-   strip opens anywhere, and runs sideways only where SIDEWAYS matches.
-   components/desktop-only.css and strip's css repeat them word for word */
+/* strip opens anywhere, and runs sideways only where SIDEWAYS matches.
+   strip's css repeats these queries word for word */
 
 /** room to stand the panels up, and a mouse or trackpad to drive them */
 export const DESKTOP =

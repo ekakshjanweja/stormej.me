@@ -23,10 +23,10 @@ export const PERSON = {
 	last: "janweja",
 	location: "delhi, india",
 	name: "ekaksh janweja",
-	role: "early-stage engineer",
+	role: "founding engineer",
 	subline:
-		"i work across product and engineering to turn messy ideas into fast, polished software that people actually use.",
-	tagline: "early-stage engineer building products from idea to production.",
+		"i work across product and engineering, turning messy ideas into fast, polished software that people actually use.",
+	tagline: "founding engineer building products from idea to production.",
 	/** used for the local clock */
 	timeZone: "Asia/Kolkata",
 } as const;
@@ -72,8 +72,8 @@ export const WORK: Job[] = [
 		slug: "bullzeye",
 		start: "2026-09",
 		summary:
-			"spatial capture and geometry on iphone lidar. depth, alignment and confidence for physical-world apps.",
-		tech: ["ios", "lidar", "arkit", "on-device"],
+			"the iphone pro's lidar reads a putting green and the app draws the line, the aim and the pace on it. when the scan isn't good enough to trust, it asks for another instead of guessing.",
+		tech: ["flutter", "swift", "arkit", "lidar"],
 	},
 	{
 		company: "fpv labs",
@@ -96,7 +96,7 @@ export const WORK: Job[] = [
 		slug: "digital-domi",
 		start: "2024-10",
 		summary:
-			"first mobile hire. built the flutter app for digital mailboxes from zero: features, bugs and everything in between.",
+			"first mobile hire. built the flutter mailbox app from zero for ios, android and web.",
 		tech: ["flutter", "dart"],
 	},
 	{
@@ -108,7 +108,7 @@ export const WORK: Job[] = [
 		slug: "merlin",
 		start: "2024-05",
 		summary:
-			"flutter at merlin and wallflower. new features, tighter ux, better dev workflows.",
+			"android widgets and shortcuts, a typed dart api client, and wallflower, an ai image-gen app i led.",
 		tech: ["flutter", "firebase", "kotlin", "jetpack glance"],
 	},
 	{
@@ -119,7 +119,7 @@ export const WORK: Job[] = [
 		slug: "team-black-box",
 		start: "2023-01",
 		summary:
-			"six months across ui, nlp and geo features. first custom ui, first skia.",
+			"three react native apps: a custom sips flow, natural-language reminder parsing and land plots drawn with skia.",
 		tech: ["react native", "skia", "firebase"],
 	},
 	{
@@ -159,6 +159,8 @@ export interface Project {
 /* in the order stormej.me/projects lists them */
 export const PROJECTS: Project[] = [
 	{
+		/* the full launch film, 1080p with sound, from the main site */
+		film: `${SITE}/videos/umber/launch.mp4`,
 		href: `${SITE}/projects/umber`,
 		image: withBase("/media/umber.webp"),
 		orientation: "landscape",
@@ -304,39 +306,44 @@ export const WRITING: Post[] = [
 		date: "2026-04-28",
 		href: `${SITE}/blog/mobile-ar-recorder-end-to-end`,
 		summary:
-			"a cross-platform ar recording pipeline with deterministic sampling, mcap serialization and reliable multipart uploads.",
-		title: "what we learned building a mobile ar recorder end-to-end",
+			"how we built a cross-platform ar recorder that lines up camera, imu and depth by timestamp, writes one mcap file and uploads it in parts.",
+		title: "mobile ar recording is a time sync problem",
 	},
 	{
 		date: "2026-03-11",
 		href: `${SITE}/blog/large-file-upload-system-flutter`,
 		summary:
-			"flaky networks, background execution and resumable uploads, made reliable.",
-		title: "what i learned making large uploads reliable in flutter",
+			"how we made large uploads in flutter resumable: the db as source of truth, one file at a time, adaptive concurrency and native background uploads on ios.",
+		title:
+			"large uploads in flutter are a state problem, not a network problem",
 	},
 	{
 		date: "2025-11-22",
 		href: `${SITE}/blog/flutter-dark-light-mode-valuenotifier`,
-		summary: "dark and light themes with nothing but a valuenotifier.",
-		title: "the cleanest way to do dark/light mode in flutter",
+		summary:
+			"a persisted theme toggle in flutter with ValueNotifier, ValueListenableBuilder and shared_preferences. no state-management package needed.",
+		title: "dark and light mode in flutter with just a valuenotifier",
 	},
 	{
 		date: "2023-09-30",
 		href: `${SITE}/blog/sih-23`,
-		summary: "govbuzz, and a hackathon that didn't go to plan.",
-		title: "sih'23",
+		summary:
+			"govbuzz, our ai grievance chatbot for dtu's internal sih'23 round: how we built it and why i think it didn't get shortlisted.",
+		title: "sih'23: building govbuzz and not making the cut",
 	},
 	{
 		date: "2023-08-10",
 		href: `${SITE}/blog/dtu-social`,
-		summary: "how dtu.social got built.",
-		title: "dtu.social",
+		summary:
+			"how aryan and i built a proximity chat app for dtu students with flutter, firebase and riverpod, and what went wrong along the way.",
+		title: "dtu.social: a proximity chat app in flutter and firebase",
 	},
 	{
 		date: "2023-07-02",
 		href: `${SITE}/blog/tbb-internship-exp`,
-		summary: "six months at team black box.",
-		title: "team black box internship",
+		summary:
+			"what i worked on in six months at team black box: react native apps, nlp-powered reminders, a skia geo-tracking app and a flutter workshop.",
+		title: "six months as a full-stack mobile intern at team black box",
 	},
 ];
 
@@ -347,8 +354,8 @@ export interface Reel {
 	cover: string;
 	date: string;
 	href: string;
-	/** 9:16 reel, 4:5 carousel, or a project's film loop */
-	kind: "reel" | "carousel" | "film";
+	/** 9:16 reel or 4:5 carousel */
+	kind: "reel" | "carousel";
 	/** the caption's first line, cleaned up */
 	title: string;
 	/** the reel itself, with its audio, 540px wide */
@@ -357,6 +364,9 @@ export interface Reel {
 
 /* the reels saved locally, so they can play (with sound) in the page */
 const SAVED = new Set([
+	"Df47XmOSDwd",
+	"DfuyBEqS1YU",
+	"DfkAdcrSwVC",
 	"De695u9iGL5",
 	"DefFgUrC4Si",
 	"DejyibXiKjs",
@@ -381,6 +391,9 @@ const reel = (
 
 /* stormej.studio, newest first */
 export const REELS: Reel[] = [
+	reel("Df47XmOSDwd", "reel", "2026-11-18", "they think i write good prompts"),
+	reel("DfuyBEqS1YU", "reel", "2026-11-14", "what do you even do all day?"),
+	reel("DfkAdcrSwVC", "reel", "2026-11-10", "things i'm building right now"),
 	reel("De695u9iGL5", "reel", "2026-10-25", "the desk is never done"),
 	reel("DewVeY2ixQP", "reel", "2026-10-21", "same code. better coffee."),
 	reel("DerCwzLCNFR", "reel", "2026-10-19", "this is dwarka"),
@@ -414,24 +427,6 @@ export const REELS: Reel[] = [
 export const PLAYABLE_REELS = REELS.filter(
 	(item): item is Reel & { video: string } => item.video !== undefined
 );
-
-/* the current projects' film loops, the home's three, beside the reels */
-const film = (slug: string, title: string): Reel & { video: string } => ({
-	cover: withBase(`/media/${slug === "aarthiqai" ? "aarthiq" : slug}.webp`),
-	date: "",
-	href: `${SITE}/projects/${slug}`,
-	kind: "film",
-	title,
-	video: withBase(`/media/${slug === "aarthiqai" ? "aarthiq" : slug}.mp4`),
-});
-
-/** what strip's first screen plays: the reels, then the project films */
-export const HERO_POOL = [
-	...PLAYABLE_REELS,
-	film("umber", "umber, the launch film"),
-	film("burrow", "burrow"),
-	film("aarthiqai", "aarthiq"),
-];
 
 export const STACK = [
 	"flutter",

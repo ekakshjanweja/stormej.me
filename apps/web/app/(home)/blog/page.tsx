@@ -3,7 +3,8 @@ import { PostRows } from "@/components/site/lists";
 import { PageHead, PageSection } from "@/components/site/page-head";
 import { listBlogs } from "@/lib/blog";
 
-const description = "writing on mobile development, side projects, and life";
+const description =
+	"long posts on mobile, uploads, ar capture and what broke along the way";
 
 export const metadata: Metadata = {
 	alternates: { canonical: "/blog" },

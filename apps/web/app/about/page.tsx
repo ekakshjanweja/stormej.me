@@ -11,7 +11,7 @@ import { TROVE_ENABLED } from "@/lib/trove-config";
 export const metadata: Metadata = {
 	alternates: { canonical: "/about" },
 	description:
-		"early-stage engineer building products from idea to production. mobile engineer at bullzeye.",
+		"founding engineer building products from idea to production. right now at bullzeye, on iphone lidar.",
 	title: "about",
 };
 
@@ -95,8 +95,8 @@ export default function AboutPage() {
 			]}
 			lede={
 				<>
-					early-stage engineer taking products from idea to production, simple
-					and fast. currently a mobile engineer at{" "}
+					founding engineer. i take products from idea to production and try to
+					keep them simple and fast. right now i'm at{" "}
 					<Ext href="https://bullzeyegolf.com/">bullzeye</Ext>.
 				</>
 			}
@@ -105,25 +105,25 @@ export default function AboutPage() {
 		>
 			<ul>
 				<li>
-					at bullzeye i build spatial capture and geometry systems on iphone
-					lidar: depth, alignment and confidence for physical-world
-					applications.
+					at bullzeye i work on putting-green capture with iphone lidar. the app
+					scans the green, decides whether the scan can be trusted, and only
+					then works out the putting line.
 				</li>
 				<li>
-					at <Ext href="https://www.fpvlabs.ai/">fpv labs</Ext> i built flutter
-					apps with arkit and arcore, plus multipart upload pipelines for field
-					data capture on ios and android.
+					at <Ext href="https://www.fpvlabs.ai/">fpv labs</Ext> i built the
+					flutter capture app on arkit and arcore, and the multipart upload
+					pipeline that gets field data off the phone.
 				</li>
 				<li>
-					worked on{" "}
+					i worked on{" "}
 					<Ext href="https://arxiv.org/abs/2605.05945">mobileego anywhere</Ext>,
-					open infrastructure and a 200-hour dataset for long horizon egocentric
-					video on commodity phones.
+					a preprint on open infrastructure and a 200-hour dataset for long
+					horizon egocentric video on commodity phones.
 				</li>
 				<li>
-					as founding mobile engineer at{" "}
-					<Ext href="https://digitaldomi.com/">digital domi</Ext> i led mobile
-					from scratch in flutter.
+					i was the first mobile hire at{" "}
+					<Ext href="https://digitaldomi.com/">digital domi</Ext> and built the
+					flutter app from zero.
 				</li>
 			</ul>
 
@@ -160,11 +160,10 @@ export default function AboutPage() {
 
 			<p>
 				before that i interned at{" "}
-				<Ext href="https://www.getmerlin.in/">merlin</Ext>, building features
-				for its flutter app,{" "}
-				<Ext href="https://teamblackbox.in/">team black box</Ext>, across ui,
-				nlp and geo features, and <Ext href="https://www.zuai.co/">zuai</Ext>,
-				my first internship.
+				<Ext href="https://www.getmerlin.in/">merlin</Ext> (features for its
+				flutter app), <Ext href="https://teamblackbox.in/">team black box</Ext>{" "}
+				(ui, nlp and geo features) and{" "}
+				<Ext href="https://www.zuai.co/">zuai</Ext>, my first internship.
 			</p>
 
 			<YearGraph />

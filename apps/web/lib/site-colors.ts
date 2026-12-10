@@ -47,16 +47,14 @@ const mode = (
 ): ModeColors => ({ accent, background, border, foreground, muted, surface });
 
 /**
- * Ready-made palettes for the vault: the site's three tints (statement 15),
- * with dark paper pitch black as tokens.css has it. Each passes WCAG AA for
+ * Ready-made palettes for the vault: warm, neutral and cool papers, with
+ * dark paper pitch black as tokens.css has it. Each passes WCAG AA for
  * ink and quiet ink against its paper in both modes (ratios in the
  * comments). The first, warm, is tokens.css itself, to the hex, and the
  * site's default.
  *
- * Precedence: a palette published from the vault sets the site's default
- * (its :root:not(.dark) / :root.dark override beats the plain tokens); a
- * visitor's saved tint wins over it (tokens.css keys the tints on
- * data-tint, one attribute more specific).
+ * Precedence: a palette published from the vault sets the site's colours
+ * (its :root:not(.dark) / :root.dark override beats the plain tokens).
  */
 export const COLOR_PRESETS: {
 	colors: SiteColors;
@@ -115,23 +113,23 @@ export const COLOR_PRESETS: {
 		label: "neutral",
 	},
 	{
-		// light: ink 17.0, quiet 5.2 · dark (pitch black): ink 18.1, quiet 7.7
+		// light: ink 17.1, quiet 5.2 · dark (pitch black): ink 18.1, quiet 7.7
 		colors: {
 			dark: mode(
 				"#000000",
-				"#eceef1",
-				"#16181b",
-				"#989da6",
-				"#25282d",
-				"#eceef1"
+				"#ebeef3",
+				"#15181c",
+				"#959ea8",
+				"#24282e",
+				"#ebeef3"
 			),
 			light: mode(
-				"#f8f9fb",
-				"#15171a",
-				"#eef0f3",
-				"#646971",
-				"#e1e4e9",
-				"#15171a"
+				"#f5fafe",
+				"#13171c",
+				"#ebf1f7",
+				"#606a75",
+				"#dde5ed",
+				"#13171c"
 			),
 			version: PALETTE_VERSION,
 		},

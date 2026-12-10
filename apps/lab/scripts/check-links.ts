@@ -1,10 +1,10 @@
-/* crawls every link on strip, the lab index, and the main site's header and
+/* crawls every link on strip and the main site's header and
    colophon (statement 17), and fails on any that leaves for stormej.me,
    answers 404 or points at an anchor the page doesn't have.
 
    one origin (dev, with the rewrites in both next configs on):
      ORIGIN=http://127.0.0.1:3210 bun scripts/check-links.ts
-   production builds, routed as vercel.json routes them (/experiments/* to
+   production builds, routed as vercel.json routes them (/strip and /strip/* to
    the lab, everything else to web):
      WEB_URL=http://127.0.0.1:3110 LAB_URL=http://127.0.0.1:3101 bun scripts/check-links.ts
    exits 1 on a failure */
@@ -20,15 +20,14 @@ if (!(WEB && LAB)) {
 /* the origin the pages are read on: links are judged against it */
 const HOME = ORIGIN ?? WEB;
 const PRODUCTION = /(^|\.)stormej\.me$/;
-const LAB_PATH = /^\/experiments\/.+/;
+const LAB_PATH = /^\/strip(?:[/?]|$)/;
 
 /* where a same-origin path is served: one origin, or the vercel routing */
 const served = (path: string) =>
 	ORIGIN ? `${ORIGIN}${path}` : `${LAB_PATH.test(path) ? LAB : WEB}${path}`;
 
 const PAGES = [
-	{ app: "lab", path: "/experiments/strip?spotify=demo", scope: "a[href]" },
-	{ app: "lab", path: "/experiments/lab", scope: "a[href]" },
+	{ app: "lab", path: "/strip?spotify=demo", scope: "a[href]" },
 	{
 		app: "web",
 		path: "/",
@@ -68,13 +67,6 @@ let links = 0;
 for (const page of PAGES) {
 	// biome-ignore lint/performance/noAwaitInLoops: one page at a time keeps the servers calm
 	const tab = await browser.newPage({ viewport: { height: 900, width: 1440 } });
-	await tab.addInitScript(() => {
-		try {
-			sessionStorage.setItem("strip:preloader-seen", "1");
-		} catch {
-			/* storage blocked: the page plays its intro */
-		}
-	});
 	const base = page.app === "lab" ? LAB : WEB;
 	const url = ORIGIN ? `${ORIGIN}${page.path}` : `${base}${page.path}`;
 	await tab.goto(url, { waitUntil: "load" });

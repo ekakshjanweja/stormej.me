@@ -17,7 +17,7 @@ interface ImageAsset {
 }
 
 const sources = new Set([
-	"/media/bullzeye_light.webp",
+	"/media/bullzeye.webp",
 	"/media/fpv_light.webp",
 	"/media/team-black-box.webp",
 	...PLAYABLE_REELS.map((reel) => reel.cover),
@@ -29,10 +29,12 @@ const sources = new Set([
 ]);
 
 const directories = await Promise.all(
-	["fpv-labs", "digital-domi", "merlin", "zuai"].map(async (company) => {
-		const directory = `cases/${company}`;
-		return { directory, files: await readdir(join(media, directory)) };
-	})
+	["bullzeye", "fpv-labs", "digital-domi", "merlin", "zuai"].map(
+		async (company) => {
+			const directory = `cases/${company}`;
+			return { directory, files: await readdir(join(media, directory)) };
+		}
+	)
 );
 for (const { directory, files } of directories) {
 	for (const file of files) {

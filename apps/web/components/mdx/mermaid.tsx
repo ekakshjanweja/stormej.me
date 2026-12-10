@@ -54,6 +54,10 @@ function siteThemeVariables() {
 		lineColor: muted,
 		mainBkg: card,
 		nodeBorder: muted,
+		/* notes would otherwise be mermaid's sticky-note yellow */
+		noteBkgColor: card,
+		noteBorderColor: token("--border"),
+		noteTextColor: foreground,
 		primaryBorderColor: muted,
 		primaryColor: card,
 		primaryTextColor: foreground,
@@ -86,6 +90,8 @@ export function Mermaid({ chart }: { chart: string }) {
 				// measure labels with the page's real font, or they get clipped
 				fontFamily: getComputedStyle(document.body).fontFamily,
 				securityLevel: "loose",
+				// one row of participant boxes, not a second copy at the bottom
+				sequence: { mirrorActors: false },
 				startOnLoad: false,
 				theme: "base",
 				themeCSS: DIAGRAM_CSS,

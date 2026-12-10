@@ -63,6 +63,24 @@ export interface WorkScreen {
 }
 
 const WORK_SCREENS: Record<string, WorkScreen[]> = {
+	bullzeye: [
+		{
+			alt: "bullzeye's play screen: read the 4th, five putts through the 3rd, and read this green",
+			caption: "play",
+			src: {
+				dark: "/images/bullzeye/bullzeye_play_dark.webp",
+				light: "/images/bullzeye/bullzeye_play.webp",
+			},
+		},
+		{
+			alt: "bullzeye's round card: five putts over three holes, one-putts and each hole's first putt",
+			caption: "the card",
+			src: {
+				dark: "/images/bullzeye/bullzeye_card_dark.webp",
+				light: "/images/bullzeye/bullzeye_card.webp",
+			},
+		},
+	],
 	"digital-domi": [
 		{
 			alt: "digital domi's inbox: scanned mail with an open mail action",
@@ -130,8 +148,8 @@ const WORK_SCREENS: Record<string, WorkScreen[]> = {
 			src: "/images/zuai/zuai_two.webp",
 		},
 	],
-	/* bullzeye and team black box have only their logos, no screens of the
-	   work, so their rows show no preview */
+	/* team black box has only its logo, no screens of the work, so its row
+	   shows no preview */
 };
 
 export const workScreens = (slug: string): WorkScreen[] =>

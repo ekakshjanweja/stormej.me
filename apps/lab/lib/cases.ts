@@ -663,7 +663,7 @@ export const CASES: Case[] = [
 			{ label: "speech starts above", metric: "-30 db" },
 			{ label: "replies as", metric: "text + audio" },
 		],
-		subtitle: "ai powered email client",
+		subtitle: "voice-first email client",
 		tldr: [
 			"voice-first email on flutter",
 			"gmail tools on cloudflare workers",

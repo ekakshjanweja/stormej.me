@@ -57,7 +57,6 @@ const ROUTES: Route[] = [
 	{ app: "web", name: "privacy", path: "/privacy" },
 	{ app: "web", name: "terms", path: "/terms" },
 	{ app: "web", expect: /status of 401/, name: "vault", path: "/vault" },
-	{ app: "web", name: "experiments", path: "/experiments" },
 	{
 		app: "web",
 		expect: /status of 404/,
@@ -66,13 +65,12 @@ const ROUTES: Route[] = [
 		status: 404,
 	},
 	{ app: "web", name: "dev-states", path: "/dev/states" },
-	{ app: "lab", name: "lab", path: "/experiments/lab" },
-	{ app: "lab", name: "strip", path: "/experiments/strip?lead=0" },
+	{ app: "lab", name: "strip", path: "/strip?lead=0" },
 	{
 		app: "lab",
 		expect: /status of 404/,
 		name: "strip-not-found",
-		path: "/experiments/strip/nowhere",
+		path: "/strip/nowhere",
 		status: 404,
 	},
 ];
@@ -111,30 +109,16 @@ const report = {
 	status: [] as { got: number; shot: string; want: number }[],
 };
 
-/* the paper's other tints (statement 15): these routes are shot again in
-   each, as a visitor who chose it sees them. TINTS=0 skips them */
-const TINTED = ["home", "blog-detail", "projects", "strip"];
-const TINTS = process.env.TINTS === "0" ? [] : (["neutral", "cool"] as const);
-type Tint = (typeof TINTS)[number];
-
-async function prime(page: Page, scheme: Scheme, tint?: Tint) {
-	/* skip the first-visit intros and pin the colour scheme and tint, on
-	   both apps */
-	await page.addInitScript(
-		([mode, paper]) => {
-			try {
-				sessionStorage.setItem("stormej.curtain", "1");
-				sessionStorage.setItem("strip:preloader-seen", "1");
-				localStorage.setItem("stormej.theme", mode);
-				if (paper) {
-					localStorage.setItem("stormej.tint", paper);
-				}
-			} catch {
-				/* storage blocked: the page renders its default */
-			}
-		},
-		[scheme, tint ?? ""] as const
-	);
+async function prime(page: Page, scheme: Scheme) {
+	/* skip the first-visit intros and pin the colour scheme, on both apps */
+	await page.addInitScript((mode) => {
+		try {
+			sessionStorage.setItem("stormej.curtain", "1");
+			localStorage.setItem("stormej.theme", mode);
+		} catch {
+			/* storage blocked: the page renders its default */
+		}
+	}, scheme);
 }
 
 async function readHeader(page: Page) {
@@ -160,11 +144,10 @@ async function shoot(
 	browser: Browser,
 	route: Route,
 	width: number,
-	scheme: Scheme,
-	tint?: Tint
+	scheme: Scheme
 ) {
 	const base = route.app === "web" ? WEB : LAB;
-	const shot = `${route.name}${tint ? `-${tint}` : ""}-${width}-${scheme}`;
+	const shot = `${route.name}-${width}-${scheme}`;
 	const context = await browser.newContext({
 		colorScheme: scheme,
 		deviceScaleFactor: 1,
@@ -174,7 +157,7 @@ async function shoot(
 		viewport: { height: width < 600 ? 844 : 900, width },
 	});
 	const page = await context.newPage();
-	await prime(page, scheme, tint);
+	await prime(page, scheme);
 	page.on("pageerror", (error) => {
 		report.errors.push({ error: error.message.slice(0, 200), shot });
 	});
@@ -287,25 +270,9 @@ async function main() {
 		);
 		await sheet(route);
 	}
-	const tinted = routes.filter((route) => TINTED.includes(route.name));
-	for (const tint of TINTS) {
-		for (const route of tinted) {
-			// biome-ignore lint/performance/noAwaitInLoops: routes run one after another on purpose
-			await Promise.all(
-				WIDTHS.flatMap((width) =>
-					SCHEMES.map((scheme) => shoot(browser, route, width, scheme, tint))
-				)
-			);
-		}
-	}
 	await browser.close();
 	await writeFile(join(out, "report.json"), JSON.stringify(report, null, 2));
-	const expected =
-		(routes.length +
-			TINTS.length *
-				routes.filter((route) => TINTED.includes(route.name)).length) *
-		WIDTHS.length *
-		SCHEMES.length;
+	const expected = routes.length * WIDTHS.length * SCHEMES.length;
 	console.log(
 		`${report.shots.length} of ${expected} shots, ${report.overflow.length} overflowing, ${report.status.length} wrong status, ${report.errors.length} errors -> ${out}`
 	);

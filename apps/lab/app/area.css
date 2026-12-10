@@ -1,0 +1,961 @@
+/* strip in stormej.me's language. stacked (phones, tablets, small windows,
+   reduced motion) every part of the strip is one of the site's areas: the
+   .wrap container on the 12 columns, its ink mark and a line in the first
+   three, the body in the other nine (site.css's .area, .area-side,
+   .area-body), and the hero is the site's hero. sideways the same sections
+   stand up as panels; that layout is the SIDEWAYS query at the end, which
+   is the one in _lib/gsap.ts, word for word. */
+
+/* ─── the page ───────────────────────────────────────────── */
+
+/* stacked, nothing may pull the page sideways: the faces' closed cards sit
+   past the edge until they open */
+@media not all and (min-width: 1200px) and (min-height: 600px) and (
+		hover: hover
+	) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	#strip-main {
+		overflow-x: clip;
+	}
+}
+
+/* strip's opened films are dialogs that share a name with the site's film
+   cards (site.css .film is a grid). a dialog keeps a dialog's display:
+   hidden until it opens */
+dialog.film {
+	display: block;
+	gap: 0;
+}
+
+dialog.film:not([open]) {
+	display: none;
+}
+
+/* the hero opens the page right under the header, the first area's rule
+   is the only line above it */
+.s-intro {
+	padding-top: var(--space-2xl);
+}
+
+/* ─── hero ───────────────────────────────────────────────── */
+
+.s-kicker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+	margin-bottom: var(--space-lg);
+}
+
+.s-kicker .note {
+	max-width: none;
+}
+
+.s-intro .statement {
+	max-width: 16ch;
+}
+
+/* the clip's own width / height: a portrait clip
+   stands 15rem wide, a landscape one takes up to the same area's width */
+.s-hero-figure {
+	--clip-ratio: 0.5625;
+
+	grid-column: 9 / span 4;
+	justify-self: end;
+	width: 100%;
+	max-width: calc(26.67rem * min(1, var(--clip-ratio)));
+	margin: 0;
+}
+
+/* the hero's reel (hero-reel.tsx): it sizes itself */
+.s-hero-reels {
+	align-self: end;
+	max-width: none;
+}
+
+/* stacked on a wide screen, the reel keeps the size it has sideways, as
+   wide as its column allows, and the words sit centred against it */
+@media (min-width: 901px) {
+	.s-intro {
+		align-items: center;
+	}
+
+	.s-hero-figure {
+		max-width: calc(min(70vh, 40rem) * min(0.9, var(--clip-ratio)));
+	}
+
+	.s-hero-reels {
+		align-self: center;
+	}
+
+	.s-hero-reels .hr {
+		width: 100%;
+	}
+}
+
+/* the reel you can drag (hero-reel.tsx): a plate that lifts off the
+   page, leaving fading stills behind it */
+.drag-area {
+	position: relative;
+	aspect-ratio: var(--clip-ratio);
+}
+
+.drag-label {
+	position: absolute;
+	top: calc(-1 * var(--space-lg));
+	left: 0;
+	font-family: var(--font-label);
+	font-size: var(--text-micro);
+	color: var(--ink-3);
+}
+
+.drag-trail,
+.drag-frame {
+	position: absolute;
+	inset: 0;
+}
+
+.drag-trail > * {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	border-radius: var(--radius-plate);
+}
+
+.drag-inner {
+	position: absolute;
+	inset: 0;
+}
+
+.drag-inner img,
+.drag-inner video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	user-select: none;
+	object-fit: cover;
+}
+
+.drag-inner video {
+	opacity: 0;
+	transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.drag-inner video[data-playing] {
+	opacity: 1;
+}
+
+/* only a mouse picks it up, and only with motion allowed: anywhere else
+   there's nothing to grab and no label asking to */
+@media (hover: hover) and (pointer: fine) and (
+		prefers-reduced-motion: no-preference
+	) {
+	.drag-frame {
+		touch-action: none;
+		cursor: grab;
+	}
+
+	.drag-frame:active {
+		cursor: grabbing;
+	}
+}
+
+@media not all and (hover: hover) and (pointer: fine) and (
+		prefers-reduced-motion: no-preference
+	) {
+	.drag-label {
+		display: none;
+	}
+}
+
+.s-hero-caption {
+	display: block;
+	margin-top: var(--space-xs);
+	color: var(--ink-3);
+}
+
+.s-hero-caption .ln {
+	font-family: var(--font-label);
+}
+
+/* ─── what i do ──────────────────────────────────────────── */
+
+/* four words in a row, each over the work that shows it. a quiet slash
+   sits in the gap between two words, so the words still read as one line */
+.s-words {
+	--word-gap: var(--space-2xl);
+	display: grid;
+	grid-template-columns: repeat(4, max-content);
+	gap: var(--space-xl) var(--word-gap);
+	margin-bottom: var(--space-xl);
+	list-style: none;
+}
+
+.s-word {
+	position: relative;
+	display: grid;
+	gap: var(--space-sm);
+	align-content: start;
+}
+
+.s-word-mask {
+	display: block;
+	overflow: hidden;
+}
+
+.s-word-mask > span,
+.s-word + .s-word::before {
+	display: block;
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+}
+
+/* reach for a word and a marker stroke draws under it in its own tab
+   colour. it runs under the letters, never behind them, so the ink reads
+   the same in light and dark */
+.s-word-mask > span {
+	background: linear-gradient(
+			177deg,
+			transparent 0 84%,
+			var(--c) 84% 96%,
+			transparent 96%
+		)
+		0 0 / 0 100% no-repeat;
+	transition: background-size var(--dur-short) var(--ease-out);
+}
+
+.s-word:is(:hover, :focus-within) .s-word-mask > span {
+	background-size: 100% 100%;
+}
+
+.s-word + .s-word::before {
+	position: absolute;
+	top: 0;
+	left: calc(var(--word-gap) / -2);
+	color: var(--ink-3);
+	content: "/";
+	translate: -50% 0;
+}
+
+/* the work under each word: quiet names, underlined when reached for */
+.s-word-work {
+	display: grid;
+	gap: 0.15rem;
+	justify-items: start;
+	list-style: none;
+}
+
+.s-word-work a {
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	text-decoration: none;
+	background-image: linear-gradient(var(--ink), var(--ink));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 1px;
+	transition:
+		color var(--dur-micro) var(--ease-out),
+		background-size var(--dur-short) var(--ease-out);
+}
+
+.s-word-work a:is(:hover, :focus-visible) {
+	color: var(--ink);
+	background-size: 100% 1px;
+}
+
+/* on a phone the four sit two by two, so no line starts on a slash */
+@media (max-width: 640px) {
+	.s-words {
+		--word-gap: var(--space-xl);
+		grid-template-columns: repeat(2, max-content);
+	}
+
+	.s-word:nth-child(odd)::before {
+		content: none;
+	}
+}
+
+/* ─── work ───────────────────────────────────────────────── */
+
+.s-work-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: var(--space-xl) var(--space-2xl);
+	align-items: start;
+}
+
+.s-glance-col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-lg);
+	align-self: start;
+}
+
+.s-stats {
+	display: flex;
+	gap: var(--space-xl);
+	padding: 0;
+	border: 0;
+}
+
+.s-stats dt {
+	font-size: var(--text-small);
+	color: var(--ink-3);
+}
+
+.s-stats dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+/* the year's contributions, the way the about area heads its graph, with
+   the year's days under the line */
+.s-github {
+	padding-top: var(--space-md);
+	margin: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.s-github .year-head {
+	margin-bottom: 0;
+}
+
+/* the graph is small here, so its steps of ink run darker than the about
+   area's texture: still only ink in the paper, no green and no tab colour,
+   but a busy week reads at a glance in light and dark */
+.s-github-year .yt-0 {
+	fill: color-mix(in oklab, var(--ink) 7%, var(--paper));
+}
+
+.s-github-year .yt-1 {
+	fill: color-mix(in oklab, var(--ink) 24%, var(--paper));
+}
+
+.s-github-year .yt-2 {
+	fill: color-mix(in oklab, var(--ink) 42%, var(--paper));
+}
+
+.s-github-year .yt-3 {
+	fill: color-mix(in oklab, var(--ink) 62%, var(--paper));
+}
+
+.s-github-year .yt-4 {
+	fill: color-mix(in oklab, var(--ink) 85%, var(--paper));
+}
+
+.s-tabs-hint {
+	margin: 0 0 calc(-1 * var(--space-sm));
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.s-work-panel {
+	display: flex;
+	gap: var(--space-xl);
+	align-items: flex-start;
+}
+
+.s-shots {
+	position: relative;
+	flex: none;
+	width: clamp(150px, 16vw, 220px);
+	aspect-ratio: 1170 / 2532;
+	margin-bottom: 1.5rem;
+}
+
+.s-process-meta {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+	align-items: flex-start;
+	min-width: 0;
+	max-width: 22rem;
+}
+
+.s-caption {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+.s-caption span:first-child {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.s-process-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+}
+
+.s-process-title > span {
+	display: block;
+}
+
+.s-process-title .s-process-sub {
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.5;
+	color: var(--ink-2);
+	letter-spacing: 0;
+}
+
+.s-process-text {
+	max-width: 44ch;
+	font-size: var(--text-small);
+	line-height: 1.55;
+	color: var(--ink-2);
+}
+
+.s-detail {
+	margin-top: var(--space-2xs);
+}
+
+/* ─── projects ───────────────────────────────────────────── */
+
+.s-builds-body {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: var(--space-xl);
+	align-items: start;
+}
+
+.s-builds .hm-feature {
+	max-width: none;
+}
+
+.hm-feature-more {
+	align-self: flex-start;
+	margin-top: var(--space-sm);
+}
+
+.s-more-link {
+	align-self: flex-start;
+	font-size: var(--text-small);
+	color: var(--ink);
+}
+
+/* ─── about ──────────────────────────────────────────────── */
+
+/* stacked, the faces sit in a row in the margin, under the mark and its
+   line, so they never cover the words (reading.css lays them out) */
+.area-side .faces {
+	margin-top: var(--space-sm);
+}
+
+.s-slogan {
+	max-width: 18ch;
+}
+
+/* ─── on rotation ────────────────────────────────────────── */
+
+.ab-spin .note {
+	max-width: 30ch;
+}
+
+.ab-spin .area-title {
+	max-width: 26ch;
+}
+
+/* wide enough, the four sit in one row */
+@media (min-width: 901px) {
+	.ab-spin .rec-crate {
+		grid-template-columns: repeat(4, minmax(0, 9.5rem));
+	}
+}
+
+/* the now-playing line, as a quiet row with the site's corners */
+.np {
+	border-color: var(--rule-2);
+	border-radius: var(--radius-control);
+}
+
+/* ─── contact ────────────────────────────────────────────── */
+
+.s-outro .statement {
+	margin-bottom: var(--space-xl);
+}
+
+.s-outro .actions {
+	margin-top: 0;
+}
+
+/* ─── not found ──────────────────────────────────────────── */
+
+.lost-stage {
+	display: grid;
+	justify-items: start;
+	width: fit-content;
+	margin: 0 0 var(--space-md);
+	font-family: var(--font-display);
+	font-size: var(--text-figure);
+	line-height: 0.9;
+	user-select: none;
+}
+
+.lost-register-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	align-items: center;
+	margin-top: var(--space-xl);
+}
+
+.lost-register-row .note {
+	max-width: 36ch;
+}
+
+/* ─── the buttons' motion ────────────────────────────────── */
+
+/* a .btn that fills with liquid ink (liquid-button.tsx) */
+.liquid {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.liquid-ink {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: var(--ink);
+}
+
+.liquid-text {
+	transition: color var(--dur-long) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.liquid:hover .liquid-text {
+		color: var(--on-solid);
+	}
+}
+
+/* with less motion asked for, it just fills */
+@media (prefers-reduced-motion: reduce) {
+	.liquid:hover {
+		color: var(--on-solid);
+		background: var(--ink);
+	}
+}
+
+/* a .btn that fills from below on hover (magnetic.tsx):
+   the line buttons fill with ink, the solid one with its area's ink */
+.magnetic {
+	display: inline-block;
+}
+
+.magnetic > .btn,
+.magnetic > .email > .btn {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.magnetic-fill {
+	position: absolute;
+	inset: -50% -10%;
+	z-index: -1;
+	background: var(--ink);
+	border-radius: 50%;
+	transform: translateY(75%);
+}
+
+.btn-solid .magnetic-fill {
+	background: var(--c, var(--ink-about));
+}
+
+.magnetic-text {
+	position: relative;
+	display: inline-block;
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) {
+	.btn-line:hover .magnetic-text {
+		color: var(--on-solid);
+	}
+
+	.btn-solid:hover .magnetic-text {
+		color: var(--on-mark);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn:hover .magnetic-fill {
+		transform: none;
+	}
+}
+
+/* ─── the email card ─────────────────────────────────────── */
+
+/* it opens over its button, out of a grid of cells in the strip's ink,
+   with the address and its actions set in ink on top (email-popover.tsx) */
+.email {
+	position: relative;
+	display: inline-block;
+}
+
+.email-trigger.ln {
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.email-panel {
+	position: absolute;
+	bottom: calc(100% + var(--space-xs));
+	left: 0;
+	z-index: 45;
+	display: grid;
+	width: 18rem;
+	height: 9rem;
+}
+
+.email-cells {
+	display: grid;
+	grid-area: 1 / 1;
+	grid-template-rows: repeat(3, 1fr);
+	grid-template-columns: repeat(5, 1fr);
+}
+
+.email-cells span {
+	background: var(--accent);
+	border-radius: var(--radius-inner);
+}
+
+/* positioned, so it paints over the filtered cells even when no motion
+   has lifted it into its own layer */
+.email-body {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	grid-area: 1 / 1;
+	gap: var(--space-sm);
+	justify-content: center;
+	padding: var(--space-md) var(--space-lg);
+	color: var(--ink);
+}
+
+.email-address {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.1;
+}
+
+.email-actions {
+	display: flex;
+	gap: var(--space-md);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+}
+
+.email-action {
+	padding: 0;
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklab, var(--ink) 45%, transparent);
+	text-underline-offset: 3px;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.email-actions :focus-visible {
+	outline-color: var(--ink);
+}
+
+/* ─── the sign-off: five tab colours, drawn across ─────── */
+.s-sign-off {
+	display: flex;
+	gap: var(--space-xs);
+	margin: var(--space-md) 0 var(--space-lg);
+}
+
+/* each stroke can be plucked (home.tsx), so it reaches past its thin
+   band for the pointer */
+.s-sign-off > span {
+	position: relative;
+	display: block;
+	width: var(--space-2xl);
+	height: var(--space-xs);
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transform: rotate(-1.1deg) skewX(-7deg);
+}
+
+.s-sign-off > span::after {
+	position: absolute;
+	inset: -0.75rem -0.125rem;
+	content: "";
+}
+
+/* ─── narrower ───────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+	.s-work-grid,
+	.s-builds-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 900px) {
+	/* the margin runs as one line over the body here, so the faces take a
+	   line of their own under it, and their cards open from the gutter */
+	.area-side .faces {
+		grid-row: 2;
+		grid-column: 1 / span 2;
+		margin-top: 0;
+	}
+
+	.s-hero-figure {
+		justify-self: start;
+	}
+
+	/* stacked under the words, the reel fills the column, so both its edges
+	   sit on the text's, up to a size that still fits on one screen */
+	.s-hero-reels .hr {
+		width: min(100%, 24rem);
+	}
+}
+
+@media (max-width: 640px) {
+	.s-intro {
+		padding-top: var(--space-xl);
+		padding-bottom: var(--space-2xl);
+	}
+
+	.s-work-panel {
+		gap: var(--space-lg);
+	}
+
+	.s-shots {
+		width: 40%;
+	}
+}
+
+/* ─── sideways ───────────────────────────────────────────── */
+
+@media (min-width: 1200px) and (min-height: 600px) and (hover: hover) and (
+		pointer: fine
+	) and (prefers-reduced-motion: no-preference) {
+	/* the header stays pinned over the panels, which leave room for it */
+	.nav {
+		position: fixed;
+		inset: 0 0 auto;
+	}
+
+	.lost {
+		padding-top: var(--header-h);
+	}
+
+	/* each section is one panel: the margin a narrow column at its left,
+	   the body beside it, the whole thing centred in the screen's height */
+	.sw-track > .wrap {
+		max-width: none;
+		margin-inline: 0;
+	}
+
+	.sw-track > .s-area,
+	.sw-track > .s-intro {
+		grid-template-columns: 12rem auto;
+		column-gap: clamp(2rem, 4vw, 4rem);
+		align-content: center;
+		align-items: start;
+		width: max-content;
+		padding: calc(var(--header-h) + 4vh) clamp(3rem, 6vw, 6rem) 9vh;
+		border-top: 0;
+		border-left: 1px solid var(--rule);
+	}
+
+	.sw-track > .s-area > .area-side,
+	.sw-track > .s-area > .area-body {
+		grid-column: auto;
+	}
+
+	/* the panel, not the margin, is what the faces scatter across */
+	.sw-track .area-side-in {
+		position: static;
+	}
+
+	/* the hero keeps the header's edges: the words on its left edge, the
+	   reel's right edge on its right */
+	.sw-track > .s-intro {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 6vw;
+		align-items: center;
+		width: 100vw;
+		padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
+		border-left: 0;
+	}
+
+	.sw-track .hero-copy,
+	.sw-track .s-hero-figure {
+		grid-column: auto;
+	}
+
+	/* the clip sets the figure's width, so its caption wraps under it, and
+	   the reel fills it: big enough to carry the first screen */
+	.sw-track .s-hero-figure {
+		width: calc(min(70vh, 40rem) * min(0.9, var(--clip-ratio)));
+		max-width: none;
+	}
+
+	.sw-track .s-hero-reels .hr {
+		width: 100%;
+	}
+
+	.sw-track .s-intro .statement {
+		font-size: min(var(--text-display), 10vh);
+	}
+
+	.sw-track .s-expert .area-body {
+		width: max-content;
+	}
+
+	.sw-track .s-word-mask > span,
+	.sw-track .s-word + .s-word::before {
+		font-size: min(var(--text-h1), 7vh);
+	}
+
+	.sw-track .s-work-grid {
+		grid-template-columns: 19rem auto;
+	}
+
+	.sw-track .s-shots {
+		width: auto;
+		height: min(52vh, 30rem);
+	}
+
+	/* the list hangs from the film's top edge, beside it */
+	.sw-track .s-builds-body {
+		display: flex;
+		gap: var(--space-xl);
+		align-items: flex-start;
+	}
+
+	/* every project's stage is the same width, so switching never changes
+	   how long the strip is */
+	.sw-track .s-builds .hm-feature {
+		width: calc(36vh * 16 / 9);
+	}
+
+	.sw-track .s-builds .hm-feature-frame {
+		width: auto;
+		height: 36vh;
+	}
+
+	.sw-track .s-builds .hm-feature-film {
+		width: 100%;
+		height: auto;
+	}
+
+	.sw-track .s-builds .hm-list {
+		width: 15rem;
+	}
+
+	.sw-track .s-contact .area-body {
+		width: min(50vw, 44rem);
+	}
+
+	.sw-track .s-contact .statement {
+		font-size: min(var(--text-display), 11vh);
+	}
+
+	.sw-track .ab-spin {
+		padding-right: 14vw;
+	}
+
+	.sw-track .area-title {
+		margin-bottom: var(--space-lg);
+	}
+}
+
+/* stacked, strip is a page like any other and the site's thumb index tells
+   where you are; its own vertical progress rule would only be a stray line
+   beside the text. sideways, the horizontal progress stays */
+.progress[data-axis="y"] {
+	display: none;
+}
+
+/* media lies flat on the page, as on the main site */
+.face,
+.hm-loose {
+	box-shadow: none;
+}
+
+/* a text-link action that is a button (back to the start, line up) */
+.s-link-button {
+	padding: 0;
+	font: inherit;
+	font-size: var(--text-small);
+	font-weight: 500;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+/* the magnetic fill floods a solid button, which clips it; a text link
+   floods its own ink stroke instead, so it keeps the pull but no fill */
+.magnetic .ln .magnetic-fill {
+	display: none;
+}
+
+/* spotify not answering is a quiet line, not a box that reads as broken */
+.rec-quiet {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.3;
+	color: var(--ink);
+}
+
+.rec-quiet .label {
+	display: block;
+	margin-top: var(--space-xs);
+}
+
+/* in dark the tiles go deep sky instead of glaring light */
+.dark .s-logo {
+	background: color-mix(in oklab, var(--ink-work) 36%, var(--paper));
+}
+
+/* a dark film on pitch black keeps its edge */
+.dark .hm-feature-media {
+	box-shadow: 0 0 0 1px var(--rule-2);
+}
+
+/* light app screens don't glare out of dark paper */
+.dark .cycle-screen img {
+	filter: brightness(0.86);
+}
+
+/* sideways, the reading progress rides 2.25rem off the bottom edge; the
+   colophon's last line stands clear of it */
+@media (min-width: 1200px) {
+	.colophon {
+		padding-bottom: var(--space-2xl);
+	}
+}

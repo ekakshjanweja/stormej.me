@@ -15,7 +15,7 @@ layout) plus the `orbit/` or `studio/` route folder. They still import the
 shared `@/lib/*` and `@/components/*` modules (`lib/motion.ts` is only used by
 orbit and stays in `lib/` for that reason).
 
-Old links (`/experiments/orbit/*`, `/experiments/studio/*`) redirect to strip.
+Old links (`/experiments/orbit/*`, `/experiments/studio/*`) redirect to `/strip`.
 
 ## restore one
 

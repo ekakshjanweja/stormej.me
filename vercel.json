@@ -14,7 +14,13 @@
   },
   "rewrites": [
     {
-      "source": "/experiments/(.+)",
+      "source": "/strip",
+      "destination": {
+        "service": "lab"
+      }
+    },
+    {
+      "source": "/strip/(.*)",
       "destination": {
         "service": "lab"
       }

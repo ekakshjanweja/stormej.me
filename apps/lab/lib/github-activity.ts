@@ -85,12 +85,18 @@ const CONTRIBUTIONS =
 	"https://github-contributions-api.jogruber.de/v4/ekakshjanweja";
 const TIMEOUT_MS = 8000;
 
-export type YearTotal = Pick<ActivityYear, "total" | "year">;
+export interface YearTotal {
+	/** each finished day's github intensity (0 to 4), from january 1 on */
+	levels: number[];
+	total: number;
+	year: number;
+}
 
 const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
 
-/** the year's count over days before today (UTC); on january 1 that's
-    last year's whole count. null when github's numbers don't come back */
+/** the year's count over days before today (UTC), with each of those
+    days' intensity for the graph; on january 1 that's last year's whole
+    year. null when github's numbers don't come back */
 const readYearTotal = unstable_cache(
 	async (today: string): Promise<YearTotal | null> => {
 		const response = await fetch(CONTRIBUTIONS, {
@@ -106,12 +112,14 @@ const readYearTotal = unstable_cache(
 		}
 		const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - DAY_MS);
 		const year = yesterday.getUTCFullYear();
-		const total = data.contributions
+		const days = data.contributions
 			.filter((day) => day.date.startsWith(`${year}-`) && day.date < today)
-			.reduce((sum, day) => sum + day.count, 0);
-		return { total, year };
+			.sort((left, right) => left.date.localeCompare(right.date));
+		const total = days.reduce((sum, day) => sum + day.count, 0);
+		const levels = days.map((day) => Math.min(4, Math.max(0, day.level)));
+		return { levels, total, year };
 	},
-	["github-year-total"],
+	["github-year-activity"],
 	{ revalidate: 86_400 }
 );
 

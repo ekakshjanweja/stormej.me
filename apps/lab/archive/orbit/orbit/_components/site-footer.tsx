@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LAB_INDEX, withBase } from "@/lib/base";
+import { withBase } from "@/lib/base";
 import { PERSON, SITE, SOCIALS } from "@/lib/profile";
 import { ROUTES, WORLD_ORDER, WORLDS } from "../_lib/content";
 import { OutLink } from "./out-link";
@@ -39,7 +39,7 @@ export function SiteFooter() {
 				</ul>
 				<p className="footer-note">
 					{PERSON.location}. an experiment from{" "}
-					<a href={withBase(LAB_INDEX)}>the lab</a>; the real site is{" "}
+					<a href={withBase("/")}>strip</a>; the real site is{" "}
 					<a href={SITE}>stormej.me</a>.
 				</p>
 			</div>

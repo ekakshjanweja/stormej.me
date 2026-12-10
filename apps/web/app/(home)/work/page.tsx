@@ -38,9 +38,9 @@ export default function WorkPage() {
 			<PageHead
 				area="work"
 				label="work"
-				lede="the teams i've built for, from internships to founding roles. each one opens into what i did there."
+				lede="the teams i've built for. each one opens into what i did there."
 				note={`${items.length} roles, ${first} to now`}
-				title="mostly mobile, from the first hire up"
+				title="from flutter intern to founding engineer"
 			/>
 			<PageSection area="work">
 				<WorkRows items={items} />

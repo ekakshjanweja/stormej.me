@@ -131,13 +131,7 @@ export async function renderOg({ kind, meta, title }: RenderOgOptions) {
 		>
 			<div style={{ alignItems: "center", display: "flex", gap: 18 }}>
 				{/* biome-ignore lint/performance/noImgElement: satori renders plain img, not next/image */}
-				<img
-					alt=""
-					height={52}
-					src={src}
-					style={{ borderRadius: 13 }}
-					width={52}
-				/>
+				<img alt="" height={52} src={src} width={52} />
 				<span style={{ fontFamily: "Erode", fontSize: 36 }}>stormej</span>
 			</div>
 

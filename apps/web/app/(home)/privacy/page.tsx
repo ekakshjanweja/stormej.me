@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 
 const description =
-	"what stormej.me collects, stores, and ignores — short version.";
+	"what stormej.me collects, what it stores and what it ignores. the short version.";
 
 export const metadata: Metadata = {
 	alternates: { canonical: "/privacy" },

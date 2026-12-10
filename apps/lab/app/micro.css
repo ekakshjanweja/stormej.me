@@ -1,0 +1,50 @@
+/* micro-interactions, everywhere on the strip: presses give a little,
+   arrows lean toward where they go, clicks leave a mark */
+
+/* a press sinks a touch, then springs back on release */
+a,
+button,
+summary {
+	transition-timing-function: var(--ease-out);
+	transition-duration: 160ms;
+	transition-property:
+		transform, color, background-color, border-color, opacity;
+}
+
+a:active,
+button:not(:disabled):active,
+summary:active {
+	transform: scale(0.97);
+}
+
+/* tiles press as a whole; their frame dips a little further */
+.hm-feature-frame:active,
+.hr-face:active {
+	transform: scale(0.96);
+	transition-duration: 120ms;
+}
+
+/* arrows lean toward where they go */
+.s-more-link,
+.page-next-link {
+	display: inline-block;
+}
+
+@media (hover: hover) {
+	.s-more-link:hover,
+	.page-next-link:hover {
+		transform: translateX(0.3rem);
+	}
+
+	/* the play badge on a reel square pops as the square grows */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	a:active,
+	button:not(:disabled):active,
+	summary:active,
+	.hm-feature-frame:active,
+	.hr-face:active {
+		transform: none;
+	}
+}

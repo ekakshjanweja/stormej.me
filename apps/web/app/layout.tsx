@@ -3,6 +3,7 @@ import "./globals.css";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { Colophon } from "@/components/site/colophon";
 import { DrawOn } from "@/components/site/draw-on";
+import { HoverSound } from "@/components/site/hover-sound";
 import { PressFeedback } from "@/components/site/press-feedback";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThumbIndex } from "@/components/site/thumb-index";
@@ -12,7 +13,6 @@ import { ThemeProvider } from "@/lib/providers/theme-provider";
 import { buildWebSiteSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
 import { colorsCss, DEFAULT_COLORS, sameColors } from "@/lib/site-colors";
 import { getSiteColors } from "@/lib/site-colors.server";
-import { TINT_GATE } from "@/lib/tint";
 import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 		description: SITE_TAGLINE,
 		images: [
 			{
-				alt: `ekaksh janweja — ${SITE_TAGLINE}`,
+				alt: `ekaksh janweja, ${SITE_TAGLINE}`,
 				height: 630,
 				url: "https://www.stormej.me/og/home",
 				width: 1200,
@@ -109,10 +109,6 @@ export default async function RootLayout({
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed one-line gate, no user input
 					dangerouslySetInnerHTML={{ __html: JS_GATE }}
 				/>
-				<script
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed one-line gate: the saved tint, before the first paint
-					dangerouslySetInnerHTML={{ __html: TINT_GATE }}
-				/>
 				<style
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: generated from validated #rrggbb colours only (lib/site-colors.ts)
 					dangerouslySetInnerHTML={{
@@ -149,6 +145,7 @@ export default async function RootLayout({
 									{/* every route's strokes draw on as they arrive */}
 									<DrawOn />
 									<PressFeedback />
+									<HoverSound />
 								</div>
 							</RealtimeProvider>
 						</RootProvider>

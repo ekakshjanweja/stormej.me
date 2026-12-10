@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 
 const description =
-	"house rules for stormej.me — personal site, private vault, no warranty.";
+	"house rules for stormej.me: a personal site, a private vault, no warranty.";
 
 export const metadata: Metadata = {
 	alternates: { canonical: "/terms" },

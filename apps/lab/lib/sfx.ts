@@ -32,6 +32,9 @@ export const SFX_VOLUME = 1;
 const FLOOR = 0.0001;
 const MIN_INTERVAL_MS = 70;
 const MAX_DELAY_MS = 200;
+/* the sign-off's five strokes, as strings: a major pentatonic from c5, so
+   any order they're plucked in sounds like a tune */
+const PLUCK_HZ = [523.25, 587.33, 659.25, 783.99, 880] as const;
 const SCROLL_INTERVAL_MS = 600;
 /* the same cue again within this long is dropped; different cues layer */
 const CUE_INTERVAL_MS: Partial<Record<SfxCue, number>> = {
@@ -392,6 +395,36 @@ class InterfaceAudio {
 	}
 
 	/** wakes the audio on a real gesture, so hovers can be heard after it */
+	/** one plucked note, the `step`th of the sign-off's scale */
+	async pluck(step: number): Promise<void> {
+		const requested = performance.now();
+		if (!this.canPlay()) {
+			return;
+		}
+		const { generation } = this;
+		try {
+			const context = this.getContext();
+			if (context.state === "suspended") {
+				await context.resume();
+			}
+			if (
+				context.state !== "running" ||
+				generation !== this.generation ||
+				performance.now() - requested > MAX_DELAY_MS ||
+				!this.canPlay()
+			) {
+				return;
+			}
+			this.syncOutput();
+			const note = PLUCK_HZ[step % PLUCK_HZ.length] ?? PLUCK_HZ[0];
+			/* the string, then a faint octave over it for the pick */
+			this.tone(note, note * 0.997, 0.55, 0, 0.12);
+			this.tone(note * 2, note * 2, 0.12, 0, 0.035);
+		} catch {
+			// no audio here; the stroke still wobbles
+		}
+	}
+
 	async unlock(): Promise<void> {
 		if (!this.canPlay()) {
 			return;
@@ -429,6 +462,11 @@ class InterfaceAudio {
 }
 
 export const interfaceAudio = new InterfaceAudio();
+
+/** a note for a plucked sign-off stroke; the same settings gate it */
+export const playPluck = async (step: number): Promise<void> => {
+	await interfaceAudio.pluck(step);
+};
 
 /** Pair a cue with its visible interaction; shared settings gate playback. */
 export const playSfx = async (cue: SfxCue): Promise<void> => {

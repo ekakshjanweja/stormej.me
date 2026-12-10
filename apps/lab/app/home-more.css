@@ -1,0 +1,704 @@
+/* the middle of the home strip: at a glance, builds, reels, latest notes.
+   stacked first; the sideways sizes sit under the SIDEWAYS query below */
+
+/* the teams, as small quiet tiles */
+/* three to a row at every width, so six never break 4 + 2 */
+.s-logos {
+	display: grid;
+	grid-template-columns: repeat(3, max-content);
+	/* room under each row for a team's name */
+	gap: 1.75rem 0.75rem;
+	list-style: none;
+}
+
+/* an app icon on a tile of the work tab's sky: a thin ring of colour
+   round each icon, the corners curving like a phone's home screen. the
+   icon is clipped a ring's width in, on a radius that keeps the two
+   curves the same distance apart */
+.s-logo {
+	--logo-ring: 0.3125rem;
+	--logo-radius: 22.5%;
+	position: relative;
+	display: block;
+	width: 4.5rem;
+	height: 4.5rem;
+	background: color-mix(in oklab, var(--ink-work) 45%, var(--paper));
+	border-radius: var(--logo-radius);
+	transition: opacity 300ms var(--ease-out);
+}
+
+/* where the browser draws continuous corners, a squircle */
+@supports (corner-shape: squircle) {
+	.s-logo {
+		--logo-radius: 34%;
+		corner-shape: squircle;
+	}
+}
+
+.s-logo img {
+	padding: var(--logo-ring);
+	object-fit: contain;
+	clip-path: inset(var(--logo-ring) round 0.85rem);
+	transition: scale 300ms var(--ease-out);
+}
+
+.s-logo-name {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-top: 0.4rem;
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	color: var(--ink-soft);
+	white-space: nowrap;
+	opacity: 0;
+	transform: translate(-50%, -0.15rem);
+	transition:
+		opacity 300ms var(--ease-out),
+		transform 300ms var(--ease-out);
+}
+
+/* reach for a tile: it dims a touch, the logo eases forward a hair and
+   its name comes up underneath. the tile itself can't scale: dragging it
+   writes its transforms inline */
+@media (hover: hover) and (pointer: fine) {
+	.s-logo:hover {
+		opacity: 0.72;
+	}
+
+	.s-logo:hover img {
+		scale: 1.01;
+	}
+}
+
+.s-logo:hover .s-logo-name,
+.s-logo:focus-visible .s-logo-name {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+/* builds: one clip worth watching and a short list, kept small */
+.hm-feature {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	max-width: 34rem;
+}
+
+.hm-feature-frame {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	padding: 0;
+	margin-bottom: 0.6rem;
+	overflow: hidden;
+	background: var(--paper-deep);
+	border-radius: 16px;
+	transition:
+		transform 500ms var(--ease-out),
+		box-shadow 500ms var(--ease-out);
+}
+
+/* a small dark badge on the clip: it opens out, and it'll be loud */
+.hm-feature-play {
+	position: absolute;
+	bottom: 0.75rem;
+	left: 0.75rem;
+	display: inline-flex;
+	gap: 0.45rem;
+	align-items: center;
+	padding: 0.4rem 0.75rem 0.4rem 0.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--on-night);
+	background: color-mix(in oklab, var(--night) 82%, transparent);
+	border-radius: 999px;
+	backdrop-filter: blur(8px);
+	transition:
+		transform 450ms var(--ease-out),
+		background-color 250ms var(--ease-out);
+}
+
+.hm-feature-play-icon {
+	width: 0;
+	height: 0;
+	margin-left: 0.2rem;
+	border-top: 0.3rem solid transparent;
+	border-bottom: 0.3rem solid transparent;
+	border-left: 0.5rem solid var(--accent);
+}
+
+.hm-feature-frame img,
+.hm-build-video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hm-build-video {
+	background: var(--paper-deep);
+	opacity: 0;
+	transition: opacity 300ms var(--ease-out);
+}
+
+.hm-build-name {
+	font-family: var(--font-serif);
+	font-size: 1.5rem;
+	line-height: 1.1;
+}
+
+.hm-build-meta {
+	max-width: 34ch;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	color: var(--ink-soft);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	button.hm-feature-frame:hover {
+		box-shadow: 0 22px 44px -24px
+			color-mix(in oklab, var(--night) 50%, transparent);
+		transform: scale(1.03);
+	}
+
+	button.hm-feature-frame:hover .hm-feature-play {
+		background: var(--night);
+		transform: scale(1.08);
+	}
+}
+
+/* the film's frame holds the clip and, under it, what a click does. the
+   label sits on the paper, not over the clip, so it never covers what the
+   film is showing (its frames are mostly text) */
+.hm-feature-film {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	align-items: flex-start;
+	aspect-ratio: auto;
+	overflow: visible;
+	background: none;
+	border-radius: 0;
+}
+
+.hm-feature-media {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--paper-deep);
+	border-radius: 16px;
+	transition:
+		transform 500ms var(--ease-out),
+		box-shadow 500ms var(--ease-out);
+}
+
+.hm-feature-film .hm-feature-play {
+	position: static;
+	padding: 0;
+	color: var(--ink);
+	background: none;
+	backdrop-filter: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	button.hm-feature-film:hover {
+		box-shadow: none;
+		transform: none;
+	}
+
+	button.hm-feature-film:hover .hm-feature-media {
+		box-shadow: 0 22px 44px -24px
+			color-mix(in oklab, var(--night) 50%, transparent);
+		transform: scale(1.03);
+	}
+
+	button.hm-feature-film:hover .hm-feature-play {
+		background: none;
+		transform: translateX(0.2rem);
+	}
+}
+
+/* the film, opened out of its card. the frame grows from where the card
+   sat (see feature-film.tsx); the backdrop fades as it folds back */
+.film {
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+	color: var(--on-night);
+	background: transparent;
+	border: 0;
+}
+
+.film::backdrop {
+	background: color-mix(in oklab, var(--night) 92%, transparent);
+	backdrop-filter: blur(6px);
+	transition: opacity 450ms var(--ease-out);
+}
+
+.film[data-closing]::backdrop {
+	opacity: 0;
+}
+
+.film-body {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: 2rem var(--pad);
+}
+
+.film-frame,
+.film-side {
+	width: min(100%, calc((100dvh - 11rem) * 16 / 9));
+}
+
+.film-frame {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--night-deep);
+	border-radius: 18px;
+}
+
+.film-frame video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+	object-fit: cover;
+}
+
+.film-progress {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 2px;
+	background: var(--accent);
+	transform: scaleX(var(--progress, 0));
+	transform-origin: left;
+	transition: transform 250ms linear;
+}
+
+.film-side {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+	align-items: flex-end;
+	justify-content: space-between;
+}
+
+.film-title {
+	font-family: var(--font-serif);
+	font-size: 2rem;
+	line-height: 1;
+}
+
+.film-meta {
+	margin-top: 0.4rem;
+	font-size: 0.875rem;
+	color: var(--on-night-soft);
+}
+
+.film-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	align-items: center;
+}
+
+.film-more {
+	padding: 0.5rem 1rem;
+	font-size: 0.875rem;
+	color: var(--ink);
+	background: var(--paper);
+	border-radius: 999px;
+	transition:
+		color 200ms var(--ease-out),
+		background-color 200ms var(--ease-out),
+		transform 160ms var(--ease-out);
+}
+
+.film-more span {
+	display: inline-block;
+	transition: transform 300ms var(--ease-out);
+}
+
+.film-close {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--on-night-soft);
+}
+
+.film-close kbd {
+	padding: 0.1rem 0.4rem;
+	font-family: inherit;
+	border: 1px solid color-mix(in oklab, var(--paper) 30%, transparent);
+	border-radius: 4px;
+}
+
+@media (hover: hover) {
+	.film-more:hover {
+		color: var(--on-mark);
+		background: var(--accent);
+	}
+
+	.film-more:hover span {
+		transform: translateX(0.25rem);
+	}
+
+	.film-close:hover {
+		color: var(--on-night);
+	}
+}
+
+.film :focus-visible {
+	outline-color: var(--on-night);
+}
+
+.hm-list,
+.hm-tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+}
+
+.hm-list-link {
+	display: flex;
+	flex-direction: column;
+	padding-left: 0.9rem;
+	text-align: left;
+	border-left: 1px solid var(--line);
+}
+
+/* the dim goes on the words: the link's own opacity is held by its reveal */
+.hm-list-link > * {
+	transition: opacity 300ms var(--ease-out);
+}
+
+/* a newly picked project eases in, as a newly picked job does */
+.hm-stage {
+	animation: work-in 520ms var(--ease-out);
+}
+
+.hm-build-stack {
+	margin-top: 0.15rem;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--ink-soft);
+}
+
+/* where it has no clip: its name, set large on the night */
+.hm-feature-frame[data-kind="card"] {
+	color: var(--on-night);
+	background: var(--night);
+}
+
+.hm-card {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	justify-content: flex-end;
+	padding: 1.5rem;
+}
+
+.hm-card-title {
+	font-family: var(--font-serif);
+	font-size: clamp(2rem, 4vw, 3.5rem);
+	line-height: 1;
+}
+
+.hm-card-stack {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--on-night-soft);
+}
+
+/* a card with stills lets them hang over its edge */
+.hm-feature-frame[data-loose] {
+	overflow: visible;
+}
+
+/* a still, dropped on the card: tilted, its own shape, a little shadow */
+.hm-loose {
+	position: absolute;
+	z-index: 1;
+	padding: 0;
+	overflow: hidden;
+	background: var(--night-deep);
+	border-radius: 10px;
+	box-shadow: 0 18px 30px -16px color-mix(in oklab, black 55%, transparent);
+	transform: rotate(var(--tilt, 0deg));
+	transition:
+		transform 500ms var(--ease-out),
+		box-shadow 500ms var(--ease-out);
+}
+
+.hm-loose img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hm-loose:hover,
+.hm-loose:focus-visible,
+.hm-loose[data-open] {
+	z-index: 3;
+	box-shadow: 0 30px 50px -20px color-mix(in oklab, black 60%, transparent);
+	transform: rotate(0deg) scale(1.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hm-loose {
+		transition: none;
+	}
+}
+
+.hm-list-name {
+	font-family: var(--font-serif);
+	font-size: 1.25rem;
+	line-height: 1.1;
+}
+
+.hm-list-meta {
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	color: var(--ink-soft);
+}
+
+/* quiet, as the team tiles are: the picked project isn't marked (its stage
+   shows which it is), and reaching for one only dims it a touch */
+@media (hover: hover) and (pointer: fine) {
+	.hm-list-link:hover > * {
+		opacity: 0.72;
+	}
+}
+
+.hm-build-video[data-playing] {
+	opacity: 1;
+}
+
+/* one phone, its screens taking turns */
+.cycle {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--paper-deep);
+	border-radius: 9% / 4.2%;
+	box-shadow:
+		0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent),
+		0 24px 50px -28px color-mix(in oklab, var(--night) 45%, transparent);
+}
+
+.cycle-screen {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transform: translateY(6%) scale(0.97);
+	transition:
+		opacity 600ms var(--ease-out),
+		transform 900ms var(--ease-out);
+}
+
+.cycle-screen[data-shown] {
+	opacity: 1;
+	transform: none;
+}
+
+.cycle-screen img {
+	object-fit: cover;
+	object-position: top;
+}
+
+/* under the phone, on the paper: over the screen they sat on the app's own
+   tab bar */
+.cycle-dots {
+	position: absolute;
+	top: calc(100% + 0.75rem);
+	left: 50%;
+	display: flex;
+	gap: 0.3rem;
+	transform: translateX(-50%);
+}
+
+.cycle-dots span {
+	width: 0.35rem;
+	height: 0.35rem;
+	background: color-mix(in oklab, var(--ink) 25%, transparent);
+	border-radius: 999px;
+	transition:
+		width 300ms var(--ease-out),
+		background-color 300ms var(--ease-out);
+}
+
+.cycle-dots span[data-on] {
+	width: 1rem;
+	background: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cycle-screen {
+		transform: none;
+		transition: opacity 200ms ease-out;
+	}
+}
+
+/* the hero's reel: one at a time, standing as it was shot (9:16), with
+   its count and title under it and a quiet way to the next. a mouse can
+   pick it up and drag it (hero-reel.tsx) */
+.hr {
+	display: grid;
+	gap: 0.75rem;
+	justify-items: start;
+	width: min(15rem, 70vw);
+}
+
+/* the area holds the reel's place in the hero; the frame inside it is
+   what a mouse picks up (area.css, .drag-*) */
+.hr .drag-area {
+	width: 100%;
+}
+
+.hr-face {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	overflow: hidden;
+	background: var(--paper-deep);
+	border: 0;
+	border-radius: var(--radius-plate);
+}
+
+.hr-caption {
+	display: flex;
+	gap: 0.75rem;
+	align-items: baseline;
+	margin: 0;
+}
+
+.hr-count,
+.hr-controls {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--ink-soft);
+}
+
+.hr-count {
+	flex: none;
+}
+
+.hr-title {
+	font-size: var(--text-small);
+	line-height: 1.35;
+	color: var(--ink);
+}
+
+/* each control keeps a 44px target; the row sits close under the title */
+.hr-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	align-items: center;
+	margin-top: -0.75rem;
+}
+
+.hr-controls button {
+	min-height: 2.75rem;
+	padding: 0;
+	font: inherit;
+	color: var(--ink);
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.hr-hint-touch {
+	display: none;
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+	.hr-hint-mouse {
+		display: none;
+	}
+
+	.hr-hint-touch {
+		display: inline;
+	}
+}
+
+.s-logo {
+	cursor: pointer;
+}
+
+/* a newly picked job eases in */
+.s-work-panel {
+	animation: work-in 520ms var(--ease-out);
+}
+
+@keyframes work-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* a job with no screens yet: its logo, in the phone's place */
+.cycle-empty {
+	display: grid;
+	gap: 1rem;
+	place-items: center;
+	align-content: center;
+}
+
+.cycle-logo {
+	position: relative;
+	width: 45%;
+	aspect-ratio: 1;
+}
+
+.cycle-logo img {
+	object-fit: contain;
+}
+
+.cycle-note {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.s-work-panel {
+		animation: none;
+	}
+}
+
+/* the projects' hint sits with its tabs, not tucked under them */
+.hm-list .s-tabs-hint {
+	margin-bottom: 0;
+}
