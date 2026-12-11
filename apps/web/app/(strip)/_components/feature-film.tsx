@@ -297,7 +297,9 @@ export function FeatureFilm({ project }: { project: Project }) {
 export function FeatureCaption({ project }: { project: Project }) {
 	return (
 		<>
-			<p className="hm-build-name">{project.title}</p>
+			<p className="hm-build-name">
+				<span className="hl">{project.title}</span>
+			</p>
 			<p className="hm-build-meta">{project.summary}</p>
 			<p className="hm-build-stack">
 				{[String(project.year), ...project.stack].join(" · ")}

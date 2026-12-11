@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DrawOn } from "@/components/site/draw-on";
 import { SoundEffects } from "@/components/strip/sfx";
 import { Shell } from "./_components/shell";
 import "@stormej/design/tokens.css";
@@ -40,6 +41,8 @@ export default function StripLayout({
 			<SoundEffects theme="strip">
 				<Shell>{children}</Shell>
 			</SoundEffects>
+			{/* the same markers as the classic layout, drawn on as they arrive */}
+			<DrawOn />
 		</>
 	);
 }
