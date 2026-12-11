@@ -33,7 +33,6 @@ export function ReelPlayer({
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const [index, setIndex] = useState(0);
 	const [audible, setAudible] = useState(true);
-	const [captions, setCaptions] = useState(false);
 	const indexRef = useRef(0);
 	const reel = reels[index];
 
@@ -99,16 +98,6 @@ export function ReelPlayer({
 	);
 	const previous = useCallback(() => step(-1), [step]);
 	const next = useCallback(() => step(1), [step]);
-
-	const toggleCaptions = useCallback(() => setCaptions((value) => !value), []);
-
-	/* the track element is swapped with each reel, so reapply the choice */
-	useEffect(() => {
-		const track = videoRef.current?.textTracks[0];
-		if (track && reel) {
-			track.mode = captions ? "showing" : "hidden";
-		}
-	}, [captions, reel]);
 
 	const toggleSound = useCallback(() => {
 		const video = videoRef.current;
@@ -197,15 +186,6 @@ export function ReelPlayer({
 							onToggle={toggleSound}
 							tone="paper"
 						/>
-						<button
-							aria-pressed={captions}
-							className="sound"
-							data-tone="paper"
-							onClick={toggleCaptions}
-							type="button"
-						>
-							cc
-						</button>
 					</div>
 					<div className="player-steps">
 						<button onClick={previous} type="button">
