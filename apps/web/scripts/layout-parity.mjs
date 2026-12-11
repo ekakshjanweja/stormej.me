@@ -139,6 +139,12 @@ const read = (page, selector, props, pseudo) =>
 			const out = {};
 			for (const p of names) {
 				/* a marker wears its own area's colour; compare its shape */
+				/* padding is set in em, so it is read in em: the name's size is
+				   a separate role */
+				if (p === "paddingLeft") {
+					out[p] = `${(Number.parseFloat(cs[p]) / Number.parseFloat(cs.fontSize)).toFixed(3)}em`;
+					continue;
+				}
 				out[p] =
 					p === "backgroundImage"
 						? cs[p].replace(/rgba?\([^)]*\)/g, (c) =>
