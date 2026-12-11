@@ -474,7 +474,8 @@
 
 .hm-list-name {
 	font-family: var(--font-serif);
-	font-size: 1.25rem;
+	/* the other projects' names, as the classic home sets them (.feature-name) */
+	font-size: var(--text-h3);
 	line-height: 1.1;
 }
 
