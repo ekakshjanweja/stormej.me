@@ -387,7 +387,9 @@ dialog.film:not([open]) {
 	font-size: var(--text-small);
 	line-height: 1.5;
 	color: var(--ink-2);
-	letter-spacing: 0;
+	/* the tracking the rest of the site's text inherits from body (-0.006em
+	   at body size), not the title's it sits in */
+	letter-spacing: calc(var(--text-body) * -0.006);
 }
 
 .s-process-text {
