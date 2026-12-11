@@ -213,7 +213,8 @@ dialog.film:not([open]) {
 	font-size: var(--text-h1);
 	font-weight: 400;
 	line-height: 1.15;
-	letter-spacing: -0.025em;
+	/* the site's h1 titles (.post-title) */
+	letter-spacing: -0.028em;
 }
 
 /* reach for a word and the site's heading marker (.hl, site.css) draws
