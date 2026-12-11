@@ -142,7 +142,8 @@ const read = (page, selector, props, pseudo) =>
 				/* padding is set in em, so it is read in em: the name's size is
 				   a separate role */
 				if (p === "paddingLeft") {
-					out[p] = `${(Number.parseFloat(cs[p]) / Number.parseFloat(cs.fontSize)).toFixed(3)}em`;
+					out[p] =
+						`${(Number.parseFloat(cs[p]) / Number.parseFloat(cs.fontSize)).toFixed(3)}em`;
 					continue;
 				}
 				out[p] =
