@@ -3,24 +3,24 @@ import {
 	CLASSIC_VALUE,
 	LAYOUT_COOKIE,
 	LAYOUT_PARAM,
-	STRIP_HOME,
+	STRIP_LAYOUT,
+	STRIP_ROUTE,
 	STRIP_VALUE,
 } from "@/lib/layout";
 
 const YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
 
-/* where strip's app answers. live, vercel.json sends /strip on this origin
-   to it; in dev it's the lab's own server, as next.config.mjs has it */
-const LAB_ORIGIN =
-	process.env.STORMEJ_LAB_ORIGIN?.replace(/\/$/, "") ??
-	(process.env.NODE_ENV === "development" ? "http://localhost:3001" : null);
-
 /** the home answers to the layout a visitor chose (lib/layout.ts), and the
     address stays /. ?layout=strip or ?layout=classic saves or clears the
-    choice and comes back to /; with strip saved, / is strip's home,
-    rewritten in place rather than redirected */
+    choice and comes back to /; with strip saved, / is strip, rewritten in
+    place rather than redirected. strip's own route is never an address:
+    opening it saves strip and comes back to / */
 export function proxy(request: NextRequest) {
-	const choice = request.nextUrl.searchParams.get(LAYOUT_PARAM);
+	const { pathname, searchParams } = request.nextUrl;
+	if (pathname === STRIP_ROUTE) {
+		return NextResponse.redirect(new URL(STRIP_LAYOUT, request.url));
+	}
+	const choice = searchParams.get(LAYOUT_PARAM);
 	if (choice === STRIP_VALUE || choice === CLASSIC_VALUE) {
 		const response = NextResponse.redirect(new URL("/", request.url));
 		if (choice === STRIP_VALUE) {
@@ -35,19 +35,19 @@ export function proxy(request: NextRequest) {
 		return response;
 	}
 	if (request.cookies.get(LAYOUT_COOKIE)?.value === STRIP_VALUE) {
-		/* a client-side navigation home (a <Link>, the h key) fetches the
-		   page's rsc payload. answered with strip's, the router would draw
-		   another app's page inside this one; an empty answer makes it load /
-		   in full instead, which lands on the rewrite below. next hides the
-		   rsc headers from the proxy, so the browser's fetch mode tells the
-		   two apart: only a full page load is "navigate" */
+		/* the two layouts never share a document, or one's css would dress
+		   the other. a client-side navigation home (a <Link>, the h key)
+		   fetches the page's rsc payload; an empty answer makes the router
+		   load / in full instead, which lands on the rewrite below. next
+		   hides the rsc headers from the proxy, so the browser's fetch mode
+		   tells the two apart: only a full page load is "navigate" */
 		const mode = request.headers.get("sec-fetch-mode");
 		if (mode !== null && mode !== "navigate") {
 			return new NextResponse(null, { status: 204 });
 		}
-		return NextResponse.rewrite(new URL(STRIP_HOME, LAB_ORIGIN ?? request.url));
+		return NextResponse.rewrite(new URL(STRIP_ROUTE, request.url));
 	}
 	return NextResponse.next();
 }
 
-export const config = { matcher: "/" };
+export const config = { matcher: ["/", "/strip"] };

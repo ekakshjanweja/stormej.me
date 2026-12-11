@@ -1,14 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import { RootProvider } from "fumadocs-ui/provider/next";
-import { Colophon } from "@/components/site/colophon";
-import { DrawOn } from "@/components/site/draw-on";
-import { HoverSound } from "@/components/site/hover-sound";
-import { PressFeedback } from "@/components/site/press-feedback";
-import { SiteHeader } from "@/components/site/site-header";
-import { ThumbIndex } from "@/components/site/thumb-index";
 import { PostHogProvider } from "@/lib/providers/posthog-provider";
-import { RealtimeProvider } from "@/lib/providers/realtime-provider";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
 import { buildWebSiteSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
 import { colorsCss, DEFAULT_COLORS, sameColors } from "@/lib/site-colors";
@@ -134,26 +125,7 @@ export default async function RootLayout({
 						enableSystem
 						storageKey="stormej.theme"
 					>
-						<a className="skip" href="#main-content">
-							skip to content
-						</a>
-						<RootProvider theme={{ enabled: false }}>
-							<RealtimeProvider>
-								<div className="site">
-									<SiteHeader />
-									{/* fixed to the page edge; after the header in tab order */}
-									<ThumbIndex />
-									<main className="site-main" id="main-content" tabIndex={-1}>
-										{children}
-									</main>
-									<Colophon />
-									{/* every route's strokes draw on as they arrive */}
-									<DrawOn />
-									<PressFeedback />
-									<HoverSound />
-								</div>
-							</RealtimeProvider>
-						</RootProvider>
+						{children}
 					</ThemeProvider>
 				</PostHogProvider>
 			</body>
