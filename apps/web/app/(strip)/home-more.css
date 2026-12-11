@@ -532,36 +532,90 @@
 	object-position: top;
 }
 
+/* each screen shows the shot that matches the paper; the other stays
+   display: none, so it's never fetched */
+.cycle-light,
+.cycle-dark,
+.cycle-both {
+	position: absolute;
+	inset: 0;
+}
+
+:root:not(.dark) .cycle-dark,
+.dark .cycle-light {
+	display: none;
+}
+
 /* under the phone, on the paper: over the screen they sat on the app's own
-   tab bar */
+   tab bar. the lit dot fills while its screen is up; full, the next comes */
 .cycle-dots {
 	position: absolute;
-	top: calc(100% + 0.75rem);
+	top: calc(100% + 0.35rem);
 	left: 50%;
 	display: flex;
-	gap: 0.3rem;
 	transform: translateX(-50%);
 }
 
-.cycle-dots span {
-	width: 0.35rem;
-	height: 0.35rem;
-	background: color-mix(in oklab, var(--ink) 25%, transparent);
+/* the dot is small, the place to press isn't */
+.cycle-dot {
+	display: grid;
+	place-items: center;
+	height: 1.5rem;
+	padding-inline: 0.2rem;
+}
+
+.cycle-dot > span {
+	position: relative;
+	width: 0.4rem;
+	height: 0.4rem;
+	overflow: hidden;
+	background: color-mix(in oklab, var(--ink) 22%, transparent);
 	border-radius: 999px;
 	transition:
 		width 300ms var(--ease-out),
-		background-color 300ms var(--ease-out);
+		background-color 200ms var(--ease-out);
 }
 
-.cycle-dots span[data-on] {
-	width: 1rem;
+.cycle-dot:hover > span {
+	background: color-mix(in oklab, var(--ink) 45%, transparent);
+}
+
+.cycle-dot[aria-current] > span {
+	width: 1.5rem;
+	background: color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+.cycle-dot[aria-current] > span::after {
+	position: absolute;
+	inset: 0;
+	content: "";
 	background: var(--ink-soft);
+	border-radius: inherit;
+	transform: scaleX(0);
+	transform-origin: left;
+	animation: cycle-fill var(--cycle-ms) linear forwards paused;
+}
+
+.cycle-dots[data-running] .cycle-dot[aria-current] > span::after {
+	animation-play-state: running;
+}
+
+@keyframes cycle-fill {
+	to {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.cycle-screen {
 		transform: none;
 		transition: opacity 200ms ease-out;
+	}
+
+	/* no timer: the lit dot stays full and the screens wait for a press */
+	.cycle-dot[aria-current] > span::after {
+		transform: none;
+		animation: none;
 	}
 }
 

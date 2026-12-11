@@ -15,7 +15,7 @@ import { StripArea } from "./area";
 import { GithubActivity } from "./github-activity";
 import { PageLink } from "./page-link";
 import { ProgressiveImage } from "./progressive-image";
-import { ShotCycle } from "./shot-cycle";
+import { type Screen, ShotCycle } from "./shot-cycle";
 
 /* at a glance, and the work itself, side by side. the teams are tabs: pick
    one and the phone beside it takes on that app's screens while the notes
@@ -33,9 +33,7 @@ const LOGOS: Record<string, string> = {
 
 /* every screen each case has, in the order its story tells it */
 const SCREENS: Record<string, string[]> = {
-	bullzeye: ["one", "two", "three", "four", "five", "six"].map(
-		(n) => `bullzeye_${n}`
-	),
+	bullzeye: ["one", "two", "four", "six"].map((n) => `bullzeye_${n}`),
 	"digital-domi": ["one", "two", "three", "four", "five", "six", "seven"].map(
 		(n) => `domi_${n}`
 	),
@@ -70,8 +68,28 @@ const PRODUCT: Record<string, string> = {
 	zuai: "professor curious",
 };
 
-const screensFor = (slug: string) =>
-	(SCREENS[slug] ?? []).map((name) => `/media/cases/${slug}/${name}.webp`);
+/* each screen is kept in both themes. the plain file is the theme it was
+   first shot in (bullzeye's dark, the rest light); the twin carries the
+   other theme's suffix. wallflower and zuai's store art have only the one */
+const TWIN: Record<string, "dark" | "light"> = {
+	bullzeye: "light",
+	"digital-domi": "dark",
+	"fpv-labs": "dark",
+	merlin: "dark",
+};
+
+const screensFor = (slug: string): Screen[] =>
+	(SCREENS[slug] ?? []).map((name) => {
+		const src = `/media/cases/${slug}/${name}.webp`;
+		const twin = name.startsWith("wallflower") ? undefined : TWIN[slug];
+		if (!twin) {
+			return { dark: src, light: src };
+		}
+		const other = `/media/cases/${slug}/${name}_${twin}.webp`;
+		return twin === "light"
+			? { dark: src, light: other }
+			: { dark: other, light: src };
+	});
 
 const years = (start: string, end: string | null) => {
 	const from = start.slice(0, 4);

@@ -908,8 +908,8 @@ dialog.film:not([open]) {
 	box-shadow: 0 0 0 1px var(--rule-2);
 }
 
-/* light app screens don't glare out of dark paper */
-.dark .cycle-screen img {
+/* a screen with no dark shot doesn't glare out of dark paper */
+.dark .cycle-both img {
 	filter: brightness(0.86);
 }
 
