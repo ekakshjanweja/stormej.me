@@ -478,7 +478,7 @@ kbd,
 .thumbs {
 	position: fixed;
 	top: 50%;
-	right: 0;
+	left: 0;
 	z-index: 250;
 	display: flex;
 	flex-direction: column;
@@ -493,16 +493,17 @@ kbd,
 	position: relative;
 	display: flex;
 	align-items: center;
+	justify-content: flex-end;
 	width: 132px;
 	height: 38px;
-	padding-left: var(--space-md);
+	padding-right: var(--space-md);
 	font-family: var(--font-label);
 	font-size: var(--text-label);
 	color: var(--on-mark);
 	text-decoration: none;
 	background: var(--c);
-	border-radius: 5px 0 0 5px;
-	transform: translateX(calc(100% - 8px));
+	border-radius: 0 5px 5px 0;
+	transform: translateX(calc(-100% + 8px));
 	transition: transform var(--dur-short) var(--ease-out);
 }
 
@@ -511,8 +512,8 @@ kbd,
    above and below, so running down the tabs never falls between two */
 .thumbs a::before {
 	position: absolute;
-	inset: calc(var(--space-2xs) / -2) 0 calc(var(--space-2xs) / -2)
-		calc(-1 * var(--space-lg));
+	inset: calc(var(--space-2xs) / -2) calc(-1 * var(--space-lg))
+		calc(var(--space-2xs) / -2) 0;
 	content: "";
 }
 
@@ -522,7 +523,7 @@ kbd,
 }
 
 .thumbs a[aria-current] {
-	transform: translateX(calc(100% - 20px));
+	transform: translateX(calc(-100% + 20px));
 }
 
 .thumbs a:hover,
@@ -3706,37 +3707,29 @@ a.outcome:focus-visible .ln {
 		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	:is(.theme-btn, .sound-btn, .layout-btn):hover svg {
-		transform: rotate(-10deg);
-	}
-
 	:is(.theme-btn, .sound-btn, .layout-btn):active svg {
-		transform: rotate(-10deg) scale(0.86);
+		transform: scale(0.86);
 	}
 
-	/* whichever of sun and moon shows turns in as it arrives */
+	/* whichever of sun and moon shows fades in as it arrives */
 	.theme-btn :is(.sun, .moon) {
-		animation: turn-in var(--dur-long) var(--ease-out);
+		animation: icon-in var(--dur-long) var(--ease-out);
 	}
 
 	@media (hover: hover) and (min-width: 901px) {
 		.thumbs a:active {
-			transform: translateX(-4px);
+			transform: translateX(4px);
 			transition-duration: var(--dur-micro);
 		}
 	}
 
-	/* the logo tile: the bolt tilts to the pointer, and presses in */
+	/* the logo tile presses in */
 	.brand-mark {
 		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	.brand:is(:hover, :focus-visible) .brand-mark {
-		transform: rotate(-7deg);
-	}
-
 	.brand:active .brand-mark {
-		transform: rotate(-7deg) scale(0.93);
+		transform: scale(0.93);
 	}
 
 	/* a blog row: the title leans toward its arrow */
@@ -3787,10 +3780,10 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-@keyframes turn-in {
+@keyframes icon-in {
 	from {
 		opacity: 0;
-		transform: rotate(-60deg) scale(0.7);
+		transform: scale(0.7);
 	}
 
 	to {
