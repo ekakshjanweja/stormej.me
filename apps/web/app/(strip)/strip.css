@@ -69,6 +69,8 @@ a {
 button {
 	font: inherit;
 	color: inherit;
+	/* browsers reset tracking on buttons; the site's text keeps its own */
+	letter-spacing: inherit;
 	cursor: pointer;
 	background: none;
 	border: 0;
