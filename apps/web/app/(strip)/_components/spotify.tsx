@@ -486,7 +486,7 @@ export function SpotifyPanel() {
 	/* four in the crate, two by two */
 	const crate = top.slice(0, CRATE);
 
-	/* the panel (or its empty state) arrives after the strip was measured */
+	/* the panel arrives (or settles as absent) after the strip was measured */
 	useEffect(() => {
 		if (shown || settled) {
 			ScrollTrigger.refresh();
@@ -496,32 +496,10 @@ export function SpotifyPanel() {
 	/* a clip doesn't follow you to another page */
 	useEffect(() => stopClip, []);
 
-	/* still asking: nothing yet, so the strip doesn't jump twice */
-	if (!(shown || settled)) {
-		return null;
-	}
-	/* spotify isn't set up or didn't answer: say so, in the site's empty
-	   state, rather than leave a hole or show made-up songs */
+	/* still asking, spotify isn't set up, or it didn't answer: the strip
+	   goes straight on to the next area rather than show an empty one */
 	if (!shown) {
-		return (
-			<StripArea
-				area="pencil"
-				aria-labelledby="speakers"
-				className="ab-spin"
-				label="on rotation"
-				note="what's been on while i build, straight from spotify."
-			>
-				<h2 className="area-title rec-heading" id="speakers">
-					most played, the last four weeks
-				</h2>
-				<p className="rec-quiet">
-					nothing on the speakers right now.{" "}
-					<span className="label">
-						spotify didn't answer; the records come back when it does.
-					</span>
-				</p>
-			</StripArea>
-		);
+		return null;
 	}
 	return (
 		<StripArea
