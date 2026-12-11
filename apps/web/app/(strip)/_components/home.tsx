@@ -25,19 +25,23 @@ import { Magnetic, MagneticFace } from "./magnetic";
 import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
 
-/* about's faces: three, in a row under its tag, in every layout. reached
+/* about's faces: three, scattered under its tag, in every layout. reached
    for, each opens a card of what the about page said */
 const END_FACES: FacePhoto[] = [
 	{ ...PORTRAITS.elevator, card: INTRO_CARD },
 	{ ...PORTRAITS.shimla, card: PRACTICE_CARD },
 	{ ...PORTRAITS.rooftop, card: STACK_CARD },
 ];
-/* the faces sit in a row under the about tag (reading.css), so a spot only
-   gives each one its size and tilt, dealt afresh each visit */
+/* the faces scatter in a patch under the about tag (reading.css): six
+   spots on a loose three by two grid, never close enough to overlap, and
+   each visit deals three of them with their size and tilt */
 const END_SPOTS: Spot[] = [
-	{ size: 4.75, tilt: -7 },
-	{ size: 4.25, tilt: 6 },
-	{ size: 4.5, tilt: -4 },
+	{ left: "0rem", size: 3.75, tilt: -7, top: "0.4rem" },
+	{ left: "4.4rem", size: 3.5, tilt: 6, top: "0rem" },
+	{ left: "8.6rem", size: 3.6, tilt: -4, top: "0.8rem" },
+	{ left: "0.6rem", size: 3.5, tilt: 5, top: "4.9rem" },
+	{ left: "4.8rem", size: 3.75, tilt: -5, top: "4.3rem" },
+	{ left: "8.9rem", size: 3.4, tilt: 8, top: "5.1rem" },
 ];
 
 /* what i do: four words, each in its area's tab colour */
