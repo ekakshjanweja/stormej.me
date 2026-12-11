@@ -153,8 +153,9 @@
 
 .hm-build-meta {
 	max-width: 34ch;
-	font-size: 0.8125rem;
-	line-height: 1.4;
+	/* a project's line, as the classic home sets it (.feature-line) */
+	font-size: var(--text-small);
+	line-height: 1.5;
 	color: var(--ink-soft);
 }
 
@@ -480,8 +481,8 @@
 }
 
 .hm-list-meta {
-	font-size: 0.8125rem;
-	line-height: 1.4;
+	font-size: var(--text-small);
+	line-height: 1.5;
 	color: var(--ink-soft);
 }
 
