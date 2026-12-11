@@ -37,26 +37,26 @@ function YearTexture({ levels, year }: Pick<YearTotal, "levels" | "year">) {
 	);
 }
 
-/** the year's contributions as one figure line and its graph, the way
-    stormej.me's about area heads its year. the page reads both on the
+/** the year's contributions as one figure and its graph, in the classic
+    home's markup (components/home/year-graph.tsx). the page reads both on the
     server from the main site's source (getYearTotal), so the two never
     disagree */
 export function GithubActivity({ latest }: { latest: YearTotal | null }) {
 	return (
-		<div className="s-github">
-			<p className="year-head">
-				{latest ? (
-					<span>
-						<b>{latest.total.toLocaleString("en-US")}</b> contributions on
-						github in {latest.year}
-					</span>
-				) : (
+		<div className="s-github year">
+			{latest ? (
+				<p className="year-figure">
+					<b>{latest.total.toLocaleString("en-US")}</b>
+					<span>contributions on github in {latest.year}</span>
+				</p>
+			) : (
+				<p className="year-head">
 					<span>github's activity isn't answering right now.</span>
-				)}
-				<ExternalLink className="ln a-about" href={LINKS.github}>
-					github.com/ekakshjanweja
-				</ExternalLink>
-			</p>
+				</p>
+			)}
+			<ExternalLink className="ln a-about" href={LINKS.github}>
+				github.com/ekakshjanweja
+			</ExternalLink>
 			{latest && latest.levels.length > 0 ? (
 				<YearTexture levels={latest.levels} year={latest.year} />
 			) : null}
