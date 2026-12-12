@@ -9,9 +9,11 @@ import { useCallback, useEffect, useRef } from "react";
 import { track } from "@/lib/analytics";
 import { resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
+import { EDITABLE, SHORTCUT_PATHS } from "@/lib/shortcuts";
 import { switchTheme } from "@/lib/theme-switch";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { KEYS_ID } from "./colophon";
+import { Finder } from "./finder";
 import { LayoutButton } from "./layout-button";
 import { SoundButton } from "./sound-button";
 import { ThemeButton } from "./theme-button";
@@ -35,16 +37,6 @@ const SHORTCUT_ACTIONS: Record<string, string> = {
 	...(TROVE_ENABLED ? { v: "navigate_trove" } : {}),
 };
 
-const SHORTCUT_PATHS: Record<string, string> = {
-	a: "/about",
-	b: "/blog",
-	g: "/gear",
-	h: "/",
-	p: "/projects",
-	w: "/work",
-	...(TROVE_ENABLED ? { v: "/trove" } : {}),
-};
-
 /** reads the link it was fired on, so every nav link shares one handler */
 function trackNav(event: React.MouseEvent<HTMLAnchorElement>) {
 	const link = event.currentTarget;
@@ -54,9 +46,6 @@ function trackNav(event: React.MouseEvent<HTMLAnchorElement>) {
 		surface: "header",
 	});
 }
-
-const EDITABLE =
-	"input, textarea, select, [contenteditable=''], [contenteditable='true']";
 
 /** opens or closes the footer's keys sheet; false when the key was typed
     into a field or with a modifier, so it does nothing */
@@ -182,6 +171,7 @@ export function SiteHeader() {
 				</nav>
 				{inVault ? null : (
 					<div className="masthead-tools">
+						<Finder />
 						<LayoutButton />
 						<SoundButton />
 						<ThemeButton />

@@ -15,7 +15,9 @@ export type AnalyticsEvent =
 	| "trove_file_copied"
 	| "trove_file_downloaded"
 	| "trove_demo_started"
-	| "trove_agent_prompt_copied";
+	| "trove_agent_prompt_copied"
+	| "search_opened"
+	| "search_result_clicked";
 
 export type PublicationClickLocation = "home" | "publications";
 

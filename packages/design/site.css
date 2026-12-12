@@ -422,7 +422,8 @@ kbd,
 /* the sound and layout switches are set like the theme switch beside them */
 .theme-btn,
 .sound-btn,
-.layout-btn {
+.layout-btn,
+.search-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -441,26 +442,30 @@ kbd,
 }
 
 .sound-btn,
-.layout-btn {
+.layout-btn,
+.search-btn {
 	margin-right: 0;
 }
 
 .theme-btn:hover,
 .sound-btn:hover,
 .layout-btn:hover,
+.search-btn:hover,
 .sound-btn[aria-pressed="true"] {
 	color: var(--ink);
 }
 
 .theme-btn:hover,
 .sound-btn:hover,
-.layout-btn:hover {
+.layout-btn:hover,
+.search-btn:hover {
 	background: var(--paper-2);
 }
 
 .theme-btn svg,
 .sound-btn svg,
-.layout-btn svg {
+.layout-btn svg,
+.search-btn svg {
 	width: 18px;
 	height: 18px;
 }
@@ -3694,11 +3699,11 @@ a.outcome:focus-visible .ln {
 		transform: translateY(-1px) scale(0.995);
 	}
 
-	:is(.theme-btn, .sound-btn, .layout-btn) svg {
+	:is(.theme-btn, .sound-btn, .layout-btn, .search-btn) svg {
 		transition: transform var(--dur-short) var(--ease-out);
 	}
 
-	:is(.theme-btn, .sound-btn, .layout-btn):active svg {
+	:is(.theme-btn, .sound-btn, .layout-btn, .search-btn):active svg {
 		transform: scale(0.86);
 	}
 
@@ -3843,6 +3848,343 @@ a.outcome:focus-visible .ln {
 	margin: 0;
 	font-size: var(--text-small);
 	color: var(--ink-2);
+}
+
+/* ───────── search: a button in the header, `s` or ⌘k anywhere ───────── */
+/* on a phone it's an icon beside the others; with room, it reads as a
+   field with its key, so it's found without being explained */
+.search-btn-label,
+.search-btn kbd {
+	display: none;
+}
+
+@media (min-width: 901px) {
+	.search-btn {
+		gap: var(--space-xs);
+		width: auto;
+		height: 32px;
+		padding: 0 var(--space-2xs) 0 var(--space-xs);
+		margin-right: var(--space-xs);
+		color: var(--ink-3);
+		border: 1px solid var(--rule);
+	}
+
+	.search-btn:hover {
+		border-color: var(--rule-2);
+	}
+
+	.search-btn svg {
+		width: 15px;
+		height: 15px;
+	}
+
+	.search-btn-label {
+		display: inline;
+		padding-right: var(--space-lg);
+		font-size: var(--text-caption);
+	}
+
+	.search-btn kbd {
+		display: inline-block;
+	}
+}
+
+/* the sheet hangs from the top third, so results grow down the page and
+   the field never moves under the cursor */
+.finder {
+	inset: 0;
+	width: min(620px, calc(100vw - 2 * var(--space-md)));
+	max-width: none;
+	height: fit-content;
+	max-height: none;
+	padding: 0;
+	margin: 12vh auto auto;
+	overflow: hidden;
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+	box-shadow: 0 28px 60px -28px
+		color-mix(in oklab, var(--night, var(--ink)) 45%, transparent);
+}
+
+.finder::backdrop {
+	background: color-mix(in oklab, var(--ink) 14%, transparent);
+}
+
+/* on black paper a sheet of the same black needs the page put back
+   behind it, and an edge that shows */
+.dark .finder {
+	border-color: var(--rule-2);
+}
+
+.dark .finder::backdrop {
+	background: color-mix(in oklab, var(--paper) 62%, transparent);
+}
+
+.finder-in {
+	display: flex;
+	flex-direction: column;
+	max-height: min(580px, 76dvh);
+}
+
+.finder-field {
+	position: relative;
+	display: flex;
+	gap: var(--space-sm);
+	align-items: center;
+	padding: var(--space-sm) var(--space-md);
+	border-bottom: 1px solid var(--rule);
+}
+
+.finder-field > svg {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	color: var(--ink-3);
+}
+
+/* the caret is the focus here: the field is the only thing in the sheet
+   that takes it */
+.finder-input {
+	flex: 1;
+	min-width: 0;
+	padding: var(--space-2xs) 0;
+	font: inherit;
+	font-size: var(--text-lede);
+	color: var(--ink);
+	outline: none;
+	background: none;
+	border: 0;
+}
+
+.finder-input::placeholder {
+	color: var(--ink-3);
+}
+
+.finder-close {
+	flex-shrink: 0;
+	padding: 0;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+/* a hairline runs along the field's edge while an answer is on its way,
+   only once it's been a moment */
+.finder-field::after {
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	left: 0;
+	height: 1px;
+	content: "";
+	background: var(--ink-3);
+	opacity: 0;
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.finder-body {
+	flex: 1;
+	min-height: 0;
+	padding: 0 var(--space-xs) var(--space-xs);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scroll-padding-block: var(--space-xl) var(--space-xs);
+}
+
+.finder-group + .finder-group {
+	margin-top: var(--space-2xs);
+}
+
+/* each area's results sit under its chip, the same chip as the header's */
+.finder-group-label {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: var(--space-sm) var(--space-sm) var(--space-2xs);
+	background: var(--paper);
+}
+
+.finder-chip {
+	display: inline-block;
+	padding: 0 var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-micro);
+	line-height: 1.6;
+	color: var(--on-mark);
+	background: var(--c, var(--ink-pencil));
+	border-radius: 3px;
+}
+
+.finder-row a {
+	display: flex;
+	gap: var(--space-sm);
+	align-items: baseline;
+	padding: var(--space-xs) var(--space-sm);
+	color: var(--ink);
+	text-decoration: none;
+	border-radius: var(--radius-inner);
+}
+
+.finder-row[aria-selected="true"] a {
+	background: var(--paper-2);
+	box-shadow: inset 2px 0 0 color-mix(in oklab, var(--c) 72%, var(--ink));
+}
+
+.finder-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* on the jump list, each place carries a swatch of its ink */
+.finder-row[data-kind="jump"] .finder-title::before {
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	margin-right: var(--space-xs);
+	content: "";
+	background: var(--c, var(--ink-pencil));
+	border-radius: 2px;
+}
+
+.finder-hint {
+	flex-shrink: 0;
+	max-width: 42%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-family: var(--font-mono);
+	font-size: var(--text-micro);
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+
+/* a heading or paragraph that matched hangs under its page on a rule */
+.finder-row:is([data-kind="heading"], [data-kind="text"]) a {
+	padding-block: var(--space-2xs);
+	padding-left: calc(var(--space-sm) + var(--space-xs));
+}
+
+.finder-sub {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	padding-left: var(--space-sm);
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	font-size: var(--text-small);
+	line-height: 1.45;
+	color: var(--ink-2);
+	border-left: 1px solid var(--rule-2);
+}
+
+.finder-sub[data-kind="heading"]::before {
+	font-family: var(--font-mono);
+	color: var(--ink-3);
+	content: "# ";
+}
+
+/* the words you typed, marked in the area's ink */
+.finder mark {
+	padding-inline: 0.06em;
+	color: var(--on-mark);
+	background: var(--c, var(--ink-pencil));
+	border-radius: 2px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.finder-note {
+	padding: var(--space-md) var(--space-sm);
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+.finder-foot {
+	display: flex;
+	gap: var(--space-md);
+	justify-content: space-between;
+	padding: var(--space-xs) var(--space-md);
+	font-size: var(--text-caption);
+	color: var(--ink-3);
+	border-top: 1px solid var(--rule);
+}
+
+.finder-keys kbd {
+	margin-right: var(--space-3xs);
+}
+
+@media (min-width: 641px) {
+	.finder-jumps {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--space-2xs);
+	}
+
+	.finder-jumps .finder-group-label {
+		grid-column: 1 / -1;
+	}
+}
+
+/* a phone: near the top, clear of the keyboard; no keys to explain */
+@media (max-width: 640px) {
+	.finder {
+		width: calc(100vw - 2 * var(--space-sm));
+		margin-top: var(--space-sm);
+	}
+
+	.finder-in {
+		max-height: 62dvh;
+	}
+}
+
+@media (hover: none) {
+	.finder-keys {
+		visibility: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.finder[open] {
+		animation: finder-in var(--dur-short) var(--ease-out);
+	}
+
+	.finder[open]::backdrop {
+		animation: finder-dim var(--dur-short) var(--ease-out);
+	}
+
+	.finder[data-loading] .finder-field::after {
+		animation: finder-wait 900ms var(--ease-in-out) 240ms infinite;
+	}
+}
+
+@keyframes finder-in {
+	from {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.99);
+	}
+}
+
+@keyframes finder-dim {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes finder-wait {
+	from {
+		opacity: 1;
+		transform: scaleX(0);
+	}
+
+	to {
+		opacity: 0;
+		transform: scaleX(1);
+	}
 }
 
 @keyframes icon-in {

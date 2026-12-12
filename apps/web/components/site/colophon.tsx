@@ -43,6 +43,7 @@ const KEYS = [
 	{ key: "g", label: "gear" },
 	{ key: "t", label: "theme" },
 	{ key: "r", label: "resume" },
+	{ key: "s", label: "search" },
 	{ key: "?", label: "this list" },
 ];
 

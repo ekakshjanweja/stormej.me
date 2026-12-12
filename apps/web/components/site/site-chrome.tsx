@@ -17,7 +17,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 			<a className="skip" href="#main-content">
 				skip to content
 			</a>
-			<RootProvider theme={{ enabled: false }}>
+			{/* the site has its own search (finder.tsx); fumadocs' would answer ⌘k too */}
+			<RootProvider search={{ enabled: false }} theme={{ enabled: false }}>
 				<RealtimeProvider>
 					<div className="site">
 						<SiteHeader />
