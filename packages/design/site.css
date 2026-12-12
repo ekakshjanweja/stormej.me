@@ -1558,10 +1558,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 /* inline-block with overflow hidden sits on its bottom edge, like the img */
 .feature-icon {
 	display: inline-block;
-	overflow: hidden;
 	width: 1.05em;
 	height: 1.05em;
 	margin-right: 0.3em;
+	overflow: hidden;
 	vertical-align: -0.16em;
 	border-radius: 23%;
 }
@@ -3822,8 +3822,8 @@ a.outcome:focus-visible .ln {
 	inset: 0;
 	width: min(340px, calc(100vw - 2 * var(--space-md)));
 	height: fit-content;
-	margin: auto;
 	padding: var(--space-lg);
+	margin: auto;
 	color: var(--ink);
 	background: var(--paper);
 	border: 1px solid var(--rule);
