@@ -8,9 +8,17 @@ import type { Feature } from "@/lib/showcase";
    tinted with an ink of its own, and under it the name, one line, the
    year and kind, and the way in. the first runs the column's width, the
    next two share a row. every frame has one shape, so a project's cover
-   can be swapped in its content file without the layout moving */
+   can be swapped in its content file without the layout moving. on the
+   home page they're `compact`: three the same size in a row, a preview
+   of the projects page rather than the projects page itself */
 
-function FeatureMedia({ feature }: { feature: Feature }) {
+function FeatureMedia({
+	compact,
+	feature,
+}: {
+	compact: boolean;
+	feature: Feature;
+}) {
 	const { cover, name, line } = feature;
 	const label = `${name}: ${line}`;
 	if (cover.kind === "video") {
@@ -19,7 +27,11 @@ function FeatureMedia({ feature }: { feature: Feature }) {
 	return (
 		<PlateImage
 			alt={label}
-			sizes="(max-width: 900px) 100vw, 60vw"
+			sizes={
+				compact
+					? "(max-width: 640px) 40vw, 30vw"
+					: "(max-width: 900px) 100vw, 60vw"
+			}
 			src={cover.dark ? { dark: cover.dark, light: cover.src } : cover.src}
 		/>
 	);
@@ -50,12 +62,20 @@ function FeatureIcon({ feature }: { feature: Feature }) {
 	);
 }
 
-export function Features({ items }: { items: Feature[] }) {
+export function Features({
+	compact = false,
+	items,
+}: {
+	compact?: boolean;
+	items: Feature[];
+}) {
 	return (
-		<ol className="features">
+		<ol className={compact ? "features features-compact" : "features"}>
 			{items.map((feature, index) => (
 				<li
-					className={index === 0 ? "feature feature-lead" : "feature"}
+					className={
+						index === 0 && !compact ? "feature feature-lead" : "feature"
+					}
 					key={feature.slug}
 				>
 					<Link className="feature-link" href={feature.href}>
@@ -64,7 +84,7 @@ export function Features({ items }: { items: Feature[] }) {
 							style={{ "--m": `var(--ink-${feature.ink})` } as CSSProperties}
 						>
 							<Plate className="feature-frame">
-								<FeatureMedia feature={feature} />
+								<FeatureMedia compact={compact} feature={feature} />
 							</Plate>
 						</div>
 						<div className="feature-text">

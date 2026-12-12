@@ -149,7 +149,7 @@ function ProjectsArea() {
 					every project
 				</Link>
 			</div>
-			<Features items={features} />
+			<Features compact items={features} />
 		</AreaSection>
 	);
 }

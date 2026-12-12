@@ -31,11 +31,14 @@ interface Result {
 }
 
 interface Row {
+	/** the heading or paragraph that matched, under the title */
+	context?: string;
+	contextKind?: "heading" | "text";
 	group: SearchGroup;
 	/** the key that goes there, on the jump list */
 	hint?: string;
 	id: string;
-	kind: Result["type"] | "jump";
+	kind: "page" | "jump";
 	text: string;
 	url: string;
 }
@@ -53,10 +56,10 @@ export function openSearch(query = ""): void {
 }
 
 const DEBOUNCE_MS = 110;
-/** a page shows at most this many of its headings and paragraphs */
-const MAX_SUBS = 2;
 const MAX_PAGES = 12;
-const EXCERPT_AT = 120;
+/** the context is one line: a match further in starts the line near it */
+const EXCERPT_AT = 64;
+const EXCERPT_LEAD = 24;
 
 const AREA_IDS = new Set<string>(AREAS.map((area) => area.id));
 const GROUP_LABELS: Partial<Record<SearchGroup, string>> = {
@@ -153,10 +156,10 @@ function excerpt(text: string, pattern?: RegExp): string {
 		return text;
 	}
 	const at = text.search(pattern);
-	if (at < 48) {
+	if (at < EXCERPT_LEAD + 8) {
 		return text;
 	}
-	return `…${text.slice(at - 36).replace(LEADING_WORD, "")}`;
+	return `…${text.slice(at - EXCERPT_LEAD).replace(LEADING_WORD, "")}`;
 }
 
 /** the engine ranks by the words in the body; a page with them in its
@@ -177,53 +180,58 @@ function titlesFirst(results: Result[], query: string): Result[] {
 		.flatMap((block) => block.results);
 }
 
-/** pages in the order the search ranked them, each with a couple of the
-    headings or paragraphs that matched, grouped under their area */
-function toGroups(results: Result[]): Group[] {
-	const groups = new Map<SearchGroup, Row[]>();
-	let pages = 0;
-	let subs = 0;
-	let seen = new Set<string>();
-	// the page the headings and paragraphs that follow belong to
-	let parent: { row: Row; rows: Row[] } | undefined;
+/** the line that best says why a page matched: a heading if one did, else
+    the longest paragraph, which says more than a list of tags would */
+function bestContext(hits: Result[], title: string) {
+	let best: { kind: "heading" | "text"; text: string; url: string } | undefined;
+	for (const hit of hits) {
+		const text = plain(hit.content);
+		if (!text || text.toLowerCase() === title.toLowerCase()) {
+			continue;
+		}
+		const kind = hit.type === "heading" ? "heading" : "text";
+		const better =
+			!best ||
+			(kind === "heading" && best.kind !== "heading") ||
+			(kind === best.kind && text.length > best.text.length);
+		if (better) {
+			best = { kind, text, url: hit.url };
+		}
+	}
+	return best;
+}
+
+/** one row per page, in the order the search ranked them, with the line
+    that matched under its title, grouped under their area. a page whose
+    title has every word opens at its top; otherwise at the match */
+function toGroups(results: Result[], query: string): Group[] {
+	const terms = query.toLowerCase().split(SPACES).filter(Boolean);
+	const pages: { hits: Result[]; page: Result }[] = [];
 	for (const result of results) {
 		if (result.type === "page") {
-			parent = undefined;
-			if (pages >= MAX_PAGES) {
-				continue;
-			}
-			pages += 1;
-			subs = 0;
-			seen = new Set([result.content.toLowerCase()]);
-			const group = (result.breadcrumbs?.[0] ?? "pages") as SearchGroup;
-			const rows = groups.get(group) ?? [];
-			const row: Row = {
-				group,
-				hint: isExternal(result.url) ? where(result.url) : undefined,
-				id: result.id,
-				kind: "page",
-				text: result.content,
-				url: result.url,
-			};
-			rows.push(row);
-			groups.set(group, rows);
-			parent = { row, rows };
-			continue;
+			pages.push({ hits: [], page: result });
+		} else {
+			pages.at(-1)?.hits.push(result);
 		}
-		const text = plain(result.content);
-		const key = text.toLowerCase();
-		if (!parent || subs >= MAX_SUBS || !text || seen.has(key)) {
-			continue;
-		}
-		seen.add(key);
-		subs += 1;
-		parent.rows.push({
-			group: parent.row.group,
-			id: result.id,
-			kind: result.type,
-			text,
-			url: result.url,
+	}
+	const groups = new Map<SearchGroup, Row[]>();
+	for (const { hits, page } of pages.slice(0, MAX_PAGES)) {
+		const group = (page.breadcrumbs?.[0] ?? "pages") as SearchGroup;
+		const context = bestContext(hits, page.content);
+		const title = page.content.toLowerCase();
+		const named = terms.every((term) => title.includes(term));
+		const rows = groups.get(group) ?? [];
+		rows.push({
+			context: context?.text,
+			contextKind: context?.kind,
+			group,
+			hint: isExternal(page.url) ? where(page.url) : undefined,
+			id: page.id,
+			kind: "page",
+			text: page.content,
+			url: named || !context ? page.url : context.url,
 		});
+		groups.set(group, rows);
 	}
 	return [...groups].map(([group, rows]) => ({ group, rows }));
 }
@@ -252,24 +260,26 @@ function RowLink({
 	row: Row;
 }) {
 	const external = isExternal(row.url);
-	const body =
-		row.kind === "page" || row.kind === "jump" ? (
-			<>
+	const body = (
+		<>
+			<span className="finder-main">
 				<span className="finder-title">
 					<Marked pattern={pattern} text={row.text} />
 				</span>
-				{row.hint ? (
-					<span className="finder-hint">
-						{row.kind === "jump" ? <kbd>{row.hint}</kbd> : row.hint}
-						{external && row.kind === "page" ? " ↗" : null}
+				{row.context ? (
+					<span className="finder-context" data-kind={row.contextKind}>
+						<Marked pattern={pattern} text={excerpt(row.context, pattern)} />
 					</span>
 				) : null}
-			</>
-		) : (
-			<span className="finder-sub" data-kind={row.kind}>
-				<Marked pattern={pattern} text={excerpt(row.text, pattern)} />
 			</span>
-		);
+			{row.hint ? (
+				<span className="finder-hint">
+					{row.kind === "jump" ? <kbd>{row.hint}</kbd> : row.hint}
+					{external && row.kind === "page" ? " ↗" : null}
+				</span>
+			) : null}
+		</>
+	);
 	if (external) {
 		const mail = row.url.startsWith("mailto:");
 		return (
@@ -315,7 +325,9 @@ export function Finder() {
 	);
 	const groups = useMemo(
 		() =>
-			showing ? toGroups(titlesFirst(showing.results, showing.query)) : JUMPS,
+			showing
+				? toGroups(titlesFirst(showing.results, showing.query), showing.query)
+				: JUMPS,
 		[showing]
 	);
 	const rows = useMemo(() => groups.flatMap((group) => group.rows), [groups]);

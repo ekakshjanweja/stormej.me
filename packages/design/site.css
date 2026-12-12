@@ -1606,6 +1606,47 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	white-space: nowrap;
 }
 
+/* the home page's three: one size, one row, the mat and the words pared
+   down, so the section reads as a glance at the projects page. the way in
+   is the whole card, so its "case study" line goes */
+.features-compact {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-xl) var(--space-lg);
+}
+
+.features-compact .feature-link {
+	gap: var(--space-sm);
+}
+
+.features-compact .feature-mat {
+	padding: clamp(var(--space-sm), 7%, var(--space-lg));
+	border-radius: var(--radius-plate);
+}
+
+.features-compact .feature-frame {
+	box-shadow:
+		inset 0 0 0 1px var(--plate-rule),
+		0 14px 28px -20px
+		color-mix(in oklab, var(--night, var(--ink)) 50%, transparent);
+}
+
+.features-compact .feature-text {
+	grid-template-columns: minmax(0, 1fr) auto;
+	row-gap: var(--space-3xs);
+}
+
+.features-compact .feature-name {
+	font-size: var(--text-lede);
+}
+
+.features-compact .feature-line {
+	grid-column: 1 / -1;
+}
+
+.features-compact .feature-go {
+	display: none;
+}
+
 /* ───────── publication: one paper, one number, on its own band ───────── */
 .band {
 	background: var(--paper-2);
@@ -2038,6 +2079,40 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 	.feature-meta {
 		grid-row: 2;
+	}
+}
+
+/* between phone and desk three would be too narrow to see into: two up,
+   the third under the first. on a phone each is a row, the picture
+   beside its words */
+@media (max-width: 900px) {
+	.features.features-compact {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.features.features-compact {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-md);
+	}
+
+	.features-compact .feature-link {
+		grid-template-columns: 42% minmax(0, 1fr);
+		gap: var(--space-md);
+		align-items: center;
+	}
+
+	.features-compact .feature-mat {
+		padding: var(--space-xs);
+	}
+
+	.features-compact .feature-text {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.features-compact .feature-meta {
+		grid-row: auto;
 	}
 }
 
@@ -4018,10 +4093,12 @@ a.outcome:focus-visible .ln {
 	border-radius: 3px;
 }
 
+/* a result is one row: the page's name, and under it the line that
+   matched, quiet. the pointer or the arrows lay a paper behind it */
 .finder-row a {
 	display: flex;
 	gap: var(--space-sm);
-	align-items: baseline;
+	align-items: center;
 	padding: var(--space-xs) var(--space-sm);
 	color: var(--ink);
 	text-decoration: none;
@@ -4030,15 +4107,30 @@ a.outcome:focus-visible .ln {
 
 .finder-row[aria-selected="true"] a {
 	background: var(--paper-2);
-	box-shadow: inset 2px 0 0 color-mix(in oklab, var(--c) 72%, var(--ink));
 }
 
-.finder-title {
+.finder-main {
+	display: grid;
 	flex: 1;
+	gap: var(--space-3xs);
 	min-width: 0;
+}
+
+.finder-title,
+.finder-context {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+.finder-context {
+	font-size: var(--text-caption);
+	color: var(--ink-3);
+}
+
+.finder-context[data-kind="heading"]::before {
+	font-family: var(--font-mono);
+	content: "# ";
 }
 
 /* on the jump list, each place carries a swatch of its ink */
@@ -4063,38 +4155,19 @@ a.outcome:focus-visible .ln {
 	white-space: nowrap;
 }
 
-/* a heading or paragraph that matched hangs under its page on a rule */
-.finder-row:is([data-kind="heading"], [data-kind="text"]) a {
-	padding-block: var(--space-2xs);
-	padding-left: calc(var(--space-sm) + var(--space-xs));
-}
-
-.finder-sub {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	padding-left: var(--space-sm);
-	overflow: hidden;
-	-webkit-line-clamp: 2;
-	font-size: var(--text-small);
-	line-height: 1.45;
-	color: var(--ink-2);
-	border-left: 1px solid var(--rule-2);
-}
-
-.finder-sub[data-kind="heading"]::before {
-	font-family: var(--font-mono);
-	color: var(--ink-3);
-	content: "# ";
-}
-
-/* the words you typed, marked in the area's ink */
+/* the words you typed: full ink, on a line of the area's, as a link in
+   running text is drawn. no blocks of colour down the list */
 .finder mark {
-	padding-inline: 0.06em;
-	color: var(--on-mark);
-	background: var(--c, var(--ink-pencil));
-	border-radius: 2px;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
+	color: var(--ink);
+	text-decoration-line: underline;
+	text-decoration-thickness: 2px;
+	text-decoration-color: color-mix(
+		in oklab,
+		var(--c, var(--ink-pencil)) 72%,
+		var(--ink)
+	);
+	text-underline-offset: 0.2em;
+	background: none;
 }
 
 .finder-note {
