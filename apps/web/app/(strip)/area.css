@@ -302,49 +302,6 @@ dialog.film:not([open]) {
 	margin-bottom: 0;
 }
 
-/* the graph is small here, so its steps of ink run darker than the about
-   area's texture: still only ink in the paper, no green and no tab colour,
-   but a busy week reads at a glance in light and dark */
-/* one long row where there's room; folded in two on a phone */
-.s-github-folded {
-	display: none;
-}
-
-@media (max-width: 640px) {
-	.s-github-long {
-		display: none;
-	}
-
-	.s-github-folded {
-		display: block;
-	}
-}
-
-.s-github-year .yt-0 {
-	fill: color-mix(in oklab, var(--ink) 11%, var(--paper));
-}
-
-.s-github-month {
-	font-family: var(--font-label);
-	fill: var(--ink-3);
-}
-
-.s-github-year .yt-1 {
-	fill: color-mix(in oklab, var(--ink) 24%, var(--paper));
-}
-
-.s-github-year .yt-2 {
-	fill: color-mix(in oklab, var(--ink) 42%, var(--paper));
-}
-
-.s-github-year .yt-3 {
-	fill: color-mix(in oklab, var(--ink) 62%, var(--paper));
-}
-
-.s-github-year .yt-4 {
-	fill: color-mix(in oklab, var(--ink) 85%, var(--paper));
-}
-
 .s-tabs-hint {
 	margin: 0 0 calc(-1 * var(--space-sm));
 	font-family: var(--font-label);

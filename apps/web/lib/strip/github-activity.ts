@@ -86,6 +86,9 @@ const CONTRIBUTIONS =
 const TIMEOUT_MS = 8000;
 
 export interface YearTotal {
+	/** each finished day's contributions, from january 1 on; a day cached
+	    before counts were kept has none */
+	counts?: number[];
 	/** each finished day's github intensity (0 to 4), from january 1 on */
 	levels: number[];
 	total: number;
@@ -117,7 +120,8 @@ const readYearTotal = unstable_cache(
 			.sort((left, right) => left.date.localeCompare(right.date));
 		const total = days.reduce((sum, day) => sum + day.count, 0);
 		const levels = days.map((day) => Math.min(4, Math.max(0, day.level)));
-		return { levels, total, year };
+		const counts = days.map((day) => day.count);
+		return { counts, levels, total, year };
 	},
 	["github-year-activity"],
 	{ revalidate: 86_400 }

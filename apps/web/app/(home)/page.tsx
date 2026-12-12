@@ -4,11 +4,11 @@ import { Features } from "@/components/home/features";
 import { YearGraph } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
-import { CopyEmail } from "@/components/site/copy-email";
 import { Paper, PostRows, WorkRows } from "@/components/site/lists";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { listBlogs } from "@/lib/blog";
-import { askClaude, cal, email, resume } from "@/lib/constants/links";
+import { cal, resume } from "@/lib/constants/links";
+import { homeContents, padCount } from "@/lib/home";
 import { listPublications, withHuggingFaceDownloads } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
 import { listFeatures } from "@/lib/showcase";
@@ -34,51 +34,29 @@ export const metadata: Metadata = {
 
 const STATEMENT =
 	"founding engineer building products from idea to production.";
+const LEDE =
+	"i work across product and engineering, turning messy ideas into fast, polished software that people actually use.";
 
 const HOME_POSTS = 4;
 
-/* the statement, what i'm doing now in a line of facts, and every way to
-   reach me in one sentence. the header and the page-edge tabs already
-   index the site, so the hero carries no contents of its own */
 function Hero() {
+	const contents = homeContents();
 	return (
 		<section aria-labelledby="statement" className="wrap cols hero">
 			<div className="hero-copy">
 				<h1 className="statement" id="statement">
 					{STATEMENT}
 				</h1>
-				<p className="lede">
-					i'm the founding engineer at{" "}
-					<Link className="ln a-work" href="/work/bullzeye">
-						bullzeye
-					</Link>
-					, where an iphone's lidar reads a putting green and draws the line. on
-					the side i make things like{" "}
-					<Link className="ln a-projects" href="/projects/umber">
-						umber
-					</Link>
-					, which turns your clips into a reel in your voice.
-				</p>
-				<p className="reach a-about">
-					write to <CopyEmail address={email} />,{" "}
+				<p className="lede">{LEDE}</p>
+				<div className="actions a-about">
 					<TrackedLink
-						className="ln"
+						className="btn btn-solid"
 						event="cta_clicked"
 						href={cal}
 						properties={{ location: "hero", target: "cal" }}
 					>
-						book a call
-					</TrackedLink>{" "}
-					or{" "}
-					<TrackedLink
-						className="ln"
-						event="cta_clicked"
-						href={askClaude}
-						properties={{ location: "hero", target: "claude" }}
-					>
-						ask claude about me
+						get in touch
 					</TrackedLink>
-					. there's a{" "}
 					<TrackedLink
 						className="ln"
 						event="cta_clicked"
@@ -86,9 +64,8 @@ function Hero() {
 						properties={{ location: "hero", target: "resume" }}
 					>
 						resume
-					</TrackedLink>{" "}
-					too.
-				</p>
+					</TrackedLink>
+				</div>
 				<dl className="facts">
 					<div>
 						<dt>based in</dt>
@@ -106,6 +83,26 @@ function Hero() {
 					</div>
 				</dl>
 			</div>
+			<nav aria-labelledby="contents-cap" className="book">
+				<h2 className="book-cap" id="contents-cap">
+					contents
+				</h2>
+				<ol>
+					{contents.map((line) => (
+						<li key={line.area}>
+							<a className={`a-${line.area}`} href={line.href}>
+								<span className="mark">{line.label}</span>
+								<span className="what">{line.what}</span>
+								<span aria-hidden="true" className="leader" />
+								<span className="n">
+									<span className="sr-only">, </span>
+									{padCount(line.count)}
+								</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</nav>
 		</section>
 	);
 }

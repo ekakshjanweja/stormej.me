@@ -1001,63 +1001,6 @@ kbd,
 	text-wrap: pretty;
 }
 
-/* every way to reach me, in one sentence */
-.reach {
-	max-width: 52ch;
-	margin: var(--space-lg) 0 0;
-	color: var(--ink-2);
-	text-wrap: pretty;
-}
-
-.copy-email {
-	position: relative;
-	display: inline-block;
-}
-
-.copy-email button {
-	padding: 0;
-	font: inherit;
-	letter-spacing: inherit;
-	cursor: pointer;
-	background: none;
-	border: 0;
-}
-
-/* "copied" floats over the address, so the sentence doesn't move */
-.copy-note {
-	position: absolute;
-	bottom: calc(100% + var(--space-2xs));
-	left: 50%;
-	padding: 0 var(--space-xs);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	line-height: 1.8;
-	color: var(--paper);
-	white-space: nowrap;
-	pointer-events: none;
-	background: var(--ink);
-	border-radius: var(--radius-control);
-	opacity: 0;
-	translate: -50% 4px;
-}
-
-.copy-note:empty {
-	padding: 0;
-}
-
-.copy-note[data-on] {
-	opacity: 1;
-	translate: -50% 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.copy-note {
-		transition:
-			opacity var(--dur-short) var(--ease-out),
-			translate var(--dur-short) var(--ease-out);
-	}
-}
-
 .actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -1091,6 +1034,102 @@ kbd,
 .facts dd {
 	margin: 0;
 	color: var(--ink);
+}
+
+/* contents, set like the front of a book */
+.book {
+	grid-column: 9 / span 4;
+	min-width: 0;
+}
+
+.book-cap {
+	padding-bottom: var(--space-xs);
+	margin: 0;
+	font-size: var(--text-small);
+	font-weight: 400;
+	color: var(--ink-3);
+	border-bottom: 1px solid var(--rule);
+}
+
+.book ol {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.book a {
+	display: flex;
+	gap: var(--space-sm);
+	align-items: baseline;
+	padding: var(--space-xs) 0;
+	color: var(--ink);
+	text-decoration: none;
+	border-bottom: 1px solid var(--rule);
+}
+
+.book .mark {
+	flex-shrink: 0;
+	min-width: 104px;
+}
+
+.book .mark::before {
+	transition: transform var(--dur-short) var(--ease-out);
+}
+
+.book .what {
+	min-width: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	transition: color var(--dur-micro) var(--ease-out);
+}
+
+.book .leader {
+	position: relative;
+	flex: 1;
+	min-width: var(--space-md);
+	border-bottom: 1px dotted var(--rule-2);
+	transform: translateY(-4px);
+}
+
+/* pointed at, the dotted leader fills with the area's ink toward the count */
+.book .leader::after {
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	left: 0;
+	content: "";
+	border-bottom: 1px solid color-mix(in oklab, var(--c) 72%, var(--ink));
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform var(--dur-short) var(--ease-out);
+}
+
+.book a:is(:hover, :focus-visible) .leader::after {
+	transform: scaleX(1);
+}
+
+.book .n {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-3);
+}
+
+/* the count ticks as its leader fills */
+@media (prefers-reduced-motion: no-preference) {
+	.book a:is(:hover, :focus-visible) .n {
+		animation: count-tick 180ms var(--ease-out);
+	}
+}
+
+.book a:hover .what,
+.book a:focus-visible .what {
+	color: var(--ink);
+}
+
+.book a:hover .mark::before,
+.book a:focus-visible .mark::before {
+	transform: rotate(-1.1deg) skewX(-7deg) scaleY(1.3);
 }
 
 /* ───────── areas ───────── */
@@ -1959,34 +1998,77 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	color: var(--ink-2);
 }
 
-/* the year's days, quiet: ink mixed into the paper in four steps, with
-   the paper itself (barely) for a day with none */
-.year-texture {
-	display: block;
+/* the year's days: ink mixed into the paper in four steps, no green and
+   no tab colour, dark enough that a busy week reads at a glance in light
+   and dark; a day with nothing still shows its square */
+.year-days {
 	flex: 1 1 100%;
-	width: 100%;
-	height: auto;
+	min-width: 0;
 	margin-top: var(--space-sm);
 }
 
+.year-graph {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* the whole year in a row where there's room; on a phone, folded in two */
+.year-folded {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	.year-long {
+		display: none;
+	}
+
+	.year-folded {
+		display: block;
+	}
+}
+
+.year-month {
+	font-family: var(--font-label);
+	fill: var(--ink-3);
+}
+
+/* the key: the four steps and the empty day, less to more */
+.year-key {
+	display: flex;
+	gap: var(--space-2xs);
+	align-items: center;
+	justify-content: flex-end;
+	margin: var(--space-xs) 0 0;
+	font-family: var(--font-label);
+	font-size: var(--text-micro);
+	color: var(--ink-3);
+}
+
+.year-key svg {
+	display: block;
+	width: auto;
+	height: 10px;
+}
+
 .yt-0 {
-	fill: color-mix(in oklab, var(--ink) 4%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 11%, var(--paper));
 }
 
 .yt-1 {
-	fill: color-mix(in oklab, var(--ink) 9%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 24%, var(--paper));
 }
 
 .yt-2 {
-	fill: color-mix(in oklab, var(--ink) 14%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 42%, var(--paper));
 }
 
 .yt-3 {
-	fill: color-mix(in oklab, var(--ink) 20%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 62%, var(--paper));
 }
 
 .yt-4 {
-	fill: color-mix(in oklab, var(--ink) 27%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 85%, var(--paper));
 }
 
 .year-figure b {
@@ -2079,6 +2161,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 	.feature-meta {
 		grid-row: 2;
+	}
+
+	.book .mark {
+		min-width: 104px;
 	}
 }
 
@@ -4257,6 +4343,16 @@ a.outcome:focus-visible .ln {
 	to {
 		opacity: 0;
 		transform: scaleX(1);
+	}
+}
+
+@keyframes count-tick {
+	40% {
+		transform: translateY(-2px);
+	}
+
+	to {
+		transform: none;
 	}
 }
 
