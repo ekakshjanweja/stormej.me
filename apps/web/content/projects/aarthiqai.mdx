@@ -22,6 +22,10 @@ video: /videos/aarthiq/demo.mp4
 videoPoster: /videos/aarthiq/poster.jpg
 cover: /videos/aarthiq/preview.mp4
 ---
+a home loan is months of discovery, documents, verification and follow-ups. aarthiq tries to make that chain feel like one calm conversation, by text or by voice, and then routes you to a real dsa who closes it.
+
+the customer app is two screens, chat and loans, because the ai is the interface. it only ever claims readiness, never approval.
+
 ## what i built
 
 - **policy fit**: lender policy compiled into a typescript policy tree. the model reads a compact index and pulls only the nodes it needs, no vector db.
@@ -31,11 +35,13 @@ cover: /videos/aarthiq/preview.mp4
 
 ## the voice agent
 
-silero vad + smart turn for endpointing, muse for stt, qwen 27b on cerebras for the spoken loop, rumik silk for tts.
+the pipeline is silero vad + smart turn for endpointing, muse for stt, qwen 27b on cerebras for the spoken loop and rumik silk for tts.
 
-the hard part is turn-taking. silence can't tell "eighty lakh" (done) from "two point" (not done), so every reply is marked finished, cut off or still thinking, and only finished ends the turn.
+the hard part is turn-taking. silence can't tell "eighty lakh" (done) from "two point" (not done). so every reply is marked finished, cut off or still thinking, and only finished ends the turn.
 
-stt is muse, biased to english + hindi, because multilingual deepgram once heard "dwarka" as "walker". context gets compacted with arithmetic instead of a summarizer, which could invent a figure. if a response ever comes back empty, a fallback line plays, so there's no dead air.
+muse is biased to english and hindi, because multilingual deepgram once heard "dwarka" as "walker".
+
+context gets compacted with arithmetic instead of a summarizer, because a summarizer could invent a figure. and if a response ever comes back empty, a fallback line plays, so there's no dead air.
 
 ## how it fits together
 
@@ -74,10 +80,6 @@ flowchart TB
     eve -.-> db
     fulfill -.-> db
 ```
-
-## why it matters
-
-a home loan is months of discovery, documents, verification and follow-ups. the product only ever claims readiness, never approval. the work is making that chain feel like one calm conversation.
 
 <Outcomes
   items={[

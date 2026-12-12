@@ -1,6 +1,6 @@
 ---
 title: "MobileEgo Anywhere: Open Infrastructure for Long Horizon Egocentric Data on Commodity Hardware"
-description: "Open infrastructure and a 200-hour dataset for collecting long horizon egocentric video on commodity smartphones, supporting Vision Language Action model development."
+description: "open infrastructure and a 200-hour dataset for collecting long horizon egocentric video on commodity smartphones, for vision language action model work."
 authors:
   - Senthil Palanisamy
   - Abhishek Anand
@@ -20,46 +20,42 @@ huggingface:
 published: true
 ---
 
-## Abstract
+## what the paper is
 
-We introduce a framework for collecting extended egocentric video sequences using
-standard smartphone hardware. Alongside the framework, we release **200 hours of
-long-form egocentric data** with persistent tracking and open-source our video
-processing infrastructure, **STERA**. The contribution aims to democratize
-robotics data collection by enabling hour-plus egocentric trajectories using
-ubiquitous mobile devices, supporting Vision Language Action model development
-with standardized, training-ready data formats.
+a framework for collecting long egocentric video on a regular smartphone. alongside it, we release **200 hours of long-form egocentric data** with persistent tracking, and open-source the video processing infrastructure, **STERA**.
+
+the point is hour-plus egocentric trajectories from devices people already have, packaged in standardized, training-ready formats for vision language action (vla) model development.
+
+my part was the capture and upload infrastructure the dataset was collected through.
 
 <Callout type="info" title="links">
 - [arXiv abstract](https://arxiv.org/abs/2605.05945)
 - [PDF](https://arxiv.org/pdf/2605.05945)
 </Callout>
 
-## Contributions
+## contributions
 
 <Cards>
   <Card
     title="STERA infrastructure"
-    description="Open-source pipeline for processing long horizon egocentric video captured on commodity smartphones."
+    description="open-source pipeline for processing long horizon egocentric video captured on commodity smartphones."
   />
   <Card
     title="200h dataset"
-    description="Long-form egocentric trajectories with persistent tracking, released for VLA model development."
+    description="long-form egocentric trajectories with persistent tracking, released for vla model development."
   />
   <Card
-    title="Training-ready format"
-    description="Standardized outputs designed to drop into existing robotics and VLA training pipelines."
+    title="training-ready format"
+    description="standardized outputs meant to drop into existing robotics and vla training pipelines."
   />
   <Card
-    title="Commodity hardware"
-    description="Hour-plus capture sessions using devices people already carry — no specialized rig required."
+    title="commodity hardware"
+    description="hour-plus capture sessions on devices people already carry. no specialized rig."
   />
 </Cards>
 
-## Why it matters
+## why it matters
 
-Egocentric video data has historically been bottlenecked by specialized capture
-hardware and short session lengths. By targeting commodity smartphones and
-hour-plus horizons, this work lowers the barrier to building large, diverse
-datasets that match how people actually move through the world — a precondition
-for general-purpose Vision Language Action models.
+egocentric video has been bottlenecked by specialized capture hardware and short sessions.
+
+targeting commodity smartphones and hour-plus horizons lowers the barrier to large, diverse datasets that match how people actually move through the world. the paper's argument is that this kind of data is a precondition for general-purpose vla models.

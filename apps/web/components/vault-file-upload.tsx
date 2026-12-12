@@ -1,18 +1,8 @@
 "use client";
 
-import {
-	ArrowUpRight,
-	CheckCircle,
-	FileText,
-	ImageIcon,
-	Loader2,
-	Upload,
-	X,
-} from "lucide-react";
+import { ArrowUpRight, FileText, ImageIcon, Upload, X } from "lucide-react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-
-import { Progress } from "@/components/ui/progress";
 
 type UploadStatus = "ready" | "uploading" | "completed" | "error";
 
@@ -47,12 +37,12 @@ function PreviewIcon({
 	isImage: boolean;
 }) {
 	if (status === "uploading") {
-		return <Loader2 className="size-4 animate-spin text-muted-foreground" />;
+		return <Upload aria-hidden />;
 	}
 	if (image) {
-		return <ImageIcon className="size-4 text-muted-foreground" />;
+		return <ImageIcon aria-hidden />;
 	}
-	return <FileText className="size-4 text-muted-foreground" />;
+	return <FileText aria-hidden />;
 }
 
 const formatBytes = (bytes: number) => {
@@ -70,6 +60,119 @@ const formatBytes = (bytes: number) => {
 		units[unitIndex]
 	}`;
 };
+
+function UploadError({ message }: { message: string }) {
+	return (
+		<p className="notice notice-error" role="alert">
+			<span className="mark">error</span>
+			<span>{message}</span>
+		</p>
+	);
+}
+
+/** the picked file: its name, a progress line, a preview, and the button */
+function PickedFile({
+	compact,
+	disabled,
+	error,
+	file,
+	onClear,
+	onUpload,
+	previewUrl,
+	progress,
+	status,
+	successMessage,
+	uploadButtonLabel,
+}: {
+	compact: boolean;
+	disabled?: boolean;
+	error: string | null;
+	file: File;
+	onClear: () => void;
+	onUpload: () => void;
+	previewUrl: string | null;
+	progress: number;
+	status: UploadStatus;
+	successMessage: string;
+	uploadButtonLabel: string;
+}) {
+	const image = isImage(file);
+	const preview = compact ? null : previewUrl;
+	const showPercent = status === "uploading" || status === "completed";
+
+	return (
+		<div className="vault-stack">
+			<div className="picked">
+				<span className="picked-icon">
+					<PreviewIcon isImage={image} status={status} />
+				</span>
+				<div>
+					<span className="picked-name">{file.name}</span>
+					<div
+						aria-label={`upload progress for ${file.name}`}
+						aria-valuemax={100}
+						aria-valuemin={0}
+						aria-valuenow={progress}
+						className="meter"
+						role="progressbar"
+					>
+						<span style={{ transform: `scaleX(${progress / 100})` }} />
+					</div>
+				</div>
+				<div className="picked-side">
+					<span className="label">
+						{showPercent ? `${progress}%` : formatBytes(file.size)}
+					</span>
+					{status === "uploading" ? null : (
+						<button
+							aria-label={`remove ${file.name}`}
+							className="icon-btn"
+							onClick={onClear}
+							type="button"
+						>
+							<X aria-hidden />
+						</button>
+					)}
+				</div>
+			</div>
+
+			{preview && image ? (
+				<div className="plate preview">
+					{/* biome-ignore lint/performance/noImgElement: blob: object URL for a locally picked file, nothing for next/image to optimise */}
+					{/* biome-ignore lint/correctness/useImageSize: the preview is fluid and the file dimensions are unknown */}
+					<img alt="selected file preview" src={preview} />
+				</div>
+			) : null}
+
+			{preview && isPdf(file) ? (
+				<div className="plate preview">
+					<iframe src={preview} title="selected pdf preview" />
+				</div>
+			) : null}
+
+			{status === "completed" ? (
+				<p className="notice notice-done" role="status">
+					<span className="mark">done</span>
+					<span>{successMessage}</span>
+				</p>
+			) : null}
+
+			{error ? <UploadError message={error} /> : null}
+
+			<div>
+				<button
+					className={compact ? "btn btn-solid btn-sm" : "btn btn-solid"}
+					disabled={disabled || status === "uploading"}
+					onClick={onUpload}
+					type="button"
+				>
+					{status === "uploading" ? "uploading..." : uploadButtonLabel}
+					<ArrowUpRight aria-hidden />
+				</button>
+			</div>
+		</div>
+	);
+}
 
 export function VaultFileUpload({
 	disabled,
@@ -181,131 +284,54 @@ export function VaultFileUpload({
 		uploadFile();
 	}, [uploadFile]);
 
-	const selectedIsImage = selectedFile ? isImage(selectedFile) : false;
-	const selectedIsPdf = selectedFile ? isPdf(selectedFile) : false;
-
 	return (
-		<div className="flex w-full flex-col gap-4">
+		<div className="vault-stack">
 			<button
-				className={`group flex w-full cursor-pointer flex-col items-start gap-2 rounded-md border border-dashed bg-background px-4 text-left text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 ${
-					isDragging
-						? "border-foreground/60 bg-muted/40"
-						: "border-border/60 hover:border-foreground/30 hover:bg-muted/20"
-				} ${compact ? "min-h-24 py-4" : "min-h-32 py-5"}`}
+				className={compact ? "drop drop-compact" : "drop"}
+				data-dragging={isDragging ? "" : undefined}
+				disabled={disabled}
 				onClick={openFilePicker}
 				onDragLeave={onDragLeave}
 				onDragOver={onDragOver}
 				onDrop={onDropFiles}
 				type="button"
 			>
-				<div className="flex items-center gap-2 text-foreground">
-					<Upload aria-hidden className="size-4 text-muted-foreground" />
+				<span className="drop-line">
+					<Upload aria-hidden />
 					<span>
-						drop a file or{" "}
-						<span className="text-[var(--text-highlight)] underline decoration-[var(--text-highlight)]/30 underline-offset-2 group-hover:decoration-[var(--text-highlight)]">
-							browse
-						</span>{" "}
-						for <span className="font-mono text-xs">{targetKey}</span>
+						drop a file or <span className="ln">browse</span> for{" "}
+						<span className="drop-key">{targetKey}</span>
 					</span>
-				</div>
-				<input
-					accept={ACCEPTED_TYPES}
-					className="hidden"
-					disabled={disabled}
-					onChange={onFileInputChange}
-					ref={filePickerRef}
-					type="file"
-				/>
-				<span className="meta-tag normal-case tracking-[0.06em]">
-					{description ?? "pdfs and images."}
 				</span>
+				<span className="label">{description ?? "pdfs and images."}</span>
 			</button>
+			<input
+				accept={ACCEPTED_TYPES}
+				aria-label={`file for ${targetKey}`}
+				disabled={disabled}
+				hidden
+				onChange={onFileInputChange}
+				ref={filePickerRef}
+				type="file"
+			/>
 
-			{selectedFile && (
-				<div className="flex flex-col gap-3 pt-1">
-					<div className="flex items-center gap-3">
-						<div className="grid size-9 shrink-0 place-content-center rounded-md border border-border/60 bg-muted/30">
-							<PreviewIcon isImage={selectedIsImage} status={status} />
-						</div>
-						<div className="flex min-w-0 flex-1 flex-col">
-							<div className="flex items-center justify-between gap-2">
-								<span className="select-none truncate text-[13px] text-foreground">
-									{selectedFile.name}
-								</span>
-								<div className="flex shrink-0 items-center gap-2">
-									<span className="meta-tag tabular-nums">
-										{status === "uploading" || status === "completed"
-											? `${progress}%`
-											: formatBytes(selectedFile.size)}
-									</span>
-									{status !== "uploading" && (
-										<button
-											aria-label="remove"
-											className="hover-dim rounded p-0.5 text-muted-foreground"
-											onClick={clearSelection}
-											type="button"
-										>
-											<X className="size-3.5" />
-										</button>
-									)}
-								</div>
-							</div>
-							<Progress
-								className="mt-1.5 h-1 w-full bg-border/40"
-								value={progress}
-							/>
-						</div>
-					</div>
+			{selectedFile ? (
+				<PickedFile
+					compact={compact}
+					disabled={disabled}
+					error={error}
+					file={selectedFile}
+					onClear={clearSelection}
+					onUpload={runUpload}
+					previewUrl={previewUrl}
+					progress={progress}
+					status={status}
+					successMessage={successMessage}
+					uploadButtonLabel={uploadButtonLabel}
+				/>
+			) : null}
 
-					{!compact && previewUrl && selectedIsImage && (
-						<div className="overflow-hidden rounded-md border border-border/60 bg-muted/20">
-							{/* biome-ignore lint/performance/noImgElement: blob: object URL for a locally picked file, nothing for next/image to optimise */}
-							{/* biome-ignore lint/correctness/useImageSize: the preview is fluid and the file dimensions are unknown */}
-							<img
-								alt="selected file preview"
-								className="max-h-80 w-full object-contain"
-								src={previewUrl}
-							/>
-						</div>
-					)}
-
-					{!compact && previewUrl && selectedIsPdf && (
-						<div className="overflow-hidden rounded-md border border-border/60">
-							<iframe
-								className="h-80 w-full bg-muted/20"
-								src={previewUrl}
-								title="selected pdf preview"
-							/>
-						</div>
-					)}
-
-					{status === "completed" && (
-						<p className="meta-tag inline-flex items-center gap-1.5 text-foreground normal-case">
-							<CheckCircle className="size-3.5" />
-							{successMessage}
-						</p>
-					)}
-
-					{error && (
-						<p className="meta-tag text-destructive normal-case">{error}</p>
-					)}
-
-					<button
-						className="group/btn mt-1 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[13px] text-background shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
-						disabled={disabled || status === "uploading"}
-						onClick={runUpload}
-						type="button"
-					>
-						<span className="tabular-nums">
-							{status === "uploading" ? "uploading..." : uploadButtonLabel}
-						</span>
-						<ArrowUpRight
-							aria-hidden
-							className="size-3.5 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-						/>
-					</button>
-				</div>
-			)}
+			{!selectedFile && error ? <UploadError message={error} /> : null}
 		</div>
 	);
 }

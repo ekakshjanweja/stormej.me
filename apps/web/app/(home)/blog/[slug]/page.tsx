@@ -2,17 +2,17 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
-import { CaseStudyHero } from "@/components/case-study/hero";
-import { StoryIndex, tocItems } from "@/components/case-study/story-index";
 import { getMDXComponents } from "@/components/mdx";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { StoryLayout } from "@/components/story/story-layout";
+import { PostLayout } from "@/components/site/post-layout";
+import { listBlogs } from "@/lib/blog";
+import { readingMinutes } from "@/lib/reading";
 import {
 	buildBlogPostingSchema,
 	buildBreadcrumbSchema,
 	jsonLd,
 } from "@/lib/schema";
 import { source } from "@/lib/source";
+import { tocFrom } from "@/lib/toc";
 
 interface PageProps {
 	params: Promise<{ slug: string }>;
@@ -72,12 +72,40 @@ export default async function Page({ params }: PageProps) {
 	const MDX = page.data.body;
 
 	const dateText = page.data.date
-		? new Date(page.data.date).toLocaleDateString("en-US", {
-				day: "numeric",
-				month: "long",
-				year: "numeric",
-			})
+		? new Date(page.data.date)
+				.toLocaleDateString("en-US", {
+					day: "numeric",
+					month: "long",
+					year: "numeric",
+				})
+				.toLowerCase()
 		: null;
+
+	/* the posts either side of this one, newest first */
+	const posts = listBlogs();
+	const index = posts.findIndex((post) => post.slug === slug);
+	const self = posts[index];
+	const older = posts[index + 1];
+	const newer = index > 0 ? posts[index - 1] : undefined;
+	const end = [
+		older
+			? {
+					href: older.url,
+					kicker: `before this, ${older.formattedDate.toLowerCase()}`,
+					title: older.title,
+				}
+			: null,
+		newer
+			? {
+					href: newer.url,
+					kicker: `after this, ${newer.formattedDate.toLowerCase()}`,
+					title: newer.title,
+				}
+			: null,
+		{ href: "/blog", kicker: "all writing", title: "back to the blog" },
+	]
+		.filter((item) => item !== null)
+		.slice(0, 2);
 
 	const schemas = [
 		buildBlogPostingSchema({
@@ -94,35 +122,36 @@ export default async function Page({ params }: PageProps) {
 	];
 
 	return (
-		<main>
+		<>
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: json-ld is serialised by jsonLd(); next has no other way to emit structured data
 				dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }}
 				type="application/ld+json"
 			/>
 			<ContentViewTracker kind="blog" slug={slug} title={page.data.title} />
-			<SmoothScroll />
-			<StoryLayout
-				aside={<StoryIndex items={tocItems(page.data.toc)} />}
-				intro={
-					<CaseStudyHero
-						backHref="/blog"
-						description={page.data.description}
-						facts={dateText ? [{ label: "published", value: dateText }] : []}
-						headline={page.data.title}
-						links={[]}
-						name="writing"
-					/>
-				}
+			<PostLayout
+				area="blog"
+				areaHref="/blog"
+				areaLabel="blog"
+				end={end}
+				lede={page.data.description}
+				meta={[
+					dateText ? (
+						<time dateTime={page.data.date} key="date">
+							{dateText}
+						</time>
+					) : null,
+					self ? `${readingMinutes(self.words)} min read` : null,
+				].filter(Boolean)}
+				title={page.data.title}
+				toc={tocFrom(page.data.toc)}
 			>
-				<article className="prose-fuma story-flow">
-					<MDX
-						components={getMDXComponents({
-							a: createRelativeLink(source, page),
-						})}
-					/>
-				</article>
-			</StoryLayout>
-		</main>
+				<MDX
+					components={getMDXComponents({
+						a: createRelativeLink(source, page),
+					})}
+				/>
+			</PostLayout>
+		</>
 	);
 }

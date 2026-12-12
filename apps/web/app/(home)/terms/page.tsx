@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { mailTo } from "@/lib/constants/links";
+import { LegalPage } from "@/components/site/legal-page";
 
 const description =
-	"house rules for stormej.me — personal site, private vault, no warranty.";
+	"house rules for stormej.me: a personal site, a private vault, no warranty.";
 
 export const metadata: Metadata = {
 	alternates: { canonical: "/terms" },
@@ -50,40 +49,12 @@ const sections = [
 
 export default function TermsPage() {
 	return (
-		<main className="flex flex-col gap-10">
-			<section>
-				<p className="section-label">terms</p>
-				<h1 className="hero-lede mt-5 max-w-[58ch] text-[clamp(26px,4vw,34px)]">
-					house rules for a personal site with a locked door in the back.
-				</h1>
-				<p className="mt-6 max-w-[58ch] text-[14px] text-muted-foreground leading-6">
-					last updated august 2026. not lawyer-reviewed. still binding enough
-					for common sense.
-				</p>
-			</section>
-
-			<ul className="flex max-w-[62ch] flex-col gap-8">
-				{sections.map(({ title, body }) => (
-					<li className="flex flex-col gap-2" key={title}>
-						<h2 className="section-label">{title}</h2>
-						<p className="text-[14px] text-muted-foreground leading-6">
-							{body}
-						</p>
-					</li>
-				))}
-			</ul>
-
-			<p className="meta-tag normal-case tracking-[0.08em]">
-				<Link className="hover-dim" href={mailTo}>
-					jekaksh@gmail.com
-				</Link>
-				<span aria-hidden className="mx-2 opacity-40">
-					·
-				</span>
-				<Link className="hover-dim" href="/privacy">
-					privacy
-				</Link>
-			</p>
-		</main>
+		<LegalPage
+			label="terms"
+			lede="last updated august 2026. not lawyer-reviewed. still binding enough for common sense."
+			other={{ href: "/privacy", title: "privacy" }}
+			sections={sections}
+			title="house rules for a personal site with a locked door in the back."
+		/>
 	);
 }

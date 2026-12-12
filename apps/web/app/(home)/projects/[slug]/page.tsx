@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
-import {
-	CaseStudyHero,
-	type HeroFact,
-	type HeroLink,
-} from "@/components/case-study/hero";
-import { CaseStudyScreens } from "@/components/case-study-screens";
 import { getMDXComponents } from "@/components/mdx";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { StoryLayout } from "@/components/story/story-layout";
+import { Plate, PlateImage } from "@/components/site/plate";
+import { type PostFact, PostLayout } from "@/components/site/post-layout";
+import { Shots } from "@/components/site/shots";
 import { YouTubeVideo } from "@/components/video-component";
 import { VideoPlayer } from "@/components/video-player";
-import { getProject, type ProjectFrontmatter } from "@/lib/projects";
+import {
+	getProject,
+	listProjects,
+	type ProjectFrontmatter,
+} from "@/lib/projects";
 import {
 	buildBreadcrumbSchema,
 	buildCreativeWorkSchema,
 	jsonLd,
 } from "@/lib/schema";
 import { projectsSource } from "@/lib/source";
+import { tocFrom } from "@/lib/toc";
 
 interface PageProps {
 	params: Promise<{ slug: string }>;
@@ -63,6 +63,122 @@ export async function generateMetadata({
 	};
 }
 
+const VIDEO_FILE = /\.(mp4|webm|mov)$/i;
+
+/** the demo: our own player for a self-hosted film, else the youtube embed,
+    else the cover still in the film's frame (16:9), so a film added to the
+    content file later takes the same place without the page moving */
+function projectDemo(fm: ProjectFrontmatter): React.ReactNode {
+	const portrait = fm.videoOrientation === "portrait";
+	if (fm.video) {
+		return (
+			<div className={portrait ? "post-film post-film-portrait" : "post-film"}>
+				<VideoPlayer
+					portrait={portrait}
+					poster={fm.videoPoster}
+					silent={fm.videoSilent}
+					src={fm.video}
+					title={fm.title}
+				/>
+			</div>
+		);
+	}
+	if (fm.youtube) {
+		return (
+			<div className="plate">
+				<YouTubeVideo
+					title={fm.title}
+					videoId={extractYouTubeVideoId(fm.youtube)}
+				/>
+			</div>
+		);
+	}
+	if (fm.cover && !VIDEO_FILE.test(fm.cover)) {
+		const src = fm.cover.startsWith("/") ? fm.cover : `/${fm.cover}`;
+		const dark = fm.coverDark?.startsWith("/") ? fm.coverDark : undefined;
+		return (
+			<div className="post-film">
+				<Plate aspect={16 / 9} className="post-still">
+					<PlateImage
+						alt={`${fm.title}, as it looks`}
+						priority
+						sizes="(max-width: 900px) 100vw, 60vw"
+						src={dark ? { dark, light: src } : src}
+					/>
+				</Plate>
+			</div>
+		);
+	}
+	return null;
+}
+
+function projectFacts(fm: ProjectFrontmatter): PostFact[] {
+	const links = [
+		fm.website ? { href: fm.website, label: "website" } : null,
+		fm.github ? { href: fm.github, label: "github" } : null,
+		fm.youtube
+			? { href: fm.youtube, label: fm.video ? "youtube" : "demo" }
+			: null,
+	].filter((link) => link !== null);
+
+	return [
+		fm.platform ? { label: "platform", value: fm.platform } : null,
+		fm.tech.length > 0
+			? {
+					label: "stack",
+					value: (
+						<span className="tags">
+							{fm.tech.map((tech) => (
+								<span className="tag" key={tech}>
+									{tech}
+								</span>
+							))}
+						</span>
+					),
+				}
+			: null,
+		links.length > 0
+			? {
+					label: "links",
+					value: (
+						<span className="fact-links">
+							{links.map((link) => (
+								<a
+									className="ln"
+									href={link.href}
+									key={link.href}
+									rel="noopener noreferrer"
+									target="_blank"
+								>
+									{link.label}
+								</a>
+							))}
+						</span>
+					),
+				}
+			: null,
+	].filter((fact) => fact !== null);
+}
+
+/** the next shown project, round the list, and the way back */
+function projectEnd(slug: string) {
+	const shown = listProjects().filter(
+		(project) => !(project.hidden || project.archived)
+	);
+	const index = shown.findIndex((project) => project.slug === slug);
+	const next = index >= 0 ? shown[(index + 1) % shown.length] : undefined;
+	return [
+		next && next.slug !== slug
+			? {
+					href: next.url,
+					kicker: `next project, ${[next.kind, next.year].filter(Boolean).join(", ")}`,
+					title: next.title,
+				}
+			: null,
+		{ href: "/projects", kicker: "every project", title: "back to projects" },
+	].filter((item) => item !== null);
+}
+
 export default async function Page({ params }: PageProps) {
 	const { slug } = await params;
 	const page = getProject(slug);
@@ -74,27 +190,13 @@ export default async function Page({ params }: PageProps) {
 	const MDX = page.data.body;
 	// a few projects are frontmatter only: no story, just screens
 	const hasBody = page.data.structuredData.contents.length > 0;
-	const images = fm.images ?? [];
-	const showGallery = !fm.inlineGallery && images.length > 0;
-
-	// the demo: our own player for a self-hosted film, else the youtube embed
-	const demo = fm.video ? (
-		<VideoPlayer
-			portrait={fm.videoOrientation === "portrait"}
-			poster={fm.videoPoster}
-			src={fm.video}
-			title={fm.title}
-		/>
-	) : (
-		fm.youtube && (
-			<div className="overflow-hidden rounded-xl border border-border/60">
-				<YouTubeVideo
-					title={fm.title}
-					videoId={extractYouTubeVideoId(fm.youtube)}
-				/>
-			</div>
-		)
+	const images = (fm.images ?? []).map((image) =>
+		image.startsWith("/") ? image : `/${image}`
 	);
+	const showGallery = !fm.inlineGallery && images.length > 0;
+	const demo = projectDemo(fm);
+	const facts = projectFacts(fm);
+	const end = projectEnd(slug);
 
 	const schemas = [
 		buildCreativeWorkSchema({
@@ -116,68 +218,44 @@ export default async function Page({ params }: PageProps) {
 	];
 
 	return (
-		<main>
+		<>
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: json-ld is serialised by jsonLd(); next has no other way to emit structured data
 				dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }}
 				type="application/ld+json"
 			/>
 			<ContentViewTracker kind="project" slug={slug} title={fm.title} />
-			<SmoothScroll />
-			<article className="relative">
-				<StoryLayout
-					intro={
-						<CaseStudyHero
-							backHref="/projects"
-							facts={[
-								{
-									label: "what",
-									value: [fm.kind, fm.year, fm.status]
-										.filter(Boolean)
-										.join(" · "),
-								},
-								fm.platform ? { label: "platform", value: fm.platform } : null,
-								{ label: "stack", value: fm.tech.join(" · ") },
-							].filter(
-								(fact): fact is HeroFact =>
-									fact !== null && fact.value.length > 0
-							)}
-							headline={fm.description ?? fm.subtitle}
-							href={fm.website}
-							links={[
-								fm.github ? { href: fm.github, label: "github" } : null,
-								fm.youtube
-									? { href: fm.youtube, label: fm.video ? "youtube" : "demo" }
-									: null,
-							].filter((link): link is HeroLink => link !== null)}
-							logo={fm.icon}
-							name={fm.title}
-							notes={fm.highlights}
-							overview={fm.overview}
-						>
-							{demo}
-						</CaseStudyHero>
-					}
-				>
-					{hasBody && (
-						<div className="prose-fuma story-flow">
-							<MDX components={getMDXComponents()} />
-						</div>
-					)}
-					{/* the screens the story didn't place inline close the right
-					    column; with no story they are the right column */}
-					{showGallery && (
-						<CaseStudyScreens
-							appendix={hasBody}
-							images={images.map((image) => `/${image}`)}
-							orientation={fm.imagesOrientation}
-							sectionId="gallery"
-							title={fm.title}
+			<PostLayout
+				area="projects"
+				areaHref="/projects"
+				areaLabel="projects"
+				end={end}
+				facts={facts}
+				head={demo}
+				lede={fm.description ?? fm.subtitle}
+				meta={[
+					[fm.kind, fm.year].filter(Boolean).join(", ") || null,
+					fm.status ?? null,
+				].filter(Boolean)}
+				notes={fm.highlights}
+				notesTitle="in short"
+				title={fm.title}
+				titleIsName
+				toc={hasBody ? tocFrom(page.data.toc) : []}
+			>
+				{hasBody ? <MDX components={getMDXComponents()} /> : null}
+				{showGallery ? (
+					<section className="screens" id="gallery">
+						{hasBody ? <h2>screens</h2> : null}
+						<Shots
+							images={images}
+							label={fm.title}
+							landscape={fm.imagesOrientation === "landscape"}
 						/>
-					)}
-				</StoryLayout>
-			</article>
-		</main>
+					</section>
+				) : null}
+			</PostLayout>
+		</>
 	);
 }
 

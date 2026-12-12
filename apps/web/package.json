@@ -12,7 +12,9 @@
     "check-types": "tsc --noEmit",
     "postinstall": "fumadocs-mdx",
     "sync:trove": "python3 scripts/sync-trove-sources.py",
-    "build:trove": "./scripts/build-trove-demo.sh"
+    "build:trove": "./scripts/build-trove-demo.sh",
+    "images:strip": "bun scripts/strip-images.ts",
+    "spotify:token": "bun --env-file=../server/.env scripts/spotify-token.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -28,6 +30,7 @@
     "@radix-ui/react-tabs": "^1.1.21",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@radix-ui/react-use-controllable-state": "^1.2.2",
+    "@stormej/design": "workspace:*",
     "@stormej/shared": "workspace:*",
     "@tabler/icons-react": "^3.35.0",
     "@types/mdx": "^2.0.13",
@@ -66,6 +69,7 @@
     "baseline-browser-mapping": "^2.10.12",
     "postcss": "^8.5.4",
     "shadcn": "^3.5.0",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4.2.4",
     "typescript": "catalog:"
   }

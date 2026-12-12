@@ -1,0 +1,634 @@
+/* forms and controls in the highlighter language: inputs, selects,
+   file drops, swatches. used by /vault */
+
+/* ───────── fields ───────── */
+/* a mono label over a 46px input on the paper */
+.field {
+	display: grid;
+	gap: var(--space-xs);
+	min-width: 0;
+}
+
+.field-label {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	line-height: 1.5;
+	color: var(--ink-2);
+}
+
+.field-hint {
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-3);
+}
+
+.input {
+	width: 100%;
+	min-width: 0;
+	min-height: 46px;
+	padding: 0 var(--space-sm);
+	font: inherit;
+	font-size: var(--text-body);
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-control);
+	transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.input:hover {
+	border-color: var(--ink-3);
+}
+
+.input:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+	border-color: var(--ink);
+}
+
+.input::placeholder {
+	color: var(--ink-3);
+	opacity: 1;
+}
+
+.input-mono {
+	font-family: var(--font-mono);
+	font-size: var(--text-small);
+	letter-spacing: 0;
+}
+
+/* an input and its button on one line, stacked on a phone */
+.field-row {
+	display: flex;
+	gap: var(--space-xs);
+	align-items: stretch;
+}
+
+.field-row > .input {
+	flex: 1;
+}
+
+.field-row > .btn {
+	flex-shrink: 0;
+	min-height: 46px;
+}
+
+/* a line that reports back: a mono swipe says what kind, ink says what.
+   never colour alone */
+.notice {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-sm);
+	align-items: baseline;
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+.notice .mark {
+	flex-shrink: 0;
+}
+
+.notice-error {
+	--c: var(--ink-blog);
+}
+
+.notice-done {
+	--c: var(--ink-about);
+}
+
+/* ───────── buttons, two more ───────── */
+/* a destructive action: says what it does, and only fills on intent */
+.btn-danger {
+	border-color: var(--rule-2);
+}
+
+.btn-danger:hover,
+.btn-danger:focus-visible {
+	color: var(--ink);
+	background: var(--ink-blog);
+	border-color: var(--ink);
+}
+
+.btn svg {
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+}
+
+.btn-sm svg {
+	width: 13px;
+	height: 13px;
+}
+
+/* a button set as quiet text, for refresh and sign out */
+.btn-text {
+	display: inline-flex;
+	gap: var(--space-2xs);
+	align-items: center;
+	min-height: 36px;
+	padding: 0 var(--space-2xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: var(--radius-control);
+}
+
+.btn-text:hover {
+	color: var(--ink);
+}
+
+.btn-text svg {
+	width: 13px;
+	height: 13px;
+}
+
+/* ───────── the file drop ───────── */
+.drop {
+	display: grid;
+	gap: var(--space-xs);
+	align-content: center;
+	justify-items: start;
+	width: 100%;
+	min-height: 128px;
+	padding: var(--space-lg);
+	font: inherit;
+	font-size: var(--text-body);
+	color: var(--ink);
+	text-align: left;
+	cursor: pointer;
+	background: var(--paper);
+	border: 1px dashed var(--rule-2);
+	border-radius: var(--radius-plate);
+	transition:
+		border-color var(--dur-micro) var(--ease-out),
+		background-color var(--dur-micro) var(--ease-out);
+}
+
+.drop:hover {
+	border-color: var(--ink-3);
+}
+
+.drop:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.drop[data-dragging] {
+	background: var(--paper-2);
+	border-color: var(--ink);
+	border-style: solid;
+}
+
+.drop-compact {
+	min-height: 96px;
+	padding: var(--space-md);
+}
+
+.drop-line {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-xs);
+	align-items: center;
+}
+
+.drop-line svg {
+	width: 16px;
+	height: 16px;
+	color: var(--ink-3);
+}
+
+.drop-key {
+	font-family: var(--font-mono);
+	font-size: var(--text-small);
+	overflow-wrap: anywhere;
+}
+
+.drop:hover .ln,
+.drop:focus-visible .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+.picked {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto;
+	gap: var(--space-sm);
+	align-items: center;
+}
+
+.picked-icon {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	color: var(--ink-2);
+	background: var(--paper-2);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-control);
+}
+
+.picked-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.picked-name {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: var(--text-small);
+	white-space: nowrap;
+}
+
+.picked-side {
+	display: flex;
+	gap: var(--space-2xs);
+	align-items: center;
+}
+
+/* a pencil line that fills with ink as the upload runs */
+.meter {
+	height: 3px;
+	margin-top: var(--space-xs);
+	overflow: hidden;
+	background: var(--rule);
+	border-radius: 2px;
+}
+
+.meter > span {
+	display: block;
+	height: 100%;
+	background: var(--ink);
+	transform-origin: left center;
+	transition: transform var(--dur-short) var(--ease-out);
+}
+
+.icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	color: var(--ink-2);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: var(--radius-control);
+}
+
+.icon-btn:hover {
+	color: var(--ink);
+	background: var(--paper-2);
+}
+
+.icon-btn svg {
+	width: 15px;
+	height: 15px;
+}
+
+.preview {
+	overflow: hidden;
+}
+
+.preview img {
+	display: block;
+	width: 100%;
+	max-height: 20rem;
+	object-fit: contain;
+}
+
+.preview iframe {
+	display: block;
+	width: 100%;
+	height: 20rem;
+	background: var(--paper);
+	border: 0;
+}
+
+/* ───────── the vault ───────── */
+.vault-stack {
+	display: grid;
+	gap: var(--space-lg);
+	max-width: 44rem;
+}
+
+.vault-stack > p {
+	margin: 0;
+}
+
+.vault-lock {
+	max-width: 28rem;
+}
+
+.vault-copy {
+	max-width: 58ch;
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+.vault-links {
+	display: flex;
+	gap: var(--space-lg);
+	margin: 0;
+	font-size: var(--text-small);
+}
+
+.vault-head-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	align-items: center;
+	margin-top: var(--space-lg);
+}
+
+.vault-url {
+	padding: var(--space-sm) var(--space-md);
+	font-family: var(--font-mono);
+	font-size: var(--text-small);
+	color: var(--ink);
+	overflow-wrap: anywhere;
+	background: var(--paper-2);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-control);
+}
+
+.vault-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+	align-items: center;
+}
+
+.vault-title-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	align-items: baseline;
+	justify-content: space-between;
+	margin-bottom: var(--space-lg);
+}
+
+.vault-title-row .area-title {
+	margin: 0;
+}
+
+.vault-stack > .vault-title-row {
+	margin-bottom: 0;
+}
+
+/* the status line rides along the bottom of the screen, so it is seen
+   wherever the action was */
+.vault-status {
+	position: sticky;
+	bottom: var(--space-md);
+	z-index: 20;
+	padding-block: var(--space-md);
+	pointer-events: none;
+}
+
+.vault-status .notice {
+	max-width: 44rem;
+	padding: var(--space-sm) var(--space-md);
+	pointer-events: auto;
+	background: var(--paper);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-control);
+}
+
+/* the file ledger */
+.files {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	border-top: 1px solid var(--rule);
+}
+
+.file {
+	display: grid;
+	gap: var(--space-md);
+	padding: var(--space-lg) 0;
+	border-bottom: 1px solid var(--rule);
+}
+
+.file-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	align-items: start;
+	justify-content: space-between;
+}
+
+.file-main {
+	display: grid;
+	gap: var(--space-2xs);
+	min-width: 0;
+}
+
+.file-name {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-sm);
+	align-items: baseline;
+	font-family: var(--font-mono);
+	font-size: var(--text-body);
+	overflow-wrap: anywhere;
+}
+
+.file-rename {
+	max-width: 32rem;
+}
+
+.file-replace summary {
+	display: inline-flex;
+	gap: var(--space-2xs);
+	align-items: center;
+	min-height: 36px;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+	cursor: pointer;
+	list-style: none;
+	border-radius: var(--radius-control);
+}
+
+.file-replace summary::-webkit-details-marker {
+	display: none;
+}
+
+.file-replace summary:hover {
+	color: var(--ink);
+}
+
+.file-replace summary svg {
+	width: 13px;
+	height: 13px;
+	transition: transform var(--dur-short) var(--ease-out);
+}
+
+.file-replace[open] summary svg {
+	transform: rotate(45deg);
+}
+
+.file-replace > div {
+	padding-top: var(--space-sm);
+}
+
+/* ───────── the palette editor ───────── */
+.palette {
+	display: grid;
+	gap: var(--space-xl);
+}
+
+.presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+}
+
+.preset {
+	gap: var(--space-sm);
+	padding-left: var(--space-xs);
+}
+
+.preset[aria-pressed="true"] {
+	background: var(--paper-2);
+	border-color: var(--ink);
+}
+
+/* the preset's two papers split down a square, each with its ink */
+.preset-chip {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	width: 22px;
+	height: 22px;
+	overflow: hidden;
+	border: 1px solid var(--rule-2);
+	border-radius: 4px;
+}
+
+.preset-chip span {
+	display: grid;
+	place-items: center;
+}
+
+.preset-chip i {
+	display: block;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+}
+
+.palette-modes {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-xl);
+}
+
+.palette-mode {
+	display: grid;
+	gap: var(--space-xs);
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.palette-mode legend {
+	padding: 0;
+	margin-bottom: var(--space-sm);
+}
+
+.swatch-row {
+	display: grid;
+	grid-template-columns: 36px minmax(0, 6.5rem) minmax(0, 7.5rem) auto;
+	gap: var(--space-sm);
+	align-items: center;
+}
+
+.swatch-row label {
+	font-size: var(--text-small);
+}
+
+.swatch-row .input {
+	min-height: 40px;
+	padding: 0 var(--space-xs);
+}
+
+.swatch {
+	width: 36px;
+	height: 36px;
+	padding: var(--space-3xs);
+	cursor: pointer;
+	background: var(--paper);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-control);
+}
+
+.swatch::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.swatch::-webkit-color-swatch {
+	border: 0;
+	border-radius: 3px;
+}
+
+.swatch::-moz-color-swatch {
+	border: 0;
+	border-radius: 3px;
+}
+
+.swatch:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.ratio {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+
+/* below aa: the ink swipe and the word say so */
+.ratio[data-low] {
+	--c: var(--ink-blog);
+	color: var(--ink);
+	white-space: nowrap;
+	box-shadow: inset 0 -0.42em 0 var(--c);
+}
+
+@media (max-width: 640px) {
+	.palette-modes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.field-row {
+		flex-direction: column;
+	}
+
+	.file-head {
+		flex-direction: column;
+	}
+
+	.picked {
+		grid-template-columns: 36px minmax(0, 1fr) auto;
+	}
+
+	.picked-icon {
+		width: 36px;
+		height: 36px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.meter > span {
+		transition: none;
+	}
+}

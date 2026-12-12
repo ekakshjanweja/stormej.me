@@ -1,63 +1,97 @@
 ---
-title: bullzeye - spatial capture on iphone lidar
-subtitle: capture, geometry, and confidence for physical-world apps
-description: "spatial capture and geometry on iphone lidar at bullzeye. depth, alignment and confidence for physical-world apps."
+title: bullzeye - reading a putting green with iphone lidar
+subtitle: reading a putting green, and knowing when not to trust the scan
+description: "founding engineer at bullzeye. the iphone pro's lidar reads a putting green and the app draws the line, the aim and the pace on it. when the scan isn't good enough to trust, it asks for another instead of guessing."
 role: founding engineer
 startDate: 2026-09-01
 website: https://bullzeyegolf.com/
 tech:
+  - flutter
+  - swift
   - ios
-  - lidar
   - arkit
-  - depth
+  - lidar
   - on-device
-logo:
-  light: /images/logos/bullzeye_light.webp
-  dark: /images/logos/bullzeye_dark.webp
-challenge: "turn iphone lidar scans into geometry an app can trust. depth is noisy, alignment drifts, and a wrong surface is worse than none."
+logo: /images/logos/bullzeye.webp
+screenshotMockup: iphone-17-pro
+images:
+  - light: /images/bullzeye/bullzeye_play.webp
+    dark: /images/bullzeye/bullzeye_play_dark.webp
+  - light: /images/bullzeye/bullzeye_scan.webp
+    dark: /images/bullzeye/bullzeye_scan_dark.webp
+  - /images/bullzeye/bullzeye_hole_dark.webp
+  - light: /images/bullzeye/bullzeye_card.webp
+    dark: /images/bullzeye/bullzeye_card_dark.webp
+  - /images/bullzeye/bullzeye_drill_dark.webp
+  - light: /images/bullzeye/bullzeye_history.webp
+    dark: /images/bullzeye/bullzeye_history_dark.webp
+challenge: "turn an iphone lidar scan of a green into geometry an app can trust. depth is noisy, alignment drifts, and a wrong surface is worse than none."
 chapters:
   - id: starting-point
     label: starting point
+    media:
+      - light: /images/bullzeye/bullzeye_play.webp
+        dark: /images/bullzeye/bullzeye_play_dark.webp
+      - light: /images/bullzeye/bullzeye_scan.webp
+        dark: /images/bullzeye/bullzeye_scan_dark.webp
   - id: capture-confidence
     label: capture confidence
+    media:
+      - /images/bullzeye/bullzeye_hole_dark.webp
   - id: geometry-on-device
     label: geometry on device
+  - id: around-the-read
+    label: around the read
+    media:
+      - light: /images/bullzeye/bullzeye_card.webp
+        dark: /images/bullzeye/bullzeye_card_dark.webp
+      - /images/bullzeye/bullzeye_drill_dark.webp
+      - light: /images/bullzeye/bullzeye_history.webp
+        dark: /images/bullzeye/bullzeye_history_dark.webp
 ---
 
 <Lead>
 
 <Tldr>
 
-- spatial capture on **iphone lidar**
-- depth and mesh aligned into usable surfaces
-- output gated on **capture confidence**
-- geometry picked for risk, not just fit
-- processing kept **on device**
+- walk from the ball to the hole, and the **iphone pro's lidar** reads the green
+- the app draws the **line, the aim and the pace** on the green
+- a read only shows once the scan passes a **confidence** check; otherwise it asks for another
+- no mapped course and no extra hardware; processing stays **on device**
+- flutter for the app, swift on arkit for the capture
 
 </Tldr>
 
 </Lead>
 
-<Chapter id="starting-point" label="starting point" title="capture you can build on">
+<Chapter id="starting-point" label="starting point" title="a putting line is only as good as the scan">
 
-spatial capture and geometry on iphone for physical-world apps. the phone scans, and the output has to be good enough to drive real decisions.
+you stand behind your ball, walk slowly to the hole, and the phone scans the green with lidar on the way. the app computes the putting line from that scan. if the surface is wrong, the line is wrong, and the output has to be good enough to drive a real decision.
 
-so every stage answers one question: is this scan good enough to use.
+so every stage answers one question first: is this scan good enough to use.
 
 </Chapter>
 
 <Chapter id="capture-confidence" label="capture confidence" title="evidence first, output second">
 
-lidar depth is noisy, meshes drift, coverage has holes. so confidence is an output: depth and mesh agreement gets checked, coverage gets measured, and weak captures get flagged instead of passing through quietly.
+lidar depth is noisy, meshes drift and coverage has holes. so confidence is an output of its own. depth and mesh agreement gets checked, coverage gets measured, and weak captures get flagged instead of passing through quietly.
 
-nothing downstream should have to guess whether the geometry is trustworthy.
+when a read isn't clean enough to trust, the app says so and asks you to scan again. nothing downstream has to guess whether the geometry is trustworthy.
 
 </Chapter>
 
 <Chapter id="geometry-on-device" label="geometry on device" title="geometry that respects uncertainty">
 
-then the question is what to compute on the surface. fitting through noisy real-world data means reasoning about risk, not just best fit, and keeping the heavy work **on device** so it stays fast and private.
+once a scan passes, the question is what to compute on the surface. fitting through noisy real-world data means reasoning about risk, not just best fit.
 
-details stay generic here.
+the heavy work stays **on device**, so it's fast and private. the specifics stay generic here.
+
+</Chapter>
+
+<Chapter id="around-the-read" label="around the read" title="the rest of a round">
+
+the read sits inside a practice round. each hole keeps its putts, the round adds up to one card, and a ladder drill builds pace from 6 to 12 ft. history keeps what you make inside 12 ft over the last 30 days.
+
+the app runs in two themes, night and sun, because a green in full sun is hard to read on a dark screen.
 
 </Chapter>

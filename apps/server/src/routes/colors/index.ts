@@ -25,7 +25,13 @@ const isColorSet = (value: unknown): boolean => {
 	if (!value || typeof value !== "object") {
 		return false;
 	}
-	return Object.values(value).every(
+	/* a palette is its light and dark sets of #rrggbb colours, plus an
+	   optional numeric version the web app checks before applying it */
+	const { version, ...modes } = value as Record<string, unknown>;
+	if (version !== undefined && typeof version !== "number") {
+		return false;
+	}
+	return Object.values(modes).every(
 		(mode) =>
 			Boolean(mode) &&
 			typeof mode === "object" &&

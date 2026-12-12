@@ -1,9 +1,9 @@
 "use client";
 
-import { Check, Copy, FileText } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useCallback, useState } from "react";
 import { track } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
+import { feedback } from "@/lib/feedback";
 
 const SITE = "https://www.stormej.me";
 
@@ -40,6 +40,7 @@ export function AgentSetup({ slug, title }: { slug: string; title: string }) {
 			document.body.removeChild(area);
 		}
 		setCopied(true);
+		feedback("copy");
 		track("trove_agent_prompt_copied", { slug });
 		setTimeout(() => setCopied(false), 2000);
 	}, [prompt, slug]);
@@ -49,31 +50,21 @@ export function AgentSetup({ slug, title }: { slug: string; title: string }) {
 	}, [copy]);
 
 	return (
-		<div className="flex flex-wrap items-center gap-2">
-			<button
-				className={cn(
-					"inline-flex items-center gap-2 rounded-md border border-border/60 px-3 py-1.5",
-					"font-medium text-[13px] text-foreground transition-colors hover:bg-muted/40",
-					"focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
-				)}
-				onClick={runCopy}
-				type="button"
-			>
+		<div className="agent-setup">
+			<button className="btn btn-solid" onClick={runCopy} type="button">
 				{copied ? (
-					<Check aria-hidden className="size-3.5" />
+					<Check aria-hidden className="size-4" />
 				) : (
-					<Copy aria-hidden className="size-3.5" />
+					<Copy aria-hidden className="size-4" />
 				)}
 				{copied ? "copied, paste it in" : "copy prompt for your agent"}
 			</button>
-
-			<a
-				className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 font-light text-[12px] text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2"
-				href={`/trove/${slug}/llms.txt`}
-			>
-				<FileText aria-hidden className="size-3.5" />
+			<a className="ln" href={`/trove/${slug}/llms.txt`}>
 				llms.txt
 			</a>
+			<span aria-live="polite" className="sr-only">
+				{copied ? "prompt copied" : ""}
+			</span>
 		</div>
 	);
 }
