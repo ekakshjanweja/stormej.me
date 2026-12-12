@@ -4,23 +4,14 @@ import { Features } from "@/components/home/features";
 import { YearGraph } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
-import {
-	Films,
-	Paper,
-	Pieces,
-	PostRows,
-	WorkRows,
-} from "@/components/site/lists";
+import { CopyEmail } from "@/components/site/copy-email";
+import { Paper, PostRows, WorkRows } from "@/components/site/lists";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { listBlogs } from "@/lib/blog";
-import { cal, mailTo, resume } from "@/lib/constants/links";
-import { ELSEWHERE } from "@/lib/elsewhere";
-import { homeContents, padCount } from "@/lib/home";
+import { askClaude, cal, email, resume } from "@/lib/constants/links";
 import { listPublications, withHuggingFaceDownloads } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
 import { listFeatures } from "@/lib/showcase";
-import { listTrove } from "@/lib/trove";
-import { listVideos } from "@/lib/videos";
 import { listWork, listWorkForHome } from "@/lib/work";
 
 export const metadata: Metadata = {
@@ -43,31 +34,51 @@ export const metadata: Metadata = {
 
 const STATEMENT =
 	"founding engineer building products from idea to production.";
-const LEDE =
-	"i work across product and engineering, turning messy ideas into fast, polished software that people actually use.";
 
 const HOME_POSTS = 4;
-const HOME_PIECES = 2;
-const HOME_FILMS = 3;
 
+/* the statement, what i'm doing now in a line of facts, and every way to
+   reach me in one sentence. the header and the page-edge tabs already
+   index the site, so the hero carries no contents of its own */
 function Hero() {
-	const contents = homeContents();
 	return (
 		<section aria-labelledby="statement" className="wrap cols hero">
 			<div className="hero-copy">
 				<h1 className="statement" id="statement">
 					{STATEMENT}
 				</h1>
-				<p className="lede">{LEDE}</p>
-				<div className="actions a-about">
+				<p className="lede">
+					i'm the founding engineer at{" "}
+					<Link className="ln a-work" href="/work/bullzeye">
+						bullzeye
+					</Link>
+					, where an iphone's lidar reads a putting green and draws the line. on
+					the side i make things like{" "}
+					<Link className="ln a-projects" href="/projects/umber">
+						umber
+					</Link>
+					, which turns your clips into a reel in your voice.
+				</p>
+				<p className="reach a-about">
+					write to <CopyEmail address={email} />,{" "}
 					<TrackedLink
-						className="btn btn-solid"
+						className="ln"
 						event="cta_clicked"
 						href={cal}
 						properties={{ location: "hero", target: "cal" }}
 					>
-						get in touch
+						book a call
+					</TrackedLink>{" "}
+					or{" "}
+					<TrackedLink
+						className="ln"
+						event="cta_clicked"
+						href={askClaude}
+						properties={{ location: "hero", target: "claude" }}
+					>
+						ask claude about me
 					</TrackedLink>
+					. there's a{" "}
 					<TrackedLink
 						className="ln"
 						event="cta_clicked"
@@ -75,8 +86,9 @@ function Hero() {
 						properties={{ location: "hero", target: "resume" }}
 					>
 						resume
-					</TrackedLink>
-				</div>
+					</TrackedLink>{" "}
+					too.
+				</p>
 				<dl className="facts">
 					<div>
 						<dt>based in</dt>
@@ -94,26 +106,6 @@ function Hero() {
 					</div>
 				</dl>
 			</div>
-			<nav aria-labelledby="contents-cap" className="book">
-				<h2 className="book-cap" id="contents-cap">
-					contents
-				</h2>
-				<ol>
-					{contents.map((line) => (
-						<li key={line.area}>
-							<a className={`a-${line.area}`} href={`#${line.area}`}>
-								<span className="mark">{line.label}</span>
-								<span className="what">{line.what}</span>
-								<span aria-hidden="true" className="leader" />
-								<span className="n">
-									<span className="sr-only">, </span>
-									{padCount(line.count)}
-								</span>
-							</a>
-						</li>
-					))}
-				</ol>
-			</nav>
 		</section>
 	);
 }
@@ -202,50 +194,6 @@ async function PublicationArea() {
 	);
 }
 
-function TroveArea() {
-	const pieces = listTrove().slice(0, HOME_PIECES);
-	if (pieces.length === 0) {
-		return null;
-	}
-	return (
-		<AreaSection
-			area="trove"
-			id="trove"
-			label="trove"
-			note="copy them, no package to install"
-			title="flutter pieces, free to take"
-		>
-			<Pieces items={pieces} />
-			<p className="area-more">
-				<Link className="ln" href="/trove">
-					the whole trove
-				</Link>
-			</p>
-		</AreaSection>
-	);
-}
-
-function WatchArea() {
-	const films = listVideos();
-	return (
-		<AreaSection
-			area="watch"
-			id="watch"
-			label="watch"
-			note="on youtube"
-			title="if you'd rather watch than read"
-			wide
-		>
-			<Films items={films.slice(0, HOME_FILMS)} />
-			<p className="area-more">
-				<Link className="ln" href="/watch">
-					all {films.length} videos
-				</Link>
-			</p>
-		</AreaSection>
-	);
-}
-
 function AboutArea() {
 	return (
 		<AreaSection
@@ -261,30 +209,12 @@ function AboutArea() {
 				build.
 			</p>
 			<p className="about-text">
-				the fastest way to reach me is{" "}
-				<a className="ln" href={mailTo}>
-					email
-				</a>
-				, or read the{" "}
+				the{" "}
 				<Link className="ln" href="/about">
 					longer version
-				</Link>
-				.
+				</Link>{" "}
+				is on its own page.
 			</p>
-			<ul className="elsewhere">
-				{ELSEWHERE.map((place) => (
-					<li key={place.label}>
-						<TrackedLink
-							event="social_link_clicked"
-							href={place.href}
-							properties={{ platform: place.label }}
-						>
-							<span className="k">{place.label}</span>
-							<span className="v">{place.handle}</span>
-						</TrackedLink>
-					</li>
-				))}
-			</ul>
 			<YearGraph />
 		</AreaSection>
 	);
@@ -303,8 +233,6 @@ export default function Home() {
 			<ProjectsArea />
 			<BlogArea />
 			<PublicationArea />
-			<TroveArea />
-			<WatchArea />
 			<AboutArea />
 		</>
 	);

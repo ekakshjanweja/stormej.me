@@ -10,7 +10,7 @@ type CopyState = "idle" | "copied" | "failed";
 
 // navigator.clipboard is missing on insecure origins (a phone hitting the dev
 // server over http, say) and throws if the document isn't focused.
-const writeToClipboard = async (text: string) => {
+export const writeToClipboard = async (text: string) => {
 	try {
 		await navigator.clipboard.writeText(text);
 		return true;

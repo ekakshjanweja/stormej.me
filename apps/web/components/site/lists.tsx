@@ -15,6 +15,7 @@ import {
 } from "@/lib/videos";
 import { shortWorkName, type WorkListItem, workYears } from "@/lib/work";
 import { Empty } from "./empty";
+import { Odometer } from "./odometer";
 import { Plate, PlateImage } from "./plate";
 
 /* the list forms every index and the home share. each takes its items, so
@@ -227,7 +228,9 @@ export function Paper({
 				</p>
 			) : (
 				<p className="numeral">
-					<b className="numeral-n">{formatDownloadsCompact(paper.downloads)}</b>
+					<b className="numeral-n">
+						<Odometer value={formatDownloadsCompact(paper.downloads)} />
+					</b>
 					<span className="numeral-cap">
 						dataset downloads, live from hugging face
 					</span>

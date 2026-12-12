@@ -11,6 +11,7 @@ import { resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
 import { switchTheme } from "@/lib/theme-switch";
 import { TROVE_ENABLED } from "@/lib/trove-config";
+import { KEYS_ID } from "./colophon";
 import { LayoutButton } from "./layout-button";
 import { SoundButton } from "./sound-button";
 import { ThemeButton } from "./theme-button";
@@ -56,6 +57,23 @@ function trackNav(event: React.MouseEvent<HTMLAnchorElement>) {
 
 const EDITABLE =
 	"input, textarea, select, [contenteditable=''], [contenteditable='true']";
+
+/** opens or closes the footer's keys sheet; false when the key was typed
+    into a field or with a modifier, so it does nothing */
+function toggleKeys(event: KeyboardEvent): boolean {
+	const { target } = event;
+	const typing = target instanceof Element && target.closest(EDITABLE);
+	if (typing || event.ctrlKey || event.altKey || event.metaKey) {
+		return false;
+	}
+	const sheet = document.getElementById(KEYS_ID);
+	if (!sheet) {
+		return false;
+	}
+	track("keyboard_shortcut_used", { action: "show_keys", key: "?" });
+	sheet.togglePopover();
+	return true;
+}
 
 /** the sticky header every route shares: the unchanged logo tile and
     wordmark, the five areas each on its ink, the theme switch. it also owns
@@ -107,6 +125,11 @@ export function SiteHeader() {
 
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
+			// `?` is shift and slash on most layouts, so it's read before the
+			// modifier check below turns shifted keys away
+			if (event.key === "?" && !inVault && toggleKeys(event)) {
+				return;
+			}
 			if (
 				inVault ||
 				event.ctrlKey ||

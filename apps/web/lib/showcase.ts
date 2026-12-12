@@ -17,8 +17,11 @@ const FEATURED: { ink: Exclude<Area, "pencil">; slug: string }[] = [
 ];
 
 export interface Feature {
+	/** the project's own colour, behind its first letter when it has no icon */
+	accent?: string;
 	cover: Exclude<ProjectCover, { kind: "youtube" }>;
 	href: string;
+	icon?: string;
 	ink: Exclude<Area, "pencil">;
 	kind: string;
 	line: string;
@@ -39,8 +42,10 @@ export function listFeatures(): Feature[] {
 		}
 		return [
 			{
+				accent: project.accent,
 				cover,
 				href: project.url,
+				icon: project.icon,
 				ink,
 				kind: project.kind ?? "project",
 				line: project.subtitle ?? project.description ?? "",

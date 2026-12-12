@@ -996,6 +996,63 @@ kbd,
 	text-wrap: pretty;
 }
 
+/* every way to reach me, in one sentence */
+.reach {
+	max-width: 52ch;
+	margin: var(--space-lg) 0 0;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+.copy-email {
+	position: relative;
+	display: inline-block;
+}
+
+.copy-email button {
+	padding: 0;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+/* "copied" floats over the address, so the sentence doesn't move */
+.copy-note {
+	position: absolute;
+	bottom: calc(100% + var(--space-2xs));
+	left: 50%;
+	padding: 0 var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	line-height: 1.8;
+	color: var(--paper);
+	white-space: nowrap;
+	pointer-events: none;
+	background: var(--ink);
+	border-radius: var(--radius-control);
+	opacity: 0;
+	translate: -50% 4px;
+}
+
+.copy-note:empty {
+	padding: 0;
+}
+
+.copy-note[data-on] {
+	opacity: 1;
+	translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.copy-note {
+		transition:
+			opacity var(--dur-short) var(--ease-out),
+			translate var(--dur-short) var(--ease-out);
+	}
+}
+
 .actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -1029,102 +1086,6 @@ kbd,
 .facts dd {
 	margin: 0;
 	color: var(--ink);
-}
-
-/* contents, set like the front of a book */
-.book {
-	grid-column: 9 / span 4;
-	min-width: 0;
-}
-
-.book-cap {
-	padding-bottom: var(--space-xs);
-	margin: 0;
-	font-size: var(--text-small);
-	font-weight: 400;
-	color: var(--ink-3);
-	border-bottom: 1px solid var(--rule);
-}
-
-.book ol {
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-
-.book a {
-	display: flex;
-	gap: var(--space-sm);
-	align-items: baseline;
-	padding: var(--space-xs) 0;
-	color: var(--ink);
-	text-decoration: none;
-	border-bottom: 1px solid var(--rule);
-}
-
-.book .mark {
-	flex-shrink: 0;
-	min-width: 104px;
-}
-
-.book .mark::before {
-	transition: transform var(--dur-short) var(--ease-out);
-}
-
-.book .what {
-	min-width: 0;
-	font-size: var(--text-small);
-	color: var(--ink-2);
-	transition: color var(--dur-micro) var(--ease-out);
-}
-
-.book .leader {
-	position: relative;
-	flex: 1;
-	min-width: var(--space-md);
-	border-bottom: 1px dotted var(--rule-2);
-	transform: translateY(-4px);
-}
-
-/* pointed at, the dotted leader fills with the area's ink toward the count */
-.book .leader::after {
-	position: absolute;
-	right: 0;
-	bottom: -1px;
-	left: 0;
-	content: "";
-	border-bottom: 1px solid color-mix(in oklab, var(--c) 72%, var(--ink));
-	transform: scaleX(0);
-	transform-origin: left center;
-	transition: transform var(--dur-short) var(--ease-out);
-}
-
-.book a:is(:hover, :focus-visible) .leader::after {
-	transform: scaleX(1);
-}
-
-.book .n {
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	font-variant-numeric: tabular-nums;
-	color: var(--ink-3);
-}
-
-/* the count ticks as its leader fills */
-@media (prefers-reduced-motion: no-preference) {
-	.book a:is(:hover, :focus-visible) .n {
-		animation: count-tick 180ms var(--ease-out);
-	}
-}
-
-.book a:hover .what,
-.book a:focus-visible .what {
-	color: var(--ink);
-}
-
-.book a:hover .mark::before,
-.book a:focus-visible .mark::before {
-	transform: rotate(-1.1deg) skewX(-7deg) scaleY(1.3);
 }
 
 /* ───────── areas ───────── */
@@ -1559,6 +1520,16 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 		color-mix(in oklab, var(--night, var(--ink)) 55%, transparent);
 }
 
+/* until the media arrives the frame shows its mat's ink, deeper, not a
+   black hole in a pale card */
+.feature-frame {
+	background: color-mix(in oklab, var(--m) 46%, var(--paper));
+}
+
+.dark .feature-frame {
+	background: color-mix(in oklab, var(--m) 28%, var(--paper-2));
+}
+
 .feature-frame > :is(img, video) {
 	object-fit: cover;
 	object-position: top center;
@@ -1581,6 +1552,30 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .feature-lead .feature-name {
 	font-size: var(--text-h2);
+}
+
+/* the app's icon, the height of the name's capitals and a little over */
+/* inline-block with overflow hidden sits on its bottom edge, like the img */
+.feature-icon {
+	display: inline-block;
+	overflow: hidden;
+	width: 1.05em;
+	height: 1.05em;
+	margin-right: 0.3em;
+	vertical-align: -0.16em;
+	border-radius: 23%;
+}
+
+.feature-icon-letter {
+	line-height: 1.05em;
+	color: var(--on-plate);
+	text-align: center;
+	background: var(--plate);
+}
+
+.feature-icon-char {
+	display: block;
+	font-size: var(--text-small);
 }
 
 .feature-meta {
@@ -2038,10 +2033,6 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 	.feature-meta {
 		grid-row: 2;
-	}
-
-	.book .mark {
-		min-width: 104px;
 	}
 }
 
@@ -3770,14 +3761,88 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-@keyframes count-tick {
-	40% {
-		transform: translateY(-2px);
+/* ───────── odometer: a live figure's digits roll in once ─────────
+   each digit is sized by its own glyph, and a column of twenty digits
+   (two laps) runs up behind it to land on it. scripted pages with motion
+   only; otherwise the figure is plain text */
+.odo-col {
+	position: relative;
+	display: inline-block;
+	overflow: visible clip;
+}
+
+.odo-strip {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js .odo-char {
+		visibility: hidden;
 	}
 
-	to {
-		transform: none;
+	.js .odo-strip {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		translate: -50% 0;
 	}
+
+	.js .odo.in .odo-strip {
+		transform: translateY(calc((10 + var(--d)) * -5%));
+		transition: transform 1400ms cubic-bezier(0.16, 1, 0.3, 1)
+			calc(var(--i) * 60ms);
+	}
+}
+
+/* ───────── keys: a sheet from the footer, or `?` anywhere ───────── */
+.keys-open {
+	display: inline-flex;
+	gap: var(--space-2xs);
+	align-items: center;
+	justify-self: start;
+	padding: 0;
+	font: inherit;
+	font-size: var(--text-caption);
+	color: var(--ink-3);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	transition: color var(--dur-micro) var(--ease-out);
+}
+
+.keys-open:is(:hover, :focus-visible) {
+	color: var(--ink);
+}
+
+/* centred in the window; the reset zeroes the popover's own margin */
+.keys-sheet {
+	inset: 0;
+	width: min(340px, calc(100vw - 2 * var(--space-md)));
+	height: fit-content;
+	margin: auto;
+	padding: var(--space-lg);
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+	box-shadow: 0 28px 60px -28px
+		color-mix(in oklab, var(--night, var(--ink)) 45%, transparent);
+}
+
+.keys-sheet::backdrop {
+	background: color-mix(in oklab, var(--ink) 14%, transparent);
+}
+
+.keys-sheet .keys {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-xs) var(--space-md);
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
 }
 
 @keyframes icon-in {

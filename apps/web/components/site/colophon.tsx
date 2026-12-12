@@ -43,13 +43,19 @@ const KEYS = [
 	{ key: "g", label: "gear" },
 	{ key: "t", label: "theme" },
 	{ key: "r", label: "resume" },
+	{ key: "?", label: "this list" },
 ];
+
+/** the keys sheet's id; `?` in site-header.tsx toggles it */
+export const KEYS_ID = "keys";
 
 /* the site launches in 2027, so the fine print never says less */
 const LAUNCH_YEAR = 2027;
 
 /** the footer, set like a book's colophon: the mark, an index of every
-    part, where else to find me, new delhi time and the keys. the fine print sits on a quiet last line */
+    part, where else to find me and new delhi time. the keys open as a
+    sheet from a button here or from `?` anywhere (site-header.tsx). the
+    fine print sits on a quiet last line */
 export function Colophon() {
 	return (
 		<footer className="wrap cols colophon">
@@ -102,7 +108,21 @@ export function Colophon() {
 				<p>
 					new delhi, <Clock />
 				</p>
-				<ul aria-label="keyboard shortcuts" className="keys">
+				<button className="keys-open" popoverTarget={KEYS_ID} type="button">
+					<kbd>?</kbd> keyboard shortcuts
+				</button>
+			</div>
+			<div
+				aria-labelledby="keys-h"
+				className="keys-sheet"
+				id={KEYS_ID}
+				popover="auto"
+				role="dialog"
+			>
+				<h2 className="colo-h" id="keys-h">
+					keyboard shortcuts
+				</h2>
+				<ul className="keys">
 					{KEYS.map((item) => (
 						<li key={item.key}>
 							<kbd>{item.key}</kbd> {item.label}

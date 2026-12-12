@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Plate, PlateClip, PlateImage } from "@/components/site/plate";
@@ -24,6 +25,31 @@ function FeatureMedia({ feature }: { feature: Feature }) {
 	);
 }
 
+/* the app's icon beside its name, or its first letter on its colour while
+   it has none. decoration: the name says it */
+function FeatureIcon({ feature }: { feature: Feature }) {
+	if (feature.icon) {
+		return (
+			<Image
+				alt=""
+				className="feature-icon"
+				height={64}
+				src={feature.icon}
+				width={64}
+			/>
+		);
+	}
+	return (
+		<span
+			aria-hidden="true"
+			className="feature-icon feature-icon-letter"
+			style={{ background: feature.accent } as CSSProperties}
+		>
+			<span className="feature-icon-char">{feature.name.charAt(0)}</span>
+		</span>
+	);
+}
+
 export function Features({ items }: { items: Feature[] }) {
 	return (
 		<ol className="features">
@@ -43,6 +69,7 @@ export function Features({ items }: { items: Feature[] }) {
 						</div>
 						<div className="feature-text">
 							<h3 className="feature-name">
+								<FeatureIcon feature={feature} />
 								<span className="hl">{feature.name}</span>
 							</h3>
 							<p className="feature-meta">

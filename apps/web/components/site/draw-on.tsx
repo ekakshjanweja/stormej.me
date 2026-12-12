@@ -8,7 +8,7 @@ import { useEffect } from "react";
     under no-preference motion, so without this (or with reduced motion)
     every stroke is simply there. strokes that render later (strip's stage
     swapping in another project's name) are picked up as they appear */
-const STROKES = ":is(.draw, .hl):not(.in)";
+const STROKES = ":is(.draw, .hl, .odo):not(.in)";
 
 export function DrawOn() {
 	const pathname = usePathname();

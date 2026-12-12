@@ -12,6 +12,10 @@ const clickTab = () => feedback("tab");
 
 const tabs = AREAS.filter((area) => TROVE_ENABLED || area.id !== "trove");
 
+/* the areas the home page has a section for (app/(home)/page.tsx). on the
+   home page their tabs jump down to it; trove's and watch's open the page */
+const ON_HOME = new Set(["work", "projects", "blog", "publication", "about"]);
+
 /** on the home page an area is current while it holds the middle of the
     screen; the nav links follow the same section (see useAreaSpy) */
 export function useAreaSpy(enabled: boolean) {
@@ -63,7 +67,7 @@ export function ThumbIndex() {
 						<Link
 							aria-current={current === tab.id ? "true" : undefined}
 							className={`a-${tab.id}`}
-							href={onHome ? `#${tab.id}` : tab.href}
+							href={onHome && ON_HOME.has(tab.id) ? `#${tab.id}` : tab.href}
 							onClick={clickTab}
 						>
 							<span>{tab.label}</span>

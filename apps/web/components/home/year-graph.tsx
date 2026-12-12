@@ -1,3 +1,4 @@
+import { Odometer } from "@/components/site/odometer";
 import {
 	type ContributionActivity,
 	closedYearTotal,
@@ -95,7 +96,9 @@ export async function YearGraph() {
 	return (
 		<div className="year">
 			<p className="year-figure">
-				<b>{total.toLocaleString("en-US")}</b>
+				<b>
+					<Odometer value={total.toLocaleString("en-US")} />
+				</b>
 				<span>contributions on github in {year}</span>
 			</p>
 			<a
