@@ -1,6 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Image } from "@/components/site/image";
+import { Link } from "@/components/site/link";
 import { Plate, PlateClip, PlateImage } from "@/components/site/plate";
 import type { Feature } from "@/lib/showcase";
 

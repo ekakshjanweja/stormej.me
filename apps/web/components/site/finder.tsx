@@ -1,7 +1,6 @@
 "use client";
 
 import { AREAS } from "@stormej/design/areas";
-import Link from "next/link";
 import {
 	type ChangeEvent,
 	type KeyboardEvent as ReactKeyboardEvent,
@@ -14,6 +13,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { Link } from "@/components/site/link";
 import { track } from "@/lib/analytics";
 import { askClaude, resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";

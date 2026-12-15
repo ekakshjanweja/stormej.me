@@ -6,7 +6,7 @@ import { useEffect } from "react";
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
 	useEffect(() => {
-		const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+		const key = import.meta.env.VITE_POSTHOG_KEY;
 		if (!key) {
 			return;
 		}

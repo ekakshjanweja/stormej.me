@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { playSfx } from "@/lib/strip/sfx";
 
@@ -24,7 +24,7 @@ const sectionAtCenter = (): Element | null =>
 		?.closest("main section, main article") ?? null;
 
 export function useScrollSfx(enabled: boolean): void {
-	const pathname = usePathname();
+	const pathname = useLocation({ select: (location) => location.pathname });
 
 	useEffect(() => {
 		if (!(enabled && pathname)) {

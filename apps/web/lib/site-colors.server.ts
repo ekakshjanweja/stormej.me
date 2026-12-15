@@ -1,32 +1,15 @@
+import { cached } from "./cache";
 import { DEFAULT_COLORS, type SiteColors, storedColors } from "./site-colors";
+import { workerFetch } from "./worker.server";
 
-export const COLORS_CACHE_TAG = "site-colors";
+export const COLORS_CACHE_KEY = "site-colors";
 
-const COLORS_REVALIDATE_SECONDS = 600;
+const COLORS_CACHE_SECONDS = 600;
 const COLORS_FETCH_TIMEOUT_MS = 2000;
-const TRAILING_SLASH = /\/$/;
 
-/** Same resolution as the rewrites in next.config.mjs. */
-export function workerOrigin() {
-	const configured = process.env.NEXT_PUBLIC_WORKER_URL;
-	if (configured) {
-		return configured.replace(TRAILING_SLASH, "");
-	}
-	return process.env.NODE_ENV === "development"
-		? "http://localhost:8787"
-		: "https://stormej.jekaksh.workers.dev";
-}
-
-/**
- * The palette published from the vault, cached under COLORS_CACHE_TAG so a
- * publish can drop it. Any failure falls back to the built-in palette, so a
- * worker outage never takes the site down with it, and so does a palette
- * saved before the current scheme (see storedColors).
- */
-export async function getSiteColors(): Promise<SiteColors> {
+async function loadSiteColors(): Promise<SiteColors> {
 	try {
-		const response = await fetch(`${workerOrigin()}/colors`, {
-			next: { revalidate: COLORS_REVALIDATE_SECONDS, tags: [COLORS_CACHE_TAG] },
+		const response = await workerFetch("/colors", {
 			signal: AbortSignal.timeout(COLORS_FETCH_TIMEOUT_MS),
 		});
 		if (!response.ok) {
@@ -37,4 +20,14 @@ export async function getSiteColors(): Promise<SiteColors> {
 	} catch {
 		return DEFAULT_COLORS;
 	}
+}
+
+/**
+ * The palette published from the vault, cached at the edge so a publish
+ * can drop it. Any failure falls back to the built-in palette, so a
+ * worker outage never takes the site down with it, and so does a palette
+ * saved before the current scheme (see storedColors).
+ */
+export function getSiteColors(): Promise<SiteColors> {
+	return cached(COLORS_CACHE_KEY, COLORS_CACHE_SECONDS, loadSiteColors);
 }

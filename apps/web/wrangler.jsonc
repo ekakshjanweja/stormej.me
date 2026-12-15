@@ -1,0 +1,11 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "stormej-web",
+	"main": "src/server.ts",
+	"compatibility_date": "2025-12-07",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	// the api worker (packages/infra): /files, /admin and /api/auth are
+	// forwarded to it, so better-auth's cookie stays on the site's origin
+	"services": [{ "binding": "SERVER", "service": "stormej" }]
+}

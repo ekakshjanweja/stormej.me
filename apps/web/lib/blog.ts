@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { rawBlog } from "@/lib/raw-content";
 import { source } from "@/lib/source";
 
 export interface BlogListItem {
@@ -54,13 +53,8 @@ export function countWords(mdx: string) {
 }
 
 function wordsIn(slug: string) {
-	try {
-		return countWords(
-			readFileSync(join(process.cwd(), "content/blogs", `${slug}.mdx`), "utf8")
-		);
-	} catch {
-		return 0;
-	}
+	const raw = rawBlog(slug);
+	return raw ? countWords(raw) : 0;
 }
 
 export function listBlogs(): BlogListItem[] {

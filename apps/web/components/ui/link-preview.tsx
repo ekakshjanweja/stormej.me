@@ -3,11 +3,11 @@
 // biome-ignore lint/performance/noNamespaceImport: shadcn ships these primitives namespaced; keeping it aligned with upstream
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
 import { encode } from "qss";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import { Image } from "@/components/site/image";
+import { Link } from "@/components/site/link";
 import { cn } from "@/lib/utils";
 
 type LinkPreviewProps = {

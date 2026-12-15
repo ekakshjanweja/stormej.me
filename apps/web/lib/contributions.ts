@@ -5,7 +5,7 @@ import {
 	startOfDay,
 	subDays,
 } from "date-fns";
-import { unstable_cache } from "next/cache";
+import { cached } from "@/lib/cache";
 
 export interface ContributionActivity {
 	count: number;
@@ -18,8 +18,7 @@ interface ContributionsResponse {
 	total: Record<string, number>;
 }
 
-const GITHUB_USERNAME =
-	process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? "ekakshjanweja";
+const GITHUB_USERNAME = process.env.GITHUB_USERNAME ?? "ekakshjanweja";
 
 const CONTRIBUTIONS_ENDPOINT = "https://github-contributions-api.jogruber.de";
 
@@ -34,42 +33,43 @@ export interface GithubContributionsData {
    app that reads github on the same day reads it fresh that day */
 export const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
 
-const fetchGithubContributions = unstable_cache(
-	async (_day: string): Promise<GithubContributionsData> => {
-		const endpoint = new URL(`/v4/${GITHUB_USERNAME}`, CONTRIBUTIONS_ENDPOINT);
+const fetchGithubContributions = (day: string) =>
+	cached(
+		`github-contributions:${GITHUB_USERNAME}:${day}`,
+		60 * 60 * 24,
+		async (): Promise<GithubContributionsData> => {
+			const endpoint = new URL(
+				`/v4/${GITHUB_USERNAME}`,
+				CONTRIBUTIONS_ENDPOINT
+			);
 
-		const response = await fetch(endpoint, { cache: "no-store" });
+			const response = await fetch(endpoint);
 
-		if (!response.ok) {
-			throw new Error("Failed to fetch GitHub contributions");
+			if (!response.ok) {
+				throw new Error("Failed to fetch GitHub contributions");
+			}
+
+			const data = (await response.json()) as ContributionsResponse;
+			const years = Object.keys(data.total)
+				.map(Number)
+				.sort((a, b) => b - a);
+			const currentYear = new Date().getFullYear();
+			const defaultYear = years.includes(currentYear)
+				? currentYear
+				: (years[0] ?? currentYear);
+
+			const totalsByYear = Object.fromEntries(
+				Object.entries(data.total).map(([year, total]) => [Number(year), total])
+			) as Record<number, number>;
+
+			return {
+				contributions: data.contributions,
+				defaultYear,
+				totalsByYear,
+				years,
+			};
 		}
-
-		const data = (await response.json()) as ContributionsResponse;
-		const years = Object.keys(data.total)
-			.map(Number)
-			.sort((a, b) => b - a);
-		const currentYear = new Date().getFullYear();
-		const defaultYear = years.includes(currentYear)
-			? currentYear
-			: (years[0] ?? currentYear);
-
-		const totalsByYear = Object.fromEntries(
-			Object.entries(data.total).map(([year, total]) => [Number(year), total])
-		) as Record<number, number>;
-
-		return {
-			contributions: data.contributions,
-			defaultYear,
-			totalsByYear,
-			years,
-		};
-	},
-	["github-contributions", GITHUB_USERNAME],
-	{
-		revalidate: 60 * 60 * 24,
-		tags: ["github-contributions"],
-	}
-);
+	);
 
 export const getGithubContributions = () =>
 	fetchGithubContributions(utcToday());

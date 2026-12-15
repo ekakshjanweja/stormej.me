@@ -1,5 +1,5 @@
 import { AREAS } from "@stormej/design/areas";
-import Link from "next/link";
+import { Link } from "@/components/site/link";
 import {
 	github,
 	instagram,

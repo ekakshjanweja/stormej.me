@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { cached } from "@/lib/cache";
 
 export interface ActivityYear {
 	/** January 1 onward, with each day's count and GitHub intensity. */
@@ -100,10 +100,9 @@ const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
 /** the year's count over days before today (UTC), with each of those
     days' intensity for the graph; on january 1 that's last year's whole
     year. null when github's numbers don't come back */
-const readYearTotal = unstable_cache(
-	async (today: string): Promise<YearTotal | null> => {
+const readYearTotal = (today: string): Promise<YearTotal | null> =>
+	cached(`github-year-activity:${today}`, 86_400, async () => {
 		const response = await fetch(CONTRIBUTIONS, {
-			cache: "no-store",
 			signal: AbortSignal.timeout(TIMEOUT_MS),
 		});
 		if (!response.ok) {
@@ -122,10 +121,7 @@ const readYearTotal = unstable_cache(
 		const levels = days.map((day) => Math.min(4, Math.max(0, day.level)));
 		const counts = days.map((day) => day.count);
 		return { counts, levels, total, year };
-	},
-	["github-year-activity"],
-	{ revalidate: 86_400 }
-);
+	});
 
 /* a failed read throws inside the cache, so it isn't kept for the day */
 export const getYearTotal = async (): Promise<YearTotal | null> => {

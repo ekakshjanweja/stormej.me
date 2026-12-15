@@ -7,7 +7,7 @@ import type {
 	CursorPosition,
 	RealtimeEvent,
 } from "@stormej/shared/types/realtime";
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import {
 	createContext,
 	type ReactNode,
@@ -102,7 +102,7 @@ interface PendingCursorUpdate {
 }
 
 export function RealtimeProvider({ children }: { children: ReactNode }) {
-	const pathname = usePathname();
+	const pathname = useLocation({ select: (location) => location.pathname });
 	const inVault = pathname.startsWith("/vault");
 	const cursorsEnabled = !inVault;
 	const cursorsEnabledRef = useRef(cursorsEnabled);
@@ -153,7 +153,7 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
 
 	// Helper to get WebSocket URL
 	const getWsUrl = useCallback(() => {
-		let wsUrl = process.env.NEXT_PUBLIC_WS_URL;
+		let wsUrl: string | undefined = import.meta.env.VITE_WS_URL;
 
 		// If running on localhost, prefer local backend unless explicitly overridden
 		if (
@@ -164,9 +164,11 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
 			wsUrl = "ws://localhost:8787/ws";
 		}
 
-		// Fallback
+		// Fallback: the deployed api worker (.env.production sets the same)
 		if (!wsUrl) {
-			wsUrl = "ws://localhost:8787/ws";
+			wsUrl = import.meta.env.DEV
+				? "ws://localhost:8787/ws"
+				: "wss://stormej.jekaksh.workers.dev/ws";
 		}
 
 		return wsUrl;

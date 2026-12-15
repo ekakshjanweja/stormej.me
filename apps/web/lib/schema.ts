@@ -114,7 +114,7 @@ export function buildBlogPostingSchema(post: BlogPostingInput): SchemaObject {
 		datePublished: post.date,
 		description: post.description,
 		headline: post.title,
-		image: `${SITE}/og/blog/${post.slug}`,
+		image: `${SITE}/og/blog/${post.slug}.png`,
 		mainEntityOfPage: { "@id": url, "@type": "WebPage" },
 		publisher: { "@id": `${SITE}/#person` },
 		url,
@@ -149,7 +149,7 @@ export function buildCreativeWorkSchema(
 		author: { "@id": `${SITE}/#person` },
 		creator: { "@id": `${SITE}/#person` },
 		description: input.description,
-		image: `${SITE}/og/${input.kind}/${input.slug}`,
+		image: `${SITE}/og/${input.kind}/${input.slug}.png`,
 		name: input.title,
 		url,
 	};

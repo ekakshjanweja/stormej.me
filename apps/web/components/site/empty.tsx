@@ -1,5 +1,5 @@
 import type { Area } from "@stormej/design/areas";
-import Link from "next/link";
+import { Link } from "@/components/site/link";
 
 /** an area with nothing in it: the ink mark, one honest line, and where
     to go instead */

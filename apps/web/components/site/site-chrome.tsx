@@ -1,5 +1,4 @@
-import "@/app/globals.css";
-import { RootProvider } from "fumadocs-ui/provider/next";
+import { RootProvider } from "fumadocs-ui/provider/tanstack";
 import { Colophon } from "@/components/site/colophon";
 import { DrawOn } from "@/components/site/draw-on";
 import { HoverSound } from "@/components/site/hover-sound";
@@ -8,9 +7,9 @@ import { SiteHeader } from "@/components/site/site-header";
 import { ThumbIndex } from "@/components/site/thumb-index";
 import { RealtimeProvider } from "@/lib/providers/realtime-provider";
 
-/** the classic layout's frame: header, footer and the site's own css.
-    strip (app/(strip)) has its own, so this sits under (home) and the 404
-    rather than in the root layout */
+/** the classic layout's frame: header and footer. its stylesheet
+    (styles/site.css) is linked by the routes that wear it; strip (strip/)
+    has its own frame and stylesheet */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
 	return (
 		<>

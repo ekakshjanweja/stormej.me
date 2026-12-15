@@ -1,11 +1,10 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/site/image";
+import { Link } from "@/components/site/link";
 import type { BlogListItem } from "@/lib/blog";
 import { formatDownloadsCompact } from "@/lib/huggingface";
 import type { ProjectListItem } from "@/lib/projects";
 import type { PublicationListItem } from "@/lib/publication";
 import { readingMinutes } from "@/lib/reading";
-import { workScreens } from "@/lib/showcase";
 import type { TroveListItem } from "@/lib/trove";
 import {
 	formatVideoDuration,
@@ -13,7 +12,9 @@ import {
 	videoHref,
 	videoThumbnailUrl,
 } from "@/lib/videos";
-import { shortWorkName, type WorkListItem, workYears } from "@/lib/work";
+import type { WorkListItem } from "@/lib/work";
+import { shortWorkName, workYears } from "@/lib/work-format";
+import { workScreens } from "@/lib/work-screens";
 import { Empty } from "./empty";
 import { Odometer } from "./odometer";
 import { Plate, PlateImage } from "./plate";
