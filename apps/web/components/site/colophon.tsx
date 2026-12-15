@@ -9,6 +9,7 @@ import {
 } from "@/lib/constants/links";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { Clock } from "./clock";
+import { Snake } from "./snake";
 import { TintSwitch } from "./tint-switch";
 
 const index = [
@@ -131,6 +132,7 @@ export function Colophon() {
 					))}
 				</ul>
 			</div>
+			<Snake />
 			<div className="colo-base">
 				<p className="colo-small">
 					<span>
