@@ -5,6 +5,12 @@
 	"compatibility_date": "2025-12-07",
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": { "enabled": true },
+	"workers_dev": true,
+	// the bare domain only redirects to www (src/server.ts)
+	"routes": [
+		{ "pattern": "www.stormej.me", "custom_domain": true },
+		{ "pattern": "stormej.me", "custom_domain": true }
+	],
 	// the api worker (packages/infra): /files, /admin and /api/auth are
 	// forwarded to it, so better-auth's cookie stays on the site's origin
 	"services": [{ "binding": "SERVER", "service": "stormej" }]

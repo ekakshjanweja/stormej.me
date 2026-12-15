@@ -27,6 +27,10 @@ const REDIRECTS: Record<string, { to: string; status: 307 | 308 }> = {
     uploads and sign-in go through here to the api worker */
 const WORKER_PREFIXES = ["/files/", "/admin/", "/api/auth/"];
 
+/* the site lives at www; the bare domain sends everything there, path kept */
+const APEX = "stormej.me";
+const CANONICAL_HOST = "www.stormej.me";
+
 const POSTHOG_ASSETS = "https://us-assets.i.posthog.com";
 const POSTHOG = "https://us.i.posthog.com";
 
@@ -74,6 +78,11 @@ export default createServerEntry({
 	fetch(request) {
 		const url = new URL(request.url);
 		const { pathname } = url;
+
+		if (url.hostname === APEX) {
+			url.hostname = CANONICAL_HOST;
+			return Response.redirect(url.toString(), 308);
+		}
 
 		const known = REDIRECTS[pathname];
 		if (known) {
