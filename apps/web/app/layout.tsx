@@ -1,18 +1,10 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import "./site.css";
-import { RootProvider } from "fumadocs-ui/provider/next";
-import { SiteCurtain } from "@/components/curtain/site-curtain";
-import { PRE_COVER_SCRIPT } from "@/components/curtain/state";
-import Footer from "@/components/footer";
-import { Navbar } from "@/components/navbar";
-import { SiteChrome } from "@/components/site-chrome";
+import type { Metadata, Viewport } from "next";
 import { PostHogProvider } from "@/lib/providers/posthog-provider";
-import { RealtimeProvider } from "@/lib/providers/realtime-provider";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
 import { buildWebSiteSchema, jsonLd, SITE_TAGLINE } from "@/lib/schema";
 import { colorsCss, DEFAULT_COLORS, sameColors } from "@/lib/site-colors";
 import { getSiteColors } from "@/lib/site-colors.server";
+import { TINT_GATE } from "@/lib/tint";
 import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {
@@ -51,7 +43,7 @@ export const metadata: Metadata = {
 		description: SITE_TAGLINE,
 		images: [
 			{
-				alt: `ekaksh janweja — ${SITE_TAGLINE}`,
+				alt: `ekaksh janweja, ${SITE_TAGLINE}`,
 				height: 630,
 				url: "https://www.stormej.me/og/home",
 				width: 1200,
@@ -82,6 +74,19 @@ export const metadata: Metadata = {
 	},
 };
 
+export const viewport: Viewport = {
+	themeColor: [
+		// the browser chrome reads a literal: these are --paper in each theme
+		{ color: "#f8f5f0", media: "(prefers-color-scheme: light)" }, // check-design-ignore: --paper, light
+		{ color: "#000000", media: "(prefers-color-scheme: dark)" }, // check-design-ignore: --paper, dark
+	],
+};
+
+/* marks the page as scripted before the first paint, so the marker strokes
+   that draw on as each area arrives start undrawn only when a script will
+   draw them */
+const JS_GATE = `document.documentElement.classList.add("js")`;
+
 export default async function RootLayout({
 	children,
 }: Readonly<{
@@ -91,17 +96,14 @@ export default async function RootLayout({
 
 	return (
 		<html className={fontVariables} lang="en" suppressHydrationWarning>
-			<body
-				className="antialiased"
-				style={{
-					fontFamily: "var(--font-sans)",
-				}}
-				suppressHydrationWarning
-			>
-				{/* runs before the first paint, so a first visit opens covered */}
+			<body suppressHydrationWarning>
 				<script
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed inline script from components/curtain/state.ts, no user input
-					dangerouslySetInnerHTML={{ __html: PRE_COVER_SCRIPT }}
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed one-line gate, no user input
+					dangerouslySetInnerHTML={{ __html: JS_GATE }}
+				/>
+				<script
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed one-line gate: the saved tint, before the first paint
+					dangerouslySetInnerHTML={{ __html: TINT_GATE }}
 				/>
 				<style
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: generated from validated #rrggbb colours only (lib/site-colors.ts)
@@ -123,23 +125,7 @@ export default async function RootLayout({
 						enableSystem
 						storageKey="stormej.theme"
 					>
-						{/* Skip to content link for accessibility */}
-						<a
-							className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-							href="#main-content"
-						>
-							Skip to main content
-						</a>
-						<RootProvider theme={{ enabled: false }}>
-							<RealtimeProvider>
-								<div className="min-h-screen bg-background">
-									<SiteChrome footer={<Footer />} nav={<Navbar />}>
-										{children}
-									</SiteChrome>
-								</div>
-								<SiteCurtain />
-							</RealtimeProvider>
-						</RootProvider>
+						{children}
 					</ThemeProvider>
 				</PostHogProvider>
 			</body>

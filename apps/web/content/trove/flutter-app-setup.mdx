@@ -1,7 +1,7 @@
 ---
 title: flutter app setup
 subtitle: an agent-orchestrated flutter foundation
-description: a copyable agent playbook for starting a production-ready Flutter app with feature modules, GoRouter, Riverpod, Drift, KV storage, startup wiring, base UI, logging, permissions, and a Dio API client.
+description: "an agent playbook for starting a flutter app: feature modules, go_router, riverpod, drift, kv storage, startup, base ui, logging, permissions, a dio client."
 date: "2026-08-14"
 tech:
   - flutter
@@ -15,17 +15,17 @@ published: true
 
 ## tldr
 
-Copy the agent prompt from this page, or fetch its `llms.txt`, into an agent
-when starting a Flutter app. It tells the agent to inspect the existing repo,
-create the foundation in small verified steps, and leave product-specific
-schema and features alone.
+when you start a flutter app, copy the agent prompt from this page into an
+agent, or point it at the page's `llms.txt`. it tells the agent to inspect the existing repo, build
+the foundation in small verified steps, and leave product-specific schema and
+features alone.
 
-This is intentionally an orchestrator, not a package. The result should be a
-normal Flutter project whose files remain easy to own and change.
+this is an orchestrator on purpose, not a package. the result is a normal
+flutter project whose files stay easy to own and change.
 
 ## agent brief
 
-Give the agent this brief after it has inspected the host repository:
+give the agent this brief after it has inspected the host repository:
 
 > Set up this Flutter app foundation. Preserve the host project's existing
 > brand, package name, auth decisions, and state-management conventions. Use
@@ -36,8 +36,8 @@ Give the agent this brief after it has inspected the host repository:
 
 ## target structure
 
-Create this structure, omitting only files made unnecessary by conventions
-already present in the host app:
+create this structure. skip a file only when a convention already in the host
+app makes it unnecessary:
 
 ```text
 lib/
@@ -87,24 +87,24 @@ lib/
             └── route_config.dart
 ```
 
-The dependency direction is one-way:
+dependencies point one way:
 
 ```text
 presentation → feature/domain → services → core
 ```
 
-Services must not import widgets. Feature modules own their screens and
-providers. Shared widgets stay deliberately small and have no feature imports.
+services must not import widgets. feature modules own their screens and
+providers. shared widgets stay small and have no feature imports.
 
 ## example feature module
 
-Create one small `example` feature so the architecture is demonstrated by
-working code rather than empty folders. Follow [Flutter's recommended MVVM
+create one small `example` feature so the architecture shows up as working
+code, not empty folders. follow [flutter's recommended mvvm
 shape](https://docs.flutter.dev/app-architecture/guide): a view renders state,
-a one-to-one view model owns UI state and commands, and repositories are the
-source of truth over services. The domain layer is optional in Flutter's
-guidance, so include it in this dummy feature to show the boundary, but add
-use-cases only when logic is complex or reusable.
+a one-to-one view model owns ui state and commands, and repositories are the
+source of truth over services. flutter's guidance makes the domain layer
+optional. include it in this dummy feature to show the boundary, but in real
+features add use-cases only when the logic is complex or reusable.
 
 ```text
 lib/src/modules/example/
@@ -133,7 +133,7 @@ lib/src/modules/example/
         └── example_content.dart
 ```
 
-The dependency flow is:
+the dependency flow:
 
 ```text
 ExampleView
@@ -149,8 +149,8 @@ ExampleApiService → ApiClient
 
 ### model and service
 
-Keep transport models in `data/models` and map them into domain entities. The
-service should know endpoints and decoding, but not presentation state:
+keep transport models in `data/models` and map them into domain entities. the
+service knows endpoints and decoding, not presentation state:
 
 ```dart
 final class ExampleDto {
@@ -184,8 +184,8 @@ final class ExampleApiService {
 
 ### repository and optional use-case
 
-The repository owns caching, refresh, error policy, and conversion to domain
-models. It must not know about widgets or `BuildContext`:
+the repository owns caching, refresh, error policy, and conversion to domain
+models. it must not know about widgets or `BuildContext`:
 
 ```dart
 abstract interface class ExampleRepository {
@@ -221,14 +221,14 @@ final class ExampleRepositoryImpl implements ExampleRepository {
 }
 ```
 
-`LoadExample` may simply delegate to the repository in this dummy module. It
-exists to show where genuinely complex or reusable domain logic belongs; do
-not create a use-case for every trivial method.
+in this dummy module `LoadExample` can just delegate to the repository. it
+exists to show where complex or reusable domain logic belongs. do not create a
+use-case for every trivial method.
 
-### Riverpod provider and view model
+### riverpod provider and view model
 
-Providers compose the service, repository, and view model. Keep generated files
-out of hand-written code and run the generator afterward:
+providers compose the service, repository, and view model. never hand-edit
+generated files. run the generator afterward:
 
 ```dart
 @riverpod
@@ -257,8 +257,8 @@ class ExampleViewModel extends _$ExampleViewModel {
 }
 ```
 
-The view should only render `AsyncValue`, call view-model commands, and contain
-layout/routing logic. It must not call the API, repository, database, or
+the view only renders `AsyncValue`, calls view-model commands, and holds
+layout/routing logic. it must not call the api, repository, database, or
 `jsonDecode` directly:
 
 ```dart
@@ -283,14 +283,14 @@ class ExampleView extends ConsumerWidget {
 }
 ```
 
-Register the example route and make it the minimal home route only to prove the
-whole vertical slice works. Once verified, the agent should treat this module
-as a template and rename it for the first real feature.
+register the example route and make it the minimal home route. it is there
+only to prove the whole vertical slice works. once that is verified, treat the
+module as a template and rename it for the first real feature.
 
 ## repository detection
 
-Before creating files, determine whether the Flutter app lives inside a
-JavaScript monorepo:
+before creating any files, check whether the flutter app lives inside a
+javascript monorepo:
 
 ```text
 Turbo repo when:
@@ -304,17 +304,17 @@ Flutter app root when:
   pubspec.yaml exists in the current directory or apps/mobile/
 ```
 
-If `turbo.json` exists, do not create a second nested Turborepo. Treat the
-Flutter directory as one package in the existing workspace, preserve its
-package-manager lockfile, and inspect the existing `packageManager` field
-before choosing Bun, pnpm, npm, or Yarn commands. If the repository is not a
-Turborepo, do not add Turbo merely to run Flutter commands.
+if `turbo.json` exists, do not create a second nested turborepo. treat the
+flutter directory as one package in the existing workspace, keep the existing
+package-manager lockfile, and read the `packageManager` field before choosing
+bun, pnpm, npm, or yarn commands. if the repository is not a turborepo, do not
+add turbo just to run flutter commands.
 
-## Turborepo commands
+## turborepo commands
 
-When the detection above succeeds and the Flutter app is at `apps/mobile`, add
-an `apps/mobile/package.json` with package-local task logic. Use the actual
-package manager's command runner if the repo already has one:
+when the detection above finds a turborepo and the flutter app is at
+`apps/mobile`, add an `apps/mobile/package.json` with package-local task logic.
+if the repo already uses a package manager's command runner, use that one:
 
 ```json
 {
@@ -334,13 +334,13 @@ package manager's command runner if the repo already has one:
 }
 ```
 
-Merge with an existing mobile `package.json`; never overwrite its scripts or
-metadata. If the mobile app lives elsewhere, use that relative package path and
-name. Prefer `dart format` and `flutter analyze` over JavaScript formatters for
-Dart files.
+if a mobile `package.json` already exists, merge into it. never overwrite its
+scripts or metadata. if the mobile app lives somewhere else, use that relative
+package path and name. format and lint dart files with `dart format` and
+`flutter analyze`, not javascript formatters.
 
-Register package tasks in the root `turbo.json`. Preserve all existing tasks
-and merge these entries rather than replacing the file:
+register the package tasks in the root `turbo.json`. keep every existing task
+and merge these entries in. do not replace the file:
 
 ```json
 {
@@ -364,9 +364,9 @@ and merge these entries rather than replacing the file:
 }
 ```
 
-Add root delegating scripts only when the root `package.json` already exposes
-workspace commands. They must delegate through `turbo run`; task logic belongs
-to `apps/mobile/package.json`:
+add root delegating scripts only when the root `package.json` already exposes
+workspace commands. they must delegate through `turbo run`. task logic belongs
+in `apps/mobile/package.json`:
 
 ```json
 {
@@ -383,15 +383,15 @@ to `apps/mobile/package.json`:
 }
 ```
 
-For a changed-package CI check, use `turbo run analyze test --affected` with
-the repository's configured base branch. Do not put `cd apps/mobile && flutter
-...` task logic in the root package scripts, and do not use the `turbo` shorthand
-inside committed JSON or CI configuration.
+for a ci check on changed packages, use `turbo run analyze test --affected`
+with the repository's configured base branch. do not put `cd apps/mobile &&
+flutter ...` task logic in the root package scripts. in committed json or ci
+config, always write `turbo run <task>`, never the shorthand `turbo <task>`.
 
 ## dependencies
 
-Add only the packages that are missing, using versions compatible with the
-project's SDK:
+add only the packages that are missing, at versions compatible with the
+project's sdk:
 
 ```yaml
 dependencies:
@@ -412,16 +412,15 @@ dev_dependencies:
   riverpod_generator: ^4.0.8
 ```
 
-Use `flutter pub add` where possible so the resolver selects compatible
-versions. These are the current stable versions checked against pub.dev on
-2026-08-14; resolve again in the target repository because SDK constraints and
-new releases can change. Use `hooks_riverpod` only when the host already uses
-hooks.
+use `flutter pub add` where possible so the resolver picks compatible
+versions. the versions above were the latest stable on pub.dev on 2026-08-14.
+resolve again in the target repository, because sdk constraints and new
+releases change. use `hooks_riverpod` only when the host already uses hooks.
 
 ## bootstrap and startup
 
-`main.dart` should initialize bindings, install top-level error handlers, and
-mount a normal `ProviderScope`:
+`main.dart` initializes bindings, installs top-level error handlers, and
+mounts a normal `ProviderScope`:
 
 ```dart
 void main() {
@@ -431,35 +430,34 @@ void main() {
 }
 ```
 
-`App` owns `MaterialApp.router` and watches one `startupProvider`. Render three
+`App` owns `MaterialApp.router` and watches one `startupProvider`. render three
 states: splash while loading, a retryable error view on failure, and the router
-once ready. Configure light theme, dark theme, theme mode, clamped text scaling,
-and app scroll behavior here. Startup should initialize, in order:
+once ready. configure light theme, dark theme, theme mode, clamped text scaling,
+and app scroll behavior here. startup initializes, in this order:
 
 1. environment/configuration;
 2. `KvStore`;
 3. theme mode;
-4. the Drift database;
+4. the drift database;
 5. auth/session restoration if the app has auth;
 6. logger subscription;
 7. other platform services and permissions only when needed.
 
-Make startup idempotent and expose retry through `ref.invalidate(startupProvider)`.
-Do not put arbitrary delays in startup.
+make startup idempotent and expose retry through `ref.invalidate(startupProvider)`.
+do not put arbitrary delays in startup.
 
-`FlutterError.onError`, `PlatformDispatcher.instance.onError`, and
-`runZonedGuarded` must be installed before `runApp` so framework and startup
-failures are captured. They cannot all be moved into `startupProvider`: that
-provider runs only after the widget tree has started building. It is correct to
-keep the handlers in a small `core/errors/app_error_handlers.dart` installer
-called by `main`, while initializing the logger/crash-reporting sink itself in
-`startupProvider`.
+install `FlutterError.onError`, `PlatformDispatcher.instance.onError`, and
+`runZonedGuarded` before `runApp`, so framework and startup failures are
+captured. they cannot move into `startupProvider`, because that provider only
+runs after the widget tree has started building. put the handlers in a small
+`core/errors/app_error_handlers.dart` installer that `main` calls, and
+initialize the logger/crash-reporting sink itself in `startupProvider`.
 
-## routing with GoRouter
+## routing with go_router
 
-Keep route strings in `route_config.dart`, keep route declarations together,
-and keep the router in `app_router.dart`. Use a static navigator key so
-services such as toasts and notification handlers can navigate without a
+keep route strings in `route_config.dart`, keep route declarations together,
+and keep the router in `app_router.dart`. use a static navigator key so
+services like toasts and notification handlers can navigate without a
 `BuildContext`:
 
 ```dart
@@ -478,19 +476,18 @@ class AppRouter {
 }
 ```
 
-If auth exists, add the repository's auth listenable as `refreshListenable`
-and keep redirects pure: unauthenticated users go to login, authenticated users
-do not remain on login. Validate `state.extra` before casting and show the
-not-found screen when required route data is absent.
+if the app has auth, pass the repository's auth listenable as
+`refreshListenable` and keep redirects pure: unauthenticated users go to login,
+authenticated users are redirected away from login. validate `state.extra` before casting,
+and show the not-found screen when required route data is missing.
 
 ## themes and base components
 
-Create `AppTheme.lightTheme` and `AppTheme.darkTheme` from shared color,
-spacing, radius, and typography tokens. Components must consume
-`Theme.of(context)` or the app theme extension; no feature screen should carry
-its own global colors.
+build `AppTheme.lightTheme` and `AppTheme.darkTheme` from shared color,
+spacing, radius, and typography tokens. components read `Theme.of(context)` or
+the app theme extension. no feature screen carries its own global colors.
 
-Implement small baseline components with accessible semantics:
+implement small baseline components with accessible semantics:
 
 - `AppButton`: primary, secondary, and text variants; loading and disabled
   states; minimum tap target of 44 logical pixels.
@@ -500,63 +497,63 @@ Implement small baseline components with accessible semantics:
 - `AppEmptyState`: title, description, and optional action.
 - `AppToast`: success, error, warning, and info events; a global navigator key;
   no context required; safe-area aware; dismissible; accessible live-region
-  semantics. Prefer a simple overlay/`OverlayEntry` implementation first.
+  semantics. start with a simple overlay/`OverlayEntry` implementation.
 
-Do not turn these into a design system with speculative APIs. Keep them
+do not turn these into a design system with speculative apis. keep them
 copyable and easy to replace.
 
 ## persistence under `services/db`
 
-Keep every persistence concern under `lib/src/services/db`, including Drift,
-the database provider, KV storage, KV keys, migrations, converters, and future
-DAOs. Do not create a separate `services/local_storage` or top-level database
+keep every persistence concern under `lib/src/services/db`: drift, the
+database provider, kv storage, kv keys, migrations, converters, and future
+daos. do not create a separate `services/local_storage` or a top-level database
 folder.
 
-Wrap `SharedPreferencesAsync` behind a typed `KvStore`. Initialize it once
+wrap `SharedPreferencesAsync` in a typed `KvStore`. initialize it once
 during startup, define keys in `KvStoreKeys`, support `String`, `int`, `bool`,
 `double`, and `List<String>`, and expose async `get`, `set`, `remove`, and
-`clear`. `SharedPreferences` is a legacy API; use the newer async API for new
+`clear`. `SharedPreferences` is the legacy api. use the async api for new
 projects.
 
-Do not store secrets in ordinary preferences. If auth tokens are needed, use
-the auth SDK's secure storage or add a secure-storage adapter explicitly.
+do not store secrets in ordinary preferences. if the app needs auth tokens,
+use the auth sdk's secure storage or add a secure-storage adapter explicitly.
 
-## Drift database
+## drift database
 
-Create an `AppDatabase extends _$AppDatabase` with an empty `@DriftDatabase`
-table list and `schemaVersion = 1`. Open it with `driftDatabase(name: "app")`,
+create an `AppDatabase extends _$AppDatabase` with an empty `@DriftDatabase`
+table list and `schemaVersion = 1`. open it with `driftDatabase(name: "app")`,
 keep a singleton provider, expose `forTesting(QueryExecutor executor)`, and
-close it from provider disposal. Keep a `MigrationStrategy` ready for future
-tables, but do not invent schema now.
+close it when the provider is disposed. keep a `MigrationStrategy` ready for
+future tables, but do not invent schema now.
 
-Run generation after the database and provider files exist. The one-shot
-command is for CI and completed changes:
+run code generation once the database and provider files exist. the one-shot
+command is for ci and finished changes:
 
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-During implementation, use watch mode so Riverpod and Drift generated files
-stay current while the agent or developer edits Dart files:
+while implementing, use watch mode so the riverpod and drift generated files
+stay current as the agent or developer edits dart files:
 
 ```bash
 dart run build_runner watch --delete-conflicting-outputs
 ```
 
-If the repository has the Turborepo package scripts above, use
-`generate:watch` for the long-running process. Mark it persistent and uncached;
-never run a persistent watch task as a dependency of a build task.
+if the repository has the turborepo package scripts above, use
+`generate:watch` for the long-running process. mark it persistent and uncached.
+never make a persistent watch task a dependency of a build task.
 
 ## logger
 
-Wrap the `logging` package in `AppLogger`. Set `Logger.root.level`, subscribe
+wrap the `logging` package in `AppLogger`. set `Logger.root.level`, subscribe
 once during startup, use `debugPrint` outside release builds, and leave a
-callback/sink for release error reporting. Return the stream subscription so
-startup can cancel it. Never use `print` or `console` logging in app code.
+callback/sink for release error reporting. return the stream subscription so
+startup can cancel it. never use `print` or `console` logging in app code.
 
 ## permissions
 
-Keep `permission_handler` behind an interface:
+keep `permission_handler` behind an interface:
 
 ```dart
 enum AppPermissionStatus { granted, denied, permanentlyDenied, restricted }
@@ -568,17 +565,17 @@ abstract interface class PermissionService {
 }
 ```
 
-Map `PermissionStatus.granted` and `.limited` to `granted`, map permanent and
-restricted states explicitly, and return `denied` for the remaining states.
-Do not request permissions during app construction; request them from the
-feature that needs them and provide an “open settings” path for permanent
-denials. Mention required Android/iOS manifest or `Info.plist` changes in the
+map `PermissionStatus.granted` and `.limited` to `granted`, map
+`.permanentlyDenied` and `.restricted` explicitly, and return `denied` for every
+other state. do not request permissions during app construction. request them
+from the feature that needs them, and give permanent denials an "open settings"
+path. list any required android manifest or ios `Info.plist` changes in the
 handoff.
 
-## Either and failures
+## either and failures
 
-Use a typed `Either<L, R>` instead of nullable tuples or throwing expected API
-failures through feature code:
+use a typed `Either<L, R>` for expected api failures, instead of nullable
+tuples or exceptions thrown through feature code:
 
 ```dart
 sealed class Either<L, R> {
@@ -606,18 +603,18 @@ final class Right<L, R> extends Either<L, R> {
 }
 ```
 
-Keep `Failure` abstract and extensible. At minimum add
+keep `Failure` abstract and extensible. at minimum add
 `NetworkFailure`, `TimeoutFailure`, `UnauthorizedFailure`, `InvalidInputFailure`,
 `NotFoundFailure`, `ConflictFailure`, `RateLimitFailure`, `ServerFailure`, and
-`UnknownFailure`. Every failure should carry a user-safe `errorMessage`, and
-may carry status code, original exception, stack trace, request id, and parsed
-server details. Never expose raw response bodies directly to users.
+`UnknownFailure`. every failure carries a user-safe `errorMessage`. it may also
+carry the status code, original exception, stack trace, request id, and parsed
+server details. never show raw response bodies to users.
 
-## API client
+## api client
 
-Use one provider-owned Dio client with a practical, typed surface. The agent
-should create `MethodType`, `RequestType`, `MultipartBody`, and `ApiFailure`
-models under `services/api`, and a generic method shaped like this:
+use one provider-owned dio client with a small, typed surface. create
+`MethodType`, `RequestType`, `MultipartBody`, and `ApiFailure` models under
+`services/api`, and a generic method shaped like this:
 
 ```dart
 Future<Either<Failure, T>> sendRequest<T>(
@@ -634,21 +631,21 @@ Future<Either<Failure, T>> sendRequest<T>(
 });
 ```
 
-The client must:
+the client must:
 
 - attach the current bearer token and app/account headers through an
   interceptor, without overwriting explicitly supplied headers;
 - support GET, POST, PUT, PATCH, and DELETE, including empty 204 responses;
-- map Dio exceptions and status codes into the typed `Failure` subclasses;
-- safely decode an error body even when it is empty, invalid JSON, or a string;
+- map dio exceptions and status codes into the typed `Failure` subclasses;
+- safely decode an error body even when it is empty, invalid json, or a string;
 - retry 401 once through an injected token-refresh callback, then return
   `UnauthorizedFailure` and invoke an injected session-expired callback;
 - expose request cancellation, connect/send/receive timeouts, and optional
   progress callbacks;
-- return decoded DTOs, never `dynamic` values, from feature-facing methods.
+- return decoded dtos, never `dynamic` values, from feature-facing methods.
 
-Multipart should use Dio's `FormData` and `MultipartFile.fromFile`, not a
-second HTTP stack:
+multipart uses dio's `FormData` and `MultipartFile.fromFile`, not a second
+http stack:
 
 ```dart
 final body = MultipartBody(
@@ -664,35 +661,36 @@ final result = await api.sendRequest<UploadDto>(
 );
 ```
 
-For SSE, use the same Dio client with `ResponseType.stream` and return a
-typed `Stream<Either<Failure, SseEvent>>`. Parse `event:` and `data:` frames,
+for sse, use the same dio client with `ResponseType.stream` and return a
+typed `Stream<Either<Failure, SseEvent>>`. parse `event:` and `data:` frames,
 support multiline data, emit a final buffered event, cancel the request when
 the subscription is cancelled, and map stream/network/auth failures through
-the same `Failure` model. Do not force SSE through the normal JSON decoder.
+the same `Failure` model. do not force sse through the normal json decoder.
 
 ## completion checklist
 
-The agent is done only when:
+the agent is done only when:
 
-- the app boots into a minimal home screen through GoRouter;
+- the app boots into a minimal home screen through go_router;
 - startup has loading, ready, and retryable error states;
 - light/dark themes and theme persistence work;
-- KV storage and an empty Drift database initialize successfully;
+- kv storage and an empty drift database initialize successfully;
 - base components compile and are used by the startup/error screens;
 - the logger is installed once and has no raw `print` calls;
 - permission access is behind the service interface;
-- the API client has JSON, multipart, SSE, timeouts, auth injection, 401
+- the api client has json, multipart, sse, timeouts, auth injection, 401
   handling, typed errors, and a provider;
 - `Either<Failure, T>` is the feature-facing result type and expected failures
   are not represented by nullable tuples;
 - the example feature works end to end: view → view model → optional use-case →
-  repository → API service → API client;
+  repository → api service → api client;
 - generated files are up to date;
 - code generation has been run once with
   `build_runner build --delete-conflicting-outputs`, and watch mode is
   available through `build_runner watch --delete-conflicting-outputs`;
+- if the repo is a turborepo, the existing workspace detects the flutter
+  package, exposes package-local commands, and keeps root scripts as thin
+  `turbo run` delegates;
 - `dart format .`, `flutter analyze`, and available tests pass.
-- when applicable, the existing Turborepo detects the Flutter package, exposes
-  package-local commands, and keeps root scripts as thin `turbo run` delegates;
 
-Report platform-specific permission configuration separately from Dart changes.
+report platform-specific permission configuration separately from dart changes.

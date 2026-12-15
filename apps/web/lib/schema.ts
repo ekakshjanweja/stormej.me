@@ -2,7 +2,7 @@ const SITE = "https://www.stormej.me";
 
 /** Person blurb — global SEO, OG home, structured data. */
 export const SITE_TAGLINE =
-	"mobile engineer. apps on ios and android, plus the backend behind them.";
+	"founding engineer in new delhi. mobile, ai and full stack, from idea to production.";
 
 export type SchemaObject = Record<string, unknown>;
 
@@ -23,7 +23,7 @@ export function buildPersonSchema(): SchemaObject {
 		familyName: "janweja",
 		givenName: "ekaksh",
 		image: `${SITE}/stormej.png`,
-		jobTitle: "mobile engineer",
+		jobTitle: "founding engineer",
 		knowsAbout: [
 			"flutter",
 			"dart",

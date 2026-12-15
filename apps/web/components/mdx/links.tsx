@@ -1,10 +1,9 @@
-import { ArrowUpRight } from "lucide-react";
-
 interface LinkItem {
 	href: string;
 	label: string;
 }
 
+/** outside links for a case study, each on the area's stroke */
 export function Links({
 	title,
 	items,
@@ -16,21 +15,22 @@ export function Links({
 		return null;
 	}
 	return (
-		<section className="my-6 space-y-3">
-			{title && <h3 className="headline text-[18px]">{title}</h3>}
-			<div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+		<section className="links">
+			{title ? <h3>{title}</h3> : null}
+			<ul>
 				{items.map((item) => (
-					<a
-						className="hover-dim inline-flex items-center gap-1 text-foreground"
-						href={item.href}
-						key={item.href}
-						rel="noopener noreferrer"
-						target="_blank"
-					>
-						{item.label} <ArrowUpRight className="h-3 w-3" />
-					</a>
+					<li key={item.href}>
+						<a
+							className="ln"
+							href={item.href}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							{item.label}
+						</a>
+					</li>
 				))}
-			</div>
+			</ul>
 		</section>
 	);
 }

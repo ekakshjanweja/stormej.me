@@ -1,7 +1,7 @@
 ---
 title: digital domi
 subtitle: digital mailboxes
-description: "first mobile hire at digital domi. built the flutter app from zero: features, bugs and everything in between."
+description: "first mobile hire at digital domi. built the flutter mailbox app from zero for ios, android and web, and the design system they share."
 accent: "#1d4ed8"
 role: founding mobile engineer
 startDate: 2024-10-22
@@ -63,13 +63,13 @@ we picked **flutter**, one codebase for ios, android and web.
 
 <Chapter id="architecture" label="architecture" title="keeping state where it belongs">
 
-mvc-style, with providers and value notifiers. most state is ephemeral: the screen owns it and disposes it, nothing global unless it has to be. fewer rebuilds, fewer cross-screen bugs, easier onboarding.
+mvc-style, with providers and value notifiers. most state is ephemeral: the screen owns it and disposes it, nothing global unless it has to be. that meant fewer rebuilds and fewer cross-screen bugs, and the codebase was easier for new people to pick up.
 
 </Chapter>
 
 <Chapter id="shipping" label="shipping" title="a mailbox you actually want to open">
 
-the core is the mailbox: physical mail rendered digitally, media you can share, ad campaigns you can act on. i built the upload flow, the viewer, the share sheet and the edge cases.
+the core is the mailbox. physical mail shows up digitally, with media you can share and ad campaigns you can act on. i built the upload flow, the viewer, the share sheet and the edge cases.
 
 the **flutter web** build ships from the same codebase, deployed to s3 by github actions on every merge to main.
 
@@ -77,7 +77,7 @@ the **flutter web** build ships from the same codebase, deployed to s3 by github
 
 <Chapter id="system" label="system" title="one design language across surfaces">
 
-as it grew, the components moved into one **design system** shared by mobile and web. same primitives, same tokens, so the platforms don't drift apart.
+as it grew, the components moved into one **design system** shared by mobile and web. they use the same primitives and tokens, so the platforms don't drift apart.
 
 </Chapter>
 

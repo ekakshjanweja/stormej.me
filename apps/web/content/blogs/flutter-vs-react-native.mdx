@@ -1,92 +1,96 @@
 ---
-title: "Flutter vs React Native"
+title: "flutter vs react native"
 date: "2022-12-11"
-description: "A simple comparison between Flutter & React Native"
+description: "a quick comparison of flutter and react native: language, performance, dev experience and ecosystem, plus how to get started with flutter."
 published: true
 ---
+
+flutter and react native both let you build natively rendered cross-platform mobile apps. the short version: flutter draws everything with its own engine and has the more reliable hot reload, while react native uses platform components and has the bigger ecosystem.
 
 ![Flutter vs React Native](https://cdn.hashnode.com/res/hashnode/image/upload/v1670696484622/9tFB9G1vA.png?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp)
 
 <Callout type="warning" title="heads up">
-This entire post was written by ChatGPT — pretty cool, right? Read it as a quick AI-generated overview, not as my personal take.
+the original version of this post was written by chatgpt. read it as a quick ai-generated overview, not as my personal take.
 </Callout>
 
-# Introduction
-
-Flutter and React Native are two popular mobile development frameworks that allow developers to build natively rendered cross-platform mobile apps. Here is a comparison of some key features and differences between the two frameworks.
-
-## Quick comparison
+## quick comparison
 
 <Compare
-  leftTitle="Flutter"
-  rightTitle="React Native"
+  leftTitle="flutter"
+  rightTitle="react native"
   left={
     <ul>
-      <li><strong>Language:</strong> Dart</li>
-      <li><strong>Rendering:</strong> own engine, draws widgets directly</li>
-      <li><strong>Hot reload:</strong> fast and reliable</li>
-      <li><strong>Widgets:</strong> rich, customizable, built-in</li>
-      <li><strong>Ecosystem:</strong> growing, maintained by Google</li>
+      <li><strong>language:</strong> dart</li>
+      <li><strong>rendering:</strong> own engine, draws widgets directly</li>
+      <li><strong>hot reload:</strong> fast and reliable</li>
+      <li><strong>widgets:</strong> rich, customizable, built in</li>
+      <li><strong>ecosystem:</strong> growing, maintained by google</li>
     </ul>
   }
   right={
     <ul>
-      <li><strong>Language:</strong> JavaScript / TypeScript</li>
-      <li><strong>Rendering:</strong> uses platform-native components</li>
-      <li><strong>Hot reload:</strong> good, but less consistent</li>
-      <li><strong>Widgets:</strong> mostly via third-party libraries</li>
-      <li><strong>Ecosystem:</strong> larger, more established</li>
+      <li><strong>language:</strong> javascript / typescript</li>
+      <li><strong>rendering:</strong> uses platform-native components</li>
+      <li><strong>hot reload:</strong> good, but less consistent</li>
+      <li><strong>widgets:</strong> mostly via third-party libraries</li>
+      <li><strong>ecosystem:</strong> larger, more established</li>
     </ul>
   }
 />
 
-## Language
+## language
 
-Flutter uses the Dart programming language, while React Native uses JavaScript. Both languages have their own strengths and weaknesses, and the choice will likely come down to personal preference.
+flutter uses dart, react native uses javascript. both languages have strengths and weaknesses, and the choice mostly comes down to personal preference.
 
-## Performance
+## performance
 
-Flutter and React Native both aim to provide high-performance apps, but they go about it in different ways. Flutter uses its own rendering engine to directly draw widgets on the screen, while React Native uses the native rendering capabilities of the platform it is running on. As a result, Flutter apps may have slightly better performance, but React Native apps may have better compatibility with platform-specific features.
+both aim for high performance, but they get there differently. flutter uses its own rendering engine to draw widgets directly on the screen. react native uses the native rendering of whatever platform it's running on.
 
-## Development experience
+so flutter apps may perform slightly better, while react native apps may work better with platform-specific features.
 
-Both frameworks offer hot reloading, which allows developers to see changes they make to their code in real time. However, Flutter's hot reloading is generally considered to be more reliable and faster than React Native's. Flutter also offers a rich set of customizable widgets and a robust set of development tools, while React Native relies more on third-party libraries and components.
+## development experience
 
-## Community and ecosystem
+both have hot reload, so you see code changes in real time. flutter's is generally considered faster and more reliable than react native's.
 
-Both Flutter and React Native have active and growing communities, with a wealth of resources and support available online. However, React Native has a larger and more established ecosystem, with a wider range of available libraries and components. This can make it easier to find solutions to common development problems, but it can also mean React Native apps may be more prone to compatibility issues.
+flutter also ships a rich set of customizable widgets and solid dev tools. react native leans more on third-party libraries and components.
 
-# Conclusion
+## community and ecosystem
 
-Overall, Flutter and React Native are both powerful and popular frameworks for mobile development. The choice of which framework to use will depend on a number of factors, including personal preference, project requirements, and the specific needs of your team and organization.
+both have active, growing communities with plenty of resources online. react native's ecosystem is bigger and more established, with a wider range of libraries and components.
 
-## Getting started with Flutter
+that makes it easier to find solutions to common problems, but it can also mean react native apps run into more compatibility issues.
 
-If you've decided to use Flutter for your project, here's a quick path to get going:
+## which one to pick
+
+it depends on personal preference, your project's requirements and what your team needs.
+
+## getting started with flutter
+
+if you're going with flutter, here's the quick path:
 
 <Steps>
 
 <Step>
 
-### Install the Flutter SDK
+### install the flutter sdk
 
-The first step is to install the Flutter SDK on your computer. This will give you access to the command-line tools you need to develop, test, and run Flutter apps. Detailed instructions are on the [official Flutter website](https://docs.flutter.dev/get-started/install).
-
-</Step>
-
-<Step>
-
-### Set up your development environment
-
-Once you have installed the Flutter SDK, set up your development environment by choosing an editor or IDE that supports Flutter. Popular options include Android Studio, Visual Studio Code, and IntelliJ IDEA.
+install the flutter sdk first. it gives you the command-line tools to develop, test and run flutter apps. instructions are on the [official flutter website](https://docs.flutter.dev/get-started/install).
 
 </Step>
 
 <Step>
 
-### Create your first Flutter app
+### set up your editor
 
-Open a terminal and navigate to where you want to store your app, then run:
+pick an editor or ide that supports flutter. android studio, visual studio code and intellij idea are the popular ones.
+
+</Step>
+
+<Step>
+
+### create your first flutter app
+
+open a terminal where you want the app to live and run:
 
 ```bash
 flutter create my_app
@@ -96,26 +100,24 @@ flutter create my_app
 
 <Step>
 
-### Run your app
+### run your app
 
-From the app's root directory, run:
+from the app's root directory, run:
 
 ```bash
 flutter run
 ```
 
-This will build and run your app on a connected device or emulator. You can also use the Flutter command-line tools to run your app on different platforms, such as iOS or the web.
+this builds and runs the app on a connected device or emulator. the same command-line tools can run it on other platforms too, like ios or the web.
 
 </Step>
 
 <Step>
 
-### Learn more
+### learn more
 
-To go deeper, check out the official Flutter documentation, the community forums, and online tutorials and videos.
+the official flutter docs, community forums, tutorials and videos are the next places to go.
 
 </Step>
 
 </Steps>
-
-Check out my website: [stormej.me](https://stormej.me/#/)

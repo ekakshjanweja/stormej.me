@@ -1,0 +1,11 @@
+# files that may hold literal style values, one glob per line, each with a reason
+apps/web/app/og/**  # og images render through satori, which can't read css variables
+apps/web/components/ui/svgs/**  # third-party brand marks keep their own brand colours
+apps/web/components/ui/play-store.tsx  # store badge artwork, colours fixed by the store's brand rules
+apps/web/components/ui/app-store.tsx  # store badge artwork, colours fixed by the store's brand rules
+apps/web/components/ui/iphone-17-pro.tsx  # device frame illustration, its metal and glass shades are artwork
+apps/web/components/mdx/mermaid.tsx  # styles inside mermaid's own svg, which sizes labels in px before any css reaches them
+apps/web/lib/site-colors.ts  # vault colour presets are data the owner picks, validated as #rrggbb
+apps/web/components/ui/live-cursor/**  # each visitor's cursor colour is data assigned per session
+apps/web/lib/realtime-store.ts  # each visitor's cursor colour is data assigned per session
+apps/lab/app/*.css [spacing literal (px or rem), font-size off the scale]  # strip's sideways panels are sized to the screen in px, svh and clamp; its colours and faces are still held to the tokens

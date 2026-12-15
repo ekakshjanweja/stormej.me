@@ -1,7 +1,7 @@
 ---
 title: burrow
 subtitle: tiny native mac app for developers
-description: clean the mac. understand the mac. back up the important stuff to a homelab over ssh. lives in the menu bar, barely there.
+description: a menu bar app that shows what's filling the mac, clears it safely and backs up the important stuff to a homelab over ssh.
 tech:
   - swift
   - swiftui
@@ -12,7 +12,8 @@ tech:
 website: https://burrow.ekaksh.in
 video: https://burrow.ekaksh.in/launch.mp4
 videoPoster: /images/burrow/launch.jpg
-cover: /videos/burrow/preview.mp4
+# the home feature: a crisp still (the preview film is a soft zoomed pan)
+cover: /images/burrow/overview.webp
 imagesOrientation: landscape
 # the screens live in the spreads; no gallery at the end
 inlineGallery: true
@@ -34,13 +35,15 @@ accent: "#1c1c1f"
 
 my mac holds everything: xcode data, simulators, flutter and bun projects, containers, recordings. i wanted one place to see what's eating the disk, clear it safely, and push the important stuff to the homelab.
 
+burrow does that from the menu bar. it's native swift and swiftui, with no webview, no server and no bundled runtime, and the whole app is 3 mb.
+
 ## what it does
 
 <Spread label="overview" landscape media={["/images/burrow/overview.webp"]}>
 
 ### overview
 
-one headline like "storage is getting full, you can probably clear 32 gb", then numbered suggestions with one action each.
+it opens on one headline, like "storage is getting full, you can probably clear 32 gb", then numbered suggestions, each with one action.
 
 </Spread>
 
@@ -68,7 +71,7 @@ browse the host, pick files, pull them back with the same hash and stage flow.
 
 ### system, battery, power
 
-cpu, gpu, memory, thermals, processes grouped by app. bluetooth accessory charge. keep awake, sleep, lock, all native.
+cpu, gpu, memory, thermals and processes grouped by app, plus bluetooth accessory charge. keep awake, sleep and lock are all native.
 
 </Spread>
 
@@ -100,7 +103,7 @@ nothing samples unless a view is watching, commands wait on exit events instead 
 
 ## advisors
 
-folder routing uses local rules by default, or apple intelligence on device. openrouter, claude code, codex and muse are opt-in and run headless in an empty scratch folder with read-only tools. only file names ever leave the mac, never contents, full paths or host addresses.
+deciding which host folder a file goes to uses local rules by default, or apple intelligence on device. openrouter, claude code, codex and muse are opt-in and run headless in an empty scratch folder with read-only tools. only file names ever leave the mac, never contents, full paths or host addresses.
 
 <Outcomes
   items={[

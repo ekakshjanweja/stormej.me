@@ -1,56 +1,49 @@
 ---
-title: "the cleanest way to do dark/light mode in flutter"
+title: "dark and light mode in flutter with just a valuenotifier"
 date: "2025-11-22"
-description: "a simple and effective approach to implement dark and light themes in your flutter app using valuenotifier."
+description: "a persisted theme toggle in flutter with ValueNotifier, ValueListenableBuilder and shared_preferences. no state-management package needed."
 published: true
 ---
 
-Hey, I'm Ekaksh.
+you don't need riverpod, bloc or provider to add a dark mode toggle to a flutter app. flutter already ships with everything you need: a `ValueNotifier` to hold the current theme, and a `ValueListenableBuilder` to rebuild the app when it changes. add `shared_preferences` and the choice survives restarts too.
 
-In this post I'm going to walk you through how I set up dark mode and light mode in Flutter using nothing besides `ValueNotifier` and `ValueListenableBuilder`.
-
-This is exactly the same setup I showed in my YouTube video.
+i use this setup in basically every flutter app i build. it works from anywhere in the app, and it's what i walk through in this video:
 
 <Yt videoId={"uX_zaJGLIvQ"} />
 
-<Callout type="tip" title="why this pattern">
-I use this in basically every Flutter app I build because it's clean, simple, and works everywhere in the app without dragging in state-management packages just for toggling a theme.
-</Callout>
+## how it fits together
 
-Let's jump into it.
+```mermaid
+flowchart TD
+  MAIN["main.dart<br/>on launch"] -- "loadThemeMode()" --> TN
+  BTN["toggle button<br/>home.dart"] -- "toggleTheme()" --> TN["ThemeNotifier<br/>one ValueNotifier"]
+  TN <-->|"read on launch, save on change"| LS[("LocalStorage<br/>shared_preferences")]
+  TN -- "value changes" --> VLB["ValueListenableBuilder<br/>app.dart"]
+  VLB -- "rebuilds" --> MA["MaterialApp<br/>with the new themeMode"]
+```
 
-<Steps>
+there's one source of truth, the `ValueNotifier` inside `ThemeNotifier`. the button changes it, `MaterialApp` listens to it, and `LocalStorage` remembers it between launches. nothing else in the app needs to know a theme exists.
 
-<Step>
+## setup
 
-### Create a new project and install dependencies (optional)
-
-Create a new Flutter project:
+start with a fresh project, or skip this if you're adding it to an existing app:
 
 ```bash
 flutter create theme_1
 cd theme_1
 ```
 
-Add `shared_preferences` if you want to persist the theme choice:
+if you want the theme to persist across restarts, add `shared_preferences`:
 
 ```bash
 flutter pub add shared_preferences
 ```
 
-Now, just remove the boilerplate from `main.dart`, create your usual `app.dart` and `home.dart`, and get a basic `MaterialApp` running.
+then clear the boilerplate out of `main.dart`, create the usual `app.dart` and `home.dart`, and get a basic `MaterialApp` running.
 
-</Step>
+## the theme notifier
 
-<Step>
-
-### Create the Theme Notifier (this is the core)
-
-We need something to tell the entire app:
-
-> "Theme mode changed — rebuild yourself."
-
-Flutter already gives us `ValueNotifier`, so we'll just use that. Let's create a `theme_notifier.dart` file and write the following code:
+this is the core of the whole thing. we need one object that tells the app "the theme changed, rebuild yourself", and that's exactly what `ValueNotifier` does. create `theme_notifier.dart`:
 
 ```dart title="theme_notifier.dart"
 class ThemeNotifier {
@@ -64,33 +57,52 @@ class ThemeNotifier {
   );
 
   Future<void> loadThemeMode() async {
-    // TODO: Load the saved theme mode from local storage
+    final savedTheme = LocalStorage.get<String>(
+      "theme_mode",
+      defaultValue: "system",
+    );
+
+    if (savedTheme == null) {
+      themeModeNotifier.value = ThemeMode.system;
+      return;
+    }
+
+    if (savedTheme == ThemeMode.light.name) {
+      themeModeNotifier.value = .light;
+    } else if (savedTheme == ThemeMode.dark.name) {
+      themeModeNotifier.value = .dark;
+    } else {
+      themeModeNotifier.value = .system;
+    }
   }
 
   void toggleTheme() {
-    // TODO: Toggle between light and dark theme modes and save the updated preference
+    if (themeModeNotifier.value == ThemeMode.light) {
+      saveThemeMode(.dark);
+    } else {
+      saveThemeMode(.light);
+    }
   }
 
   void saveThemeMode(ThemeMode mode) {
-    // TODO: Save the selected theme mode to local storage and update the notifier
-    // Updating the notifier to rebuild the listeners
+    themeModeNotifier.value = mode;
+    LocalStorage.set("theme_mode", mode.name);
   }
 }
 ```
 
-<Callout type="note" title="why a singleton?">
-Because I want to access this from anywhere in the app without passing `BuildContext` around like it's hot potato.
-</Callout>
+it's a singleton, so `ThemeNotifier()` always returns the same instance. that means you can reach it from any widget without passing `BuildContext` around or wrapping the app in a provider.
 
-</Step>
+the three methods each do one thing. `loadThemeMode` reads the saved theme name on launch and falls back to the system theme. `saveThemeMode` updates the notifier, which triggers the rebuild, and writes the name to storage. `toggleTheme` just flips between light and dark.
 
-<Step>
+two things to know:
 
-### Persist the theme with SharedPreferences (optional)
+- `toggleTheme` only checks for light. starting from `ThemeMode.system`, the first tap always goes to light, so if the device is already in light mode, that first tap won't look like it did anything.
+- `.light` and `.dark` are dart's dot shorthands, which need dart 3.10 or newer. on an older sdk, write `ThemeMode.light` and `ThemeMode.dark` instead.
 
-If someone switches to dark mode, closes the app, opens it again — the app should *stay* in dark mode.
+## saving the choice with shared_preferences
 
-For this, we can use the `shared_preferences` package we added earlier. Let's create a class called `LocalStorage` in a file called `local_storage.dart` to handle saving and retrieving things from local storage:
+if someone switches to dark mode, closes the app and opens it again, it should still be dark. the notifier above relies on a small `LocalStorage` wrapper for that. create `local_storage.dart`:
 
 ```dart title="local_storage.dart"
 class LocalStorage {
@@ -149,67 +161,11 @@ class LocalStorage {
 }
 ```
 
-</Step>
+it's more than the theme needs, but i reuse it across apps. `set` picks the right `shared_preferences` setter based on the value's type, and `get<T>` does the same for reads. the theme only ever stores one string: `"light"`, `"dark"` or `"system"`.
 
-<Step>
+## wiring it into the app
 
-### Complete the theme notifier with persistence
-
-Now let's complete the theme notifier by implementing `loadThemeMode`, `saveThemeMode`, and `toggleTheme`:
-
-```dart title="theme_notifier.dart"
-class ThemeNotifier {
-  static final ThemeNotifier _instance = ThemeNotifier._internal();
-  factory ThemeNotifier() => _instance;
-
-  ThemeNotifier._internal();
-
-  final ValueNotifier<ThemeMode> themeModeNotifier = ValueNotifier<ThemeMode>(
-    ThemeMode.system,
-  );
-
-  Future<void> loadThemeMode() async {
-    final savedTheme = LocalStorage.get<String>(
-      "theme_mode",
-      defaultValue: "system",
-    );
-
-    if (savedTheme == null) {
-      themeModeNotifier.value = ThemeMode.system;
-      return;
-    }
-
-    if (savedTheme == ThemeMode.light.name) {
-      themeModeNotifier.value = .light;
-    } else if (savedTheme == ThemeMode.dark.name) {
-      themeModeNotifier.value = .dark;
-    } else {
-      themeModeNotifier.value = .system;
-    }
-  }
-
-  void toggleTheme() {
-    if (themeModeNotifier.value == ThemeMode.light) {
-      saveThemeMode(.dark);
-    } else {
-      saveThemeMode(.light);
-    }
-  }
-
-  void saveThemeMode(ThemeMode mode) {
-    themeModeNotifier.value = mode;
-    LocalStorage.set("theme_mode", mode.name);
-  }
-}
-```
-
-</Step>
-
-<Step>
-
-### Setup the material app to listen to theme changes
-
-In your `app.dart`, wrap your `MaterialApp` with a `ValueListenableBuilder` that listens to `themeModeNotifier`:
+`MaterialApp` takes a `themeMode`, so wrap it in a `ValueListenableBuilder` that listens to the notifier. every time the value changes, the builder runs again and the app switches theme:
 
 ```dart title="app.dart"
 class App extends StatelessWidget {
@@ -233,7 +189,7 @@ class App extends StatelessWidget {
 }
 ```
 
-Finally in your `main.dart`, initialize `LocalStorage` and call `loadThemeMode` before running the app:
+in `main.dart`, initialize `LocalStorage` and load the saved theme before `runApp`. that way the first frame already uses the right theme, with no flash of the wrong one:
 
 ```dart title="main.dart"
 void main(List<String> args) async {
@@ -248,11 +204,7 @@ Future<void> bootStrap() async {
 }
 ```
 
-</Step>
-
-<Step>
-
-### Setup your home.dart
+and finally, a button anywhere in the app can flip the theme with one call:
 
 ```dart title="home.dart"
 class Home extends StatelessWidget {
@@ -282,14 +234,4 @@ class Home extends StatelessWidget {
 }
 ```
 
-</Step>
-
-</Steps>
-
-<Callout type="tip" title="that's it">
-You now have a working **dark mode** and **light mode** toggle, with persistence via local storage and zero external state-management packages. Just simple `ValueNotifier`s doing their job.
-</Callout>
-
-Here is the full source code: [Theme Notifier Tutorial](https://github.com/ekakshjanweja/theme_notifier_tutorial).
-
-Thanks for reading — hope this helps you keep your theming clean.
+that's a dark and light mode toggle that survives restarts, built only on what flutter already gives you. the full source is on github: [theme notifier tutorial](https://github.com/ekakshjanweja/theme_notifier_tutorial).

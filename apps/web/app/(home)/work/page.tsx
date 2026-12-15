@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { WorkRows } from "@/components/site/lists";
+import { PageHead, PageSection } from "@/components/site/page-head";
 import { listWork } from "@/lib/work";
-import { WorkCard } from "../_components/work";
 
 const description = "roles, case studies, and the apps i've built at startups";
 
@@ -29,16 +30,21 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function Work() {
-	const work = listWork();
+export default function WorkPage() {
+	const items = listWork();
+	const first = Math.min(...items.map((item) => item.startDate.getFullYear()));
 	return (
-		<main>
-			<h1 className="sr-only">work</h1>
-			<ul className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-				{work.map((item) => (
-					<WorkCard item={item} key={item.slug} />
-				))}
-			</ul>
-		</main>
+		<>
+			<PageHead
+				area="work"
+				label="work"
+				lede="the teams i've built for. each one opens into what i did there."
+				note={`${items.length} roles, ${first} to now`}
+				title="from flutter intern to founding engineer"
+			/>
+			<PageSection area="work">
+				<WorkRows items={items} />
+			</PageSection>
+		</>
 	);
 }

@@ -1,72 +1,62 @@
 ---
-title: "Team Black Box Internship"
+title: "six months as a full-stack mobile intern at team black box"
 date: "2023-07-02"
-description: "Reflecting on an Incredible 6-Month Journey: My Internship at Team Black Box"
+description: "what i worked on in six months at team black box: react native apps, nlp-powered reminders, a skia geo-tracking app and a flutter workshop."
 published: true
 ---
 
-Hi there! I'm [Ekaksh Janweja](https://stormej.me/#/), a pre-final year student at Delhi Technological University. As a self-proclaimed full-stack mobile app developer, I had the incredible opportunity to intern at [Team Black Box](https://teamblackbox.in/). In this blog, I'll share my experiences working as a full-stack mobile intern at Team Black Box for six months.
+i spent six months as a full-stack mobile intern at [team black box](https://teamblackbox.in/), while i was a pre-final year student at dtu. most of the work was react native and typescript, and the code reviews are what made me better.
 
 ![Coffee Beans](https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/TD4DBagg2wE/upload/b7568f0a4887b9c721d8a2b9cdcb9824.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp)
 
-## Projects I worked on
+## what i worked on
 
 <Cards>
-  <Card href="https://play.google.com/store/apps/details?id=app.takeasip" title="Take A Sip" description="hydration tracking app — React Native + Firebase" />
-  <Card href="https://play.google.com/store/apps/details?id=app.iwontforget" title="I Won't Forget" description="reminders app powered by NLP — compromise.cool + RRuleJs" />
-  <Card title="Land Blocks" description="geo-tracking with React Native Skia" />
-  <Card href="https://github.com/ekakshjanweja/TodoApp" title="Flutter Workshop" description="4-session series on Flutter + Firebase + Riverpod" />
+  <Card href="https://play.google.com/store/apps/details?id=app.takeasip" title="take a sip" description="hydration tracking app, react native + firebase" />
+  <Card href="https://play.google.com/store/apps/details?id=app.iwontforget" title="i won't forget" description="reminders app powered by nlp, compromise.cool + rrulejs" />
+  <Card title="land blocks" description="geo-tracking with react native skia" />
+  <Card href="https://github.com/ekakshjanweja/TodoApp" title="flutter workshop" description="4-session series on flutter + firebase + riverpod" />
 </Cards>
 
-## [Take A Sip](https://play.google.com/store/apps/details?id=app.takeasip)
+## [take a sip](https://play.google.com/store/apps/details?id=app.takeasip): custom sips
 
-### A splash of React Native and Firebase magic
+my first task was letting users add custom sips, with their own icon and water quantity. this is where i learned the basics of [react native](https://reactnative.dev/) and how it fits together with [firebase](https://firebase.google.com/).
 
-For my initial assignment, I was tasked with developing functionality that allowed users to add custom sips with personalized icons and water quantities. This involved delving into the fundamentals of [React Native](https://reactnative.dev/) and its integration with [Firebase](https://firebase.google.com/).
+along the way i got a solid grip on [zustand](https://zustand-demo.pmnd.rs/) for state management in react and react native, and learned to write interfaces and data models in [typescript](https://www.typescriptlang.org/). i also worked with ui components like buttons and bottom sheets, styled with [tailwind css](https://tailwindcss.com/).
 
-Throughout the process, I gained a solid understanding of [Zustand](https://zustand-demo.pmnd.rs/), a powerful state management solution for React and React Native. Additionally, I learned how to create interfaces and data models using [TypeScript](https://www.typescriptlang.org/).
+it took multiple iterations to get it to the standard they wanted. thanks to [subbu](https://www.linkedin.com/in/subramanian-elavathur/) and [adi](https://www.linkedin.com/in/aditya-shetty-318b09b6/) for the guidance and the patience.
 
-Another exciting aspect of this task was exploring the realm of UI components. I became familiar with various components, including buttons and bottom sheets, and honed my skills in styling them using [Tailwind CSS](https://tailwindcss.com/).
+## [i won't forget](https://play.google.com/store/apps/details?id=app.iwontforget): reminders from plain sentences
 
-It took multiple iterations to refine the functionality and bring it up to the desired standard. I'm thankful for [Subbu](https://www.linkedin.com/in/subramanian-elavathur/) and [Adi](https://www.linkedin.com/in/aditya-shetty-318b09b6/)'s guidance and patience.
+i won't forget creates reminders automatically from discord or slack channels. i wrote a function with [compromise.cool](http://compromise.cool) that pulls parts of speech out of a sentence, like dates and times, which the app then turns into a reminder.
 
-## [I Won't Forget](https://play.google.com/store/apps/details?id=app.iwontforget)
+i also wrote unit tests for these functions, using [rrulejs](https://jakubroztocil.github.io/rrule/) to define recurring events and check that the reminders came out right.
 
-### Harnessing the power of natural language processing
+## land blocks: polygons from coordinates
 
-In my second task, I had the opportunity to work with [compromise.cool](http://compromise.cool) and [RRuleJs](https://jakubroztocil.github.io/rrule/). I wrote a function that extracted different parts of speech from user-input sentences, such as date reminders and times. This functionality was used to create automatic reminders within the app, generated from Discord or Slack channels.
+land blocks is a geo-tracking app. i used shopify's [react-native-skia](https://shopify.github.io/react-native-skia/) to draw polygons on a canvas from location coordinates. most of what i learned was about mapping coordinates onto a phone's screen and styling the polygons.
 
-One of the highlights of this task was writing unit tests for the functions I developed, using RRuleJs to validate their functionality. RRuleJs allowed me to define and test recurring events, ensuring the accuracy and reliability of the reminders.
+## [flutter workshop](https://github.com/ekakshjanweja/TodoApp)
 
-## Land Blocks
+i also got to run a flutter workshop for the team. i built a to-do app with [flutter](https://flutter.dev/) and firebase, using [riverpod](https://riverpod.dev/) for state management and the [mvc architecture](https://www.geeksforgeeks.org/mvc-framework-introduction/).
 
-### Building the foundation with React Native Skia
+it was supposed to be one session and turned into four, covering building uis in flutter, firebase firestore and firebase authentication.
 
-I had the privilege of working on a geo-tracking application. Using the [react-native-skia](https://shopify.github.io/react-native-skia/) library by Shopify, I focused on constructing polygons on a canvas based on location coordinates. This endeavor provided me with invaluable insights into manipulating coordinates according to mobile devices and applying different styles to the created polygons.
+## the code reviews
 
-## [Flutter Workshop](https://github.com/ekakshjanweja/TodoApp)
+almost every task took me several iterations to get to an acceptable level. [subbu's](https://www.linkedin.com/in/subramanian-elavathur/) code reviews were thorough, and they're a big part of how i got better at writing clean, readable code.
 
-To add some extra spice to my internship experience, I was given the opportunity to conduct a Flutter workshop for the team. I created a to-do app using [Flutter](https://flutter.dev/) and Firebase, employing state management with [Riverpod](https://riverpod.dev/) and following the [MVC architecture](https://www.geeksforgeeks.org/mvc-framework-introduction/).
+## advice on dtu.social
 
-What began as a single session turned into an immersive series of four sessions, covering essential topics for building captivating UIs with Flutter, integrating Firebase Firestore, and implementing Firebase Authentication.
+subbu and adi also helped with my side project, [dtu.social](http://dtu.social), a proximity chat app for college students. their advice ranged from optimizing the app with streams to testing the first version, and it helped me improve the app's performance.
 
-## The Code Reviews
+## key learnings
 
-It took me multiple iterations before I could reach an acceptable level on almost all the tasks, so [Subbu's](https://www.linkedin.com/in/subramanian-elavathur/) comprehensive code reviews were instrumental in improving my development skills and maintaining a clean, readable codebase.
-
-## Advice on a side project
-
-While working on my side project, [dtu.social](http://dtu.social) — a proximity chat app for college students — I received invaluable advice from Subbu and Adi. Their inputs ranged from optimizing the app using streams to testing the initial version. Their guidance helped me improve the app's performance and ensure a smooth user experience.
-
-## Key Learnings
-
-<Callout type="tip" title="what I took away">
-1. Rapidly adapt to new technologies.
-2. Manage multiple projects simultaneously.
-3. Write clean and readable code.
-4. Collaboration, teamwork, and mentorship are key to success.
+<Callout type="tip" title="what i took away">
+1. picking up new tech quickly.
+2. handling multiple projects at the same time.
+3. writing clean, readable code.
+4. collaboration, teamwork and mentorship matter a lot.
 </Callout>
 
-## Conclusion
-
-A big thank you to [Subbu](https://www.linkedin.com/in/subramanian-elavathur/) and [Adi](https://www.linkedin.com/in/aditya-shetty-318b09b6/) for their incredible guidance and support throughout this six-month journey. I am immensely grateful for the valuable learning experiences and growth opportunities they provided.
+big thanks to [subbu](https://www.linkedin.com/in/subramanian-elavathur/) and [adi](https://www.linkedin.com/in/aditya-shetty-318b09b6/) for the guidance and support over these six months.

@@ -1,0 +1,29 @@
+FONTLOG for Stormej Sans
+
+Basic font information
+----------------------
+Stormej Sans is a modified version of Inter Tight, released under the SIL Open Font License 1.1. Its proportions, widths and spacing were fitted to measurements of typefaces the requester chose. Every outline comes from the open base. No outline, point or kerning pair was taken from any other font.
+
+Use: text. Scripts: latin.
+
+Files: ttf/StormejSans-Regular.ttf, webfonts/StormejSans-Regular.woff2, ttf/StormejSans-Medium.ttf, webfonts/StormejSans-Medium.woff2, OFL.txt, FONTLOG.txt, fonts.css, README.md
+
+ChangeLog
+---------
+2026-12-09 (version 1.000)
+  1. Base: InterTight[wght].ttf, axes {'wght': (100.0, 400.0, 900.0)}.
+  2. Regular: y coordinates from {'wght': 405.47}; x per width class from its own location, factors {'lc_straight': 1.0086, 'lc_bowl': 1.0071, 'lc_round': 1.0076, 'lc_diagonal': 1.0207, 'lc_narrow': 1.03, 'uc_straight': 1.0109, 'uc_round': 1.0112, 'uc_diagonal': 0.9973, 'uc_wide': 1.0086, 'uc_narrow': 1.0146, 'figures': 1.03}.
+     Width fit: 6 pass(es), error % by class {'lc_straight': 0.012, 'lc_bowl': -0.01, 'lc_round': -0.012, 'lc_diagonal': 0.004, 'lc_narrow': -1.638, 'uc_straight': 0.004, 'uc_round': -0.01, 'uc_diagonal': 0.019, 'uc_wide': -0.037, 'uc_narrow': 0.009, 'figures': -0.088}.
+     Stretch limit reached for ['lc_narrow'].
+  3. Medium: y coordinates from {'wght': 505.47}; x per width class from its own location, factors {'lc_straight': 0.97, 'lc_bowl': 0.97, 'lc_round': 0.97, 'lc_diagonal': 0.9748, 'lc_narrow': 0.97, 'uc_straight': 0.9795, 'uc_round': 0.9818, 'uc_diagonal': 0.97, 'uc_wide': 0.97, 'uc_narrow': 0.97, 'figures': 0.9961}.
+     Width fit: 6 pass(es), error % by class {'lc_straight': 1.214, 'lc_bowl': 0.147, 'lc_round': 0.285, 'lc_diagonal': 0.004, 'lc_narrow': 1.793, 'uc_straight': 0.015, 'uc_round': 0.004, 'uc_diagonal': 4.215, 'uc_wide': 0.726, 'uc_narrow': 0.492, 'figures': 0.025}.
+     Stretch limit reached for ['lc_straight', 'lc_narrow', 'uc_diagonal', 'uc_wide', 'uc_narrow'].
+  4. Spacing (StormejSans-Regular.fit.ttf): side moves {'lc': {'S': -0.2, 'R': -0.1, 'O': -0.2}, 'uc': {'S': 0.1, 'R': -0.2, 'O': -0.1}}, track 0, 3 pairs opened by the collision guard.
+  5. Spacing (StormejSans-Medium.fit.ttf): side moves {'lc': {'S': -0.3, 'R': -0.1, 'O': -0.2}, 'uc': {'S': 0.4, 'R': 0.0, 'O': 0.2}}, track 0, 1 pairs opened by the collision guard.
+  6. Renamed to Stormej Sans, trademark record removed, OFL notice set, overlaps removed, variation tables removed, spacing accents classed as base glyphs in GDEF.
+
+Acknowledgements
+----------------
+Original design: Rasmus Andersson.
+Original copyright: Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+Modifications: Ekaksh Janweja.

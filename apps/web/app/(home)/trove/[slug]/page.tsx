@@ -2,11 +2,8 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
-import { CaseStudyHero } from "@/components/case-study/hero";
-import { StoryIndex, tocItems } from "@/components/case-study/story-index";
 import { getMDXComponents } from "@/components/mdx";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { StoryLayout } from "@/components/story/story-layout";
+import { type PostFact, PostLayout } from "@/components/site/post-layout";
 import { AgentSetup } from "@/components/trove/agent-setup";
 import {
 	buildBreadcrumbSchema,
@@ -14,6 +11,8 @@ import {
 	jsonLd,
 } from "@/lib/schema";
 import { troveSource } from "@/lib/source";
+import { tocFrom } from "@/lib/toc";
+import { listTrove } from "@/lib/trove";
 import { isTroveSlugEnabled } from "@/lib/trove-config";
 
 interface PageProps {
@@ -24,6 +23,7 @@ interface TroveData {
 	date?: string;
 	description?: string;
 	github?: string;
+	lines?: number;
 	sourceFile?: string;
 	subtitle?: string;
 	tech?: string[];
@@ -80,9 +80,58 @@ export default async function Page({ params }: PageProps) {
 	const MDX = page.data.body;
 	const data = page.data as TroveData;
 
-	const meta = [data.sourceFile, ...(data.tech ?? [])]
-		.filter(Boolean)
-		.join(" · ");
+	const facts: PostFact[] = [
+		data.sourceFile
+			? {
+					label: "file",
+					value: (
+						<code className="fact-code">
+							{data.sourceFile}
+							{data.lines ? ` · ${data.lines} lines` : ""}
+						</code>
+					),
+				}
+			: null,
+		data.tech && data.tech.length > 0
+			? {
+					label: "for",
+					value: (
+						<span className="tags">
+							{data.tech.map((tech) => (
+								<span className="tag" key={tech}>
+									{tech}
+								</span>
+							))}
+						</span>
+					),
+				}
+			: null,
+		data.github
+			? {
+					label: "source",
+					value: (
+						<a
+							className="ln"
+							href={data.github}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							github
+						</a>
+					),
+				}
+			: null,
+	].filter((fact) => fact !== null);
+
+	const pieces = listTrove();
+	const index = pieces.findIndex((piece) => piece.slug === slug);
+	const next = index >= 0 ? pieces[(index + 1) % pieces.length] : undefined;
+	const end = [
+		next && next.slug !== slug
+			? { href: next.url, kicker: "next piece", title: next.title }
+			: null,
+		{ href: "/trove", kicker: "every piece", title: "back to the trove" },
+	].filter((item) => item !== null);
 
 	const schemas = [
 		buildCreativeWorkSchema({
@@ -102,37 +151,31 @@ export default async function Page({ params }: PageProps) {
 	];
 
 	return (
-		<main>
+		<>
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: json-ld is serialised by jsonLd(); next has no other way to emit structured data
 				dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }}
 				type="application/ld+json"
 			/>
 			<ContentViewTracker kind="trove" slug={slug} title={data.title} />
-			<SmoothScroll />
-			<StoryLayout
-				aside={<StoryIndex items={tocItems(page.data.toc)} />}
-				intro={
-					<CaseStudyHero
-						backHref="/trove"
-						description={data.description}
-						facts={meta ? [{ label: "source", value: meta }] : []}
-						headline={data.title}
-						links={data.github ? [{ href: data.github, label: "github" }] : []}
-						name="trove"
-					>
-						<AgentSetup slug={slug} title={data.title} />
-					</CaseStudyHero>
-				}
+			<PostLayout
+				area="trove"
+				areaHref="/trove"
+				areaLabel="trove"
+				end={end}
+				facts={facts}
+				head={<AgentSetup slug={slug} title={data.title} />}
+				lede={data.description}
+				meta={[data.subtitle ?? null].filter(Boolean)}
+				title={data.title}
+				toc={tocFrom(page.data.toc)}
 			>
-				<article className="prose-fuma story-flow">
-					<MDX
-						components={getMDXComponents({
-							a: createRelativeLink(troveSource, page),
-						})}
-					/>
-				</article>
-			</StoryLayout>
-		</main>
+				<MDX
+					components={getMDXComponents({
+						a: createRelativeLink(troveSource, page),
+					})}
+				/>
+			</PostLayout>
+		</>
 	);
 }

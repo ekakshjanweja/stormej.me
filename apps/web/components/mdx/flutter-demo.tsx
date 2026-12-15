@@ -240,8 +240,8 @@ export function FlutterDemo({
 				className="flex w-full flex-col gap-3"
 				style={{ maxWidth: stageMaxWidth }}
 			>
-				<div className="flex h-9 items-center gap-3 rounded-xl border border-border/50 bg-background/60 px-3 backdrop-blur-sm">
-					<span className="meta-tag">live demo</span>
+				<div className="demo-bar">
+					<span className="mark">live demo</span>
 
 					<div className="ml-auto inline-flex shrink-0 overflow-hidden rounded-lg border border-border/60 bg-background/40">
 						{(Object.keys(DEVICE_FRAMES) as Layout[]).map((value) => (
@@ -476,9 +476,7 @@ function DemoStage({
 						aria-hidden
 						className="size-4 animate-spin text-muted-foreground"
 					/>
-					<p className="font-light text-[12px] text-muted-foreground">
-						starting the demo
-					</p>
+					<p className="label">starting the demo</p>
 				</div>
 			)}
 		</>

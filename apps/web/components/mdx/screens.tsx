@@ -1,29 +1,24 @@
-import { CaseStudyScreens } from "@/components/case-study-screens";
-import type { ScreenshotMockupKind, WorkImageAsset } from "@/lib/types/types";
+import { Shots } from "@/components/site/shots";
+import type { WorkImageAsset } from "@/lib/types/types";
 
+/** the screens a story didn't place in a chapter */
 export function Screens({
 	images,
 	title = "",
-	mockup,
-	appendix = true,
+	landscape,
 	sectionId,
 }: {
 	images?: WorkImageAsset[];
 	title?: string;
-	mockup?: ScreenshotMockupKind;
-	appendix?: boolean;
+	landscape?: boolean;
 	sectionId?: string;
 }) {
 	if (!images || images.length === 0) {
 		return null;
 	}
 	return (
-		<CaseStudyScreens
-			appendix={appendix}
-			images={images}
-			screenshotMockup={mockup}
-			sectionId={sectionId}
-			title={title}
-		/>
+		<section className="screens" id={sectionId}>
+			<Shots images={images} label={title} landscape={landscape} />
+		</section>
 	);
 }

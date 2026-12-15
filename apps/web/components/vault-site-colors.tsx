@@ -19,13 +19,12 @@ import {
 const MODES = ["light", "dark"] as const;
 type Mode = (typeof MODES)[number];
 
-/** WCAG AA for body text */
-const MIN_CONTRAST = 4.5;
-/** colours read as text on the background, so they get a contrast check */
-const TEXT_KEYS = new Set<ColorKey>(["foreground", "muted", "accent"]);
-
-const buttonClass =
-	"group inline-flex shrink-0 items-center gap-2 rounded-full border border-border/40 bg-background px-4 py-2 text-[13px] shadow-sm transition-colors duration-150 hover:border-foreground/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40";
+/** WCAG AA: 4.5 for text, 3 for the focus ring (a non-text mark) */
+const MIN_CONTRAST: Partial<Record<ColorKey, number>> = {
+	accent: 3,
+	foreground: 4.5,
+	muted: 4.5,
+};
 
 function luminance(hex: string) {
 	const channels = [1, 3, 5].map((index) => {
@@ -84,25 +83,23 @@ function ColorRow({
 	// a half-typed value snaps back to the colour actually in use
 	const onBlur = useCallback(() => setText(value), [value]);
 
-	const ratio = TEXT_KEYS.has(colorKey)
-		? contrast(value, values.background)
-		: null;
+	const minimum = MIN_CONTRAST[colorKey];
+	const ratio = minimum ? contrast(value, values.background) : null;
+	const low = ratio !== null && minimum !== undefined && ratio < minimum;
 	const id = `color-${mode}-${colorKey}`;
 
 	return (
-		<div className="flex items-center gap-3">
+		<div className="swatch-row">
 			<input
 				aria-label={`${mode} ${COLOR_LABELS[colorKey]} picker`}
-				className="size-7 shrink-0 cursor-pointer rounded-md border border-border bg-transparent p-0.5"
+				className="swatch"
 				onChange={onPick}
 				type="color"
 				value={value}
 			/>
-			<label className="w-20 shrink-0 text-[13px]" htmlFor={id}>
-				{COLOR_LABELS[colorKey]}
-			</label>
+			<label htmlFor={id}>{COLOR_LABELS[colorKey]}</label>
 			<input
-				className="w-24 rounded-md border border-border/60 bg-muted/20 px-2 py-1 font-mono text-xs"
+				className="input input-mono"
 				id={id}
 				maxLength={7}
 				onBlur={onBlur}
@@ -110,13 +107,16 @@ function ColorRow({
 				spellCheck={false}
 				value={text}
 			/>
-			{ratio === null ? null : (
+			{ratio === null ? (
+				<span />
+			) : (
 				<span
-					className={`font-mono text-[11px] tabular-nums ${ratio < MIN_CONTRAST ? "text-destructive" : "text-muted-foreground"}`}
-					title="contrast against the background; 4.5 or more reads well"
+					className="ratio"
+					data-low={low ? "" : undefined}
+					title={`contrast against the paper; ${minimum} or more passes aa`}
 				>
 					{ratio.toFixed(1)}
-					{ratio < MIN_CONTRAST ? " low" : ""}
+					{low ? " low" : ""}
 				</span>
 			)}
 		</div>
@@ -125,7 +125,7 @@ function ColorRow({
 
 type Preset = (typeof COLOR_PRESETS)[number];
 
-/** a preset chip: its light and dark backgrounds split down a circle, with each accent as a dot */
+/** a preset: its light and dark papers split down a square, each with its ink as a dot */
 function PresetButton({
 	active,
 	onSelect,
@@ -141,30 +141,18 @@ function PresetButton({
 	return (
 		<button
 			aria-pressed={active}
-			className={`inline-flex items-center gap-2 rounded-full border py-1.5 pr-3.5 pl-1.5 text-[13px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 ${
-				active
-					? "border-foreground/50 bg-muted text-foreground"
-					: "border-border/60 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
-			}`}
+			className="btn btn-line btn-sm preset"
 			onClick={onClick}
 			title={preset.hint}
 			type="button"
 		>
-			<span
-				aria-hidden
-				className="flex size-6 items-center justify-center gap-1 rounded-full border border-border/60"
-				style={{
-					background: `linear-gradient(90deg, ${light.background} 50%, ${dark.background} 50%)`,
-				}}
-			>
-				<span
-					className="size-2 rounded-full"
-					style={{ background: light.accent }}
-				/>
-				<span
-					className="size-2 rounded-full"
-					style={{ background: dark.accent }}
-				/>
+			<span aria-hidden className="preset-chip">
+				<span style={{ background: light.background }}>
+					<i style={{ background: light.foreground }} />
+				</span>
+				<span style={{ background: dark.background }}>
+					<i style={{ background: dark.foreground }} />
+				</span>
 			</span>
 			{preset.label}
 		</button>
@@ -191,7 +179,9 @@ export function VaultSiteColors() {
 				setDraft(colors);
 			} catch {
 				setPublished(DEFAULT_COLORS);
-				setStatus("couldn't load the published colours; showing sage");
+				setStatus(
+					"couldn't load the published colours; showing the default paper"
+				);
 			}
 		};
 		load();
@@ -257,7 +247,7 @@ export function VaultSiteColors() {
 		}
 	}, [draft]);
 
-	const resetToSage = useCallback(async () => {
+	const resetToDefault = useCallback(async () => {
 		setBusy(true);
 		setStatus(null);
 		try {
@@ -270,7 +260,7 @@ export function VaultSiteColors() {
 			}
 			setPublished(DEFAULT_COLORS);
 			setDraft(DEFAULT_COLORS);
-			setStatus("back to sage.");
+			setStatus("back to the default paper.");
 		} catch (error) {
 			setStatus(error instanceof Error ? error.message : "reset failed");
 		} finally {
@@ -279,7 +269,18 @@ export function VaultSiteColors() {
 	}, []);
 
 	if (!published) {
-		return <p className="meta-tag normal-case">loading colours…</p>;
+		return (
+			<div aria-busy="true" className="palette">
+				<p className="label" role="status">
+					loading colours...
+				</p>
+				<div aria-hidden="true" className="skeleton">
+					<span className="skeleton-bar mid" />
+					<span className="skeleton-bar wide" />
+					<span className="skeleton-bar wide" />
+				</div>
+			</div>
+		);
 	}
 
 	const changed = !sameColors(draft, published);
@@ -290,10 +291,10 @@ export function VaultSiteColors() {
 	)?.id;
 
 	return (
-		<div className="flex flex-col gap-6">
-			<div className="flex flex-col gap-2.5">
-				<p className="meta-tag">presets</p>
-				<div className="flex flex-wrap gap-2">
+		<div className="palette">
+			<fieldset className="palette-mode">
+				<legend className="field-label">presets</legend>
+				<div className="presets">
 					{COLOR_PRESETS.map((preset) => (
 						<PresetButton
 							active={preset.id === activePreset}
@@ -303,12 +304,12 @@ export function VaultSiteColors() {
 						/>
 					))}
 				</div>
-			</div>
+			</fieldset>
 
-			<div className="grid gap-6 sm:grid-cols-2">
+			<div className="palette-modes">
 				{MODES.map((mode) => (
-					<fieldset className="flex flex-col gap-2.5" key={mode}>
-						<legend className="meta-tag mb-2">{mode}</legend>
+					<fieldset className="palette-mode" key={mode}>
+						<legend className="field-label">{mode}</legend>
 						{COLOR_KEYS.map((key) => (
 							<ColorRow
 								colorKey={key}
@@ -322,18 +323,18 @@ export function VaultSiteColors() {
 				))}
 			</div>
 
-			<div className="flex flex-wrap items-center gap-3">
+			<div className="vault-actions">
 				<button
-					className={buttonClass}
+					className="btn btn-solid btn-sm"
 					disabled={!changed || busy}
 					onClick={publish}
 					type="button"
 				>
-					<Upload aria-hidden className="size-3.5 shrink-0" />
+					<Upload aria-hidden />
 					publish
 				</button>
 				<button
-					className={buttonClass}
+					className="btn btn-line btn-sm"
 					disabled={!changed || busy}
 					onClick={discard}
 					type="button"
@@ -341,17 +342,17 @@ export function VaultSiteColors() {
 					discard changes
 				</button>
 				<button
-					className={buttonClass}
+					className="btn btn-line btn-sm"
 					disabled={(isDefault && !changed) || busy}
-					onClick={resetToSage}
+					onClick={resetToDefault}
 					type="button"
 				>
-					<RotateCcw aria-hidden className="size-3.5 shrink-0" />
-					reset to sage
+					<RotateCcw aria-hidden />
+					reset to default
 				</button>
 			</div>
 
-			<p aria-live="polite" className="meta-tag min-h-4 normal-case">
+			<p aria-live="polite" className="label">
 				{status ??
 					(changed
 						? "previewing on this page only. publish to apply it everywhere."

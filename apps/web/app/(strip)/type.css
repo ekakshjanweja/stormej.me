@@ -1,0 +1,6 @@
+/* strip sets its big words in erode, the serif the main site sets its
+   statements in. --font-serif keeps its old name so every rule that used
+   it follows */
+:root {
+	--font-serif: var(--font-display);
+}

@@ -111,7 +111,7 @@ my part was the capture and upload infrastructure the dataset was collected thro
 - **arkit / arcore** capture into **mcap · ros2** datasets
 - every recording anonymized **on device** before upload
 - **21 joint** hand pose lifted through depth
-- **two phones** synced to one timeline within **1-2 ms**
+- **two phones** aligned to one timeline, targeting **1-2 ms**
 - open-sourced the stera capture stack
 
 </Tldr>
@@ -134,7 +134,7 @@ some modules pushed the crash rate toward **~6%**, which is not ok when the app 
 
 <Chapter id="shipping" label="shipping" title="large uploads that actually finish">
 
-capture sessions get heavy fast. i built a cross-platform upload pipeline for **10gb+** files: resumable, running in the background, recovering from failure. an interrupted upload picks up where it stopped instead of starting from zero.
+capture sessions get heavy fast. i built a cross-platform upload pipeline for **10gb+** files that resumes, keeps running in the background and recovers from failures. an interrupted upload picks up where it stopped instead of starting from zero.
 
 </Chapter>
 
@@ -182,7 +182,7 @@ a shared countdown starts both within **5-25 ms**. alignment is the real work: i
 
 arkit owns the wide camera and won't drive the ultra wide. to get ultra wide rgb and raw lidar depth from one session, that mode drops arkit and drives the cameras directly with `AVCaptureMultiCamSession`.
 
-the trade: no live pose, mesh or point cloud, those get recovered offline. wide and depth are hardware synced, ultra wide lands within about one frame, and the recorder logs sync diagnostics for an offline analyzer. it all goes into the same mcap, so nothing downstream needed a new reader.
+the trade: no live pose, mesh or point cloud. those get recovered offline. wide and depth are hardware synced, ultra wide lands within about one frame, and the recorder logs sync diagnostics for an offline analyzer. it all goes into the same mcap, so nothing downstream needed a new reader.
 
 </Chapter>
 
@@ -193,6 +193,6 @@ the trade: no live pose, mesh or point cloud, those get recovered offline. wide 
     { metric: "10gb+ files", label: "resumable uploads", href: "/blog/large-file-upload-system-flutter" },
     { metric: "30 fps", label: "ar capture into mcap", href: "/blog/mobile-ar-recorder-end-to-end" },
     { metric: "under 1%", label: "crash rate, from ~6%" },
-    { metric: "1-2 ms", label: "two device alignment" },
+    { metric: "1-2 ms", label: "two device alignment target" },
   ]}
 />

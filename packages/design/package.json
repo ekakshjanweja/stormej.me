@@ -1,0 +1,24 @@
+{
+  "name": "@stormej/design",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": {
+      "style": "./tokens.css",
+      "default": "./tokens.css"
+    },
+    "./site.css": {
+      "style": "./site.css",
+      "default": "./site.css"
+    },
+    "./areas": "./areas.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@stormej/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

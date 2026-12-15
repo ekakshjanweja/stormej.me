@@ -10,6 +10,20 @@ const workerUrl = (
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	compress: true,
+	async headers() {
+		return [
+			{
+				// strip's resized images carry their size in the name
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, max-age=31536000, immutable",
+					},
+				],
+				source: "/media/strip/:path*",
+			},
+		];
+	},
 
 	images: {
 		deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -20,6 +34,8 @@ const nextConfig = {
 			{ hostname: "**.hashnode.com", protocol: "https" },
 			{ hostname: "api.microlink.io", protocol: "https" },
 			{ hostname: "i.ytimg.com", protocol: "https" },
+			// album art on strip's listening card
+			{ hostname: "i.scdn.co", protocol: "https" },
 		],
 		// the vercel services routing in vercel.json never registers /_next/image,
 		// so the optimizer 404s in prod and every non-svg image breaks. serve
@@ -36,6 +52,13 @@ const nextConfig = {
 				destination: "/projects/aarthiqai",
 				permanent: true,
 				source: "/projects/arthiq",
+			},
+			// the experiments are gone; strip, the one that stayed, is a layout of the home (proxy.ts)
+			{ destination: "/", permanent: false, source: "/experiments" },
+			{
+				destination: "/strip",
+				permanent: false,
+				source: "/experiments/:path+",
 			},
 		];
 	},

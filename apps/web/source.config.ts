@@ -35,6 +35,8 @@ const projectFrontmatterSchema = frontmatterSchema.extend({
 	archived: z.boolean().optional(),
 	/** home card media: an image or an mp4/webm, overrides the video/youtube/site fallbacks */
 	cover: z.string().optional(),
+	/** the cover still's dark-theme twin, when it has one */
+	coverDark: z.string().optional(),
 	/** the cover clip's first frame, when it isn't the demo's poster */
 	coverPoster: z.string().optional(),
 	github: z.string().optional(),
@@ -61,6 +63,8 @@ const projectFrontmatterSchema = frontmatterSchema.extend({
 	/** a phone recording plays in a tall frame */
 	videoOrientation: z.enum(["portrait", "landscape"]).optional(),
 	videoPoster: z.string().optional(),
+	/** a screen recording with no sound track: its button doesn't offer sound */
+	videoSilent: z.boolean().optional(),
 	website: z.string().optional(),
 	year: z.number().optional(),
 	youtube: z.string().optional(),

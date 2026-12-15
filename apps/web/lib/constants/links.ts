@@ -86,5 +86,11 @@ export const github = "https://github.com/ekakshjanweja";
 export const instagram = "https://www.instagram.com/stormej.studio/";
 export const xDotCom = "https://x.com/ekaksh_janweja";
 export const linkedin = "https://www.linkedin.com/in/ekakshjanweja/";
-export const mailTo = "mailto:jekaksh@gmail.com";
+export const email = "jekaksh@gmail.com";
+export const mailTo = `mailto:${email}`;
 export const cal = "https://cal.com/ekaksh-janweja-pfvauh";
+
+/** a new claude chat that reads the site's llms.txt before it answers */
+export const askClaude = `https://claude.ai/new?q=${encodeURIComponent(
+	"Read https://www.stormej.me/llms.txt first, then tell me about Ekaksh Janweja's work: what they've built and what they're like to work with."
+)}`;

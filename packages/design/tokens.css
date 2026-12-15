@@ -1,0 +1,224 @@
+/* stormej.me: a well-set book on neutral paper, with five tab colours as the
+   only colour (ekaksh: "a neutral color theme with the 5 accent colors on
+   the ... tabs"). one file for apps/web and apps/lab, the only file with
+   colour literals.
+
+   three tints of the paper (statement 15): warm, the default, on :root;
+   neutral and cool keyed on data-tint on <html> (the colophon's switch,
+   saved as stormej.tint). light is the plain block, dark the .dark one
+   (next-themes writes the class in web, the pre-paint gate in the lab).
+   the in-between steps (paper-3, ink-2, rule-2) are mixed from each
+   tint's six at the shares lib/site-colors.ts uses, so a vault palette
+   keeps the same ladder. a saved tint beats a published vault palette
+   (its selectors carry one more attribute); with none saved, the vault's
+   palette, or warm, applies.
+
+   the tab colours are fills and strokes with --on-mark text on them,
+   never a text colour, the same in light and dark. */
+
+:root,
+:root[data-tint="warm"]:not(.dark) {
+	--paper: #fbfaf7;
+	--paper-2: #f2f0eb;
+	--paper-3: #efede7;
+	--ink: #191816;
+	--ink-2: #4e4c46;
+	--ink-3: #6c6962;
+	--rule: #e6e3dc;
+	--rule-2: #c8c5bf;
+	--on-solid: #fbfaf7;
+	--focus: #191816;
+	--plate: #2a2927;
+	--plate-rule: #3e3c39;
+	--on-plate: #eeece8;
+	--on-plate-2: #9f9b94;
+	--ink-pencil: #c2bfb8;
+	/* a destructive action or a failed one, as text */
+	--danger: oklch(52% 0.17 28);
+
+	/* the five tab colours (one per tab in the nav), the same in both
+	   themes and never dimmed. publication and watch have no tab, so they
+	   take the neutral pencil chip: colour only comes from the five */
+	--ink-work: #9bd3ff; /* sky */
+	--ink-projects: #dcb8f2; /* lilac */
+	--ink-blog: #d2f470; /* lime */
+	--ink-trove: #f6d53c; /* sun */
+	--ink-about: #ff9147; /* tangerine */
+	--ink-publication: var(--ink-pencil);
+	--ink-watch: var(--ink-pencil);
+	/* text laid on a tab colour or the pencil chip, in either theme */
+	--on-mark: #1b1a17;
+
+	--font-display: var(--font-erode), "Iowan Old Style", Georgia, serif;
+	--font-body:
+		var(--font-stormej), ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono:
+		var(--font-fragment), ui-monospace, "SF Mono", SFMono-Regular, monospace;
+	/* labels are the index tabs, so they are set in the mono */
+	--font-label: var(--font-mono);
+
+	--text-display: clamp(2.5rem, 1.1rem + 4.4vw, 5rem);
+	--text-h1: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+	--text-h2: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+	--text-h3: 1.375rem;
+	--text-lede: 1.1875rem;
+	--text-body: 1.0625rem;
+	--text-small: 0.9375rem;
+	--text-label: 0.78125rem;
+	--text-caption: 0.8125rem;
+	--text-micro: 0.6875rem;
+	--text-prose: 1.125rem;
+	--text-figure: clamp(4rem, 2rem + 6vw, 7rem);
+
+	--space-3xs: 2px;
+	--space-2xs: 4px;
+	--space-xs: 8px;
+	--space-sm: 12px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--space-2xl: 64px;
+	--space-3xl: 96px;
+	--space-4xl: 144px;
+
+	--container: 1200px;
+	--gutter: clamp(16px, 4vw, 40px);
+	--header-h: 64px;
+	--radius-plate: 10px;
+	--radius-inner: 6px;
+	--radius-control: 6px;
+	/* a marker swipe: uneven ends */
+	--radius-swipe: 3px 7px 4px 9px / 7px 3px 8px 4px;
+
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--dur-micro: 120ms;
+	--dur-short: 220ms;
+	--dur-long: 420ms;
+	color-scheme: light;
+}
+
+/* dark: pitch black paper in every tint (statement 5); the tint shows
+   through the surfaces, rules, muted ink and ink. the tab colours stay as
+   they are, with dark text on them */
+.dark,
+:root.dark[data-tint="warm"] {
+	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0e0d0c, a one-line flip */
+	--paper-2: #191817;
+	--paper-3: #211f1e;
+	--ink: #eeece8;
+	--ink-2: #b9b6b0;
+	--ink-3: #9f9b94;
+	--rule: #292725;
+	--rule-2: #3f3d3b;
+	--on-solid: #000000;
+	--focus: #eeece8;
+	--plate: #191817;
+	--plate-rule: #292725;
+	--on-plate: #eeece8;
+	--on-plate-2: #9f9b94;
+	--ink-pencil: #c2bfb8;
+	--danger: oklch(72% 0.14 28);
+	color-scheme: dark;
+}
+
+/* neutral: pure grey, no cast */
+:root[data-tint="neutral"]:not(.dark) {
+	--paper: #fafafa;
+	--paper-2: #f0f0f0;
+	--paper-3: #ededed;
+	--ink: #161616;
+	--ink-2: #4c4c4c;
+	--ink-3: #6b6b6b;
+	--rule: #e4e4e4;
+	--rule-2: #c6c6c6;
+	--on-solid: #fafafa;
+	--focus: #161616;
+	--plate: #282828;
+	--plate-rule: #3c3c3c;
+	--on-plate: #ededed;
+	--on-plate-2: #9c9c9c;
+	--ink-pencil: #c1c1c1;
+}
+
+:root.dark[data-tint="neutral"] {
+	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0c0c, a one-line flip */
+	--paper-2: #171717;
+	--paper-3: #1f1f1f;
+	--ink: #ededed;
+	--ink-2: #b7b7b7;
+	--ink-3: #9c9c9c;
+	--rule: #272727;
+	--rule-2: #3d3d3d;
+	--on-solid: #000000;
+	--focus: #ededed;
+	--plate: #171717;
+	--plate-rule: #272727;
+	--on-plate: #ededed;
+	--on-plate-2: #9c9c9c;
+	--ink-pencil: #c1c1c1;
+}
+
+/* cool: a tint of blue in the greys: paper like a screen, slate ink */
+:root[data-tint="cool"]:not(.dark) {
+	--paper: #f8f9fb;
+	--paper-2: #eef0f3;
+	--paper-3: #ebedf0;
+	--ink: #15171a;
+	--ink-2: #474b51;
+	--ink-3: #646971;
+	--rule: #e1e4e9;
+	--rule-2: #c3c6cb;
+	--on-solid: #f8f9fb;
+	--focus: #15171a;
+	--plate: #27292d;
+	--plate-rule: #3a3d43;
+	--on-plate: #eceef1;
+	--on-plate-2: #989da6;
+	--ink-pencil: #bcc0c6;
+}
+
+:root.dark[data-tint="cool"] {
+	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0d0f, a one-line flip */
+	--paper-2: #16181b;
+	--paper-3: #1d2024;
+	--ink: #eceef1;
+	--ink-2: #b4b8bf;
+	--ink-3: #989da6;
+	--rule: #25282d;
+	--rule-2: #3b3e43;
+	--on-solid: #000000;
+	--focus: #eceef1;
+	--plate: #16181b;
+	--plate-rule: #25282d;
+	--on-plate: #eceef1;
+	--on-plate-2: #989da6;
+	--ink-pencil: #bcc0c6;
+}
+
+/* every area names its ink once; everything inside reads --c */
+.a-work {
+	--c: var(--ink-work);
+}
+.a-projects {
+	--c: var(--ink-projects);
+}
+.a-blog {
+	--c: var(--ink-blog);
+}
+.a-publication {
+	--c: var(--ink-publication);
+}
+.a-trove {
+	--c: var(--ink-trove);
+}
+.a-watch {
+	--c: var(--ink-watch);
+}
+.a-about {
+	--c: var(--ink-about);
+}
+.a-pencil {
+	--c: var(--ink-pencil);
+}

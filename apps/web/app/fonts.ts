@@ -1,55 +1,57 @@
-import {
-	EB_Garamond,
-	Geist,
-	Geist_Mono,
-	Handjet,
-	Instrument_Serif,
-	Space_Mono,
-} from "next/font/google";
+import { Fragment_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
-const geistSans = Geist({
-	subsets: ["latin"],
-	variable: "--font-geist-sans",
+/* the three faces of the highlighter language, the same in apps/lab
+   (lib/fonts.ts): erode for statements and headings, stormej sans for
+   reading, fragment mono for labels and figures. erode is a fontshare face
+   and stormej sans is the brand's own text face (brand/font on feat/brand,
+   ofl, fitted on inter tight), so their files live in packages/design/fonts */
+
+const erode = localFont({
+	adjustFontFallback: "Times New Roman",
+	src: [
+		{
+			path: "../../../packages/design/fonts/Erode-Regular.woff2",
+			style: "normal",
+			weight: "400",
+		},
+		{
+			path: "../../../packages/design/fonts/Erode-Italic.woff2",
+			style: "italic",
+			weight: "400",
+		},
+		{
+			path: "../../../packages/design/fonts/Erode-Medium.woff2",
+			style: "normal",
+			weight: "500",
+		},
+	],
+	variable: "--font-erode",
 });
 
-const geistMono = Geist_Mono({
-	subsets: ["latin"],
-	variable: "--font-geist-mono",
+const stormejSans = localFont({
+	adjustFontFallback: "Arial",
+	src: [
+		{
+			path: "../../../packages/design/fonts/StormejSans-Regular.woff2",
+			style: "normal",
+			weight: "400",
+		},
+		{
+			path: "../../../packages/design/fonts/StormejSans-Medium.woff2",
+			style: "normal",
+			weight: "500",
+		},
+	],
+	variable: "--font-stormej",
 });
 
-const spaceMono = Space_Mono({
-	style: ["italic", "normal"],
+const fragment = Fragment_Mono({
 	subsets: ["latin"],
-	variable: "--font-space-mono",
-	weight: ["400", "700"],
+	variable: "--font-fragment",
+	weight: "400",
 });
 
-const ebGaramond = EB_Garamond({
-	subsets: ["latin"],
-	variable: "--font-garamond",
-	weight: ["400", "500"],
-});
-
-const handjet = Handjet({
-	subsets: ["latin"],
-	variable: "--font-handjet",
-	weight: ["400", "500"],
-});
-
-const instrumentSerif = Instrument_Serif({
-	style: ["italic", "normal"],
-	subsets: ["latin"],
-	variable: "--font-instrument-serif",
-	weight: ["400"],
-});
-
-export const fontVariables = [
-	geistSans,
-	geistMono,
-	spaceMono,
-	ebGaramond,
-	handjet,
-	instrumentSerif,
-]
+export const fontVariables = [erode, stormejSans, fragment]
 	.map((font) => font.variable)
 	.join(" ");

@@ -1,119 +1,111 @@
 ---
-title: "sih'23"
+title: "sih'23: building govbuzz and not making the cut"
 date: "2023-09-30"
-description: "GovBuzz: The Hackathon Journey - Celebrating Innovation Amidst Setbacks"
+description: "govbuzz, our ai grievance chatbot for dtu's internal sih'23 round: how we built it and why i think it didn't get shortlisted."
 published: true
 ---
 
-## Introduction
+we didn't get shortlisted in dtu's internal round of the [smart india hackathon (sih)](https://www.sih.gov.in/sih2023PS?technology_bucket=QWxs&category=U29mdHdhcmU=&organization=QWxs&organization_type=QWxs). but we built a full working prototype of govbuzz, an ai chatbot for lodging and tracking government grievances, and learned a ton doing it.
 
-In the sea of hackathons, one of the most well-known in India is the [Smart India Hackathon (SIH)](https://www.sih.gov.in/sih2023PS?technology_bucket=QWxs&category=U29mdHdhcmU=&organization=QWxs&organization_type=QWxs).
-
-I and my team **DelTechNeek** took part in our college's (Delhi Technological University) internal hackathon. There were 180+ teams and 1200+ participants in the internal hackathon itself. We worked on a problem statement for the Ministry of Urban Affairs (SIH1516):
+sih is one of the best known hackathons in india, and the internal round alone had 180+ teams and 1200+ participants. my team, **DelTechNeek**, picked a problem statement from the ministry of urban affairs (SIH1516):
 
 > Suggest an AI-based solution to enable ease of grievance lodging and tracking for citizens across multiple departments.
 
-<Callout type="note" title="TL;DR">
-We didn't make it to the shortlisted teams — but we learned a ton and ended up solving a real-world problem.
-</Callout>
-
 ![govbuzz banner](https://cdn.hashnode.com/res/hashnode/image/upload/v1696097687156/3b122ccf-e9a4-4524-9bcb-1d5221dba1e5.png?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp)
 
-## The Team
+## what govbuzz does
 
-<Cards>
-  <Card href="https://www.linkedin.com/in/sarasanwal/" title="Sara Sanwal" description="B.Des (UX Design), Year III" />
-  <Card href="https://www.linkedin.com/in/ekakshjanweja/" title="Ekaksh Janweja" description="B.Tech (Civil Engineering), Year III" />
-  <Card href="https://www.linkedin.com/in/aryan-sidhwani/" title="Aryan Sidhwani" description="B.Tech (Engineering Physics), Year III" />
-  <Card href="https://www.linkedin.com/in/ayan-sajwan-06625a170/" title="Ayan Sajwan" description="B.Tech (Engineering Physics), Year III" />
-  <Card href="https://www.linkedin.com/in/aakhyat-bagga-4a5380226/" title="Aakhyat Bagga" description="B.Tech (Engineering Physics), Year III" />
-  <Card href="https://www.linkedin.com/in/abhinav-jha-709bbb256/" title="Abhinav Jha" description="B.Tech (Electrical Engineering), Year II" />
-</Cards>
+govbuzz is an ai-powered chatbot for lodging grievances. it has simple voice commands, so people can use it across languages. it processes each complaint, filters out spam and sends it to the right department. you get realtime updates on your complaint, and there's a user forum so issues get resolved in the open.
 
-## A Video Demo of the App
+## demo
 
 <Yt videoId={"FoRv0ZoHLfc"} />
 
-## The Vision Behind GovBuzz
-
-Introducing **GovBuzz**, an AI-powered chatbot for lodging grievances. It offers a simple voice command feature for language-inclusive access. GovBuzz processes complaints, filters spam, and directs them to the correct department. You get real-time updates and can participate in a user forum for transparent issue resolution.
-
-## Tech Stack
-
-### Mobile App
-
-I was responsible for developing the mobile app, a critical component for user interaction. Our app required multilingual support and cross-platform functionality, leading me to choose [Flutter](https://flutter.dev/) for its versatility. For the database I opted for [Firebase](https://firebase.google.com/), driven by the need for speed during the hackathon.
-
-Other technologies used in the app:
+## the team
 
 <Cards>
-  <Card href="https://pub.dev/packages/flutter_riverpod" title="Riverpod" description="state management" />
-  <Card href="https://firebase.google.com/" title="Firebase" description="auth + Cloud Firestore" />
-  <Card href="https://pub.dev/packages/routemaster" title="Routemaster" description="navigation" />
-  <Card href="https://pub.dev/packages/dio" title="Dio" description="API requests to the Django backend" />
+  <Card href="https://www.linkedin.com/in/sarasanwal/" title="Sara Sanwal" description="b.des (ux design), 3rd year" />
+  <Card href="https://www.linkedin.com/in/ekakshjanweja/" title="Ekaksh Janweja" description="b.tech (civil engineering), 3rd year" />
+  <Card href="https://www.linkedin.com/in/aryan-sidhwani/" title="Aryan Sidhwani" description="b.tech (engineering physics), 3rd year" />
+  <Card href="https://www.linkedin.com/in/ayan-sajwan-06625a170/" title="Ayan Sajwan" description="b.tech (engineering physics), 3rd year" />
+  <Card href="https://www.linkedin.com/in/aakhyat-bagga-4a5380226/" title="Aakhyat Bagga" description="b.tech (engineering physics), 3rd year" />
+  <Card href="https://www.linkedin.com/in/abhinav-jha-709bbb256/" title="Abhinav Jha" description="b.tech (electrical engineering), 2nd year" />
 </Cards>
 
-### Django Backend
+## how we built it
 
-Aryan took up the task of making the backend to connect the ML and the Flutter app via APIs. [Django](https://www.djangoproject.com/) was our first choice because the ML models were written in Python — integration became very easy. We also tried deploying the backend to [AWS](https://aws.amazon.com/), but couldn't achieve this in such a short duration.
+### mobile app
 
-### Deep Learning Models
+i built the mobile app, which is where users actually interact with govbuzz. it needed multilingual support and had to work cross-platform, so i went with [flutter](https://flutter.dev/). for the database i picked [firebase](https://firebase.google.com/), because during a hackathon speed is what matters.
 
-Ayan and Aakhyat were responsible for creating the ML models. They collected the data from Google Forms and social media platforms such as Twitter and Facebook.
-
-This data was preprocessed and then two models were created from it:
+the rest of the app's stack:
 
 <Cards>
-  <Card title="Spam Detection Model" description="detects whether a user input is valid for grievance lodging" />
-  <Card title="Department Detection Model" description="classifies the user input into the most likely department" />
+  <Card href="https://pub.dev/packages/flutter_riverpod" title="riverpod" description="state management" />
+  <Card href="https://firebase.google.com/" title="firebase" description="auth + cloud firestore" />
+  <Card href="https://pub.dev/packages/routemaster" title="routemaster" description="navigation" />
+  <Card href="https://pub.dev/packages/dio" title="dio" description="api requests to the django backend" />
 </Cards>
 
-These models used [Tensorflow](https://www.tensorflow.org/), [NLTK](https://www.nltk.org/), and NLP techniques to process the user input.
+### django backend
 
-### User Research and Design
+aryan built the backend that connects the ml models to the flutter app over apis. the models were written in python, so [django](https://www.djangoproject.com/) was our first choice and integration was easy. we also tried deploying the backend to [aws](https://aws.amazon.com/), but couldn't get it done in the time we had.
 
-Sara, with a background in UX, did all the primary and secondary research and helped us identify the use cases. She made the designs for the app and the admin dashboard, and took charge of the presentation.
+### deep learning models
 
-[Presentation Link](https://www.canva.com/design/DAFuBeJzFkM/DyYmwixYUvCNpt8h_IzKpg/edit?utm_content=DAFuBeJzFkM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-
-### User Cases
-
-GovBuzz catered to diverse user profiles, each with unique needs:
+ayan and aakhyat built the ml models. they collected data through google forms and from social media like twitter and facebook, preprocessed it, and built two models from it:
 
 <Cards>
-  <Card title="Urban Resident" description="report issues like potholes, malfunctioning streetlights, and garbage accumulation" />
-  <Card title="Rural Farmer" description="seek assistance for irrigation, pest control, and crop advisory services" />
-  <Card title="Small Business Owner" description="advocate for road connectivity and uninterrupted power supply" />
-  <Card title="Senior Citizen" description="request better healthcare facilities, community centers, and safety measures" />
+  <Card title="spam detection model" description="checks whether a user's input is a valid grievance" />
+  <Card title="department detection model" description="classifies the input into the most likely department" />
 </Cards>
 
-### Admin Dashboard
+both use [tensorflow](https://www.tensorflow.org/), [nltk](https://www.nltk.org/) and nlp techniques to process user input.
 
-Abhinav created a dummy website with a frontend. He used [React](https://react.dev/) and [Tailwind CSS](https://tailwindcss.com/) to make the admin dashboard fetch the grievances from the backend and route them to the concerned official/authority.
+### user research and design
 
-### Business Model
+sara has a ux background. she did all the primary and secondary research, helped us figure out the use cases, designed the app and the admin dashboard, and took charge of the presentation.
 
-The team imagined a subscription-based model where each ministry or department could subscribe to our service. GovBuzz would then tailor AI models to their specific grievance data, facilitating quicker problem resolution.
+here's the [presentation](https://www.canva.com/design/DAFuBeJzFkM/DyYmwixYUvCNpt8h_IzKpg/edit?utm_content=DAFuBeJzFkM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton).
 
-## Why didn't we succeed?
+### use cases
 
-Despite creating a full-fledged prototype and a complete problem statement analysis, these could have been some reasons we didn't make it through:
+we designed govbuzz around a few different kinds of users:
+
+<Cards>
+  <Card title="urban resident" description="report issues like potholes, broken streetlights and garbage piling up" />
+  <Card title="rural farmer" description="get help with irrigation, pest control and crop advisory services" />
+  <Card title="small business owner" description="push for road connectivity and uninterrupted power supply" />
+  <Card title="senior citizen" description="request better healthcare facilities, community centers and safety measures" />
+</Cards>
+
+### admin dashboard
+
+abhinav built a dummy admin dashboard in [react](https://react.dev/) and [tailwind css](https://tailwindcss.com/). it fetches grievances from the backend and routes them to the concerned official or authority.
+
+### business model
+
+the plan was a subscription: each ministry or department subscribes, and govbuzz tailors the ai models to that department's grievance data so problems get resolved faster.
+
+## why i think we didn't make it
+
+we had a full prototype and a complete analysis of the problem statement, so this is my best guess at what went wrong:
 
 <Accordions>
-  <Accordion title="Bad idea approach">
-    While GovBuzz was a visionary solution, the approach might not have aligned perfectly with the specific requirements of the hackathon challenge. In hackathons, fine-tuning the idea and focusing on the core challenge statement can be critical.
+  <Accordion title="our approach to the problem">
+    govbuzz might not have matched what the problem statement was actually asking for. in a hackathon, fine-tuning the idea around the core challenge matters a lot.
   </Accordion>
-  <Accordion title="Poor presentation skills">
-    Effective communication is vital in hackathons. A less-than-optimal presentation could have impacted how the judges perceived the project's value and feasibility.
+  <Accordion title="our presentation">
+    communication matters a lot in hackathons. a weaker presentation could have hurt how the judges saw the project's value and feasibility.
   </Accordion>
-  <Accordion title="Less information about future prospects">
-    Hackathon judges often look for projects with clear potential for future development and impact. Providing a robust vision for the post-hackathon future of GovBuzz may have been a missed opportunity.
+  <Accordion title="not enough on what comes next">
+    judges look for projects that can keep going and have impact after the hackathon. we didn't lay out a clear future for govbuzz, and that was probably a missed opportunity.
   </Accordion>
-  <Accordion title="Bad luck, maybe">
-    Sometimes the cards just don't fall your way.
+  <Accordion title="bad luck, maybe">
+    sometimes the cards just don't fall your way.
   </Accordion>
 </Accordions>
 
 <Callout type="tip">
-We will be back next year!
+we'll be back next year.
 </Callout>
