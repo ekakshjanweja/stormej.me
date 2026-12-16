@@ -18,6 +18,7 @@ import { Route as SiteAboutRouteImport } from './routes/_site/about'
 import { Route as SiteBrandRouteImport } from './routes/_site/brand'
 import { Route as SiteGearRouteImport } from './routes/_site/gear'
 import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
+import { Route as SiteResumeRouteImport } from './routes/_site/resume'
 import { Route as SiteTermsRouteImport } from './routes/_site/terms'
 import { Route as SiteVaultRouteImport } from './routes/_site/vault'
 import { Route as SiteWatchRouteImport } from './routes/_site/watch'
@@ -82,6 +83,11 @@ const SiteGearRoute = SiteGearRouteImport.update({
 const SitePrivacyRoute = SitePrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteResumeRoute = SiteResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteTermsRoute = SiteTermsRouteImport.update({
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/brand': typeof SiteBrandRoute
   '/gear': typeof SiteGearRoute
   '/privacy': typeof SitePrivacyRoute
+  '/resume': typeof SiteResumeRoute
   '/terms': typeof SiteTermsRoute
   '/vault': typeof SiteVaultRoute
   '/watch': typeof SiteWatchRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/brand': typeof SiteBrandRoute
   '/gear': typeof SiteGearRoute
   '/privacy': typeof SitePrivacyRoute
+  '/resume': typeof SiteResumeRoute
   '/terms': typeof SiteTermsRoute
   '/vault': typeof SiteVaultRoute
   '/watch': typeof SiteWatchRoute
@@ -263,6 +271,7 @@ export interface FileRoutesById {
   '/_site/brand': typeof SiteBrandRoute
   '/_site/gear': typeof SiteGearRoute
   '/_site/privacy': typeof SitePrivacyRoute
+  '/_site/resume': typeof SiteResumeRoute
   '/_site/terms': typeof SiteTermsRoute
   '/_site/vault': typeof SiteVaultRoute
   '/_site/watch': typeof SiteWatchRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/brand'
     | '/gear'
     | '/privacy'
+    | '/resume'
     | '/terms'
     | '/vault'
     | '/watch'
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/brand'
     | '/gear'
     | '/privacy'
+    | '/resume'
     | '/terms'
     | '/vault'
     | '/watch'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/_site/brand'
     | '/_site/gear'
     | '/_site/privacy'
+    | '/_site/resume'
     | '/_site/terms'
     | '/_site/vault'
     | '/_site/watch'
@@ -459,6 +471,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/resume': {
+      id: '/_site/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof SiteResumeRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/terms': {
@@ -616,6 +635,7 @@ interface SiteRouteChildren {
   SiteBrandRoute: typeof SiteBrandRoute
   SiteGearRoute: typeof SiteGearRoute
   SitePrivacyRoute: typeof SitePrivacyRoute
+  SiteResumeRoute: typeof SiteResumeRoute
   SiteTermsRoute: typeof SiteTermsRoute
   SiteVaultRoute: typeof SiteVaultRoute
   SiteWatchRoute: typeof SiteWatchRoute
@@ -638,6 +658,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteBrandRoute: SiteBrandRoute,
   SiteGearRoute: SiteGearRoute,
   SitePrivacyRoute: SitePrivacyRoute,
+  SiteResumeRoute: SiteResumeRoute,
   SiteTermsRoute: SiteTermsRoute,
   SiteVaultRoute: SiteVaultRoute,
   SiteWatchRoute: SiteWatchRoute,

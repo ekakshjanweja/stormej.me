@@ -3,7 +3,7 @@
 import { AREAS, NAV_AREAS } from "@stormej/design/areas";
 import { useEffect, useRef } from "react";
 import { CLASSIC_LAYOUT } from "@/lib/layout";
-import { HOME, LINKS, SITE } from "@/lib/strip/profile";
+import { HOME, SITE } from "@/lib/strip/profile";
 import { HeaderSound } from "./sfx";
 import { ThemeButton } from "./theme-button";
 
@@ -17,6 +17,7 @@ const SHORTCUT_PATHS: Record<string, string> = {
 	g: "/gear",
 	h: "/",
 	p: "/projects",
+	r: "/resume",
 	v: "/trove",
 	w: "/work",
 };
@@ -66,10 +67,6 @@ export function StripHeader({ className }: { className?: string }) {
 			}
 			if (key === "t") {
 				document.querySelector<HTMLButtonElement>(".theme-btn")?.click();
-				return;
-			}
-			if (key === "r") {
-				window.open(LINKS.resume, "_blank", "noopener");
 			}
 		};
 		window.addEventListener("keydown", onKeyDown);

@@ -165,12 +165,14 @@ export function searchIndexes(): AdvancedIndex[] {
 			"the hardware i use day to day",
 			GEAR.map((item) => `${item.label}: ${item.value}`)
 		),
+		entry("pages", resume, "resume", "the one-page version, and the pdf", [
+			"cv",
+		]),
 		entry("pages", "/brand", "brand", "the mark, the wordmark and the files"),
 		entry("pages", "/privacy", "privacy", "what this site collects"),
 		entry("pages", "/terms", "terms", "the terms of the site"),
 		entry("elsewhere", mailTo, "email", email, ["contact, write to me"]),
 		entry("elsewhere", cal, "book a call", "cal.com", ["meeting, chat"]),
-		entry("elsewhere", resume, "resume", "pdf", ["cv"]),
 		entry("elsewhere", askClaude, "ask claude about me", "claude.ai"),
 		entry("elsewhere", github, "github", "ekakshjanweja", ["code"]),
 		entry("elsewhere", xDotCom, "x", "ekaksh_janweja", ["twitter"]),

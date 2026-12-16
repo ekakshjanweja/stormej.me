@@ -31,7 +31,7 @@ export const LINKS = {
 	github: "https://github.com/ekakshjanweja",
 	instagram: INSTAGRAM,
 	linkedin: "https://www.linkedin.com/in/ekakshjanweja/",
-	resume: `${SITE}/files/resume.pdf`,
+	resume: `${SITE}/resume`,
 	site: SITE,
 	threads: "https://www.threads.com/@stormej.studio",
 	x: "https://x.com/ekaksh_janweja",

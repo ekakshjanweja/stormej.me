@@ -16,6 +16,7 @@ const PAGES = [
 	"/privacy",
 	"/projects",
 	"/publications",
+	"/resume",
 	"/terms",
 	"/watch",
 	"/work",

@@ -1,4 +1,6 @@
-export const resume = "/files/resume.pdf";
+/** the page that shows the resume; the pdf itself is served by the api worker */
+export const resume = "/resume";
+export const resumePdf = "/files/resume.pdf";
 
 export const valorant =
 	"https://tracker.gg/valorant/profile/riot/STORMEJ%232020/overview";

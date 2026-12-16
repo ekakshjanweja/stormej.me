@@ -7,7 +7,6 @@ import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef } from "react";
 import { Link } from "@/components/site/link";
 import { track } from "@/lib/analytics";
-import { resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
 import { EDITABLE, SHORTCUT_PATHS } from "@/lib/shortcuts";
 import { switchTheme } from "@/lib/theme-switch";
@@ -30,7 +29,7 @@ const SHORTCUT_ACTIONS: Record<string, string> = {
 	g: "navigate_gear",
 	h: "navigate_home",
 	p: "navigate_projects",
-	r: "open_resume",
+	r: "navigate_resume",
 	t: "toggle_theme",
 	w: "navigate_work",
 	// no shortcut to a section that isn't there
@@ -103,10 +102,6 @@ export function SiteHeader() {
 				track("theme_toggled", { source: "keyboard", to: next });
 				switchTheme(next, setTheme);
 				feedback(next);
-				return;
-			}
-			if (key === "r") {
-				window.open(resume, "_blank");
 			}
 		},
 		[navigate, setTheme]

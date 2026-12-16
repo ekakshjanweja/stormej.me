@@ -250,9 +250,9 @@ export function Home({ github }: { github: YearTotal | null }) {
 							<LiquidButton href={`${SITE}/work`} label="work">
 								see the work
 							</LiquidButton>
-							<ExternalLink className="ln a-about" href={LINKS.resume}>
+							<a className="ln a-about" href={LINKS.resume}>
 								resume
-							</ExternalLink>
+							</a>
 						</div>
 					</div>
 					{/* the first screen plays one reel at a time, leading with a
