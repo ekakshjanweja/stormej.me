@@ -30,7 +30,6 @@
       "!**/public",
       "!**/.source",
       "!apps/mobile",
-      "!apps/lab/archive",
       "!**/test-results",
       "!**/playwright-report"
     ]
