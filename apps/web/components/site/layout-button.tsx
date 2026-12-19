@@ -1,7 +1,7 @@
 import { STRIP_LAYOUT } from "@/lib/layout";
 
-/** the switch to strip, the sideways layout. strip is a separate app, so
-    this is a plain link: it saves strip as this visitor's home and comes
+/** the switch to strip, the sideways layout. the two layouts never
+    share a document, so this is a plain link: it saves strip as this visitor's home and comes
     back to /, which then serves strip in place (lib/layout.ts) */
 export function LayoutButton() {
 	return (
