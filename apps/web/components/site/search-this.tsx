@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { openSearch } from "./finder";
 
@@ -24,7 +24,9 @@ function wordsIn(pathname: string | null): string {
 
 /** on a 404: search the site for what the address was after */
 export function SearchThis() {
-	const words = wordsIn(usePathname());
+	const words = wordsIn(
+		useLocation({ select: (location) => location.pathname })
+	);
 	const onClick = useCallback(() => openSearch(words), [words]);
 	return (
 		<button className="btn btn-solid" onClick={onClick} type="button">

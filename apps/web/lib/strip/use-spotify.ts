@@ -12,8 +12,7 @@ const ENDPOINT = "/api/spotify";
 
 /* add ?spotify=demo to any page in dev to see the player with fake data */
 const wantsDemo = () =>
-	process.env.NODE_ENV === "development" &&
-	window.location.search.includes("spotify=demo");
+	import.meta.env.DEV && window.location.search.includes("spotify=demo");
 
 const demo = (): SpotifyStatus => {
 	const track = (title: string, cover: string) => ({

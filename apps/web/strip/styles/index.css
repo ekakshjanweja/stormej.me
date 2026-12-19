@@ -1,0 +1,13 @@
+/* strip's whole stylesheet, linked only while strip is the page (src/routes/index.tsx) */
+@import "../../styles/fonts.css";
+@import "../../../../packages/design/tokens.css";
+@import "../../../../packages/design/site.css";
+@import "./strip.css";
+@import "./pages.css";
+@import "./reading.css";
+@import "./home-more.css";
+@import "./micro.css";
+@import "./themes.css";
+@import "./type.css";
+@import "./images.css";
+@import "./area.css";

@@ -1,9 +1,9 @@
 "use client";
 
 import { AREAS, areaForPath } from "@stormej/design/areas";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Link } from "@/components/site/link";
 import { feedback } from "@/lib/feedback";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 
@@ -54,7 +54,7 @@ export function useAreaSpy(enabled: boolean) {
     area; everywhere else they open the area's own page. on phones they fold
     into a ribbon of inks along the top edge */
 export function ThumbIndex() {
-	const pathname = usePathname();
+	const pathname = useLocation({ select: (location) => location.pathname });
 	const onHome = pathname === "/";
 	const spied = useAreaSpy(onHome);
 	const current = onHome ? spied : areaForPath(pathname);

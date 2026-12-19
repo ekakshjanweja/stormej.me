@@ -1,6 +1,6 @@
 import type { Area } from "@stormej/design/areas";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { Link } from "@/components/site/link";
 import { Toc, type TocItem } from "./toc";
 
 export interface PostFact {

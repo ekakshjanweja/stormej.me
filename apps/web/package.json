@@ -4,17 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --disable-source-maps",
-    "dev:sourcemaps": "next dev",
-    "build": "next build",
-    "postbuild": "next-sitemap",
-    "start": "next start",
+    "dev": "vite dev --port 3000",
+    "build": "bun scripts/og.tsx && vite build",
+    "preview": "vite preview",
     "check-types": "tsc --noEmit",
     "postinstall": "fumadocs-mdx",
     "sync:trove": "python3 scripts/sync-trove-sources.py",
     "build:trove": "./scripts/build-trove-demo.sh",
     "images:strip": "bun scripts/strip-images.ts",
-    "spotify:token": "bun --env-file=../server/.env scripts/spotify-token.ts"
+    "spotify:token": "bun --env-file=../server/.env scripts/spotify-token.ts",
+    "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -33,6 +32,8 @@
     "@stormej/design": "workspace:*",
     "@stormej/shared": "workspace:*",
     "@tabler/icons-react": "^3.35.0",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
     "@types/mdx": "^2.0.13",
     "better-auth": "catalog:",
     "class-variance-authority": "^0.7.1",
@@ -47,9 +48,8 @@
     "lenis": "^1.3.27",
     "lucide-react": "^1.16.0",
     "mermaid": "^11.14.0",
-    "next": "^16.3.6",
-    "next-sitemap": "^4.2.3",
     "next-themes": "^0.4.6",
+    "pdfjs-dist": "^6.5.438",
     "posthog-js": "^1.302.2",
     "posthog-node": "^5.17.2",
     "qss": "^3.0.0",
@@ -61,16 +61,23 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.2",
+    "@cloudflare/workers-types": "catalog:",
+    "@resvg/resvg-js": "^2.6.2",
     "@stormej/config": "workspace:*",
-    "@tailwindcss/postcss": "^4.2.4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.15.29",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "alchemy": "catalog:",
     "baseline-browser-mapping": "^2.10.12",
-    "postcss": "^8.5.4",
+    "satori": "^0.65.0",
     "shadcn": "^3.5.0",
     "sharp": "^0.35.4",
     "tailwindcss": "^4.2.4",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite": "^8.4.4",
+    "wrangler": "^4.171.0"
   }
 }

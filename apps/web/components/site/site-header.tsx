@@ -2,12 +2,11 @@
 "use client";
 
 import { AREAS, areaForPath, NAV_AREAS } from "@stormej/design/areas";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef } from "react";
+import { Link } from "@/components/site/link";
 import { track } from "@/lib/analytics";
-import { resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
 import { EDITABLE, SHORTCUT_PATHS } from "@/lib/shortcuts";
 import { switchTheme } from "@/lib/theme-switch";
@@ -30,7 +29,7 @@ const SHORTCUT_ACTIONS: Record<string, string> = {
 	g: "navigate_gear",
 	h: "navigate_home",
 	p: "navigate_projects",
-	r: "open_resume",
+	r: "navigate_resume",
 	t: "toggle_theme",
 	w: "navigate_work",
 	// no shortcut to a section that isn't there
@@ -68,8 +67,8 @@ function toggleKeys(event: KeyboardEvent): boolean {
     wordmark, the five areas each on its ink, the theme switch. it also owns
     the site's single-key shortcuts */
 export function SiteHeader() {
-	const pathname = usePathname();
-	const router = useRouter();
+	const pathname = useLocation({ select: (location) => location.pathname });
+	const navigate = useNavigate();
 	const { setTheme } = useTheme();
 	const ref = useRef<HTMLElement>(null);
 	// the light/dark switch and the keys are for visitors; the vault keeps its mode
@@ -94,7 +93,7 @@ export function SiteHeader() {
 			const path = SHORTCUT_PATHS[key];
 			if (path) {
 				feedback("jump");
-				router.push(path);
+				navigate({ to: path });
 				return;
 			}
 			if (key === "t") {
@@ -103,13 +102,9 @@ export function SiteHeader() {
 				track("theme_toggled", { source: "keyboard", to: next });
 				switchTheme(next, setTheme);
 				feedback(next);
-				return;
-			}
-			if (key === "r") {
-				window.open(resume, "_blank");
 			}
 		},
-		[router, setTheme]
+		[navigate, setTheme]
 	);
 
 	useEffect(() => {

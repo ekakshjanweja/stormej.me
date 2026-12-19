@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { InlineClip } from "@/components/showcase/inline-clip";
+import { Image } from "@/components/site/image";
 import type { WorkImageAsset } from "@/lib/types/types";
 
 /* one mount for every screenshot and clip on the site: the media fills its

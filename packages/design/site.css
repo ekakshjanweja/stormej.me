@@ -778,6 +778,83 @@ kbd,
 	margin: 0;
 }
 
+/* snake, the footer's game (components/site/snake.tsx): a strip of paper
+   across the colophon, the board drawn in the area inks */
+.colo-game {
+	display: grid;
+	grid-column: 1 / -1;
+	gap: var(--space-sm);
+}
+
+.game-head {
+	display: flex;
+	gap: var(--space-md);
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.game-head .colo-h {
+	margin: 0;
+}
+
+.game-score {
+	display: flex;
+	gap: var(--space-sm);
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: var(--text-caption);
+	color: var(--ink-3);
+}
+
+.game-score > span:first-child {
+	color: var(--ink);
+}
+
+.game-board {
+	position: relative;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	outline-offset: 3px;
+	background: var(--paper-2);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-control);
+}
+
+.game-board[data-status="playing"] {
+	touch-action: none;
+}
+
+.game-board canvas {
+	display: block;
+}
+
+.game-veil {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	gap: var(--space-xs);
+	place-content: center;
+	justify-items: center;
+	padding: var(--space-md);
+	text-align: center;
+	background: color-mix(in oklab, var(--paper-2) 78%, transparent);
+}
+
+.game-message {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	color: var(--ink);
+}
+
+.game-hint {
+	max-width: 34ch;
+	margin: 0;
+	font-size: var(--text-caption);
+	color: var(--ink-3);
+}
+
 /* ───────── responsive chrome ───────── */
 @media (max-width: 900px) {
 	:root {

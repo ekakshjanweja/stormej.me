@@ -1,5 +1,4 @@
-const GITHUB_USERNAME =
-	process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? "ekakshjanweja";
+const GITHUB_USERNAME = process.env.GITHUB_USERNAME ?? "ekakshjanweja";
 
 export interface DayCommit {
 	message: string;

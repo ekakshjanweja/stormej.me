@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 /** the marker beside each area, and the one under each short name, draws on
@@ -11,7 +11,7 @@ import { useEffect } from "react";
 const STROKES = ":is(.draw, .hl, .odo):not(.in)";
 
 export function DrawOn() {
-	const pathname = usePathname();
+	const pathname = useLocation({ select: (location) => location.pathname });
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: a new page brings new strokes to watch
 	useEffect(() => {

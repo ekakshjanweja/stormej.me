@@ -1,6 +1,6 @@
 # web
 
-the next.js site. run it from the repo root with `bun run dev` (or `bun run dev:web` for just this
+the tanstack start site, served by a cloudflare worker. run it from the repo root with `bun run dev` (or `bun run dev:web` for just this
 app) so the workspace packages resolve.
 
 ## content

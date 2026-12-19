@@ -86,8 +86,8 @@ const fetchRepoStats = async (
 
 	try {
 		const response = await fetch(endpoint, {
+			cf: { cacheEverything: true, cacheTtl: REVALIDATE_SECONDS },
 			headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-			next: { revalidate: REVALIDATE_SECONDS },
 		});
 
 		if (!response.ok) {

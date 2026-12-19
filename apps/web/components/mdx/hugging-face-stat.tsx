@@ -1,8 +1,16 @@
+import { createContext, use } from "react";
 import {
-	fetchHuggingFaceStats,
 	formatDownloadsCompact,
+	type HuggingFaceRepoStats,
 	type HuggingFaceRepoType,
 } from "@/lib/huggingface";
+
+/** the stats a page's <HuggingFaceStat>s show, keyed by repo id. the
+    route's loader fetches them on the server (src/routes/_site/work/$slug.tsx),
+    so the figure is in the first paint and the fetch never reaches the client */
+export const HuggingFaceStatsContext = createContext<
+	Record<string, HuggingFaceRepoStats>
+>({});
 
 interface HuggingFaceStatProps {
 	/** repo id, e.g. fpvlabs/stera-10m */
@@ -11,13 +19,9 @@ interface HuggingFaceStatProps {
 }
 
 /** a live download count for a hugging face repo, the figure in the serif.
-    an async server component, so the fetch never reaches the client; when
-    hugging face doesn't answer it says where to look instead of a number */
-export async function HuggingFaceStat({
-	id,
-	type = "dataset",
-}: HuggingFaceStatProps) {
-	const [stats] = await fetchHuggingFaceStats([{ id, type }]);
+    when hugging face doesn't answer it says where to look instead of a number */
+export function HuggingFaceStat({ id }: HuggingFaceStatProps) {
+	const stats = use(HuggingFaceStatsContext)[id];
 	if (!stats) {
 		return null;
 	}

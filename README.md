@@ -1,11 +1,11 @@
 # stormej.me
 
 a bun workspace laid out the way [better-t-stack](https://better-t-stack.dev) generates
-`next + hono + workers + better-auth + drizzle/d1`, with turborepo, biome and ultracite on top.
+`tanstack start + hono + workers + better-auth + drizzle/d1`, with turborepo, biome and ultracite on top.
 
 ```
 apps/
-  web/      next.js site (fumadocs mdx content, deployed to vercel)
+  web/      tanstack start site (fumadocs mdx content) on a cloudflare worker
   server/   hono worker (r2 uploads, realtime durable object, better-auth) on cloudflare
 packages/
   auth/     better-auth instance over drizzle
@@ -62,7 +62,9 @@ bun run deploy
 
 ## deploying
 
-the site builds on vercel from the root `vercel.json` (`apps/web` as the service root). the worker
+the site is its own worker, `stormej-web` ([`apps/web/wrangler.jsonc`](apps/web/wrangler.jsonc)):
+`bun run deploy` in `apps/web` renders the share cards, builds with vite and runs `wrangler deploy`.
+it reaches the api worker over the `SERVER` service binding. the api worker
 is managed by alchemy — [`packages/infra/alchemy.run.ts`](packages/infra/alchemy.run.ts) is the
 source of truth for the r2 bucket, the d1 database and the durable object.
 

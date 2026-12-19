@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+/* the shared language, from packages/design (tailwind resolves css by path) */
+@import "../../../packages/design/tokens.css";
+@import "../../../packages/design/site.css";
+@import "../../../packages/design/forms.css";
+@source "../node_modules/fumadocs-ui/dist/**/*.js";
+
+/* the highlighter tokens (packages/design/tokens.css) are the only colours.
+   tailwind utilities that are still used inside the heavier widgets (video
+   player, flutter demo, vault forms, fumadocs blocks) read these names, so
+   each one points at a token and nothing keeps a colour of its own */
+
+/* tailwind's --font-mono is the token's own name, and the unlayered token
+   wins over tailwind's theme layer, so only sans and serif need pointing */
+@theme inline {
+	--font-sans: var(--font-body);
+	--font-serif: var(--font-display);
+}
+
+:root,
+.dark {
+	--background: var(--paper);
+	--foreground: var(--ink);
+	--card: var(--paper-2);
+	--card-foreground: var(--ink);
+	--popover: var(--paper);
+	--popover-foreground: var(--ink);
+	--primary: var(--ink);
+	--primary-foreground: var(--on-solid);
+	--secondary: var(--paper-2);
+	--secondary-foreground: var(--ink);
+	--muted: var(--paper-2);
+	--muted-foreground: var(--ink-3);
+	--accent: var(--paper-3);
+	--accent-foreground: var(--ink);
+	--destructive: var(--danger);
+	--border: var(--rule);
+	--input: var(--rule-2);
+	--ring: var(--focus);
+	--radius: var(--radius-control);
+
+	--color-fd-background: var(--paper);
+	--color-fd-foreground: var(--ink);
+	--color-fd-card: var(--paper-2);
+	--color-fd-card-foreground: var(--ink);
+	--color-fd-popover: var(--paper);
+	--color-fd-popover-foreground: var(--ink);
+	--color-fd-primary: var(--ink);
+	--color-fd-primary-foreground: var(--on-solid);
+	--color-fd-secondary: var(--paper-2);
+	--color-fd-secondary-foreground: var(--ink);
+	--color-fd-muted: var(--paper-2);
+	--color-fd-muted-foreground: var(--ink-3);
+	--color-fd-accent: var(--paper-3);
+	--color-fd-accent-foreground: var(--ink);
+	--color-fd-border: var(--rule);
+	--color-fd-ring: var(--focus);
+	--color-fd-info: var(--ink-projects);
+	--color-fd-warning: var(--ink-trove);
+	--color-fd-error: var(--ink-blog);
+	--color-fd-success: var(--ink-about);
+}
+
+@theme inline {
+	--radius-sm: calc(var(--radius) - 2px);
+	--radius-md: var(--radius);
+	--radius-lg: var(--radius-plate);
+	--radius-xl: calc(var(--radius-plate) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+}
+
+/* the video player's scrubber: a thin track that fills as the film plays,
+   on the dark plate. --progress is set inline */
+.video-scrubber {
+	height: 1rem;
+	appearance: none;
+	cursor: pointer;
+	background: transparent;
+}
+
+.video-scrubber::-webkit-slider-runnable-track {
+	height: 3px;
+	background: linear-gradient(
+		to right,
+		var(--on-plate) var(--progress, 0%),
+		color-mix(in oklab, var(--on-plate) 25%, transparent) var(--progress, 0%)
+	);
+	border-radius: 999px;
+}
+
+.video-scrubber::-moz-range-track {
+	height: 3px;
+	background: color-mix(in oklab, var(--on-plate) 25%, transparent);
+	border-radius: 999px;
+}
+
+.video-scrubber::-moz-range-progress {
+	height: 3px;
+	background: var(--on-plate);
+	border-radius: 999px;
+}
+
+.video-scrubber::-webkit-slider-thumb {
+	width: 12px;
+	height: 12px;
+	margin-top: -4.5px; /* check-design-ignore: centres a 12px thumb on a 3px track */
+	appearance: none;
+	background: var(--on-plate);
+	border-radius: 999px;
+}
+
+.video-scrubber::-moz-range-thumb {
+	width: 12px;
+	height: 12px;
+	background: var(--on-plate);
+	border: 0;
+	border-radius: 999px;
+}
+
+.video-scrubber:focus-visible {
+	outline: none;
+}
+
+.video-scrubber:focus-visible::-webkit-slider-thumb {
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--on-plate) 50%, transparent);
+}
+
+/* mermaid sizes each label box before the prose styles reach it, so inside
+   a diagram the labels keep mermaid's own type or they get clipped */
+.mermaid-diagram foreignObject :is(p, span, div) {
+	margin: 0;
+	font-size: inherit;
+	line-height: 1.5;
+}
+
+/* the resume, drawn by pdf.js: each page a white sheet, its links laid over */
+.resume-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-md);
+}
+
+.resume-viewer {
+	max-width: 820px;
+}
+
+.resume-pages {
+	display: grid;
+	gap: var(--space-lg);
+}
+
+.resume-page {
+	position: relative;
+	overflow: hidden;
+	background: #fff; /* check-design-ignore: a printed page is white in either theme */
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-inner);
+}
+
+.resume-page canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.resume-page a {
+	position: absolute;
+	border-radius: var(--radius-swipe);
+}
+
+.resume-page a:hover {
+	background: color-mix(in oklab, var(--ink-about) 18%, transparent);
+}
+
+.resume-page a:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 1px;
+}
+
+.resume-viewer[data-status="loading"] .resume-pages {
+	aspect-ratio: 1 / 1.414;
+	background: var(--paper-2);
+	border-radius: var(--radius-inner);
+}
+
+.resume-state {
+	margin: 0 0 var(--space-md);
+	font-size: var(--text-small);
+	color: var(--ink-3);
+}

@@ -8,6 +8,7 @@ export const SHORTCUT_PATHS: Record<string, string> = {
 	g: "/gear",
 	h: "/",
 	p: "/projects",
+	r: "/resume",
 	w: "/work",
 	...(TROVE_ENABLED ? { v: "/trove" } : {}),
 };
