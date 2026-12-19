@@ -1,7 +1,7 @@
 "use client";
 
 import { type PointerEvent, useCallback, useRef } from "react";
-import type { YearTotal } from "@/lib/strip/github-activity";
+import type { YearGraphData } from "@/components/home/year-graph";
 import { LINKS, PERSON, PORTRAITS, SITE } from "@/lib/strip/profile";
 import { playPluck, playSfx } from "@/lib/strip/sfx";
 import {
@@ -220,7 +220,7 @@ function SignOffStroke({
 	return <span className={`a-${area}`} onPointerEnter={pluck} />;
 }
 
-export function Home({ github }: { github: YearTotal | null }) {
+export function Home({ github }: { github: YearGraphData | null }) {
 	const rootRef = useRef<HTMLDivElement>(null);
 
 	useEntrance(rootRef, heroEntrance);

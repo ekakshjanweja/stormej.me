@@ -5,7 +5,10 @@ import {
 	ClassicHome,
 	type ClassicHomeData,
 } from "@/components/home/classic-home";
-import { loadYearGraph } from "@/components/home/year-graph";
+import {
+	loadYearGraph,
+	type YearGraphData,
+} from "@/components/home/year-graph";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { listBlogs } from "@/lib/blog";
 import { pageHead } from "@/lib/head";
@@ -14,7 +17,6 @@ import { LAYOUT_COOKIE, STRIP_VALUE } from "@/lib/layout";
 import { listPublications, withHuggingFaceDownloads } from "@/lib/publication";
 import { SITE_TAGLINE } from "@/lib/schema";
 import { listFeatures } from "@/lib/showcase";
-import { getYearTotal, type YearTotal } from "@/lib/strip/github-activity";
 import { listWork, listWorkForHome } from "@/lib/work";
 import { Home as StripHome } from "@/strip/components/home";
 import { StripLayout } from "@/strip/layout";
@@ -61,10 +63,6 @@ const loadClassic = createServerFn({ method: "GET" }).handler(
 	}
 );
 
-const loadStrip = createServerFn({ method: "GET" }).handler(
-	async (): Promise<YearTotal | null> => await getYearTotal()
-);
-
 /* the two layouts never share a document, or one's scripts would run under
    the other's page. strip links out with plain anchors; coming home from a
    classic page with strip saved loads / in full */
@@ -73,7 +71,7 @@ const inStripDocument = () =>
 
 type HomeData =
 	| { layout: "classic"; classic: ClassicHomeData }
-	| { layout: "strip"; github: YearTotal | null };
+	| { layout: "strip"; github: YearGraphData | null };
 
 // biome-ignore assist/source/useSortedKeys: loader comes before head, which reads its data; tanstack infers the types in order
 export const Route = createFileRoute("/")({
@@ -85,7 +83,7 @@ export const Route = createFileRoute("/")({
 				window.location.assign("/");
 				await new Promise<void>(() => undefined);
 			}
-			return { github: await loadStrip(), layout };
+			return { github: await loadYearGraph(), layout };
 		}
 		return { classic: await loadClassic(), layout };
 	},

@@ -196,18 +196,3 @@ export function YearDays({
 		</div>
 	);
 }
-
-/** strip keeps a year as each day's intensity from january 1: this gives
-    those days their dates back */
-export function daysFrom(
-	year: number,
-	levels: number[],
-	counts?: number[]
-): YearDay[] {
-	const start = Date.UTC(year, 0, 1);
-	return levels.map((level, index) => ({
-		count: counts?.[index],
-		date: new Date(start + index * DAY_MS).toISOString().slice(0, 10),
-		level,
-	}));
-}

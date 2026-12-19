@@ -47,9 +47,9 @@ export const loadYearGraph = createServerFn({ method: "GET" }).handler(
 );
 
 /** what the year shows when github's numbers don't come back */
-export function YearUnavailable() {
+export function YearUnavailable({ className }: { className?: string }) {
 	return (
-		<div className="year">
+		<div className={className ? `year ${className}` : "year"}>
 			<p className="year-head">
 				<span>github's activity isn't answering right now.</span>
 				<a
@@ -71,14 +71,26 @@ const days = (count: number) => (count === 1 ? "day" : "days");
     serif, the year it counts stepping back and forth), the streak and
     the profile beside it, then the year's days as a quiet ink texture
     (statement 16) */
-export function YearGraph({ data }: { data: YearGraphData | null }) {
+export function YearGraph({
+	className,
+	data,
+}: {
+	className?: string;
+	data: YearGraphData | null;
+}) {
 	if (!data) {
-		return <YearUnavailable />;
+		return <YearUnavailable className={className} />;
 	}
-	return <YearFigure data={data} />;
+	return <YearFigure className={className} data={data} />;
 }
 
-function YearFigure({ data }: { data: YearGraphData }) {
+function YearFigure({
+	className,
+	data,
+}: {
+	className?: string;
+	data: YearGraphData;
+}) {
 	const { streaks, totals, years } = data;
 	const [year, setYear] = useState(data.year);
 	const index = years.indexOf(year);
@@ -90,7 +102,7 @@ function YearFigure({ data }: { data: YearGraphData }) {
 		[]
 	);
 	return (
-		<div className="year">
+		<div className={className ? `year ${className}` : "year"}>
 			<p className="year-figure">
 				<b>
 					<Odometer value={(totals[year] ?? 0).toLocaleString("en-US")} />

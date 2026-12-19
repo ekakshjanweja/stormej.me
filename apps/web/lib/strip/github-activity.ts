@@ -1,5 +1,3 @@
-import { cached } from "@/lib/cache";
-
 export interface ActivityYear {
 	/** January 1 onward, with each day's count and GitHub intensity. */
 	days: [count: number, level: number][];
@@ -81,53 +79,3 @@ export const parseActivity = (value: unknown): ActivityYear[] => {
 /* the main site's source and counting (apps/web/lib/contributions.ts):
    finished days only, read fresh once per UTC day, so strip and
    stormej.me print one figure whenever each of them asked */
-const CONTRIBUTIONS =
-	"https://github-contributions-api.jogruber.de/v4/ekakshjanweja";
-const TIMEOUT_MS = 8000;
-
-export interface YearTotal {
-	/** each finished day's contributions, from january 1 on; a day cached
-	    before counts were kept has none */
-	counts?: number[];
-	/** each finished day's github intensity (0 to 4), from january 1 on */
-	levels: number[];
-	total: number;
-	year: number;
-}
-
-const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
-
-/** the year's count over days before today (UTC), with each of those
-    days' intensity for the graph; on january 1 that's last year's whole
-    year. null when github's numbers don't come back */
-const readYearTotal = (today: string): Promise<YearTotal | null> =>
-	cached(`github-year-activity:${today}`, 86_400, async () => {
-		const response = await fetch(CONTRIBUTIONS, {
-			signal: AbortSignal.timeout(TIMEOUT_MS),
-		});
-		if (!response.ok) {
-			throw new Error("GitHub contribution history is unavailable");
-		}
-		const data: unknown = await response.json();
-		if (!isResponse(data)) {
-			throw new Error("GitHub returned an invalid contribution history");
-		}
-		const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - DAY_MS);
-		const year = yesterday.getUTCFullYear();
-		const days = data.contributions
-			.filter((day) => day.date.startsWith(`${year}-`) && day.date < today)
-			.sort((left, right) => left.date.localeCompare(right.date));
-		const total = days.reduce((sum, day) => sum + day.count, 0);
-		const levels = days.map((day) => Math.min(4, Math.max(0, day.level)));
-		const counts = days.map((day) => day.count);
-		return { counts, levels, total, year };
-	});
-
-/* a failed read throws inside the cache, so it isn't kept for the day */
-export const getYearTotal = async (): Promise<YearTotal | null> => {
-	try {
-		return await readYearTotal(utcToday());
-	} catch {
-		return null;
-	}
-};
