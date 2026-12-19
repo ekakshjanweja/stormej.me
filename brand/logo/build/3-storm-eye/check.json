@@ -1,0 +1,56 @@
+{
+ "direction": "Eye of the storm",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "1.96 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "0 of 0",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "13.68:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "4.41:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.441",
+   "pass_at": "< 0.823",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.4407,
+   "ref": "refs/world-faces/faces_logos/7546221.png"
+  },
+  {
+   "score": 0.3025,
+   "ref": "refs/arena/marks-monograms-symbols/40416719.jpg"
+  },
+  {
+   "score": 0.2843,
+   "ref": "refs/world-faces/faces_logos/7374316.jpg"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.4149,
+  "32": 0.4113,
+  "64": 0.4124,
+  "512": 0.4119
+ },
+ "ok": true
+}

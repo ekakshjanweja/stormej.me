@@ -1,0 +1,50 @@
+{
+ "name": "stormej",
+ "grid": 48,
+ "mark_box": [
+  8.0,
+  8.0,
+  40.0,
+  40.0
+ ],
+ "guides": {
+  "x": [
+   7.5,
+   8.0,
+   16.0,
+   24.0,
+   40.0,
+   40.5,
+   46.0
+  ],
+  "y": [
+   7.5,
+   8.0,
+   24.0,
+   40.0,
+   40.5,
+   47.0
+  ]
+ },
+ "wordmark": {
+  "text": "stormej",
+  "font": "Geist",
+  "weight": 600,
+  "cap": 710,
+  "licence": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/geist/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Geist": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/geist/OFL.txt"
+ },
+ "title": "Struck disc",
+ "idea": "A disc struck once: the lower break filled, the rest turned so the cut falls like lightning.",
+ "palette": {
+  "ink": "#111311",
+  "paper": "#f5f6f2",
+  "accent": "#3d6a4c",
+  "neutral": "#646c63",
+  "tint": "#e3e8e1"
+ },
+ "traced_from": "arena 21635536"
+}

@@ -1,0 +1,56 @@
+{
+ "direction": "Storm kid",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "3.24 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "3 of 3",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "15.38:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "4.53:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.751",
+   "pass_at": "< 0.823",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.751,
+   "ref": "refs/world-electric2/electric-logos/20255486.jpg"
+  },
+  {
+   "score": 0.6348,
+   "ref": "refs/arena/marks-monograms-symbols/21635536.jpg"
+  },
+  {
+   "score": 0.4961,
+   "ref": "refs/world-faces/faces_logos/7546221.png"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.7154,
+  "32": 0.7152,
+  "64": 0.7171,
+  "512": 0.7169
+ },
+ "ok": true
+}

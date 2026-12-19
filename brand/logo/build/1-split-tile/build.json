@@ -1,0 +1,53 @@
+{
+ "name": "stormej",
+ "grid": 48,
+ "mark_box": [
+  4.0,
+  2.0,
+  44.0,
+  46.0
+ ],
+ "guides": {
+  "x": [
+   4.0,
+   12.5,
+   15.5,
+   17.5,
+   24.0,
+   25.0,
+   27.5,
+   31.5,
+   33.5,
+   36.5,
+   44.0
+  ],
+  "y": [
+   2.0,
+   6.0,
+   21.0,
+   27.0,
+   42.0,
+   46.0
+  ]
+ },
+ "wordmark": {
+  "text": "stormej",
+  "font": "Inter Tight",
+  "weight": 600,
+  "cap": 1490,
+  "licence": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/intertight/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Inter Tight": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/intertight/OFL.txt"
+ },
+ "title": "Split tile",
+ "idea": "An app icon struck in two. The gap is the bolt, and the halves have slipped.",
+ "palette": {
+  "ink": "#1a1d1a",
+  "paper": "#f5f6f2",
+  "accent": "#3d6a4c",
+  "neutral": "#646c63",
+  "tint": "#ebede7"
+ }
+}

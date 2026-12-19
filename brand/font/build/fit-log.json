@@ -1,0 +1,538 @@
+{
+ "base": "InterTight[wght].ttf",
+ "base_axes": {
+  "wght": [
+   100.0,
+   400.0,
+   900.0
+  ]
+ },
+ "targets": "targets.json",
+ "styles": [
+  {
+   "style": {
+    "name": "Regular",
+    "weight": 400,
+    "n_stem": 80.9
+   },
+   "n_stem_target": 80.9,
+   "y_location": {
+    "wght": 405.47
+   },
+   "x_locations": {
+    "lc_straight": {
+     "wght": 392.97
+    },
+    "lc_bowl": {
+     "wght": 394.53
+    },
+    "lc_round": {
+     "wght": 394.53
+    },
+    "lc_diagonal": {
+     "wght": 392.97
+    },
+    "lc_narrow": {
+     "wght": 392.97
+    },
+    "uc_straight": {
+     "wght": 388.28
+    },
+    "uc_round": {
+     "wght": 392.97
+    },
+    "uc_diagonal": {
+     "wght": 396.09
+    },
+    "uc_wide": {
+     "wght": 392.97
+    },
+    "uc_narrow": {
+     "wght": 388.28
+    },
+    "figures": {
+     "wght": 388.28
+    }
+   },
+   "factors": {
+    "lc_straight": 1.0086,
+    "lc_bowl": 1.0071,
+    "lc_round": 1.0076,
+    "lc_diagonal": 1.0207,
+    "lc_narrow": 1.03,
+    "uc_straight": 1.0109,
+    "uc_round": 1.0112,
+    "uc_diagonal": 0.9973,
+    "uc_wide": 1.0086,
+    "uc_narrow": 1.0146,
+    "figures": 1.03
+   },
+   "iterations": [
+    {
+     "iteration": 1,
+     "factor": {
+      "lc_straight": 1.03,
+      "lc_bowl": 1.0278,
+      "lc_round": 1.0279,
+      "lc_diagonal": 1.03,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.03,
+      "uc_round": 1.0201,
+      "uc_diagonal": 1.0126,
+      "uc_wide": 1.021,
+      "uc_narrow": 1.03,
+      "figures": 1.03
+     },
+     "error_pct": {
+      "lc_straight": 1.911,
+      "lc_bowl": 1.845,
+      "lc_round": 1.773,
+      "lc_diagonal": 0.706,
+      "lc_narrow": -1.987,
+      "uc_straight": 1.63,
+      "uc_round": 0.765,
+      "uc_diagonal": 1.18,
+      "uc_wide": 0.998,
+      "uc_narrow": 1.071,
+      "figures": -0.088
+     }
+    },
+    {
+     "iteration": 2,
+     "factor": {
+      "lc_straight": 1.0107,
+      "lc_bowl": 1.0092,
+      "lc_round": 1.01,
+      "lc_diagonal": 1.0228,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.0135,
+      "uc_round": 1.0124,
+      "uc_diagonal": 1.0008,
+      "uc_wide": 1.0109,
+      "uc_narrow": 1.0191,
+      "figures": 1.03
+     },
+     "error_pct": {
+      "lc_straight": 0.187,
+      "lc_bowl": 0.247,
+      "lc_round": 0.262,
+      "lc_diagonal": 0.205,
+      "lc_narrow": -1.638,
+      "uc_straight": 0.14,
+      "uc_round": 0.074,
+      "uc_diagonal": 0.177,
+      "uc_wide": 0.126,
+      "uc_narrow": 0.218,
+      "figures": -0.088
+     }
+    },
+    {
+     "iteration": 3,
+     "factor": {
+      "lc_straight": 1.0088,
+      "lc_bowl": 1.0067,
+      "lc_round": 1.0074,
+      "lc_diagonal": 1.0207,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.0121,
+      "uc_round": 1.0116,
+      "uc_diagonal": 0.999,
+      "uc_wide": 1.0096,
+      "uc_narrow": 1.0169,
+      "figures": 1.03
+     },
+     "error_pct": {
+      "lc_straight": 0.012,
+      "lc_bowl": -0.01,
+      "lc_round": -0.012,
+      "lc_diagonal": 0.004,
+      "lc_narrow": -1.638,
+      "uc_straight": 0.119,
+      "uc_round": 0.004,
+      "uc_diagonal": 0.032,
+      "uc_wide": 0.072,
+      "uc_narrow": 0.121,
+      "figures": -0.088
+     }
+    },
+    {
+     "iteration": 4,
+     "factor": {
+      "lc_straight": 1.0087,
+      "lc_bowl": 1.0068,
+      "lc_round": 1.0075,
+      "lc_diagonal": 1.0207,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.0109,
+      "uc_round": 1.0116,
+      "uc_diagonal": 0.9987,
+      "uc_wide": 1.0089,
+      "uc_narrow": 1.0157,
+      "figures": 1.03
+     },
+     "error_pct": {
+      "lc_straight": 0.012,
+      "lc_bowl": -0.01,
+      "lc_round": -0.012,
+      "lc_diagonal": 0.004,
+      "lc_narrow": -1.638,
+      "uc_straight": 0.004,
+      "uc_round": 0.06,
+      "uc_diagonal": 0.098,
+      "uc_wide": 0.045,
+      "uc_narrow": 0.089,
+      "figures": -0.088
+     }
+    },
+    {
+     "iteration": 5,
+     "factor": {
+      "lc_straight": 1.0086,
+      "lc_bowl": 1.0069,
+      "lc_round": 1.0076,
+      "lc_diagonal": 1.0207,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.0109,
+      "uc_round": 1.011,
+      "uc_diagonal": 0.9977,
+      "uc_wide": 1.0084,
+      "uc_narrow": 1.0148,
+      "figures": 1.03
+     },
+     "error_pct": {
+      "lc_straight": -0.007,
+      "lc_bowl": -0.01,
+      "lc_round": 0.011,
+      "lc_diagonal": 0.004,
+      "lc_narrow": -1.638,
+      "uc_straight": 0.004,
+      "uc_round": -0.01,
+      "uc_diagonal": 0.019,
+      "uc_wide": 0.017,
+      "uc_narrow": 0.009,
+      "figures": -0.088
+     }
+    },
+    {
+     "iteration": 6,
+     "factor": {
+      "lc_straight": 1.0087,
+      "lc_bowl": 1.007,
+      "lc_round": 1.0075,
+      "lc_diagonal": 1.0207,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.0109,
+      "uc_round": 1.0111,
+      "uc_diagonal": 0.9975,
+      "uc_wide": 1.0082,
+      "uc_narrow": 1.0147,
+      "figures": 1.03
+     },
+     "error_pct": {
+      "lc_straight": 0.012,
+      "lc_bowl": -0.01,
+      "lc_round": -0.012,
+      "lc_diagonal": 0.004,
+      "lc_narrow": -1.638,
+      "uc_straight": 0.004,
+      "uc_round": -0.01,
+      "uc_diagonal": 0.019,
+      "uc_wide": -0.037,
+      "uc_narrow": 0.009,
+      "figures": -0.088
+     }
+    }
+   ],
+   "stretch_limit_hit": [
+    "lc_narrow"
+   ],
+   "classes_measured": {
+    "figures": "0123456789",
+    "lc_bowl": "abdgpq",
+    "lc_diagonal": "kvwxyz",
+    "lc_narrow": "fijlrt",
+    "lc_round": "ceos",
+    "lc_straight": "hmnu",
+    "uc_diagonal": "AKVXYZ",
+    "uc_narrow": "EFIJLT",
+    "uc_round": "CGOQS",
+    "uc_straight": "BDHNPRU",
+    "uc_wide": "MW"
+   },
+   "file": "StormejSans-Regular.fit.ttf",
+   "log": [
+    "Regular: n stem target 80.9",
+    "Regular: y instance {'wght': 405.47}: contrast 0.891 (target 0.9), bar/stem 0.887 (target 0.918), x-height/cap 0.75 (target 0.749)",
+    "assembled: 628 glyphs in width classes, 1170 base anchors moved with them",
+    "class sidebearings set inside the fit: moves {'lc': {'S': 14.7, 'R': 10.2, 'O': 12.5}, 'uc': {'S': 14.3, 'R': 3.4, 'O': 8.8}}",
+    "overlaps removed",
+    "scaled to 1000 upm, cap height 719",
+    "line box from the reference: 969 / -241 / 0"
+   ]
+  },
+  {
+   "style": {
+    "name": "Medium",
+    "weight": 500
+   },
+   "n_stem_target": 102.9,
+   "y_location": {
+    "wght": 505.47
+   },
+   "x_locations": {
+    "lc_straight": {
+     "wght": 505.47
+    },
+    "lc_bowl": {
+     "wght": 502.34
+    },
+    "lc_round": {
+     "wght": 503.91
+    },
+    "lc_diagonal": {
+     "wght": 499.22
+    },
+    "lc_narrow": {
+     "wght": 491.41
+    },
+    "uc_straight": {
+     "wght": 499.22
+    },
+    "uc_round": {
+     "wght": 508.59
+    },
+    "uc_diagonal": {
+     "wght": 525.78
+    },
+    "uc_wide": {
+     "wght": 513.28
+    },
+    "uc_narrow": {
+     "wght": 500.78
+    },
+    "figures": {
+     "wght": 511.72
+    }
+   },
+   "factors": {
+    "lc_straight": 0.97,
+    "lc_bowl": 0.97,
+    "lc_round": 0.97,
+    "lc_diagonal": 0.9748,
+    "lc_narrow": 0.97,
+    "uc_straight": 0.9795,
+    "uc_round": 0.9818,
+    "uc_diagonal": 0.97,
+    "uc_wide": 0.97,
+    "uc_narrow": 0.97,
+    "figures": 0.9961
+   },
+   "iterations": [
+    {
+     "iteration": 1,
+     "factor": {
+      "lc_straight": 1.0012,
+      "lc_bowl": 1.0058,
+      "lc_round": 1.0029,
+      "lc_diagonal": 1.0124,
+      "lc_narrow": 1.03,
+      "uc_straight": 1.02,
+      "uc_round": 1.0017,
+      "uc_diagonal": 0.97,
+      "uc_wide": 0.9939,
+      "uc_narrow": 1.0184,
+      "figures": 0.9967
+     },
+     "error_pct": {
+      "lc_straight": 3.539,
+      "lc_bowl": 3.201,
+      "lc_round": 3.146,
+      "lc_diagonal": 3.154,
+      "lc_narrow": 6.212,
+      "uc_straight": 3.484,
+      "uc_round": 1.723,
+      "uc_diagonal": 3.727,
+      "uc_wide": 2.741,
+      "uc_narrow": 4.534,
+      "figures": 0.034
+     }
+    },
+    {
+     "iteration": 2,
+     "factor": {
+      "lc_straight": 0.97,
+      "lc_bowl": 0.9746,
+      "lc_round": 0.9723,
+      "lc_diagonal": 0.9814,
+      "lc_narrow": 0.97,
+      "uc_straight": 0.9857,
+      "uc_round": 0.9847,
+      "uc_diagonal": 0.97,
+      "uc_wide": 0.97,
+      "uc_narrow": 0.9742,
+      "figures": 0.9964
+     },
+     "error_pct": {
+      "lc_straight": 1.059,
+      "lc_bowl": 0.49,
+      "lc_round": 0.468,
+      "lc_diagonal": 0.634,
+      "lc_narrow": 1.618,
+      "uc_straight": 0.609,
+      "uc_round": 0.272,
+      "uc_diagonal": 4.215,
+      "uc_wide": 0.726,
+      "uc_narrow": 0.862,
+      "figures": 0.025
+     }
+    },
+    {
+     "iteration": 3,
+     "factor": {
+      "lc_straight": 0.97,
+      "lc_bowl": 0.97,
+      "lc_round": 0.97,
+      "lc_diagonal": 0.9752,
+      "lc_narrow": 0.97,
+      "uc_straight": 0.9797,
+      "uc_round": 0.982,
+      "uc_diagonal": 0.97,
+      "uc_wide": 0.97,
+      "uc_narrow": 0.97,
+      "figures": 0.9961
+     },
+     "error_pct": {
+      "lc_straight": 1.214,
+      "lc_bowl": 0.147,
+      "lc_round": 0.285,
+      "lc_diagonal": 0.019,
+      "lc_narrow": 1.793,
+      "uc_straight": 0.025,
+      "uc_round": 0.004,
+      "uc_diagonal": 4.215,
+      "uc_wide": 0.726,
+      "uc_narrow": 0.492,
+      "figures": -0.035
+     }
+    },
+    {
+     "iteration": 4,
+     "factor": {
+      "lc_straight": 0.97,
+      "lc_bowl": 0.97,
+      "lc_round": 0.97,
+      "lc_diagonal": 0.975,
+      "lc_narrow": 0.97,
+      "uc_straight": 0.9795,
+      "uc_round": 0.982,
+      "uc_diagonal": 0.97,
+      "uc_wide": 0.97,
+      "uc_narrow": 0.97,
+      "figures": 0.9965
+     },
+     "error_pct": {
+      "lc_straight": 1.214,
+      "lc_bowl": 0.147,
+      "lc_round": 0.285,
+      "lc_diagonal": 0.019,
+      "lc_narrow": 1.793,
+      "uc_straight": 0.025,
+      "uc_round": 0.088,
+      "uc_diagonal": 4.215,
+      "uc_wide": 0.726,
+      "uc_narrow": 0.492,
+      "figures": 0.034
+     }
+    },
+    {
+     "iteration": 5,
+     "factor": {
+      "lc_straight": 0.97,
+      "lc_bowl": 0.97,
+      "lc_round": 0.97,
+      "lc_diagonal": 0.9748,
+      "lc_narrow": 0.97,
+      "uc_straight": 0.9793,
+      "uc_round": 0.9811,
+      "uc_diagonal": 0.97,
+      "uc_wide": 0.97,
+      "uc_narrow": 0.97,
+      "figures": 0.9962
+     },
+     "error_pct": {
+      "lc_straight": 1.214,
+      "lc_bowl": 0.147,
+      "lc_round": 0.285,
+      "lc_diagonal": 0.004,
+      "lc_narrow": 1.793,
+      "uc_straight": -0.027,
+      "uc_round": -0.067,
+      "uc_diagonal": 4.215,
+      "uc_wide": 0.726,
+      "uc_narrow": 0.492,
+      "figures": -0.018
+     }
+    },
+    {
+     "iteration": 6,
+     "factor": {
+      "lc_straight": 0.97,
+      "lc_bowl": 0.97,
+      "lc_round": 0.97,
+      "lc_diagonal": 0.9748,
+      "lc_narrow": 0.97,
+      "uc_straight": 0.9796,
+      "uc_round": 0.9818,
+      "uc_diagonal": 0.97,
+      "uc_wide": 0.97,
+      "uc_narrow": 0.97,
+      "figures": 0.9964
+     },
+     "error_pct": {
+      "lc_straight": 1.214,
+      "lc_bowl": 0.147,
+      "lc_round": 0.285,
+      "lc_diagonal": 0.004,
+      "lc_narrow": 1.793,
+      "uc_straight": 0.015,
+      "uc_round": 0.004,
+      "uc_diagonal": 4.215,
+      "uc_wide": 0.726,
+      "uc_narrow": 0.492,
+      "figures": 0.025
+     }
+    }
+   ],
+   "stretch_limit_hit": [
+    "lc_straight",
+    "lc_narrow",
+    "uc_diagonal",
+    "uc_wide",
+    "uc_narrow"
+   ],
+   "classes_measured": {
+    "figures": "0123456789",
+    "lc_bowl": "abdgpq",
+    "lc_diagonal": "kvwxyz",
+    "lc_narrow": "fijlrt",
+    "lc_round": "ceos",
+    "lc_straight": "hmnu",
+    "uc_diagonal": "AKVXYZ",
+    "uc_narrow": "EFIJLT",
+    "uc_round": "CGOQS",
+    "uc_straight": "BDHNPRU",
+    "uc_wide": "MW"
+   },
+   "file": "StormejSans-Medium.fit.ttf",
+   "log": [
+    "Medium: n stem target 102.9: the first style sits at wght 405 on the base, this one +100 from it at wght 505",
+    "Medium: y instance {'wght': 505.47}: contrast 0.831 (target 0.9), bar/stem 0.858 (target 0.918), x-height/cap 0.75 (target 0.749)",
+    "assembled: 628 glyphs in width classes, 1170 base anchors moved with them",
+    "class sidebearings set inside the fit: moves {'lc': {'S': 27.7, 'R': 17.0, 'O': 22.4}, 'uc': {'S': 34.3, 'R': 9.6, 'O': 21.9}}",
+    "overlaps removed",
+    "scaled to 1000 upm, cap height 719",
+    "line box from the reference: 969 / -241 / 0"
+   ]
+  }
+ ]
+}

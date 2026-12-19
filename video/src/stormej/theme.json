@@ -1,0 +1,84 @@
+{
+  "name": "stormej",
+  "preset": "punchy",
+  "color": {
+    "paper": "#f5f6f2",
+    "ink": "#1a1d1a",
+    "muted": "#646c63",
+    "faint": "#b9beb6",
+    "hair": "#dfe2db",
+    "well": "#ebede7",
+    "accent": "#3d6a4c",
+    "onAccent": "#f5f6f2",
+    "dark": {
+      "paper": "#111311",
+      "ink": "#e7ebe6",
+      "muted": "#949b93",
+      "faint": "#4b514b",
+      "hair": "#262a26",
+      "well": "#1b1e1b",
+      "accent": "#8fc09d",
+      "onAccent": "#111311"
+    }
+  },
+  "font": {
+    "display": {
+      "family": "Instrument Serif",
+      "weight": 400,
+      "fallback": "Georgia, serif",
+      "src": {
+        "file": [
+          {
+            "file": "fonts/InstrumentSerif-Regular.ttf",
+            "weight": 400
+          }
+        ]
+      },
+      "licence": "ofl"
+    },
+    "text": {
+      "family": "Geist",
+      "weight": 400,
+      "fallback": "Arial, sans-serif",
+      "src": {
+        "file": "fonts/Geist.ttf"
+      },
+      "licence": "ofl"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "weight": 400,
+      "fallback": "ui-monospace, monospace",
+      "src": {
+        "file": "fonts/GeistMono.ttf"
+      },
+      "licence": "ofl"
+    }
+  },
+  "type": {
+    "caption": {
+      "size": 92,
+      "weight": 400,
+      "leading": 1.05,
+      "tracking": -0.012
+    },
+    "display": 64,
+    "body": 24,
+    "meta": 22
+  },
+  "shape": {
+    "radius": {
+      "panel": 20,
+      "control": 14,
+      "device": 62
+    },
+    "hairline": 1,
+    "shadow": "none"
+  },
+  "motion": {
+    "blur": {
+      "whip": 16,
+      "move": 16
+    }
+  }
+}

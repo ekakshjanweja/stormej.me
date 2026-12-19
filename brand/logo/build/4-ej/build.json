@@ -1,0 +1,46 @@
+{
+ "name": "stormej",
+ "grid": 48,
+ "mark_box": [
+  5.833,
+  1.5,
+  38.0,
+  45.212
+ ],
+ "guides": {
+  "x": [
+   28.0,
+   31.0,
+   32.5,
+   33.5,
+   35.0,
+   38.0
+  ],
+  "y": [
+   1.5,
+   8.5,
+   10.5,
+   17.5
+  ]
+ },
+ "wordmark": {
+  "text": "stormej",
+  "font": "Bricolage Grotesque",
+  "weight": 700,
+  "cap": 660,
+  "licence": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/bricolagegrotesque/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Bricolage Grotesque": "/home/stormej/dev/stormej.me/brand/logo/fonts-cache/bricolagegrotesque/OFL.txt"
+ },
+ "title": "ej",
+ "idea": "The last two letters and his initials, the j dotted with a bolt.",
+ "palette": {
+  "ink": "#191919",
+  "paper": "#f6f4ee",
+  "accent": "#d9a400",
+  "neutral": "#77736b",
+  "tint": "#ebe7dc"
+ }
+}
