@@ -2075,6 +2075,96 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	color: var(--ink-2);
 }
 
+/* the year it counts, stepped back and forth */
+.year-pick {
+	display: inline-flex;
+	gap: var(--space-2xs);
+	align-items: baseline;
+	font-variant-numeric: tabular-nums;
+}
+
+.year-pick button {
+	padding: 0 var(--space-2xs);
+	font: inherit;
+	color: var(--ink-3);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+.year-pick button:hover,
+.year-pick button:focus-visible {
+	color: var(--ink);
+}
+
+.year-pick button:disabled {
+	cursor: default;
+	opacity: 0.3;
+}
+
+/* the streak and the profile, at the figure's far end */
+.year-side {
+	display: flex;
+	gap: var(--space-md);
+	align-items: center;
+	align-self: center;
+	margin-left: auto;
+}
+
+/* the run going now and the best one; what they are shows on hover or focus */
+.year-streak {
+	position: relative;
+	display: flex;
+	gap: var(--space-sm);
+	padding: 0;
+	font: inherit;
+	font-size: var(--text-small);
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-2);
+	cursor: default;
+	background: none;
+	border: 0;
+}
+
+.year-tip {
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + var(--space-xs));
+	padding: var(--space-2xs) var(--space-sm);
+	font-family: var(--font-label);
+	font-size: var(--text-micro);
+	color: var(--ink-2);
+	white-space: nowrap;
+	pointer-events: none;
+	background: var(--paper);
+	border: 1px solid var(--rule);
+	border-radius: 4px;
+	opacity: 0;
+	transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.year-streak:is(:hover, :focus-visible) .year-tip {
+	opacity: 1;
+}
+
+/* the profile, as its mark */
+.year-gh {
+	color: var(--ink-3);
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+.year-gh:hover,
+.year-gh:focus-visible {
+	color: var(--ink);
+}
+
+.year-gh svg {
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
 /* the year's days: ink mixed into the paper in four steps, no green and
    no tab colour, dark enough that a busy week reads at a glance in light
    and dark; a day with nothing still shows its square */

@@ -12,7 +12,18 @@ export const SOUND_KEY = "lab:sfx";
 /** fired on this tab when the setting changes (storage only fires on others) */
 export const SOUND_EVENT = "stormej:sound";
 
-export type Sound = "dark" | "light" | "jump" | "tab" | "copy" | "hover";
+export type Sound =
+	| "dark"
+	| "light"
+	| "jump"
+	| "tab"
+	| "copy"
+	| "hover"
+	| "snake-start"
+	| "snake-turn"
+	| "snake-bite"
+	| "snake-crash"
+	| "snake-best";
 
 /** the theme switch, as a pair: falling into dark, rising into light. three
     candidates live on /dev/sounds; THEME_SWITCH is the one the site plays */
@@ -51,10 +62,38 @@ export const SOUNDS: { sound: Sound; name: string; where: string }[] = [
 		sound: "hover",
 		where: "the pointer reaching a link or button",
 	},
+	{
+		name: "snake, uncapped",
+		sound: "snake-start",
+		where: "snake starting or going on",
+	},
+	{
+		name: "snake, a turn",
+		sound: "snake-turn",
+		where: "snake taking a turn",
+	},
+	{
+		name: "snake, a bite",
+		sound: "snake-bite",
+		where: "snake eating an ink, a little higher with every one",
+	},
+	{
+		name: "snake, a crash",
+		sound: "snake-crash",
+		where: "snake running into a wall or itself",
+	},
+	{
+		name: "snake, a new best",
+		sound: "snake-best",
+		where: "snake ending on a new best",
+	},
 ];
 
 const FLOOR = 0.0001;
 const MASTER = 0.5;
+/** snake's bite starts here and climbs an octave over this many inks */
+const BITE_HZ = 520;
+const BITE_OCTAVE = 24;
 
 export function readSoundOn(): boolean {
 	try {
@@ -185,7 +224,7 @@ function themeSwitch(to: "dark" | "light", candidate: ThemeSwitch): void {
 	}
 }
 
-function render(sound: Sound, candidate: ThemeSwitch): void {
+function render(sound: Sound, candidate: ThemeSwitch, step: number): void {
 	switch (sound) {
 		case "dark":
 		case "light":
@@ -210,19 +249,48 @@ function render(sound: Sound, candidate: ThemeSwitch): void {
 		case "hover":
 			brush(0.014, 5200, 1.6, 0.035);
 			break;
+		/* snake: a pen uncapped, two ticks stepping up */
+		case "snake-start":
+			brush(0.01, 3000, 1.3, 0.1);
+			tone(440, 660, 0.06, 0.04, 0.03);
+			break;
+		/* snake: a nib's flick, as quiet as a hover */
+		case "snake-turn":
+			brush(0.008, 5600, 1.8, 0.03);
+			break;
+		/* snake: a dot of ink, its note climbing with every one eaten */
+		case "snake-bite": {
+			const pitch = BITE_HZ * 2 ** (Math.min(step, BITE_OCTAVE) / BITE_OCTAVE);
+			brush(0.01, 4200, 1.4, 0.1);
+			tone(pitch, pitch * 1.25, 0.06, 0.05);
+			break;
+		}
+		/* snake: a low thump and the pen dropped */
+		case "snake-crash":
+			brush(0.06, 700, 0.8, 0.09, 0, "lowpass");
+			tone(180, 70, 0.22, 0.12);
+			break;
+		/* snake: three notes up, for a new best */
+		case "snake-best":
+			tone(660, 660, 0.09, 0.05);
+			tone(830, 830, 0.09, 0.05, 0.09);
+			tone(990, 990, 0.16, 0.05, 0.18);
+			break;
 		default:
 			break;
 	}
 }
 
 /** play a sound if the visitor turned sound on. /dev/sounds passes
-    `audition` to play it regardless, and a candidate for the theme pair */
+    `audition` to play it regardless, and a candidate for the theme pair;
+    snake's bite passes how many inks it has eaten as `step` */
 export function playSound(
 	sound: Sound,
 	{
 		audition = false,
 		candidate = THEME_SWITCH,
-	}: { audition?: boolean; candidate?: ThemeSwitch } = {}
+		step = 0,
+	}: { audition?: boolean; candidate?: ThemeSwitch; step?: number } = {}
 ): void {
 	if (!(audition || readSoundOn()) || document.visibilityState !== "visible") {
 		return;
@@ -232,7 +300,7 @@ export function playSound(
 		if (c.state === "suspended") {
 			c.resume().catch(() => undefined);
 		}
-		render(sound, candidate);
+		render(sound, candidate, step);
 	} catch {
 		// no audio here (blocked, or no web audio): the action stands on its own
 	}

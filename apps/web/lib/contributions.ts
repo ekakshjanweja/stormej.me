@@ -1,10 +1,3 @@
-import {
-	differenceInCalendarDays,
-	formatISO,
-	parseISO,
-	startOfDay,
-	subDays,
-} from "date-fns";
 import { cached } from "@/lib/cache";
 
 export interface ContributionActivity {
@@ -100,42 +93,45 @@ export interface ContributionStreaks {
 	longest: number;
 }
 
+const DAY_MS = 86_400_000;
+const shiftDay = (day: string, by: number) =>
+	new Date(Date.parse(`${day}T00:00:00Z`) + by * DAY_MS)
+		.toISOString()
+		.slice(0, 10);
+
+/** the longest run of days with a contribution, over every year github
+    gives back, and the run going now. github dates days in ist, a day
+    ahead of utc in the early hours, so the run going now may end
+    tomorrow (utc), today or yesterday: a day with nothing yet doesn't
+    break it until it's over */
 export const computeContributionStreaks = (
-	contributions: ContributionActivity[]
+	contributions: ContributionActivity[],
+	today: string
 ): ContributionStreaks => {
-	const activeDays = contributions
-		.filter((day) => day.count > 0)
-		.map((day) => day.date)
-		.sort((a, b) => a.localeCompare(b));
+	const active = new Set(
+		contributions.filter((day) => day.count > 0).map((day) => day.date)
+	);
 
-	if (activeDays.length === 0) {
-		return { current: 0, longest: 0 };
-	}
-
-	let longest = 1;
-	let run = 1;
-
-	for (let index = 1; index < activeDays.length; index += 1) {
-		const previous = parseISO(activeDays[index - 1] as string);
-		const current = parseISO(activeDays[index] as string);
-
-		if (differenceInCalendarDays(current, previous) === 1) {
-			run += 1;
-			longest = Math.max(longest, run);
-		} else {
-			run = 1;
+	let longest = 0;
+	for (const day of active) {
+		if (active.has(shiftDay(day, -1))) {
+			continue;
 		}
+		let run = 1;
+		while (active.has(shiftDay(day, run))) {
+			run += 1;
+		}
+		longest = Math.max(longest, run);
 	}
 
-	const activeDaySet = new Set(activeDays);
-	const today = startOfDay(new Date());
-	const todayKey = formatISO(today, { representation: "date" });
-	let cursor = activeDaySet.has(todayKey) ? today : subDays(today, 1);
+	const end = [1, 0, -1]
+		.map((by) => shiftDay(today, by))
+		.find((day) => active.has(day));
 	let current = 0;
-
-	while (activeDaySet.has(formatISO(cursor, { representation: "date" }))) {
-		current += 1;
-		cursor = subDays(cursor, 1);
+	if (end) {
+		while (active.has(shiftDay(end, -current))) {
+			current += 1;
+		}
 	}
 
 	return { current, longest };

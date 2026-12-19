@@ -26,6 +26,7 @@ const FASTEST_MS = 70;
 const FASTER_BY_MS = 2;
 const SWIPE_PX = 24;
 const BEST_KEY = "stormej.snake.best";
+const BEST_DELAY_MS = 260;
 const INKS = ["work", "projects", "blog", "trove", "about"] as const;
 
 type Ink = (typeof INKS)[number];
@@ -267,8 +268,13 @@ export function Snake() {
 			}
 			const ate = step(game);
 			if (ate === null) {
-				playSound("copy");
 				const final = game.inks.length - START_LENGTH;
+				const before = readBest();
+				playSound("snake-crash");
+				/* a new best, over one that was already there, gets its three notes */
+				if (before > 0 && final > before) {
+					window.setTimeout(() => playSound("snake-best"), BEST_DELAY_MS);
+				}
 				setBest((previous) => {
 					const next = Math.max(previous, final);
 					saveBest(next);
@@ -278,8 +284,9 @@ export function Snake() {
 				return;
 			}
 			if (ate) {
-				playSound("tab");
-				setScore(game.inks.length - START_LENGTH);
+				const eaten = game.inks.length - START_LENGTH;
+				playSound("snake-bite", { step: eaten });
+				setScore(eaten);
 			}
 			draw(canvas, game);
 			timer = window.setTimeout(tick, game.ms);
@@ -313,6 +320,7 @@ export function Snake() {
 			}
 		}
 		boardRef.current?.focus({ preventScroll: true });
+		playSound("snake-start");
 		setStatus("playing");
 	}, [status]);
 
@@ -326,6 +334,7 @@ export function Snake() {
 		const same = last.x === dir.x && last.y === dir.y;
 		if (!(reverses || same) && game.queue.length < 2) {
 			game.queue.push(dir);
+			playSound("snake-turn");
 		}
 	}, []);
 
