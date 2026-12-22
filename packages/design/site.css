@@ -3343,6 +3343,320 @@ a.outcome:focus-visible .ln {
 	padding-top: var(--space-2xs);
 }
 
+/* ───────── work, the index: a spread and an axis of years ───────── */
+.work-head {
+	row-gap: var(--space-lg);
+	align-items: end;
+	padding-top: var(--space-2xl);
+	padding-bottom: var(--space-2xl);
+}
+
+.work-head-tag {
+	display: flex;
+	grid-column: 1 / -1;
+	gap: var(--space-md);
+	align-items: baseline;
+}
+
+.work-head-tag .note {
+	max-width: none;
+}
+
+.work-title {
+	max-width: 15ch;
+	font-size: var(--text-display);
+	line-height: 1;
+}
+
+.work-head .post-lede {
+	margin: 0;
+}
+
+@media (min-width: 901px) {
+	.work-title {
+		grid-column: 1 / span 8;
+	}
+
+	.work-head .post-lede {
+		grid-column: 9 / span 4;
+	}
+}
+
+/* the role held now: a mat in the work ink, the screens cut by its foot */
+.now-role {
+	--m: var(--ink-work);
+
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: var(--space-2xl);
+	padding-inline: var(--space-2xl);
+	overflow: hidden;
+	color: var(--ink);
+	text-decoration: none;
+	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	border-radius: 14px;
+	transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.dark .now-role {
+	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
+}
+
+.now-role:is(:hover, :focus-visible) {
+	background: color-mix(in oklab, var(--m) 34%, var(--paper));
+}
+
+.dark .now-role:is(:hover, :focus-visible) {
+	background: color-mix(in oklab, var(--m) 24%, var(--paper-2));
+}
+
+.now-role p {
+	margin: 0;
+}
+
+.now-role-text {
+	display: grid;
+	gap: var(--space-md);
+	align-content: center;
+	justify-items: start;
+	padding-block: var(--space-3xl);
+}
+
+.now-role-when {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+}
+
+.now-role-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.now-role-role {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+}
+
+.now-role-desc {
+	max-width: 44ch;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+.now-role-go {
+	font-size: var(--text-small);
+	font-weight: 500;
+}
+
+.now-role:is(:hover, :focus-visible) .go-arrow {
+	transform: translateX(var(--space-2xs));
+}
+
+/* two screens, the second a step lower, both running past the mat's foot */
+.now-role-screens {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-lg);
+	align-items: start;
+	max-height: 520px;
+	padding-top: var(--space-2xl);
+}
+
+.now-role-screens > :nth-child(2) {
+	margin-top: var(--space-3xl);
+}
+
+/* every role as a bar on one axis; the text sits left of the years */
+.axis {
+	--text-col: 5fr;
+
+	padding-block: var(--space-3xl) var(--space-3xl);
+}
+
+.axis-years,
+.axis-role {
+	display: grid;
+	grid-template-columns: minmax(0, var(--text-col)) minmax(0, 7fr);
+	column-gap: var(--space-2xl);
+}
+
+.axis-years {
+	padding-bottom: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-3);
+}
+
+.axis-years-in {
+	display: grid;
+	grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+	grid-column: 2;
+}
+
+.axis-roles {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.axis-role {
+	position: relative;
+	color: var(--ink);
+	text-decoration: none;
+	border-top: 1px solid var(--rule);
+}
+
+.axis-roles > li:last-child .axis-role {
+	border-bottom: 1px solid var(--rule);
+}
+
+.axis-text {
+	display: grid;
+	gap: var(--space-2xs);
+	padding-block: var(--space-lg);
+}
+
+.axis-name {
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.12;
+	letter-spacing: -0.022em;
+}
+
+.axis-meta {
+	font-size: var(--text-small);
+	color: var(--ink);
+}
+
+.axis-desc {
+	max-width: 52ch;
+	margin-top: var(--space-2xs);
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+/* the years are ruled down the track, one line at the start of each */
+.axis-track {
+	position: relative;
+	background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+	background-size: calc(100% / var(--years)) 100%;
+}
+
+.axis-bar {
+	position: absolute;
+	top: var(--space-lg);
+	left: calc(var(--from) * 100%);
+	width: calc(var(--span) * 100%);
+	height: var(--space-xl);
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transition: height var(--dur-short) var(--ease-out);
+}
+
+.axis-role:is(:hover, :focus-visible) .axis-bar {
+	height: var(--space-2xl);
+}
+
+/* a role still running stops square, at a line for today */
+.axis-bar[data-now] {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+	box-shadow: 2px 0 0 var(--ink);
+}
+
+.axis-role:is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+/* its screens, on hover: over the half of the track the bar leaves empty,
+   so they never cover the words or the bar */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+	.axis-role .row-preview {
+		right: auto;
+		left: calc(5 / 12 * 100% + var(--space-xl));
+	}
+
+	.axis-role[data-early] .row-preview {
+		right: var(--space-lg);
+		left: auto;
+	}
+
+	a.axis-role:is(:hover, :focus-visible) .row-preview {
+		display: flex;
+		opacity: 1;
+		transform: translate(0, -50%);
+	}
+
+	.axis-roles:has(a.axis-role:hover)
+		a.axis-role:focus-visible:not(:hover)
+		.row-preview {
+		display: none;
+	}
+
+	@starting-style {
+		a.axis-role:is(:hover, :focus-visible) .row-preview {
+			opacity: 0;
+			transform: translate(-6px, -50%);
+		}
+	}
+}
+
+@media (max-width: 900px) {
+	.now-role {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding-inline: var(--space-lg);
+	}
+
+	.now-role-text {
+		padding-block: var(--space-xl) 0;
+	}
+
+	.now-role-screens {
+		gap: var(--space-md);
+		max-height: 380px;
+		padding-top: var(--space-xl);
+	}
+
+	.now-role-screens > :nth-child(2) {
+		margin-top: var(--space-xl);
+	}
+
+	/* the axis turns under the words: a thinner bar on its own line */
+	.axis-years,
+	.axis-role {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.axis-years-in {
+		grid-column: 1;
+	}
+
+	.axis-text {
+		padding-block: var(--space-lg) var(--space-md);
+	}
+
+	.axis-track {
+		height: var(--space-xl);
+		margin-bottom: var(--space-md);
+	}
+
+	.axis-bar,
+	.axis-role:is(:hover, :focus-visible) .axis-bar {
+		top: 0;
+		height: var(--space-lg);
+	}
+}
+
 /* the gear list: a ledger of label and value */
 .ledger {
 	margin: 0;

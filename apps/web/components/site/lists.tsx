@@ -55,7 +55,7 @@ export function WorkRows({ items }: { items: WorkListItem[] }) {
     margin when the row is pointed at or focused (the css places and shows
     them). the role's page has them large, so here they're pictures in the
     link, not extra names for it */
-function RoleScreens({ slug }: { slug: string }) {
+export function RoleScreens({ slug }: { slug: string }) {
 	const screens = workScreens(slug);
 	if (screens.length === 0) {
 		return null;
