@@ -3400,18 +3400,14 @@ a.outcome:focus-visible .ln {
 	width: 100%;
 }
 
-/* three screens, the middle one a step up, all cut by the mat's foot */
-.case-stage:has(.stage-screens) {
-	padding-bottom: 0;
-}
-
+/* three screens, the middle one a step up. this page is where they're shown
+   whole, so the mat never cuts them */
 .stage-screens {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 280px));
 	gap: var(--space-xl);
 	align-items: start;
 	justify-content: center;
-	max-height: 520px;
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -3554,20 +3550,12 @@ a.outcome:focus-visible .ln {
 	overflow: hidden;
 }
 
-/* a lone screen runs off the foot of its mat */
-.case .shots[data-count="1"] {
-	max-height: 480px;
-	padding-bottom: 0;
-}
-
 .case .spread > .shots {
 	margin-top: var(--space-lg);
 }
 
-.case .shots-wide,
-.case .shots-wide[data-count="1"] {
+.case .shots-wide {
 	grid-template-columns: minmax(0, 1fr);
-	max-height: none;
 	padding: clamp(var(--space-md), 5%, var(--space-2xl));
 }
 
@@ -3637,7 +3625,6 @@ a.outcome:focus-visible .ln {
 		grid-template-columns: repeat(3, 44%);
 		gap: var(--space-md);
 		justify-content: start;
-		max-height: 380px;
 		overflow: auto hidden;
 		scrollbar-width: none;
 	}
@@ -3658,14 +3645,12 @@ a.outcome:focus-visible .ln {
 
 	.case .shots[data-count="1"] {
 		grid-template-columns: minmax(0, 220px);
-		max-height: 360px;
 		margin-top: var(--space-lg);
 	}
 
 	.case .shots-wide,
 	.case .shots-wide[data-count="1"] {
 		grid-template-columns: minmax(0, 1fr);
-		max-height: none;
 		padding: var(--space-md);
 	}
 

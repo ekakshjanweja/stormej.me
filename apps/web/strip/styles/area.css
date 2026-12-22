@@ -215,6 +215,17 @@ dialog.film:not([open]) {
 	transform: rotate(-1.1deg) skewX(-7deg);
 }
 
+/* the narrowest phones: the longest word and its tab share the column */
+@media (max-width: 360px) {
+	.s-word {
+		gap: var(--space-sm);
+	}
+
+	.s-word::after {
+		width: var(--space-xl);
+	}
+}
+
 .s-word-mask {
 	display: block;
 	overflow: hidden;

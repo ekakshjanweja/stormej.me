@@ -469,6 +469,44 @@ const checks = [
 			return `${count} cards`;
 		},
 	]),
+	[
+		"strip's four words fit a 320 phone",
+		"/",
+		{ layout: "strip", viewport: { height: 700, width: 320 } },
+		async (page) => {
+			const { column, right } = await page.evaluate(() => ({
+				column: document.querySelector(".s-words").getBoundingClientRect()
+					.right,
+				right: Math.max(
+					...[...document.querySelectorAll(".s-word")].map(
+						(word) => word.getBoundingClientRect().right
+					)
+				),
+			}));
+			must(right <= 320 && right <= column + 1, `${right} of ${column}`);
+			return `end at ${Math.round(right)}`;
+		},
+	],
+	...[390, 640, 1440].map((width) => [
+		`case study screens are whole at ${width}`,
+		"/work/digital-domi",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const { cut, count } = await page
+				.locator(".case :is(.stage-screens, .shots) > li")
+				.evaluateAll((screens) => ({
+					count: screens.length,
+					cut: screens.filter(
+						(screen) =>
+							screen.getBoundingClientRect().bottom >
+							screen.parentElement.getBoundingClientRect().bottom + 1
+					).length,
+				}));
+			must(count > 0, "no screens");
+			must(cut === 0, `${cut} of ${count} cut`);
+			return `${count} screens`;
+		},
+	]),
 	...[905, 940, 1024].map((width) => [
 		`home's post titles are whole at ${width}`,
 		"/",

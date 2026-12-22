@@ -13,7 +13,7 @@ import type { WorkImageAsset } from "@/lib/types/types";
 const PHONE = 1170 / 2532;
 const BEFORE_BRACKET = /\s+(?=\()/;
 
-/** a role's first screens, standing on the opening mat and cut by its foot */
+/** a role's first screens, standing on the opening mat */
 export function StageScreens({
 	images,
 	label,
