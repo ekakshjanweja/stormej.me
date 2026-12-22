@@ -55,7 +55,7 @@ async function check(name, path, options, run) {
 			ok: false,
 		});
 	} finally {
-		await context?.close();
+		await context?.close().catch(() => undefined);
 	}
 }
 
@@ -230,9 +230,12 @@ const checks = [
 		{ layout: "strip" },
 		async (page) => {
 			const seen = [];
-			for (let visit = 0; visit < 4; visit += 1) {
+			for (let visit = 0; visit < 5; visit += 1) {
+				/* the film is picked once the page is live, which it records */
+				await page.evaluate(() => sessionStorage.removeItem("strip:lead"));
 				await page.reload();
-				await page.waitForTimeout(700);
+				await page.waitForFunction(() => sessionStorage.getItem("strip:lead"));
+				await page.waitForTimeout(200);
 				seen.push(await page.locator(".hr-title").innerText());
 			}
 			must(new Set(seen).size > 1, `always ${seen[0]}`);
@@ -409,6 +412,72 @@ const checks = [
 			return "opened the role";
 		},
 	],
+	...[320, 390, 1024, 1440].map((width) => [
+		`the longest name fits its page at ${width}`,
+		"/work/zuai",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const { ledeTop, ledeLeft, right, bottom } = await page.evaluate(() => {
+				const range = document.createRange();
+				range.selectNodeContents(document.querySelector(".case-title"));
+				const name = range.getBoundingClientRect();
+				const lede = document
+					.querySelector(".case-lede")
+					.getBoundingClientRect();
+				return {
+					bottom: name.bottom,
+					ledeLeft: lede.left,
+					ledeTop: lede.top,
+					right: name.right,
+				};
+			});
+			must(right <= width, `it ends at ${right} of ${width}`);
+			must(right <= ledeLeft || bottom <= ledeTop, "it runs into the lede");
+			return `ends at ${Math.round(right)}`;
+		},
+	]),
+	[
+		"a phone gets every picture a desktop does",
+		"/work/bullzeye",
+		{ hasTouch: true, isMobile: true, viewport: PHONE },
+		async (page) => {
+			const shown = () =>
+				page
+					.locator(".case img")
+					.evaluateAll((all) =>
+						all
+							.filter((image) => image.checkVisibility())
+							.map((image) => new URL(image.src).pathname)
+					);
+			for (const slug of ["bullzeye", "digital-domi", "merlin", "zuai"]) {
+				await page.goto(`${ORIGIN}/work/${slug}`);
+				await page.setViewportSize(PHONE);
+				const phone = await shown();
+				await page.setViewportSize(DESKTOP);
+				const desktop = await shown();
+				must(phone.join() === desktop.join(), `${slug} loses a picture`);
+			}
+			return "4 of 4 case studies";
+		},
+	],
+	...[700, 768, 900].map((height) => [
+		`strip's work panel clears the header at ${height}px high`,
+		"/",
+		{ layout: "strip", viewport: { height, width: 1280 } },
+		async (page) => {
+			await page.waitForTimeout(1200);
+			const tops = await page.evaluate(() => ({
+				header: document.querySelector(".nav").getBoundingClientRect().bottom,
+				title: document.querySelector("#glance-title").getBoundingClientRect()
+					.top,
+			}));
+			must(
+				tops.title >= tops.header,
+				`title at ${Math.round(tops.title)}, header ends at ${Math.round(tops.header)}`
+			);
+			return `title at ${Math.round(tops.title)}, header ends at ${Math.round(tops.header)}`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
@@ -430,7 +499,7 @@ const checks = [
 
 const queue = [...checks];
 await Promise.all(
-	Array.from({ length: 5 }, async () => {
+	Array.from({ length: 4 }, async () => {
 		for (let next = queue.shift(); next; next = queue.shift()) {
 			await check(...next);
 		}
