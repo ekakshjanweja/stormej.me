@@ -3,7 +3,12 @@ import { YearGraph, type YearGraphData } from "@/components/home/year-graph";
 import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
 import { Link } from "@/components/site/link";
-import { Paper, PostRows, WorkRows } from "@/components/site/lists";
+import {
+	Paper,
+	PostRows,
+	RoleScreens,
+	WorkRows,
+} from "@/components/site/lists";
 import { TrackedLink } from "@/components/site/tracked-link";
 import type { BlogListItem } from "@/lib/blog";
 import { cal, resume } from "@/lib/constants/links";
@@ -12,6 +17,7 @@ import type { PublicationListItem } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd } from "@/lib/schema";
 import type { Feature } from "@/lib/showcase";
 import type { WorkListItem } from "@/lib/work";
+import { shortWorkName, workYears } from "@/lib/work-format";
 
 export interface ClassicHomeData {
 	contents: ContentsLine[];
@@ -94,22 +100,83 @@ function Hero({ contents }: { contents: ContentsLine[] }) {
 	);
 }
 
+/** the head of a home section that runs the full measure: its mark and a
+    line, then the title with the way to the rest at its far end */
+function SectionHead({
+	href,
+	id,
+	label,
+	more,
+	note,
+	title,
+}: {
+	href: string;
+	id: string;
+	label: string;
+	more: string;
+	note: string;
+	title: string;
+}) {
+	return (
+		<header className="home-head">
+			<div className="home-tag draw">
+				<span className="mark">{label}</span>
+				<p className="note">{note}</p>
+			</div>
+			<h2 className="area-title" id={`${id}-h`}>
+				{title}
+			</h2>
+			<Link className="ln" href={href}>
+				{more}
+			</Link>
+		</header>
+	);
+}
+
+/** the teams as a roll across the page: each name as large as a page title,
+    what it was beside it, the app's screens between the two on hover */
 function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 	return (
-		<AreaSection
-			area="work"
+		<section
+			aria-labelledby="work-h"
+			className="wrap home-section a-work"
+			data-area=""
 			id="work"
-			label="work"
-			note={`${work.count} roles, ${work.firstYear} to now`}
-			title="from flutter intern to founding engineer"
 		>
-			<WorkRows items={work.rows} />
-			<p className="area-more">
-				<Link className="ln" href="/work">
-					all {work.count} roles
-				</Link>
-			</p>
-		</AreaSection>
+			<SectionHead
+				href="/work"
+				id="work"
+				label="work"
+				more={`all ${work.count} roles`}
+				note={`${work.count} roles, ${work.firstYear} to now`}
+				title="from flutter intern to founding engineer"
+			/>
+			{work.rows.length === 0 ? (
+				<WorkRows items={[]} />
+			) : (
+				<ol className="roll">
+					{work.rows.map((item) => (
+						<li key={item.slug}>
+							<Link className="roll-row" href={item.url}>
+								<span className="roll-name">
+									<span className="ln">{shortWorkName(item.title)}</span>
+								</span>
+								<span className="roll-text">
+									<span className="roll-meta">
+										<span>{item.role}</span>
+										<span className="label">
+											{workYears(item.startDate, item.endDate)}
+										</span>
+									</span>
+									<span className="roll-desc">{item.description}</span>
+								</span>
+								<RoleScreens slug={item.slug} />
+							</Link>
+						</li>
+					))}
+				</ol>
+			)}
+		</section>
 	);
 }
 
@@ -135,21 +202,26 @@ function ProjectsArea({ features }: { features: Feature[] }) {
 	);
 }
 
+/** the posts two by two, every one the same */
 function BlogArea({ posts }: { posts: BlogListItem[] }) {
 	return (
-		<AreaSection
-			area="blog"
+		<section
+			aria-label="blog"
+			className="wrap cols home-section home-blog a-blog"
+			data-area=""
 			id="blog"
-			label="blog"
-			note="what broke, and what fixed it"
 		>
-			<PostRows items={posts} />
-			<p className="area-more">
+			<div className="home-blog-side draw">
+				<span className="mark">blog</span>
+				<p className="note">what broke, and what fixed it</p>
 				<Link className="ln" href="/blog">
 					every post
 				</Link>
-			</p>
-		</AreaSection>
+			</div>
+			<div className="home-blog-posts">
+				<PostRows items={posts} />
+			</div>
+		</section>
 	);
 }
 
@@ -174,29 +246,41 @@ function PublicationArea({ paper }: { paper: PublicationListItem | null }) {
 	);
 }
 
+/** who this is, large, beside what he does; the year on github under both
+    at the full measure */
 function AboutArea({ year }: { year: YearGraphData | null }) {
 	return (
-		<AreaSection
-			area="about"
+		<section
+			aria-labelledby="about-h"
+			className="wrap cols home-section home-about a-about"
+			data-area=""
 			id="about"
-			label="about"
-			note="new delhi, ist"
-			title="ekaksh janweja, stormej most places"
 		>
-			<p className="about-text">
-				i work across product, mobile and ai: consumer apps, developer tools,
-				and the odd thing that probably doesn't need to exist but was fun to
-				build.
-			</p>
-			<p className="about-text">
-				the{" "}
-				<Link className="ln" href="/about">
-					longer version
-				</Link>{" "}
-				is on its own page.
-			</p>
-			<YearGraph data={year} />
-		</AreaSection>
+			<div className="home-tag draw">
+				<span className="mark">about</span>
+				<p className="note">new delhi, ist</p>
+			</div>
+			<h2 className="page-title" id="about-h">
+				ekaksh janweja, stormej most places
+			</h2>
+			<div className="home-about-text">
+				<p className="about-text">
+					i work across product, mobile and ai: consumer apps, developer tools,
+					and the odd thing that probably doesn't need to exist but was fun to
+					build.
+				</p>
+				<p className="about-text">
+					the{" "}
+					<Link className="ln" href="/about">
+						longer version
+					</Link>{" "}
+					is on its own page.
+				</p>
+			</div>
+			<div className="home-about-year">
+				<YearGraph data={year} />
+			</div>
+		</section>
 	);
 }
 
