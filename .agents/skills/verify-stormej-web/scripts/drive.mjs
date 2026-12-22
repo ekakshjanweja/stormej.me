@@ -30,7 +30,10 @@ async function open(path, { layout = "classic", ...options } = {}) {
 	if (path !== "/") {
 		await page.goto(ORIGIN + path);
 	}
-	await page.waitForLoadState("networkidle").catch(() => undefined);
+	/* strip's film streams for as long as it plays, so idle may never come */
+	await page
+		.waitForLoadState("networkidle", { timeout: 2500 })
+		.catch(() => undefined);
 	return { context, page };
 }
 
