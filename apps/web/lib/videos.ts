@@ -50,6 +50,11 @@ export function videoThumbnailUrl(id: string): string {
 	return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
 
+/** the frame at full size, 1280 wide, for a video shown large */
+export function videoFrameUrl(id: string): string {
+	return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+}
+
 export function formatVideoDuration(seconds: number): string {
 	const minutes = Math.round(seconds / 60);
 	return `${minutes} min`;

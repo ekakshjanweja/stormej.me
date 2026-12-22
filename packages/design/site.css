@@ -1530,14 +1530,6 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	font-size: var(--text-body);
 }
 
-.rows-compact .row {
-	padding: var(--space-sm) 0;
-}
-
-.rows-compact .row .name {
-	font-size: var(--text-lede);
-}
-
 /* ───────── plates: every screenshot and clip sits on one mount ───────── */
 .plate {
 	position: relative;
@@ -1848,89 +1840,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	font-size: var(--text-small);
 }
 
-/* ───────── trove: pieces of source ───────── */
-.pieces {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space-lg);
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-
-.piece {
-	position: relative;
-	display: grid;
-	grid-template-rows: auto auto 1fr auto;
-	gap: var(--space-sm);
-	height: 100%;
-	padding: var(--space-lg);
-	color: var(--ink);
-	text-decoration: none;
-	background: var(--paper-2);
-	border-radius: var(--radius-plate);
-	transition: background-color var(--dur-short) var(--ease-out);
-}
-
-.piece:hover,
-.piece:focus-within {
-	background: var(--paper-3);
-}
-
-.piece-file {
-	display: flex;
-	gap: var(--space-sm);
-	justify-content: space-between;
-	padding-bottom: var(--space-sm);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--ink-3);
-	border-bottom: 1px solid var(--rule);
-}
-
-.piece-path {
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.piece .name {
-	font-family: var(--font-display);
-	font-size: var(--text-h3);
-	line-height: 1.2;
-	letter-spacing: -0.012em;
-}
-
-.piece .name a {
-	color: inherit;
-	text-decoration: none;
-}
-
-.piece .name a::after {
-	position: absolute;
-	inset: 0;
-	content: "";
-	border-radius: var(--radius-plate);
-}
-
-.piece .desc {
-	max-width: 46ch;
-	margin: 0;
-	font-size: var(--text-small);
-	color: var(--ink-2);
-}
-
-.piece:hover .ln,
-.piece:focus-within .ln {
-	text-decoration-color: var(--ink);
-	text-underline-offset: 0.16em;
-}
-
 /* ───────── watch: a strip of films ───────── */
 .films {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: var(--space-xl) var(--space-lg);
 	padding: 0;
 	margin: 0;
@@ -1939,7 +1852,8 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .film {
 	display: grid;
-	gap: var(--space-sm);
+	gap: var(--space-xs);
+	align-content: start;
 	color: var(--ink);
 	text-decoration: none;
 }
@@ -1957,16 +1871,9 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .film-run {
-	position: absolute;
-	right: var(--space-sm);
-	bottom: var(--space-sm);
-	z-index: 3;
-	padding: var(--space-3xs) var(--space-xs);
 	font-family: var(--font-label);
 	font-size: var(--text-label);
-	color: var(--on-plate);
-	background: color-mix(in oklab, var(--plate) 88%, transparent);
-	border-radius: 4px;
+	color: var(--ink-3);
 }
 
 .film .name {
@@ -2309,11 +2216,6 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	.row .side {
 		font-family: var(--font-label);
 		font-size: var(--text-label);
-	}
-
-	.pieces,
-	.films {
-		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.elsewhere {
@@ -4057,6 +3959,229 @@ a.outcome:focus-visible .ln {
 	}
 }
 
+/* ───────── trove: a wall of pieces ───────── */
+.trove-head {
+	display: grid;
+	gap: var(--space-md);
+	justify-items: center;
+	padding-block: var(--space-3xl) var(--space-2xl);
+	text-align: center;
+}
+
+.trove-title {
+	max-width: 14ch;
+	font-size: var(--text-display);
+	line-height: 1;
+}
+
+.trove-head-tag {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+	justify-content: center;
+	order: -1;
+}
+
+.trove-head-tag .note {
+	max-width: none;
+}
+
+.trove-head .post-lede {
+	margin: 0;
+}
+
+.trove-wall {
+	padding-bottom: var(--space-3xl);
+}
+
+.pieces {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-xl) var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pieces > li {
+	grid-column: span 4;
+}
+
+.pieces > [data-shape="tall"] {
+	grid-row: span 2;
+	grid-column: span 5;
+}
+
+.pieces > [data-shape="wide"] {
+	grid-column: span 7;
+}
+
+.pieces > [data-shape="half"] {
+	grid-column: span 3;
+}
+
+.pieces > [data-shape="half"]:nth-child(4) {
+	grid-column: span 4;
+}
+
+.piece {
+	display: grid;
+	grid-template-rows: 1fr auto;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--space-sm);
+	align-items: baseline;
+	color: var(--ink);
+	text-decoration: none;
+	border-radius: var(--radius-plate);
+}
+
+.piece-still {
+	grid-column: 1 / -1;
+	align-self: stretch;
+	aspect-ratio: 4 / 3;
+	background: var(--paper-2);
+}
+
+/* the tall one fills its two rows, whatever they come to */
+.pieces > [data-shape="tall"] .piece {
+	height: 100%;
+}
+
+.pieces > [data-shape="tall"] .piece-still {
+	aspect-ratio: auto;
+}
+
+.pieces > [data-shape="tall"] .piece-still > img {
+	position: absolute;
+	inset: 0;
+	object-position: bottom center;
+}
+
+.pieces > [data-shape="wide"] .piece-still {
+	aspect-ratio: 70 / 33;
+}
+
+.pieces > [data-shape="half"] .piece-still {
+	aspect-ratio: 5 / 4;
+}
+
+/* the narrower of the pair stands as high as the other */
+.pieces > [data-shape="half"]:nth-child(3) .piece {
+	height: 100%;
+}
+
+.pieces > [data-shape="half"]:nth-child(3) .piece-still {
+	aspect-ratio: auto;
+}
+
+.piece-still > img {
+	object-position: top center;
+	transition: transform var(--dur-long) var(--ease-out);
+}
+
+.piece:is(:hover, :focus-visible) .piece-still > img {
+	transform: scale(1.02);
+}
+
+.piece .name,
+.piece-line .name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.piece-file {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+/* a narrow tile stacks its name over its file */
+.pieces > [data-shape="half"] .piece-file,
+.pieces > [data-shape="third"] .piece-file {
+	grid-column: 1 / -1;
+	margin-top: calc(-1 * var(--space-xs));
+}
+
+:is(.piece, .piece-line):is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+.piece-lines {
+	padding: 0;
+	margin: var(--space-2xl) 0 0;
+	list-style: none;
+	border-bottom: 1px solid var(--rule);
+}
+
+.piece-line {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto;
+	gap: var(--space-xs) var(--space-lg);
+	align-items: baseline;
+	padding-block: var(--space-lg);
+	color: var(--ink);
+	text-decoration: none;
+	border-top: 1px solid var(--rule);
+}
+
+.piece-line .desc {
+	max-width: 58ch;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+	.trove-head {
+		justify-items: start;
+		padding-top: var(--space-xl);
+		text-align: start;
+	}
+
+	.trove-head-tag {
+		justify-content: start;
+	}
+
+	.pieces {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-xl) var(--space-md);
+	}
+
+	.pieces > :is([data-shape="half"], [data-shape="third"]) {
+		grid-column: span 1;
+	}
+
+	.pieces > [data-shape="half"]:nth-child(4) {
+		grid-column: span 1;
+	}
+
+	.pieces > :is([data-shape="tall"], [data-shape="wide"], :last-child) {
+		grid-row: auto;
+		grid-column: 1 / -1;
+	}
+
+	.pieces > [data-shape="tall"] .piece-still {
+		aspect-ratio: 1;
+	}
+
+	.pieces > [data-shape="half"]:nth-child(3) .piece-still {
+		aspect-ratio: 5 / 4;
+	}
+
+	/* two to a row, there's room for one thing on a line */
+	.piece-file {
+		grid-column: 1 / -1;
+		margin-top: calc(-1 * var(--space-xs));
+	}
+
+	.piece-line {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 /* ───────── home: sections that set their own measure ───────── */
 .home-section {
 	padding-block: var(--space-3xl);
@@ -4267,33 +4392,587 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* the gear list: a ledger of label and value */
-.ledger {
-	margin: 0;
-	border-top: 1px solid var(--rule);
+/* ───────── blog, the index: a front page, then the years ───────── */
+.front {
+	padding-block: var(--space-2xl) var(--space-3xl);
 }
 
-.ledger div {
+/* the page's own name stays small: the newest post is what's set large */
+.front-head {
 	display: grid;
-	grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
-	gap: var(--space-lg);
+	gap: var(--space-xs) var(--space-lg);
 	align-items: baseline;
-	padding: var(--space-md) 0;
-	border-bottom: 1px solid var(--rule);
+	padding-bottom: var(--space-md);
+	border-bottom: 1px solid var(--rule-2);
 }
 
-.ledger dt {
+.front-head .home-tag {
+	grid-column: auto;
+}
+
+.front-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.front-lede {
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+@media (min-width: 901px) {
+	.front-head {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr);
+	}
+
+	.front-lede {
+		text-align: right;
+	}
+}
+
+.headline {
+	display: grid;
+	gap: var(--space-lg);
+	padding-block: var(--space-2xl) var(--space-3xl);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.headline-title {
+	max-width: 19ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	text-decoration-line: underline;
+	text-decoration-thickness: 2px;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.14em;
+	transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.headline:is(:hover, :focus-visible) .headline-title {
+	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+}
+
+.headline:is(:hover, :focus-visible) .go-arrow {
+	transform: translateX(var(--space-2xs));
+}
+
+.headline-line {
+	max-width: 54ch;
+	margin: 0;
+	font-size: var(--text-lede);
+	line-height: 1.5;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+.headline-meta {
+	margin: 0;
 	font-family: var(--font-label);
 	font-size: var(--text-label);
 	color: var(--ink-3);
 }
 
-.ledger dd {
+.post-year {
+	display: grid;
+	gap: var(--space-md) var(--space-lg);
+	padding-block: var(--space-lg) var(--space-2xl);
+	border-top: 1px solid var(--rule-2);
+}
+
+.post-year-n {
 	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-figure);
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
+	line-height: 0.9;
+	letter-spacing: -0.04em;
+}
+
+.post-year .post-lines > li:first-child {
+	border-top: 0;
+}
+
+.post-year .post-lines > li:last-child {
+	border-bottom: 0;
+}
+
+.post-year .post-line {
+	padding-block: var(--space-md);
+}
+
+.post-year .post-line .t {
 	font-family: var(--font-display);
 	font-size: var(--text-h3);
 	line-height: 1.25;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.012em;
+}
+
+@media (min-width: 901px) {
+	.post-year {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+	}
+}
+
+/* ───────── watch: a dark room with one film on, the rest outside ───────── */
+.screening {
+	--ink: var(--on-plate);
+	--ink-2: var(--on-plate);
+	--ink-3: var(--on-plate-2);
+	--focus: var(--on-plate);
+
+	color: var(--ink);
+	background: var(--plate);
+}
+
+.screening-in {
+	display: grid;
+	gap: var(--space-xl);
+	align-items: end;
+	padding-block: var(--space-2xl);
+}
+
+.screening-head {
+	display: grid;
+	gap: var(--space-lg);
+}
+
+.screening-head .post-lede {
+	margin: 0;
+	font-size: var(--text-body);
+}
+
+.film-lead .name {
+	font-size: var(--text-h3);
+}
+
+@media (min-width: 901px) {
+	.screening-in {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		gap: var(--space-2xl);
+		align-items: stretch;
+	}
+
+	/* the words stand at the room's top and foot, the film between them */
+	.screening-head {
+		grid-template-rows: auto 1fr auto;
+	}
+}
+
+.screening-rest {
+	padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+/* ───────── publications: a paper as a poster ───────── */
+.posters {
+	padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.posters-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-xl);
+	align-items: baseline;
+}
+
+.poster {
+	display: grid;
+	gap: var(--space-2xl);
+	padding-top: var(--space-xl);
+}
+
+.poster-figure {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-md) var(--space-xl);
+	align-items: end;
+	justify-content: space-between;
+	margin: 0;
+}
+
+.poster-figure .numeral-n {
+	font-size: var(--text-poster);
+	line-height: 0.8;
+	letter-spacing: -0.05em;
+}
+
+.poster-figure .numeral-cap {
+	max-width: 18ch;
+	margin: 0;
+	text-wrap: balance;
+}
+
+.poster-lead {
+	max-width: 24ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+:is(.poster-lead, .poster .pub-title) a {
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+:is(.poster-lead, .poster .pub-title) a:is(:hover, :focus-visible) {
+	text-decoration-color: var(--ink);
+}
+
+.poster-text {
+	display: grid;
+	gap: var(--space-xl) var(--space-2xl);
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--rule-2);
+}
+
+.poster-line {
+	margin: 0;
+	font-size: var(--text-lede);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.poster .post-facts > :first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+@media (max-width: 900px) {
+	.poster .post-facts,
+	.me-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.poster .post-facts > * {
+		padding-top: 0;
+		border-top: 0;
+	}
+}
+
+@media (min-width: 901px) {
+	.poster-text {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+	}
+}
+
+/* ───────── about: a letter with photos ───────── */
+.me {
+	display: grid;
+	gap: var(--space-3xl);
+	padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.me-head {
+	row-gap: var(--space-xl);
+	align-items: end;
+}
+
+.me-open {
+	display: grid;
+	gap: var(--space-lg);
+}
+
+.me-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.me-line {
+	max-width: 30ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.3;
+	color: var(--ink-2);
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+
+.me-facts {
+	gap: var(--space-lg);
+	margin-top: var(--space-xl);
+}
+
+.me-photo {
+	margin: 0;
+}
+
+.me-photo figcaption {
+	margin-top: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.me-body {
+	row-gap: var(--space-xl);
+	align-items: start;
+}
+
+.me-photos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-md);
+	align-items: end;
+}
+
+.me-letter.prose-hl {
+	padding-top: 0;
+	margin-top: 0;
+	border-top: 0;
+}
+
+.me .year {
+	margin-top: 0;
+}
+
+/* these stand outside the twelve columns a long page gives them */
+.me .post-end {
+	grid-column: auto;
+	padding-top: 0;
+	border-top: 0;
+}
+
+@media (min-width: 901px) {
+	.me-open {
+		grid-column: 1 / span 7;
+	}
+
+	.me-first {
+		grid-column: 9 / span 4;
+	}
+
+	.me-facts {
+		grid-template-columns: auto auto minmax(0, 1fr);
+	}
+
+	/* the photos step down the side of the letter, the second further in */
+	.me-photos {
+		position: sticky;
+		top: calc(var(--header-h) + var(--space-lg));
+		grid-template-columns: minmax(0, 1fr);
+		grid-column: 1 / span 4;
+		gap: var(--space-lg);
+	}
+
+	.me-second {
+		width: 58%;
+	}
+
+	.me-third {
+		width: 72%;
+		margin-left: 28%;
+	}
+
+	.me-letter.prose-hl {
+		grid-column: 6 / -1;
+	}
+}
+
+/* ───────── gear: the desk as a grid of parts ───────── */
+.desk {
+	padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.desk-head .home-tag {
+	flex-wrap: nowrap;
+}
+
+.desk-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-md) var(--space-xl);
+	align-items: end;
+	justify-content: space-between;
+	margin-bottom: var(--space-xl);
+}
+
+/* the lines between the parts are the grid showing through */
+.desk-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1px;
+	margin: 0;
+	overflow: hidden;
+	background: var(--rule-2);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-plate);
+}
+
+.desk-grid > div {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2xl);
+	justify-content: space-between;
+	min-height: 11rem;
+	padding: var(--space-md) var(--space-lg) var(--space-lg);
+	background: var(--paper);
+	transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.desk-grid > div:hover {
+	background: var(--paper-2);
+}
+
+/* the machine it all plugs into, and the hands on it, take two places */
+.desk-grid > :is(:first-child, :last-child) {
+	grid-column: span 2;
+}
+
+.desk-grid dt {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.desk-grid dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+	overflow-wrap: anywhere;
+}
+
+.desk-grid > :first-child dd {
+	font-size: var(--text-h1);
+	line-height: 1.05;
+	letter-spacing: -0.028em;
+}
+
+.desk-grid > :last-child dd {
+	font-size: var(--text-figure);
+	font-variant-numeric: lining-nums;
+	line-height: 0.9;
+	letter-spacing: -0.04em;
+}
+
+@media (max-width: 900px) {
+	.desk-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.desk-grid > div {
+		gap: var(--space-xl);
+		min-height: 8rem;
+		padding: var(--space-md);
+	}
+}
+
+/* ───────── projects, the index: a sentence, three mats, a directory ───────── */
+.made-head {
+	padding-block: var(--space-2xl);
+}
+
+/* the title and what follows it are one running line at one size, told
+   apart by their ink alone */
+.made-line {
+	max-width: 40ch;
+	margin-top: var(--space-lg);
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	line-height: 1.12;
+	color: var(--ink-3);
+	letter-spacing: -0.028em;
+	text-wrap: pretty;
+}
+
+.made-line :is(h1, p) {
+	display: inline;
+	margin: 0;
+	font: inherit;
+}
+
+.made-line h1 {
+	color: var(--ink);
+}
+
+.made-rest {
+	row-gap: var(--space-2xl);
+	padding-block: var(--space-3xl);
+}
+
+.made-rest h2 {
+	padding-bottom: var(--space-sm);
+	font-weight: 400;
+	border-bottom: 1px solid var(--rule-2);
+}
+
+.project-index {
+	display: grid;
+	gap: 0 var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.project-index > li {
+	border-bottom: 1px solid var(--rule);
+}
+
+.project-entry {
+	display: grid;
+	gap: var(--space-2xs);
+	align-content: start;
+	height: 100%;
+	padding-block: var(--space-md);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.project-entry .name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.project-entry .desc {
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+.project-entry:is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+@media (min-width: 901px) {
+	.made-also {
+		grid-column: 1 / span 4;
+	}
+
+	.made-old {
+		grid-column: 5 / -1;
+	}
+
+	.made-old .project-index {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 /* ───────── brand: the mark, its type and colours (/brand) ───────── */
@@ -4700,16 +5379,6 @@ a.outcome:focus-visible .ln {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2xs);
 	}
-}
-
-.papers {
-	display: grid;
-	gap: var(--space-2xl);
-}
-
-.page-section .pub {
-	grid-template-columns: minmax(0, 1fr);
-	align-items: start;
 }
 
 .legal-part h2 {

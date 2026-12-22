@@ -1,7 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { Pieces } from "@/components/site/lists";
-import { PageHead, PageSection } from "@/components/site/page-head";
 import { pageHead } from "@/lib/head";
 import { listTrove } from "@/lib/trove";
 import { TROVE_ENABLED } from "@/lib/trove-config";
@@ -14,16 +13,17 @@ function Trove() {
 	const items = Route.useLoaderData();
 	return (
 		<>
-			<PageHead
-				area="trove"
-				label="trove"
-				lede={description}
-				note="copy them, no package to install"
-				title="flutter pieces, free to take"
-			/>
-			<PageSection area="trove">
+			<header className="wrap trove-head a-trove">
+				<h1 className="page-title trove-title">flutter pieces, free to take</h1>
+				<div className="trove-head-tag draw">
+					<span className="mark">trove</span>
+					<p className="note">copy them, no package to install</p>
+				</div>
+				<p className="post-lede">{description}</p>
+			</header>
+			<section aria-label="pieces" className="wrap trove-wall a-trove">
 				<Pieces items={items} />
-			</PageSection>
+			</section>
 		</>
 	);
 }
