@@ -2,13 +2,10 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import browserCollections from "collections/browser";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
+import { CaseLayout } from "@/components/case-study/case-layout";
 import { getMDXComponents } from "@/components/mdx";
 import { Plate, PlateImage } from "@/components/site/plate";
-import {
-	type PostEnd,
-	type PostFact,
-	PostLayout,
-} from "@/components/site/post-layout";
+import type { PostEnd, PostFact } from "@/components/site/post-layout";
 import { Shots } from "@/components/site/shots";
 import { YouTubeVideo } from "@/components/video-component";
 import { VideoPlayer } from "@/components/video-player";
@@ -171,22 +168,20 @@ const clientLoader =
 			);
 			const showGallery = !fm.inlineGallery && images.length > 0;
 			return (
-				<PostLayout
+				<CaseLayout
 					area="projects"
 					areaHref="/projects"
 					areaLabel="projects"
 					end={end}
 					facts={projectFacts(fm)}
-					head={projectDemo(fm)}
 					lede={fm.description ?? fm.subtitle}
 					meta={[
 						[fm.kind, fm.year].filter(Boolean).join(", ") || null,
 						fm.status ?? null,
 					].filter(Boolean)}
 					notes={fm.highlights}
-					notesTitle="in short"
+					stage={projectDemo(fm)}
 					title={fm.title}
-					titleIsName
 					toc={hasBody ? tocFrom(toc) : []}
 				>
 					{hasBody ? <MDX components={getMDXComponents()} /> : null}
@@ -200,7 +195,7 @@ const clientLoader =
 							/>
 						</section>
 					) : null}
-				</PostLayout>
+				</CaseLayout>
 			);
 		},
 		id: "projects",

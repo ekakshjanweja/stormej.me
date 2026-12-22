@@ -3,11 +3,12 @@ import { createServerFn } from "@tanstack/react-start";
 import browserCollections from "collections/browser";
 import type { ComponentProps, ReactNode } from "react";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
+import { CaseLayout, StageScreens } from "@/components/case-study/case-layout";
 import { getMDXComponents } from "@/components/mdx";
 import { Chapter } from "@/components/mdx/chapter";
 import { HuggingFaceStatsContext } from "@/components/mdx/hugging-face-stat";
 import { Screens } from "@/components/mdx/screens";
-import { type PostEnd, PostLayout } from "@/components/site/post-layout";
+import type { PostEnd } from "@/components/site/post-layout";
 import { Shots } from "@/components/site/shots";
 import { plainFrontmatter } from "@/lib/frontmatter";
 import { pageHead } from "@/lib/head";
@@ -26,6 +27,7 @@ import { tocFrom } from "@/lib/toc";
 import type { WorkImageAsset } from "@/lib/types/types";
 import { getWork, listWork, type WorkFrontmatter } from "@/lib/work";
 import { shortWorkName, workYears } from "@/lib/work-format";
+import { workScreens } from "@/lib/work-screens";
 
 function formatRange(start: Date, end?: Date | null) {
 	const fmt = (d: Date) =>
@@ -39,6 +41,9 @@ function formatRange(start: Date, end?: Date | null) {
 function assetPath(asset: WorkImageAsset) {
 	return typeof asset === "string" ? asset : asset.light;
 }
+
+/* the opening mat holds this many of a role's screens */
+const STAGE_SCREENS = 3;
 
 interface WorkPage {
 	end: PostEnd[];
@@ -85,7 +90,10 @@ const loadWork = createServerFn({ method: "GET" })
 	});
 
 const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
-	component: ({ default: MDX, toc: headings }, { end, fm, huggingFace }) => {
+	component: (
+		{ default: MDX, toc: headings },
+		{ end, fm, huggingFace, slug }
+	) => {
 		const startDate = new Date(fm.startDate);
 		const endDate = fm.endDate ? new Date(fm.endDate) : undefined;
 		const name = shortWorkName(fm.title);
@@ -95,6 +103,17 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 		for (const [i, c] of chapters.entries()) {
 			chapterIndexById.set(c.id, i);
 		}
+
+		/* the opening mat: the two screens the role's row shows, then the next
+		   of its own. none of them is shown again in a chapter */
+		const picked = workScreens(slug).map((screen) => screen.src);
+		const isPicked = new Set(picked.map(assetPath));
+		const stage = [
+			...picked,
+			...(fm.images ?? []).filter((asset) => !isPicked.has(assetPath(asset))),
+		].slice(0, STAGE_SCREENS);
+		const onStage = new Set(stage.map(assetPath));
+		const offStage = (asset: WorkImageAsset) => !onStage.has(assetPath(asset));
 
 		const ChapterWithIndex = (props: {
 			id: string;
@@ -110,7 +129,7 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 					{...props}
 					index={idx}
 					landscape={nav?.landscape}
-					media={nav?.media}
+					media={nav?.media?.filter(offStage)}
 				/>
 			);
 		};
@@ -123,7 +142,7 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 			<Screens
 				{...props}
 				images={props.images?.filter(
-					(asset) => !shownInChapters.has(assetPath(asset))
+					(asset) => offStage(asset) && !shownInChapters.has(assetPath(asset))
 				)}
 				title={props.title ?? name}
 			/>
@@ -151,10 +170,11 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 		].filter((link) => link !== null);
 
 		// without chapters, the job's own screens close the page
-		const images = chapters.length === 0 ? (fm.images ?? []) : [];
+		const images =
+			chapters.length === 0 ? (fm.images ?? []).filter(offStage) : [];
 
 		return (
-			<PostLayout
+			<CaseLayout
 				area="work"
 				areaHref="/work"
 				areaLabel="work"
@@ -199,15 +219,19 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 				].filter((fact) => fact !== null)}
 				lede={fm.challenge ?? fm.overview ?? fm.description}
 				meta={[fm.subtitle ?? null].filter(Boolean)}
+				stage={
+					stage.length > 0 ? (
+						<StageScreens images={stage} label={name} />
+					) : undefined
+				}
 				title={name}
-				titleIsName
 				toc={toc}
 			>
 				<HuggingFaceStatsContext value={huggingFace}>
 					<MDX components={components} />
 				</HuggingFaceStatsContext>
 				{images.length > 0 ? <Shots images={images} label={name} /> : null}
-			</PostLayout>
+			</CaseLayout>
 		);
 	},
 	id: "work",

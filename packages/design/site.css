@@ -3310,6 +3310,368 @@ a.outcome:focus-visible .ln {
 	color: var(--ink-2);
 }
 
+/* ───────── case studies: the page ─────────
+   a role or a project opens across the whole measure and keeps its screens
+   on mats in its area's ink, so it never reads like a blog post */
+.case {
+	--m: var(--c);
+
+	display: grid;
+	gap: var(--space-2xl);
+	padding-top: var(--space-2xl);
+}
+
+.case-head {
+	row-gap: var(--space-lg);
+	align-items: end;
+}
+
+.case-tag {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 1 / -1;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+}
+
+.case-tag .note {
+	max-width: none;
+}
+
+.case-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+/* a name this large needs its descenders on the stroke: off it they are
+   dark on black */
+:is(.case-title, .now-role-name) .hl {
+	padding-bottom: 0.1em;
+	background-size: 100% 100%;
+}
+
+.case-lede {
+	margin: 0;
+}
+
+.case-facts {
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	grid-column: 1 / -1;
+	gap: var(--space-lg);
+	margin-top: var(--space-md);
+}
+
+@media (min-width: 901px) {
+	.case-title {
+		grid-column: 1 / span 7;
+	}
+
+	.case-lede {
+		grid-column: 8 / span 5;
+	}
+}
+
+.case-facts > div {
+	align-content: start;
+}
+
+.case-stage,
+.case .shots {
+	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	border-radius: 14px;
+}
+
+.dark :is(.case-stage, .case .shots) {
+	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
+}
+
+.case-stage {
+	display: grid;
+	justify-items: center;
+	padding: clamp(var(--space-md), 5%, var(--space-2xl));
+	overflow: hidden;
+}
+
+.case-stage > * {
+	width: 100%;
+}
+
+/* three screens, the middle one a step up, all cut by the mat's foot */
+.case-stage:has(.stage-screens) {
+	padding-bottom: 0;
+}
+
+.stage-screens {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 280px));
+	gap: var(--space-xl);
+	align-items: start;
+	justify-content: center;
+	max-height: 520px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.stage-screens > li {
+	margin-top: var(--space-2xl);
+}
+
+.stage-screens > li:nth-child(2) {
+	margin-top: 0;
+}
+
+/* the points worth knowing first, side by side */
+.case-notes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: var(--space-lg);
+	margin-block: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	list-style: none;
+}
+
+.case-notes > li {
+	display: grid;
+	gap: var(--space-xs);
+	align-content: start;
+	padding-top: var(--space-sm);
+	border-top: 1px solid var(--rule);
+}
+
+.case-body {
+	row-gap: var(--space-2xl);
+	padding-top: var(--space-lg);
+}
+
+.case-main {
+	min-width: 0;
+	padding-top: 0;
+	margin-top: 0;
+	border-top: 0;
+}
+
+@media (min-width: 901px) {
+	.case-main {
+		grid-column: 4 / -1;
+	}
+
+	.case .post-end {
+		grid-column: 4 / -1;
+	}
+}
+
+.case .prose-hl > section {
+	margin-top: var(--space-3xl);
+}
+
+.case .prose-hl > :first-child {
+	margin-top: 0;
+}
+
+/* notable and tldr share a row: one in a well, one a plain list */
+.case .lead {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: var(--space-xl);
+	align-items: start;
+}
+
+.case .prose-hl > .lead > * {
+	margin-top: 0;
+}
+
+.case .callout {
+	font-size: var(--text-body);
+	line-height: 1.6;
+}
+
+.case .tldr {
+	padding: var(--space-lg) 0 0;
+	background: none;
+	border-top: 1px solid var(--rule-2);
+	border-radius: 0;
+}
+
+/* a chapter with only words: the title in one column, the words in the
+   next, on a rule */
+.chapter .chapter-head h2 {
+	margin-bottom: 0;
+}
+
+@media (min-width: 901px) {
+	.chapter[data-shape="words"] {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+		gap: var(--space-xl);
+		align-items: start;
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	.chapter[data-shape="words"] > * + * {
+		margin-top: 0;
+	}
+
+	.chapter[data-shape="words"] .chapter-body {
+		font-size: var(--text-body);
+	}
+
+	/* one screen: the words stand beside it */
+	.chapter[data-shape="beside"] {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+		gap: var(--space-md) var(--space-2xl);
+	}
+
+	.chapter[data-shape="beside"] > * + * {
+		margin-top: 0;
+	}
+
+	.chapter[data-shape="beside"] .chapter-head {
+		align-self: end;
+	}
+
+	.chapter[data-shape="beside"] .shots {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+	}
+}
+
+/* screens on a mat, at a size that shows them */
+.case .shots {
+	grid-template-columns: repeat(auto-fit, minmax(0, 270px));
+	gap: var(--space-xl);
+	justify-content: center;
+	padding: var(--space-2xl) var(--space-xl);
+	margin-top: var(--space-xl);
+	overflow: hidden;
+}
+
+/* a lone screen runs off the foot of its mat */
+.case .shots[data-count="1"] {
+	max-height: 480px;
+	padding-bottom: 0;
+	margin-top: 0;
+}
+
+.case .spread > .shots {
+	margin-top: var(--space-lg);
+}
+
+.case .shots-wide,
+.case .shots-wide[data-count="1"] {
+	grid-template-columns: minmax(0, 1fr);
+	max-height: none;
+	padding: clamp(var(--space-md), 5%, var(--space-2xl));
+}
+
+/* what it came to, as large figures in a row */
+.case .outcomes .outcomes-h {
+	margin-bottom: var(--space-lg);
+}
+
+.case .outcomes ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+	gap: var(--space-xl);
+	max-width: none;
+	border-top: 0;
+}
+
+.case .outcomes ul > li {
+	margin: 0;
+	border-bottom: 0;
+}
+
+.case .outcome {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+	height: 100%;
+	padding: var(--space-md) 0 0;
+	border-top: 1px solid var(--rule-2);
+}
+
+.case .outcome-metric {
+	font-size: var(--text-h1);
+	line-height: 1;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+	.case {
+		gap: var(--space-xl);
+		padding-top: var(--space-xl);
+	}
+
+	.case-body .post-side {
+		display: none;
+	}
+
+	.case-notes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.case-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.stage-screens {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-md);
+		max-height: 380px;
+	}
+
+	.stage-screens > li {
+		margin-top: 0;
+	}
+
+	.stage-screens > li:nth-child(2) {
+		margin-top: var(--space-xl);
+	}
+
+	.stage-screens > li:nth-child(3) {
+		display: none;
+	}
+
+	.case .shots {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-md);
+		padding: var(--space-lg);
+	}
+
+	.case .shots[data-count="1"] {
+		grid-template-columns: minmax(0, 220px);
+		max-height: 360px;
+		margin-top: var(--space-lg);
+	}
+
+	.case .shots-wide,
+	.case .shots-wide[data-count="1"] {
+		grid-template-columns: minmax(0, 1fr);
+		max-height: none;
+		padding: var(--space-md);
+	}
+
+	.case .outcomes ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-lg);
+	}
+
+	.case .outcome-metric {
+		font-size: var(--text-h2);
+	}
+}
+
 /* ───────── index pages ───────── */
 .page-head {
 	row-gap: var(--space-md);
