@@ -2905,8 +2905,43 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	background: var(--c, var(--ink-pencil));
 }
 
-.prose-hl :is(.fd-step, [data-accordion]) :is(h3, h4) {
+/* a step's heading and an accordion's label bring their own space: the
+   prose's heading margins would add to it, unevenly */
+.prose-hl .fd-step + .fd-step {
+	margin-top: var(--space-xl);
+}
+
+.prose-hl .fd-step :is(h3, h4),
+.prose-hl h3[data-accordion-value],
+.prose-hl h3[data-accordion-value] + * {
 	margin-top: 0;
+}
+
+/* a diagram wider than its box fades out at the edge it runs past, and
+   says there's more, until it's scrolled to the end */
+.diagram {
+	margin-block: var(--space-lg);
+}
+
+.diagram[data-more] .mermaid-diagram {
+	mask-image: linear-gradient(
+		to right,
+		var(--ink) calc(100% - var(--space-2xl)),
+		transparent
+	);
+}
+
+.diagram-more {
+	display: none;
+	margin-top: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	text-align: right;
+}
+
+.diagram[data-more] .diagram-more {
+	display: block;
 }
 
 .compare {
@@ -4717,7 +4752,8 @@ a.outcome:focus-visible .ln {
 
 .copy-file-head {
 	display: flex;
-	gap: var(--space-sm);
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-sm);
 	align-items: center;
 	padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
 }
@@ -4729,6 +4765,10 @@ a.outcome:focus-visible .ln {
 	font-family: var(--font-mono);
 	font-size: var(--text-label);
 	color: var(--ink);
+	white-space: nowrap;
+}
+
+.copy-file-head .label {
 	white-space: nowrap;
 }
 
