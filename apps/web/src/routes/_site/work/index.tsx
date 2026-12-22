@@ -13,7 +13,9 @@ const loadWork = createServerFn({ method: "GET" }).handler(() => ({
 
 function WorkPage() {
 	const { items, now } = Route.useLoaderData();
-	const first = Math.min(...items.map((item) => item.startDate.getFullYear()));
+	const first = Math.min(
+		...items.map((item) => item.startDate.getUTCFullYear())
+	);
 	return (
 		<>
 			<header className="wrap cols work-head a-work">

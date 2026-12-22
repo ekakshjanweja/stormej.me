@@ -32,7 +32,11 @@ import { workScreens } from "@/lib/work-screens";
 function formatRange(start: Date, end?: Date | null) {
 	const fmt = (d: Date) =>
 		d
-			.toLocaleString("default", { month: "short", year: "numeric" })
+			.toLocaleString("en-US", {
+				month: "short",
+				timeZone: "UTC",
+				year: "numeric",
+			})
 			.toLowerCase();
 	return `${fmt(start)} to ${end ? fmt(end) : "present"}`;
 }
