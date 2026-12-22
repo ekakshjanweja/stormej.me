@@ -3620,6 +3620,13 @@ a.outcome:focus-visible .ln {
 	}
 }
 
+/* the narrowest phones: a long name that can't wrap still ends on screen */
+@media (max-width: 360px) {
+	.case-title {
+		font-size: var(--text-h1);
+	}
+}
+
 @media (max-width: 640px) {
 	.case-facts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4166,7 +4173,10 @@ a.outcome:focus-visible .ln {
 		grid-column: 1 / span 9;
 		padding-right: var(--space-2xl);
 	}
+}
 
+/* two by two only once a column holds the longest title in two lines */
+@media (min-width: 1024px) {
 	.home-blog-posts .post-lines {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

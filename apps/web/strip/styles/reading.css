@@ -81,7 +81,8 @@
 }
 
 /* the card it opens: beside the face, on whichever side has room (set as
-   it's reached for), dropping down, or rising up when the face sits low */
+   it's reached for), dropping down, or rising up when the face sits low.
+   with no room on either side it opens under the face, or over it */
 .face-card {
 	position: absolute;
 	top: -0.25rem;
@@ -129,6 +130,22 @@
 
 .face-spot[data-side="left"][data-lift="up"] .face-card {
 	transform-origin: right bottom;
+}
+
+.face-spot[data-side="none"] .face-card {
+	top: calc(100% + 0.9rem);
+	left: var(--card-left);
+	transform-origin: center top;
+}
+
+.face-spot[data-side="none"][data-lift="up"] .face-card {
+	top: auto;
+	bottom: calc(100% + 0.9rem);
+	transform-origin: center bottom;
+}
+
+.face-spot[data-side="none"] .face-card::before {
+	inset: -1rem 0;
 }
 
 .face-spot:not([data-moving]):hover .face-card,
