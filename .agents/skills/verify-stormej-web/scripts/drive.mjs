@@ -3,7 +3,8 @@
     for each behaviour. exit 1 when any fails.
 
     node .agents/skills/verify-stormej-web/scripts/drive.mjs [shots-dir]
-    WEB_URL  the running build, default http://localhost:3201 */
+    WEB_URL  the running build, default http://localhost:3201
+    ONLY     a comma list of parts of check names, to run a few */
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -598,6 +599,75 @@ const checks = [
 			return `title at ${Math.round(tops.title)}, header ends at ${Math.round(tops.header)}`;
 		},
 	]),
+	...["America/Los_Angeles", "Asia/Kolkata"].map((timezoneId) => [
+		`a role's years are the same everywhere, ${timezoneId}`,
+		"/work",
+		{ timezoneId },
+		async (page) => {
+			const errors = [];
+			page.on("pageerror", (error) => errors.push(error.message));
+			await page.goto(`${ORIGIN}/work/team-black-box`);
+			await page.waitForLoadState("networkidle");
+			const when = await page.locator(".case-facts").innerText();
+			must(when.includes("jan 2023 to jun 2023"), when);
+			await page.goto(`${ORIGIN}/work`);
+			await page.waitForLoadState("networkidle");
+			const roles = await page.locator(".axis-meta").allInnerTexts();
+			must(roles.includes("mobile intern, 2023"), roles.join("; "));
+			must(errors.length === 0, errors.join("; ").slice(0, 120));
+			return "2023, no hydration error";
+		},
+	]),
+	...[320, 390, 768, 1440].map((width) => [
+		`the waiting snake is clear of the words at ${width}`,
+		"/work",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			await page.locator(".game-board").scrollIntoViewIfNeeded();
+			await page.waitForTimeout(300);
+			/* everything drawn on the board that isn't its paper, against the
+			   boxes of the button and the hint */
+			const { drawn, covered } = await page.evaluate(() => {
+				const canvas = document.querySelector(".game-board canvas");
+				const {
+					data,
+					height,
+					width: wide,
+				} = canvas
+					.getContext("2d")
+					.getImageData(0, 0, canvas.width, canvas.height);
+				const box = canvas.getBoundingClientRect();
+				const words = [
+					...document.querySelectorAll(".game-veil .btn, .game-hint"),
+				].map((item) => item.getBoundingClientRect());
+				const found = { covered: 0, drawn: 0 };
+				for (let at = 0; at < data.length; at += 4) {
+					const paper =
+						Math.abs(data[at] - data[0]) +
+						Math.abs(data[at + 1] - data[1]) +
+						Math.abs(data[at + 2] - data[2]);
+					if (paper < 12) {
+						continue;
+					}
+					found.drawn += 1;
+					const x = box.left + (((at / 4) % wide) / wide) * box.width;
+					const y = box.top + (Math.floor(at / 4 / wide) / height) * box.height;
+					const hit = words.some(
+						(word) =>
+							x >= word.left &&
+							x <= word.right &&
+							y >= word.top &&
+							y <= word.bottom
+					);
+					found.covered += hit ? 1 : 0;
+				}
+				return found;
+			});
+			must(drawn > 0, "nothing is drawn");
+			must(covered === 0, `${covered} of ${drawn} drawn pixels under words`);
+			return `0 of ${drawn} drawn pixels under words`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
@@ -617,7 +687,13 @@ const checks = [
 	],
 ];
 
-const queue = [...checks];
+const wanted = process.env.ONLY?.split(",");
+const queue = checks.filter(
+	([name]) => !wanted || wanted.some((part) => name.includes(part))
+);
+if (queue.length === 0) {
+	throw new Error(`ONLY matches no check: ${process.env.ONLY}`);
+}
 await Promise.all(
 	Array.from({ length: 4 }, async () => {
 		for (let next = queue.shift(); next; next = queue.shift()) {
