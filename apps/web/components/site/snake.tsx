@@ -21,6 +21,7 @@ const ROWS_WIDE = 9;
 const ROWS_NARROW = 14;
 const NARROW = 640;
 const START_LENGTH = 4;
+const START_FROM_FOOT = 2;
 const START_MS = 125;
 const FASTEST_MS = 70;
 const FASTER_BY_MS = 2;
@@ -96,8 +97,11 @@ function placeFood(body: Point[], cols: number, rows: number): Game["food"] {
 	return { ...spot, ink: randomInk() };
 }
 
+/** a new game waits on a row near the board's foot, its first ink ahead of
+    it on the same row: the words and the button stand in the middle until
+    it starts, and on a phone they reach across the whole board */
 function newGame(cols: number, rows: number): Game {
-	const y = Math.floor(rows / 2);
+	const y = rows - START_FROM_FOOT;
 	const head = Math.min(START_LENGTH + 1, cols - 1);
 	const body = Array.from({ length: START_LENGTH }, (_, i) => ({
 		x: head - i,
@@ -107,7 +111,7 @@ function newGame(cols: number, rows: number): Game {
 		body,
 		cols,
 		dir: RIGHT,
-		food: placeFood(body, cols, rows),
+		food: { ...placeFood(body, cols, rows), x: Math.floor(cols / 2), y },
 		inks: body.map(() => null),
 		ms: START_MS,
 		queue: [],
