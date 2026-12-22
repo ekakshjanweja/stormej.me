@@ -412,9 +412,17 @@ const checks = [
 			return "opened the role";
 		},
 	],
-	...[320, 390, 1024, 1440].map((width) => [
-		`the longest name fits its page at ${width}`,
-		"/work/zuai",
+	...[
+		["/work/zuai", 320],
+		["/work/zuai", 390],
+		["/work/zuai", 1024],
+		["/work/zuai", 1440],
+		/* the longest name that is one unbroken line */
+		["/projects/browser-automation", 320],
+		["/projects/browser-automation", 390],
+	].map(([path, width]) => [
+		`a long name fits its page at ${width}, ${path}`,
+		path,
 		{ viewport: { height: 900, width } },
 		async (page) => {
 			const { ledeTop, ledeLeft, right, bottom } = await page.evaluate(() => {
@@ -434,6 +442,47 @@ const checks = [
 			must(right <= width, `it ends at ${right} of ${width}`);
 			must(right <= ledeLeft || bottom <= ledeTop, "it runs into the lede");
 			return `ends at ${Math.round(right)}`;
+		},
+	]),
+	...[390, 640, 768, 1024].map((width) => [
+		`strip's about cards open on screen at ${width}`,
+		"/",
+		{ layout: "strip", viewport: { height: 900, width } },
+		async (page) => {
+			const faces = page.locator(".face-button");
+			await faces.first().waitFor();
+			const count = await faces.count();
+			must(count === 3, `${count} faces, not 3`);
+			for (let index = 0; index < count; index += 1) {
+				await faces.nth(index).focus();
+				const { left, right } = await page
+					.locator(".face-card")
+					.nth(index)
+					.evaluate((card) => {
+						for (const motion of card.getAnimations()) {
+							motion.finish();
+						}
+						return card.getBoundingClientRect();
+					});
+				must(left >= 0 && right <= width, `${left} to ${right} of ${width}`);
+			}
+			return `${count} cards`;
+		},
+	]),
+	...[905, 940, 1024].map((width) => [
+		`home's post titles are whole at ${width}`,
+		"/",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const cut = await page
+				.locator(".home-blog-posts .post-line .t")
+				.evaluateAll((titles) =>
+					titles
+						.filter((title) => title.scrollHeight > title.clientHeight + 1)
+						.map((title) => title.textContent)
+				);
+			must(cut.length === 0, `cut: ${cut.join(", ")}`);
+			return "none cut";
 		},
 	]),
 	[

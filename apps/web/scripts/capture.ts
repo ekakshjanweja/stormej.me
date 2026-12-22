@@ -213,17 +213,31 @@ async function settle(tab: Page, shot: Shot, id: string) {
 	await pause(SETTLE_MS);
 }
 
-/* the site clips sideways overflow, so scrollWidth can't see it until the
-   clip is lifted */
+/* the site clips sideways overflow (strip on its main), so scrollWidth
+   can't see it until the clip is lifted. strip's closed face cards sit past
+   the edge on purpose until they open, so they're left out */
 const spillOf = (tab: Page, width: number) =>
 	tab.evaluate((screen) => {
-		const roots = [document.documentElement, document.body];
+		const roots = [
+			document.documentElement,
+			document.body,
+			...document.querySelectorAll<HTMLElement>("#strip-main"),
+		];
+		const closedCards = document.querySelectorAll<HTMLElement>(
+			".face-spot:not([data-open]) .face-card"
+		);
+		for (const card of closedCards) {
+			card.style.setProperty("display", "none");
+		}
 		for (const root of roots) {
 			root.style.setProperty("overflow-x", "visible", "important");
 		}
 		const spill = document.documentElement.scrollWidth - screen;
 		for (const root of roots) {
 			root.style.removeProperty("overflow-x");
+		}
+		for (const card of closedCards) {
+			card.style.removeProperty("display");
 		}
 		return spill;
 	}, width);
@@ -392,6 +406,12 @@ async function sheet(name: string) {
 
 async function main() {
 	const only = process.env.ONLY?.split(",");
+	const unknown = only?.filter(
+		(name) => !SHOTS.some((shot) => shot.name === name)
+	);
+	if (unknown?.length) {
+		throw new Error(`ONLY names no such shot: "${unknown.join('", "')}"`);
+	}
 	const shots = only ? SHOTS.filter((shot) => only.includes(shot.name)) : SHOTS;
 	if (!only) {
 		/* a full round never keeps a slice of an earlier one */
