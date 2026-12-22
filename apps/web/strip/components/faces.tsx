@@ -30,8 +30,6 @@ export interface Spot {
 	bottom?: string;
 	left?: string;
 	right?: string;
-	/** diameter, in rem */
-	size: number;
 	/** degrees */
 	tilt: number;
 	top?: string;
@@ -43,12 +41,12 @@ const CARD_ROOM_PX = CARD_REM * 16 + 32;
 /* below this far down the screen, a card opens upward */
 const LOWER_HALF = 0.55;
 
-/* small round photos, dropped about the page with no labels. each visit
-   deals them out to a different few of the spots offered, so they never sit
-   in quite the same places. they're picked after mount (a random deal can't
+/* round photos in a loose row with no labels. each visit deals them out to
+   the spots offered in a new order, so they never sit in quite the same
+   places. they're picked after mount (a random deal can't
    be the same on the server), so they appear a beat after the page.
 
-   they stay small. reach for one (hover, focus, or a tap) and, where the
+   reach for one (hover, focus, or a tap) and, where the
    page gives it one, a card opens beside it with something about me. with a
    mouse they can be picked up and thrown somewhere else, too */
 export function Faces({
@@ -164,7 +162,6 @@ function Face({
 			ref={spotRef}
 			style={
 				{
-					"--size": `${spot.size}rem`,
 					"--tilt": `${spot.tilt}deg`,
 					bottom: spot.bottom,
 					left: spot.left,
@@ -189,7 +186,7 @@ function Face({
 						alt=""
 						draggable={false}
 						fill
-						sizes="120px"
+						sizes="(max-width: 640px) 30vw, 200px"
 						src={photo.src}
 					/>
 				</button>

@@ -183,22 +183,36 @@ dialog.film:not([open]) {
 
 /* ─── what i do ──────────────────────────────────────────── */
 
-/* four words in a row. a quiet slash
-   sits in the gap between two words, so the words still read as one line */
+/* four words, each a line of its own as large as the site's figures, ruled
+   off from the next like the entries of an index */
 .s-words {
-	--word-gap: var(--space-2xl);
 	display: grid;
-	grid-template-columns: repeat(4, max-content);
-	gap: var(--space-xl) var(--word-gap);
 	margin-bottom: var(--space-xl);
 	list-style: none;
 }
 
 .s-word {
-	position: relative;
-	display: grid;
-	gap: var(--space-sm);
-	align-content: start;
+	display: flex;
+	gap: var(--space-lg);
+	align-items: center;
+	justify-content: space-between;
+	padding-block: var(--space-2xs);
+	border-top: 1px solid var(--rule);
+}
+
+.s-word:last-child {
+	border-bottom: 1px solid var(--rule);
+}
+
+/* each word's own colour, as a tab at the line's far end */
+.s-word::after {
+	flex: none;
+	width: var(--space-2xl);
+	height: var(--space-lg);
+	content: "";
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transform: rotate(-1.1deg) skewX(-7deg);
 }
 
 .s-word-mask {
@@ -206,15 +220,14 @@ dialog.film:not([open]) {
 	overflow: hidden;
 }
 
-.s-word-mask > span,
-.s-word + .s-word::before {
+.s-word-mask > span {
 	display: block;
 	font-family: var(--font-display);
-	font-size: var(--text-h1);
+	font-size: var(--text-figure);
 	font-weight: 400;
-	line-height: 1.15;
-	/* the site's h1 titles (.post-title) */
-	letter-spacing: -0.028em;
+	line-height: 1.05;
+	/* the site's figures (.numeral-n) */
+	letter-spacing: -0.04em;
 }
 
 /* reach for a word and the site's heading marker (.hl, site.css) draws
@@ -233,25 +246,20 @@ dialog.film:not([open]) {
 	background-size: 100% 88%;
 }
 
-.s-word + .s-word::before {
-	position: absolute;
-	top: 0;
-	left: calc(var(--word-gap) / -2);
-	color: var(--ink-3);
-	content: "/";
-	translate: -50% 0;
+/* the paper on its own grey panel, its figure leading */
+.s-paper {
+	background: var(--paper-2);
 }
 
-/* on a phone the four sit two by two, so no line starts on a slash */
-@media (max-width: 640px) {
-	.s-words {
-		--word-gap: var(--space-xl);
-		grid-template-columns: repeat(2, max-content);
-	}
+.s-paper .pub-title {
+	margin-top: var(--space-2xl);
+}
 
-	.s-word:nth-child(odd)::before {
-		content: none;
-	}
+/* a line's letters hang below it: the box that masks a rising line leaves
+   them room, or their feet are cut flat */
+.s-line-mask {
+	padding-bottom: 0.16em;
+	margin-bottom: -0.16em;
 }
 
 /* ─── work ───────────────────────────────────────────────── */
@@ -405,12 +413,6 @@ dialog.film:not([open]) {
 }
 
 /* ─── about ──────────────────────────────────────────────── */
-
-/* stacked, the faces sit in a row in the margin, under the mark and its
-   line, so they never cover the words (reading.css lays them out) */
-.area-side .faces {
-	margin-top: var(--space-sm);
-}
 
 .s-slogan {
 	max-width: 18ch;
@@ -674,14 +676,6 @@ dialog.film:not([open]) {
 }
 
 @media (max-width: 900px) {
-	/* the margin runs as one line over the body here, so the faces take a
-	   line of their own under it, and their cards open from the gutter */
-	.area-side .faces {
-		grid-row: 2;
-		grid-column: 1 / span 2;
-		margin-top: 0;
-	}
-
 	.s-hero-figure {
 		justify-self: start;
 	}
@@ -747,7 +741,6 @@ dialog.film:not([open]) {
 		grid-column: auto;
 	}
 
-	/* the panel, not the margin, is what the faces scatter across */
 	.sw-track .area-side-in {
 		position: static;
 	}
@@ -784,12 +777,40 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-expert .area-body {
-		width: max-content;
+		width: min(56vw, 50rem);
 	}
 
-	.sw-track .s-word-mask > span,
-	.sw-track .s-word + .s-word::before {
-		font-size: min(var(--text-h1), 7vh);
+	.sw-track .s-word-mask > span {
+		font-size: min(var(--text-figure), 13vh);
+	}
+
+	.sw-track .s-blog .area-body {
+		width: min(52vw, 46rem);
+	}
+
+	.sw-track .s-paper .area-body {
+		width: min(44vw, 38rem);
+	}
+
+	/* the tabs ride over moving panels here, so they get a gutter of paper
+	   for the words to pass behind */
+	.thumbs::before {
+		position: absolute;
+		inset: -100vh auto -100vh 0;
+		z-index: -1;
+		width: var(--space-lg);
+		content: "";
+		background: var(--paper);
+	}
+
+	/* the year's column is a third of the panel: folded in two rows, its
+	   days and months are big enough to read */
+	.sw-track .year-long {
+		display: none;
+	}
+
+	.sw-track .year-folded {
+		display: block;
 	}
 
 	.sw-track .s-work-grid {
