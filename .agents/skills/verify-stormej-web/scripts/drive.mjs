@@ -669,6 +669,78 @@ const checks = [
 		},
 	]),
 	[
+		"the recorder's diagram fits a 390 phone, first visit and after",
+		"/work",
+		{ viewport: PHONE },
+		async (page) => {
+			for (let visit = 0; visit < 4; visit += 1) {
+				await page.goto(`${ORIGIN}/blog/mobile-ar-recorder-end-to-end`);
+				await page.waitForSelector(".mermaid-diagram svg");
+				await page.waitForTimeout(600);
+				const { box, drawn } = await page
+					.locator(".mermaid-diagram")
+					.first()
+					.evaluate((diagram) => ({
+						box: diagram.clientWidth,
+						drawn: diagram.scrollWidth,
+					}));
+				must(drawn <= box, `visit ${visit + 1}: ${drawn}px in ${box}px`);
+			}
+			return "4 of 4 visits";
+		},
+	],
+	...[320, 390, 768].map((width) => [
+		`a post's diagrams fit or say they scroll at ${width}`,
+		"/blog/mobile-ar-recorder-end-to-end",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			await page.waitForSelector(".mermaid-diagram svg");
+			await page.waitForTimeout(500);
+			const found = await page.locator(".mermaid-diagram").evaluateAll((all) =>
+				all.map((box) => ({
+					says: box.parentElement
+						.querySelector(".diagram-more")
+						?.checkVisibility(),
+					wide: box.scrollWidth > box.clientWidth + 1,
+				}))
+			);
+			must(
+				found.every((entry) => Boolean(entry.says) === entry.wide),
+				JSON.stringify(found)
+			);
+			const scrolling = found.filter((entry) => entry.wide).length;
+			return `${found.length} diagrams, ${scrolling} scroll and say so`;
+		},
+	]),
+	...[320, 390, 1440].map((width) => [
+		`install steps have room at ${width}`,
+		"/trove/app-bottom-sheet",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const { cut, gap, rows } = await page.evaluate(() => {
+				const steps = document.querySelectorAll(".fd-step");
+				const text = (node, last) => {
+					const range = document.createRange();
+					range.selectNodeContents(node);
+					const rects = [...range.getClientRects()];
+					return last ? rects.at(-1) : rects[0];
+				};
+				const name = document.querySelector(".copy-file-name");
+				const lines = document.querySelector(".copy-file-head .label");
+				return {
+					cut: name.scrollWidth > name.clientWidth,
+					gap:
+						text(steps[1].querySelector("h3"), false).top -
+						text(steps[0].lastElementChild, true).bottom,
+					rows: lines.getClientRects().length,
+				};
+			});
+			must(gap >= 24, `${Math.round(gap)}px above step 2`);
+			must(!cut && rows === 1, "the file's name or length doesn't fit");
+			return `${Math.round(gap)}px above step 2, the file's name whole`;
+		},
+	]),
+	[
 		"github's error state is designed",
 		"/dev/states",
 		{},
