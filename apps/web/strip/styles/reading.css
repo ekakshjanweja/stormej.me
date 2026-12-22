@@ -133,14 +133,14 @@
 }
 
 .face-spot[data-side="none"] .face-card {
-	top: calc(100% + 0.9rem);
+	top: calc(100% + var(--space-md));
 	left: var(--card-left);
 	transform-origin: center top;
 }
 
 .face-spot[data-side="none"][data-lift="up"] .face-card {
 	top: auto;
-	bottom: calc(100% + 0.9rem);
+	bottom: calc(100% + var(--space-md));
 	transform-origin: center bottom;
 }
 
