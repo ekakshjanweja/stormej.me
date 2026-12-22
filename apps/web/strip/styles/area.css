@@ -803,16 +803,6 @@ dialog.film:not([open]) {
 		background: var(--paper);
 	}
 
-	/* the year's column is a third of the panel: folded in two rows, its
-	   days and months are big enough to read */
-	.sw-track .year-long {
-		display: none;
-	}
-
-	.sw-track .year-folded {
-		display: block;
-	}
-
 	.sw-track .s-work-grid {
 		grid-template-columns: 19rem auto;
 	}
@@ -916,5 +906,20 @@ dialog.film:not([open]) {
 @media (min-width: 1200px) {
 	.colophon {
 		padding-bottom: var(--space-2xl);
+	}
+}
+
+/* sideways, the year's column is a third of the panel: folded in two rows
+   its days and months are big enough to read. a short screen has no room
+   for the second row and keeps the year in one */
+@media (min-width: 1200px) and (min-height: 860px) and (hover: hover) and (
+		pointer: fine
+	) and (prefers-reduced-motion: no-preference) {
+	.sw-track .year-long {
+		display: none;
+	}
+
+	.sw-track .year-folded {
+		display: block;
 	}
 }

@@ -11,6 +11,7 @@ import { Toc, type TocItem } from "@/components/site/toc";
 import type { WorkImageAsset } from "@/lib/types/types";
 
 const PHONE = 1170 / 2532;
+const BEFORE_BRACKET = /\s+(?=\()/;
 
 /** a role's first screens, standing on the opening mat and cut by its foot */
 export function StageScreens({
@@ -71,6 +72,10 @@ export function CaseLayout({
 	title: string;
 	toc: TocItem[];
 }) {
+	/* the marker never wraps, so it takes the name alone: a former name in
+	   brackets follows unmarked, free to drop to the next line */
+	const [name, ...rest] = title.split(BEFORE_BRACKET);
+	const aside = rest.join(" ");
 	return (
 		<article className={`case a-${area}`}>
 			<header className="wrap cols case-head">
@@ -86,7 +91,8 @@ export function CaseLayout({
 					))}
 				</div>
 				<h1 className="case-title">
-					<span className="hl">{title}</span>
+					<span className="hl">{name}</span>
+					{aside ? ` ${aside}` : null}
 				</h1>
 				{lede ? <p className="post-lede case-lede">{lede}</p> : null}
 				{facts.length > 0 ? (

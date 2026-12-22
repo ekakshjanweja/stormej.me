@@ -75,10 +75,16 @@ export function PaperPanel({ paper }: { paper: PublicationListItem | null }) {
 					{paper.title}
 				</PageLink>
 			</h2>
+			<p className="pub-by">{paper.authors.join(", ").toLowerCase()}</p>
 			<p className="pub-links">
 				<PageLink className="ln" href={paper.paperUrl} label="arxiv">
 					read on arxiv
 				</PageLink>
+				{paper.huggingfaceUrl ? (
+					<PageLink className="ln" href={paper.huggingfaceUrl} label="dataset">
+						{paper.huggingface?.[0]?.label ?? "the"} dataset
+					</PageLink>
+				) : null}
 				<PageLink className="ln" href={page} label="publication">
 					the paper, in short
 				</PageLink>
