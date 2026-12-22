@@ -490,6 +490,9 @@ kbd,
 	gap: var(--space-2xs);
 	padding: 0;
 	margin: 0;
+	/* the list is as wide as an open tab and lies over the page: only the
+	   tabs themselves answer to the pointer, never the room they open into */
+	pointer-events: none;
 	list-style: none;
 	transform: translateY(-50%);
 }
@@ -506,6 +509,7 @@ kbd,
 	font-size: var(--text-label);
 	color: var(--on-mark);
 	text-decoration: none;
+	pointer-events: auto;
 	background: var(--c);
 	border-radius: 0 5px 5px 0;
 	transform: translateX(calc(-100% + 8px));
