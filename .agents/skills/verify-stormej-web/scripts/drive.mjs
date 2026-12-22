@@ -469,6 +469,39 @@ const checks = [
 			return `${count} cards`;
 		},
 	]),
+	...["/", "/work"].map((path) => [
+		`the tab index never covers a role's name, ${path}`,
+		path,
+		{ viewport: { height: 800, width: 1280 } },
+		async (page) => {
+			const name = page.locator(".roll-name .ln, .axis-name .ln").first();
+			await name.evaluate((link) =>
+				link.scrollIntoView({ behavior: "instant", block: "center" })
+			);
+			const { height, x, y } = await name.boundingBox();
+			await page.mouse.click(x + 10, y + height / 2);
+			await page.waitForURL("**/work/*", { timeout: 5000 });
+			return "opened the role";
+		},
+	]),
+	[
+		"the tab index opens and answers at the edge",
+		"/work",
+		{ viewport: { height: 800, width: 1280 } },
+		async (page) => {
+			const tab = page.locator(".thumbs a").nth(1);
+			const { height, y } = await tab.boundingBox();
+			await page.mouse.move(24, y + height / 2);
+			await page.waitForFunction(
+				() =>
+					document.querySelectorAll(".thumbs a")[1].getBoundingClientRect()
+						.left === 0
+			);
+			await page.mouse.click(110, y + height / 2);
+			await page.waitForURL("**/projects", { timeout: 5000 });
+			return "opened projects";
+		},
+	],
 	[
 		"strip's four words fit a 320 phone",
 		"/",

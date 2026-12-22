@@ -28,7 +28,8 @@ const { chromium }: typeof import("playwright") = await import(
 type Scheme = "light" | "dark";
 
 interface Shot {
-	/** a console error this page is meant to log, e.g. its own 404 */
+	/** a console error this page is meant to log, e.g. its own 404: matched
+	    against the message and the address it came from */
 	expect?: RegExp;
 	name: string;
 	path: string;
@@ -75,7 +76,7 @@ const SHOTS: Shot[] = [
 	/* no local worker holds the spotify token, so its api answers 503 and
 	   strip hides the panel, which is what it is meant to do */
 	page("home-strip", "/?layout=strip", {
-		expect: /status of 503/,
+		expect: /status of 503.*\/api\/spotify/,
 		sideways: true,
 	}),
 	page("work", "/work"),
@@ -95,11 +96,11 @@ const SHOTS: Shot[] = [
 	page("resume", "/resume", { ready: '.resume-viewer[data-status="ready"]' }),
 	page("privacy", "/privacy"),
 	page("terms", "/terms"),
-	page("vault", "/vault", { expect: /status of (401|503)/ }),
+	page("vault", "/vault", { expect: /status of (401|503).*\/admin\/files/ }),
 	page("dev-states", "/dev/states"),
 	page("dev-sounds", "/dev/sounds"),
 	page("not-found", "/this-page-does-not-exist", {
-		expect: /status of 404/,
+		expect: /status of 404.*\/this-page-does-not-exist/,
 		status: 404,
 	}),
 ];
@@ -153,7 +154,7 @@ function watchErrors(tab: Page, shot: Shot, id: string) {
 	tab.on("pageerror", (error) => record(error.message));
 	tab.on("console", (message) => {
 		if (message.type() === "error") {
-			record(message.text());
+			record(`${message.text()} ${message.location().url}`);
 		}
 	});
 }
