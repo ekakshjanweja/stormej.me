@@ -158,8 +158,39 @@ function watchErrors(tab: Page, shot: Shot, id: string) {
 	});
 }
 
-/* fonts in, lazy images asked for by one walk down the page, then loaded */
-async function settle(tab: Page, shot: Shot) {
+/* every shown picture decoded and set to paint with the frame. a loaded
+   image is still decoded off the main thread, so on a busy machine the
+   shot could be taken with its box empty. answers with the ones that never
+   came */
+const paintImages = (tab: Page) =>
+	tab.evaluate(async (limit) => {
+		const shown = [...document.images].filter((image) =>
+			image.checkVisibility()
+		);
+		const missing = await Promise.all(
+			shown.map(async (image) => {
+				image.loading = "eager";
+				image.decoding = "sync";
+				const late = new Promise((resolve) => setTimeout(resolve, limit));
+				await Promise.race([image.decode().catch(() => undefined), late]);
+				return image.naturalWidth > 0 ? null : image.currentSrc || image.src;
+			})
+		);
+		const posters = [...document.querySelectorAll("video")]
+			.map((video) => video.poster)
+			.filter(Boolean);
+		await Promise.all(
+			posters.map((src) => {
+				const poster = new Image();
+				poster.src = src;
+				return poster.decode().catch(() => undefined);
+			})
+		);
+		return missing.filter((src) => src !== null);
+	}, IDLE_TIMEOUT_MS);
+
+/* fonts in, lazy images asked for by one walk down the page, then painted */
+async function settle(tab: Page, shot: Shot, id: string) {
 	if (shot.ready) {
 		await tab.waitForSelector(shot.ready, { timeout: READY_TIMEOUT_MS });
 	}
@@ -174,15 +205,11 @@ async function settle(tab: Page, shot: Shot) {
 		window.scrollTo({ behavior: "instant", top: 0 });
 	});
 	await tab
-		.waitForFunction(
-			() => [...document.images].every((image) => image.complete),
-			undefined,
-			{ timeout: IDLE_TIMEOUT_MS }
-		)
-		.catch(() => undefined);
-	await tab
 		.waitForLoadState("networkidle", { timeout: IDLE_TIMEOUT_MS })
 		.catch(() => undefined);
+	for (const src of await paintImages(tab)) {
+		report.consoleErrors.push({ error: `image not shown: ${src}`, shot: id });
+	}
 	await pause(SETTLE_MS);
 }
 
@@ -307,7 +334,7 @@ async function shoot(
 		if (got !== want) {
 			report.wrongStatus.push({ got, shot: id, want });
 		}
-		await settle(tab, shot);
+		await settle(tab, shot, id);
 		if (!ride) {
 			const by = await spillOf(tab, width);
 			if (by > 0) {
