@@ -547,7 +547,7 @@ const checks = [
 		{ viewport: { height: 900, width } },
 		async (page) => {
 			const cut = await page
-				.locator(".home-blog-posts .post-line .t")
+				.locator(".home-blog .post-line .t")
 				.evaluateAll((titles) =>
 					titles
 						.filter((title) => title.scrollHeight > title.clientHeight + 1)

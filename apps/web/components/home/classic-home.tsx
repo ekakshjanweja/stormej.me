@@ -202,46 +202,50 @@ function ProjectsArea({ features }: { features: Feature[] }) {
 	);
 }
 
-/** the posts two by two, every one the same */
+/** the posts at the full measure, every one the same: when, what, how long */
 function BlogArea({ posts }: { posts: BlogListItem[] }) {
 	return (
 		<section
-			aria-label="blog"
-			className="wrap cols home-section home-blog a-blog"
+			aria-labelledby="blog-h"
+			className="wrap home-section home-blog a-blog"
 			data-area=""
 			id="blog"
 		>
-			<div className="home-blog-side draw">
-				<span className="mark">blog</span>
-				<p className="note">what broke, and what fixed it</p>
-				<Link className="ln" href="/blog">
-					every post
-				</Link>
-			</div>
-			<div className="home-blog-posts">
-				<PostRows items={posts} />
-			</div>
+			<SectionHead
+				href="/blog"
+				id="blog"
+				label="blog"
+				more="every post"
+				note="what broke, and what fixed it"
+				title="writing"
+			/>
+			<PostRows items={posts} />
 		</section>
 	);
 }
 
+/** the paper on its band: its live figure on the page's left edge, as tall
+    as the title beside it */
 function PublicationArea({ paper }: { paper: PublicationListItem | null }) {
 	if (!paper) {
 		return null;
 	}
 	return (
 		<div className="band">
-			<AreaSection
-				area="publication"
+			<section
+				aria-label="publication"
+				className="wrap home-section home-paper a-publication"
+				data-area=""
 				id="publication"
-				label="publication"
-				note={[paper.venue, paper.year]
-					.filter(Boolean)
-					.join(", ")
-					.toLowerCase()}
 			>
+				<div className="home-tag draw">
+					<span className="mark">publication</span>
+					<p className="note">
+						{[paper.venue, paper.year].filter(Boolean).join(", ").toLowerCase()}
+					</p>
+				</div>
 				<Paper paper={paper} />
-			</AreaSection>
+			</section>
 		</div>
 	);
 }

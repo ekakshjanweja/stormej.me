@@ -4295,68 +4295,64 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* the posts, two by two */
-.home-blog {
-	row-gap: var(--space-lg);
-}
-
-.home-blog-side {
-	display: grid;
-	gap: var(--space-xs);
-	align-content: start;
-	justify-items: start;
-}
-
-.home-blog-side .ln {
-	margin-top: var(--space-md);
-	font-size: var(--text-small);
+/* the posts: the date leads, so the titles share one edge of their own */
+.home-blog .post-line .t {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.012em;
 }
 
 @media (min-width: 901px) {
-	.home-blog-side {
-		grid-row: 1;
-		grid-column: 10 / span 3;
+	.home-blog .post-line {
+		gap: var(--space-lg);
+		padding-block: var(--space-md);
 	}
 
-	.home-blog-posts {
-		grid-column: 1 / span 9;
-		padding-right: var(--space-2xl);
-	}
-}
-
-/* two by two only once a column holds the longest title in two lines */
-@media (min-width: 1024px) {
-	.home-blog-posts .post-lines {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--space-xl);
-	}
-
-	.home-blog-posts .post-lines > li {
-		border-bottom: 0;
-	}
-
-	.home-blog-posts .post-line {
-		flex-direction: column;
-		gap: var(--space-xs);
-		justify-content: space-between;
-		height: 100%;
-		min-height: 9em;
-		padding-block: var(--space-md) var(--space-xl);
-	}
-
-	.home-blog-posts .post-line .t {
-		font-size: var(--text-lede);
-		line-height: 1.4;
-	}
-
-	.home-blog-posts .post-line .m {
+	.home-blog .post-line .m {
+		order: -1;
+		width: 25%;
 		margin-left: 0;
 	}
 
-	.home-blog-posts .post-go {
-		display: none;
+	.home-blog .post-line .t {
+		flex: 1;
 	}
+
+	.home-blog .post-go {
+		position: static;
+		translate: none;
+	}
+}
+
+/* the paper: two halves on the edges the sections around it use */
+.band .home-section {
+	border-top: 0;
+}
+
+.home-paper .pub {
+	margin-top: var(--space-xl);
+}
+
+@media (min-width: 901px) {
+	.home-paper .pub {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-lg);
+	}
+
+	.home-paper .numeral:not(.numeral-quiet) .numeral-n {
+		font-size: var(--text-figure-2x);
+	}
+}
+
+/* the page's last section: the footer brings its own space */
+.home-about.home-section {
+	padding-bottom: 0;
+}
+
+/* the projects close with the same room the sections around them have */
+#projects.area {
+	padding-bottom: var(--space-3xl);
 }
 
 .home-about {
