@@ -1,0 +1,445 @@
+/** biome-ignore-all lint/performance/noAwaitInLoops: a visitor does one thing after another */
+/** drives the built site the way a visitor does and prints pass or fail
+    for each behaviour. exit 1 when any fails.
+
+    node .agents/skills/verify-stormej-web/scripts/drive.mjs [shots-dir]
+    WEB_URL  the running build, default http://localhost:3201 */
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { chromium } from "playwright";
+
+const ORIGIN = process.env.WEB_URL ?? "http://localhost:3201";
+const [, , SHOTS] = process.argv;
+const RESUME = "https://www.stormej.me/files/resume.pdf";
+const ANY_URL = /.*/;
+const DESKTOP = { height: 900, width: 1440 };
+const PHONE = { height: 844, width: 390 };
+const results = [];
+
+const browser = await chromium.launch();
+
+async function open(path, { layout = "classic", ...options } = {}) {
+	const context = await browser.newContext({ viewport: DESKTOP, ...options });
+	await context.route("**/ingest/**", (route) =>
+		route.fulfill({ body: "{}", status: 200 })
+	);
+	await context.routeWebSocket(ANY_URL, () => undefined);
+	const page = await context.newPage();
+	await page.goto(`${ORIGIN}/?layout=${layout}`);
+	if (path !== "/") {
+		await page.goto(ORIGIN + path);
+	}
+	await page.waitForLoadState("networkidle").catch(() => undefined);
+	return { context, page };
+}
+
+async function shot(page, name) {
+	if (SHOTS) {
+		await mkdir(SHOTS, { recursive: true });
+		await page.screenshot({ path: join(SHOTS, `${name}.png`) });
+	}
+}
+
+/** runs one behaviour in its own browser context */
+async function check(name, path, options, run) {
+	let context;
+	try {
+		const opened = await open(path, options);
+		({ context } = opened);
+		const detail = await run(opened.page);
+		results.push({ detail, name, ok: true });
+	} catch (error) {
+		results.push({
+			detail: String(error.message).split("\n")[0],
+			name,
+			ok: false,
+		});
+	} finally {
+		await context?.close();
+	}
+}
+
+function must(value, message) {
+	if (!value) {
+		throw new Error(message);
+	}
+}
+
+const isDark = (page) =>
+	page.evaluate(() => document.documentElement.classList.contains("dark"));
+
+const checks = [
+	[
+		"layout switches to strip and back",
+		"/",
+		{},
+		async (page) => {
+			await page.click('[title="switch to the sideways layout"]');
+			await page.waitForSelector(".hr");
+			await page.click('[title="switch to the stacked layout"]');
+			await page.waitForSelector(".book");
+			return "classic, strip, classic";
+		},
+	],
+	[
+		"theme persists, dark is pitch black",
+		"/work",
+		{ colorScheme: "light" },
+		async (page) => {
+			await page.click(".theme-btn");
+			await page.waitForFunction(() =>
+				document.documentElement.classList.contains("dark")
+			);
+			await page.reload();
+			must(await isDark(page), "light again after a reload");
+			const paper = await page.evaluate(
+				() => getComputedStyle(document.body).backgroundColor
+			);
+			must(paper === "rgb(0, 0, 0)", `paper is ${paper}`);
+			return paper;
+		},
+	],
+	[
+		"three tints switch and persist",
+		"/",
+		{},
+		async (page) => {
+			const papers = new Set();
+			for (const tint of ["neutral", "warm", "cool"]) {
+				await page.selectOption(".tint-select", tint);
+				papers.add(
+					await page.evaluate(
+						() => getComputedStyle(document.body).backgroundColor
+					)
+				);
+			}
+			must(papers.size === 3, `${papers.size} papers for 3 tints`);
+			await page.reload();
+			const saved = await page.evaluate(
+				() => document.documentElement.dataset.tint
+			);
+			must(saved === "cool", `after a reload it is ${saved}`);
+			return [...papers].join(" ");
+		},
+	],
+	[
+		"search finds, and says when it finds nothing",
+		"/",
+		{},
+		async (page) => {
+			await page.keyboard.press("s");
+			const input = page.locator('input[aria-label="search"]');
+			await input.fill("umber");
+			await page.waitForTimeout(900);
+			const found = await page.locator('[aria-label="results"] a').count();
+			must(found > 0, "no result for umber");
+			await shot(page, "search-results");
+			await input.fill("zzqxv");
+			await page.waitForTimeout(900);
+			await shot(page, "search-nothing");
+			const none = await page.locator("dialog[open]").innerText();
+			must(none.includes("zzqxv") || none.includes("nothing"), none);
+			return `${found} results for umber`;
+		},
+	],
+	...["/", "/work"].map((path) => [
+		`work rows show images on hover, ${path}`,
+		path,
+		{},
+		async (page) => {
+			const row = page.locator(".roll-row, .axis-role").nth(1);
+			const preview = row.locator(".row-preview");
+			must(!(await preview.isVisible()), "shown before the hover");
+			await row.hover();
+			await page.waitForTimeout(500);
+			must(await preview.isVisible(), "not shown on hover");
+			return "hidden, then shown";
+		},
+	]),
+	...["classic", "strip"].map((layout) => [
+		`github year and streaks, ${layout}`,
+		"/",
+		{ layout, reducedMotion: "reduce" },
+		async (page) => {
+			const graph = page.locator(".year");
+			must((await graph.count()) === 1, `${await graph.count()} graphs`);
+			const before = await graph.locator(".year-figure").innerText();
+			const streak = await graph.locator(".year-streak").innerText();
+			must(streak.includes("🔥") && streak.includes("🏆"), streak);
+			await graph
+				.locator('.year-pick button[aria-label^="show"]')
+				.first()
+				.click();
+			await page.waitForTimeout(700);
+			const after = await graph.locator(".year-figure").innerText();
+			must(before !== after, "the year did not change");
+			return `${before} -> ${after}`.replaceAll("\n", " ");
+		},
+	]),
+	[
+		"snake plays",
+		"/work",
+		{},
+		async (page) => {
+			const board = page.locator(".game-board");
+			await board.scrollIntoViewIfNeeded();
+			await page.click('button[aria-label="sound"]');
+			await board.getByRole("button", { name: "play" }).click();
+			await page.keyboard.press("ArrowDown");
+			await page.waitForTimeout(400);
+			const status = await board.getAttribute("data-status");
+			must(status === "playing", `status is ${status}`);
+			await shot(page, "snake");
+			return status;
+		},
+	],
+	[
+		"snake is at the foot of every page",
+		"/",
+		{},
+		async (page) => {
+			const paths = ["/", "/work", "/projects", "/blog", "/trove", "/watch"];
+			paths.push("/publications", "/about", "/gear", "/brand", "/resume");
+			for (const path of paths) {
+				await page.goto(ORIGIN + path);
+				must(await page.locator(".game-board").count(), `none on ${path}`);
+			}
+			return `${paths.length} of ${paths.length} pages`;
+		},
+	],
+	[
+		"resume draws the pdf",
+		"/work",
+		{},
+		async (page) => {
+			const pdf = await (await fetch(RESUME)).arrayBuffer();
+			await page.route("**/files/resume.pdf", (route) =>
+				route.fulfill({
+					body: Buffer.from(pdf),
+					contentType: "application/pdf",
+				})
+			);
+			await page.goto(`${ORIGIN}/resume`);
+			await page.waitForSelector(".resume-page canvas");
+			return `${await page.locator(".resume-page canvas").count()} page drawn`;
+		},
+	],
+	[
+		"strip leads with a different film on reload",
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			const seen = [];
+			for (let visit = 0; visit < 4; visit += 1) {
+				await page.reload();
+				await page.waitForTimeout(700);
+				seen.push(await page.locator(".hr-title").innerText());
+			}
+			must(new Set(seen).size > 1, `always ${seen[0]}`);
+			return seen.join(" / ");
+		},
+	],
+	[
+		"strip hides spotify when its api is silent",
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			await page.route("**/api/spotify", (route) => route.abort());
+			await page.reload();
+			await page.waitForTimeout(1200);
+			const panels = await page.locator(".ab-spin:visible").count();
+			must(panels === 0, `${panels} panels`);
+			return "no panel";
+		},
+	],
+	[
+		"strip and classic hold the same posts",
+		"/",
+		{},
+		async (page) => {
+			const titles = () => page.locator(".post-line .t").allInnerTexts();
+			const classic = await titles();
+			await page.goto(`${ORIGIN}/?layout=strip`);
+			const strip = await titles();
+			must(classic.join() === strip.join(), "the lists differ");
+			return `${classic.length} posts in both`;
+		},
+	],
+	[
+		"home shows umber, burrow, aarthiq, small",
+		"/",
+		{},
+		async (page) => {
+			const cards = page.locator(".features-compact .feature");
+			const names = await cards.locator(".hl").allInnerTexts();
+			must(names.join() === "umber,burrow,aarthiq", names.join());
+			const { width } = await cards.first().boundingBox();
+			must(width < 420, `${width}px wide`);
+			return `${names.join(", ")} at ${Math.round(width)}px`;
+		},
+	],
+	[
+		"home posts are one size, two lines at most",
+		"/",
+		{ isMobile: true, viewport: PHONE },
+		async (page) => {
+			const lines = await page.locator(".post-line .t").evaluateAll((all) =>
+				all.map((title) => {
+					const style = getComputedStyle(title);
+					return {
+						lines: Math.round(
+							title.clientHeight / Number.parseFloat(style.lineHeight)
+						),
+						size: style.fontSize,
+					};
+				})
+			);
+			must(new Set(lines.map(({ size }) => size)).size === 1, "sizes differ");
+			must(
+				lines.every((line) => line.lines <= 2),
+				"over two lines"
+			);
+			return lines.map((line) => line.lines).join(", ");
+		},
+	],
+	[
+		"thumb index is on the left",
+		"/work",
+		{},
+		async (page) => {
+			const box = await page.locator(".thumbs").boundingBox();
+			must(box.x < 10, `x is ${box.x}`);
+			return `x ${box.x}`;
+		},
+	],
+	[
+		"no marker on text that wraps",
+		"/",
+		{ isMobile: true, viewport: PHONE },
+		async (page) => {
+			let marks = 0;
+			for (const path of ["/", "/work", "/work/fpv-labs", "/projects"]) {
+				await page.goto(ORIGIN + path);
+				const all = await page
+					.locator(".hl")
+					.evaluateAll((items) =>
+						items.map((item) => item.getClientRects().length)
+					);
+				must(
+					all.every((rects) => rects <= 1),
+					`a marker wraps on ${path}`
+				);
+				marks += all.length;
+			}
+			return `${marks} markers, none wraps`;
+		},
+	],
+	[
+		"case study shots follow the theme",
+		"/work/fpv-labs",
+		{ colorScheme: "dark" },
+		async (page) => {
+			const shown = () =>
+				page
+					.locator(".stage-screens img:visible")
+					.evaluateAll((all) => all.map((image) => image.src));
+			const dark = await shown();
+			must(
+				dark.every((src) => src.includes("_dark")),
+				dark.join()
+			);
+			await page.click(".theme-btn");
+			await page.waitForTimeout(500);
+			const light = await shown();
+			must(!light.some((src) => src.includes("_dark")), light.join());
+			return `${dark.length} dark, ${light.length} light`;
+		},
+	],
+	...["/", "/blog/mobile-ar-recorder-end-to-end"].map((path) => [
+		`tab shows its focus, ${path}`,
+		path,
+		{},
+		async (page) => {
+			const stops = 14;
+			for (let stop = 0; stop < stops; stop += 1) {
+				await page.keyboard.press("Tab");
+				const seen = await page.evaluate(() => {
+					const { outlineStyle, outlineWidth } = getComputedStyle(
+						document.activeElement
+					);
+					return outlineStyle !== "none" && outlineWidth !== "0px";
+				});
+				must(seen, `stop ${stop + 1} has no outline`);
+			}
+			await shot(page, path === "/" ? "focus-home" : "focus-post");
+			return `${stops} stops`;
+		},
+	]),
+	...["classic", "strip"].map((layout) => [
+		`reduced motion stops the motion, ${layout}`,
+		"/",
+		{ layout, reducedMotion: "reduce" },
+		async (page) => {
+			await page.waitForTimeout(800);
+			const running = await page.evaluate(
+				() =>
+					document
+						.getAnimations()
+						.filter((animation) => animation.playState === "running").length +
+					[...document.querySelectorAll("video")].filter(
+						(video) => !video.paused
+					).length
+			);
+			must(running === 0, `${running} still running`);
+			return "nothing running";
+		},
+	]),
+	[
+		"touch at 390: rows open, nothing needs hover",
+		"/",
+		{ hasTouch: true, isMobile: true, viewport: PHONE },
+		async (page) => {
+			const row = page.locator(".roll-row").first();
+			await row.tap();
+			await page.waitForURL("**/work/bullzeye");
+			const spill = await page.evaluate(
+				() => document.documentElement.scrollWidth - window.innerWidth
+			);
+			must(spill <= 0, `${spill}px too wide`);
+			return "opened the role";
+		},
+	],
+	[
+		"github's error state is designed",
+		"/dev/states",
+		{},
+		async (page) => {
+			/* the graph's data comes with the page, so a browser can't make it
+			   fail: the states page renders the failure itself */
+			const state = page.locator("section", {
+				hasText: "github didn't answer",
+			});
+			await state.scrollIntoViewIfNeeded();
+			await shot(page, "github-error");
+			const text = await state.locator(".area-body").innerText();
+			must(text.trim().length > 0, "an empty box");
+			return text.replaceAll("\n", " ").slice(0, 90);
+		},
+	],
+];
+
+const queue = [...checks];
+await Promise.all(
+	Array.from({ length: 5 }, async () => {
+		for (let next = queue.shift(); next; next = queue.shift()) {
+			await check(...next);
+		}
+	})
+);
+await browser.close();
+for (const { detail, name, ok } of results) {
+	process.stdout.write(`${ok ? "pass" : "FAIL"}  ${name}: ${detail}\n`);
+}
+const failed = results.filter(({ ok }) => !ok).length;
+process.stdout.write(`${failed} failing of ${results.length} checks\n`);
+process.exitCode = failed ? 1 : 0;
