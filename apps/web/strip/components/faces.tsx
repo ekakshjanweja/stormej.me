@@ -25,16 +25,14 @@ export interface FaceCard {
 /** a photo for a face, and the card it opens, where the page gives one */
 export type FacePhoto = Portrait & { card?: FaceCard };
 
-/** somewhere a face may land, against the nearest positioned box */
+/** somewhere a face may land, from the corner of the list, in rem */
 export interface Spot {
-	bottom?: string;
-	left?: string;
-	right?: string;
-	/** diameter, in rem */
+	/** diameter */
 	size: number;
 	/** degrees */
 	tilt: number;
-	top?: string;
+	x: number;
+	y: number;
 }
 
 /* a card is this wide (rem, see .face-card), and needs this much room */
@@ -181,10 +179,8 @@ function Face({
 				{
 					"--size": `${spot.size}rem`,
 					"--tilt": `${spot.tilt}deg`,
-					bottom: spot.bottom,
-					left: spot.left,
-					right: spot.right,
-					top: spot.top,
+					left: `${spot.x}rem`,
+					top: `${spot.y}rem`,
 				} as CSSProperties
 			}
 		>

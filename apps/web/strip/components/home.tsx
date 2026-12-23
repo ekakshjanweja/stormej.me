@@ -46,12 +46,12 @@ const END_FACES: FacePhoto[] = [
    spots on a loose three by two grid, never close enough to overlap, and
    each visit deals three of them with their size and tilt */
 const END_SPOTS: Spot[] = [
-	{ left: "0rem", size: 3.75, tilt: -7, top: "0.4rem" },
-	{ left: "4.4rem", size: 3.5, tilt: 6, top: "0rem" },
-	{ left: "8.6rem", size: 3.6, tilt: -4, top: "0.8rem" },
-	{ left: "0.6rem", size: 3.5, tilt: 5, top: "4.9rem" },
-	{ left: "4.8rem", size: 3.75, tilt: -5, top: "4.3rem" },
-	{ left: "8.9rem", size: 3.4, tilt: 8, top: "5.1rem" },
+	{ size: 3.75, tilt: -7, x: 0, y: 0.4 },
+	{ size: 3.5, tilt: 6, x: 4.4, y: 0 },
+	{ size: 3.6, tilt: -4, x: 8.6, y: 0.8 },
+	{ size: 3.5, tilt: 5, x: 0.6, y: 4.9 },
+	{ size: 3.75, tilt: -5, x: 4.8, y: 4.3 },
+	{ size: 3.4, tilt: 8, x: 8.9, y: 5.1 },
 ];
 
 /* what i do: four words, each in a tab colour when it's reached for, and
