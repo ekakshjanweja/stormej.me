@@ -1213,6 +1213,83 @@ const checks = [
 			return "closed";
 		},
 	]),
+	...[
+		["light", 1440],
+		["dark", 1440],
+		["light", 390],
+		["dark", 390],
+	].map(([colorScheme, width]) => [
+		`every picture stands on the one neutral mat, ${colorScheme} at ${width}`,
+		"/",
+		{ colorScheme, viewport: { height: 900, width } },
+		async (page) => {
+			let mats = 0;
+			const wrong = [];
+			for (const path of [
+				...["/?layout=strip", "/?layout=classic", "/work", "/projects"],
+				...["/trove", "/trove/app-button", "/blog", "/work/fpv-labs"],
+				...["/work/merlin", "/projects/umber", "/projects/burrow"],
+			]) {
+				await page.goto(ORIGIN + path);
+				await page.waitForTimeout(300);
+				const seen = await page.evaluate(() => {
+					const canvas = document.createElement("canvas").getContext("2d", {
+						willReadFrequently: true,
+					});
+					const rgb = (colour) => {
+						canvas.clearRect(0, 0, 1, 1);
+						canvas.fillStyle = colour;
+						canvas.fillRect(0, 0, 1, 1);
+						return [...canvas.getImageData(0, 0, 1, 1).data];
+					};
+					const sheet = document.createElement("i");
+					sheet.style.background = "var(--mat, red)";
+					document.body.append(sheet);
+					const mat = rgb(getComputedStyle(sheet).backgroundColor).join();
+					sheet.remove();
+					const known =
+						".shipped, .feature-mat, .now-role, .piece-still, .case-stage, .shots, .close-ups, .chapter-number, .lead-figure, .demo-stage, .s-shots, .s-logo, .s-builds .hm-feature-media";
+					/* whatever a picture stands on, whether this list knows it or not */
+					const under = [...document.querySelectorAll("main :is(img, video)")]
+						.flatMap((picture) => {
+							const found = [];
+							let box = picture.parentElement;
+							while (box && box.tagName !== "MAIN") {
+								found.push(box);
+								box = box.parentElement;
+							}
+							return found;
+						})
+						.filter((box) => {
+							const [red, green, blue, alpha] = rgb(
+								getComputedStyle(box).backgroundColor
+							);
+							const most = Math.max(red, green, blue);
+							return alpha > 0 && most - Math.min(red, green, blue) > 14;
+						});
+					const boxes = [...document.querySelectorAll(known)].filter((box) => {
+						const [, , , alpha] = rgb(getComputedStyle(box).backgroundColor);
+						return box.offsetWidth > 0 && alpha > 0;
+					});
+					const off = boxes.filter(
+						(box) => rgb(getComputedStyle(box).backgroundColor).join() !== mat
+					);
+					return {
+						mats: boxes.length,
+						off: [...new Set([...off, ...under])].map(
+							(box) =>
+								`${box.className} ${getComputedStyle(box).backgroundColor}`
+						),
+					};
+				});
+				mats += seen.mats;
+				wrong.push(...seen.off.map((box) => `${path} ${box}`));
+			}
+			must(mats > 20, `only ${mats} mats seen`);
+			must(wrong.length === 0, `${wrong.length} not: ${wrong[0]}`);
+			return `${mats} mats`;
+		},
+	]),
 	...["PageDown", "Space"].map((key) => [
 		`${key} turns strip one panel at a time`,
 		"/",

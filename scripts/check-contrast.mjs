@@ -28,7 +28,7 @@ const MARKS = [
 	"watch",
 	"pencil",
 ];
-const PAPERS = ["paper", "paper-2", "paper-3"];
+const PAPERS = ["paper", "paper-2", "paper-3", "mat"];
 
 /* [foreground, background, minimum] */
 const PAIRS = [
