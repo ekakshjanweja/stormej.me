@@ -1,7 +1,6 @@
 import { Features } from "@/components/home/features";
 import { YearGraph, type YearGraphData } from "@/components/home/year-graph";
 import { Clock } from "@/components/site/clock";
-import { Image } from "@/components/site/image";
 import { Link } from "@/components/site/link";
 import {
 	Paper,
@@ -10,6 +9,7 @@ import {
 	WorkRows,
 } from "@/components/site/lists";
 import { Plate, PlateImage } from "@/components/site/plate";
+import { TeamMark } from "@/components/site/team-mark";
 import { TrackedLink } from "@/components/site/tracked-link";
 import type { BlogListItem } from "@/lib/blog";
 import { cal, resume } from "@/lib/constants/links";
@@ -17,7 +17,6 @@ import { type ContentsLine, padCount } from "@/lib/home";
 import type { PublicationListItem } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd } from "@/lib/schema";
 import type { Feature } from "@/lib/showcase";
-import type { WorkLogoAsset } from "@/lib/types/types";
 import type { WorkListItem } from "@/lib/work";
 import { shortWorkName, workYears } from "@/lib/work-format";
 import { workScreens } from "@/lib/work-screens";
@@ -104,48 +103,27 @@ function Hero({ contents }: { contents: ContentsLine[] }) {
 	);
 }
 
-/** a team's own mark, so the list has something of theirs in it at rest */
-function TeamMark({ logo }: { logo?: WorkLogoAsset }) {
-	if (!logo) {
-		return null;
-	}
-	const image = (src: string, className?: string) => (
-		<Image alt="" className={className} height={96} src={src} width={96} />
-	);
-	return (
-		<span aria-hidden="true" className="roll-mark">
-			{typeof logo === "string" ? (
-				image(logo)
-			) : (
-				<>
-					{image(logo.light, "only-light")}
-					{image(logo.dark, "only-dark")}
-				</>
-			)}
-		</span>
-	);
-}
-
 /** the apps the roll below is about, on one mat cut by its foot: the first
     pictures of the page. a team with no screens adds none */
 function Shipped({ rows }: { rows: WorkListItem[] }) {
-	const screens = rows.flatMap((item) =>
-		workScreens(item.slug).map((screen) => ({ ...screen, slug: item.slug }))
-	);
-	if (screens.length === 0) {
+	const teams = rows.filter((item) => workScreens(item.slug).length > 0);
+	if (teams.length === 0) {
 		return null;
 	}
 	return (
 		<ul aria-label="screens from these apps" className="shipped">
-			{screens.map((screen) => (
-				<li key={`${screen.slug}-${screen.caption}`}>
-					<Plate aspect={PHONE}>
-						<PlateImage
-							alt={screen.alt}
-							sizes="(max-width: 900px) 30vw, 180px"
-							src={screen.src}
-						/>
-					</Plate>
+			{teams.map((item) => (
+				<li key={item.slug}>
+					<span className="shipped-name">{shortWorkName(item.title)}</span>
+					{workScreens(item.slug).map((screen) => (
+						<Plate aspect={PHONE} key={screen.caption}>
+							<PlateImage
+								alt={screen.alt}
+								sizes="(max-width: 900px) 30vw, 180px"
+								src={screen.src}
+							/>
+						</Plate>
+					))}
 				</li>
 			))}
 		</ul>
@@ -221,7 +199,9 @@ function ProjectsArea({ features }: { features: Feature[] }) {
 		>
 			<header className="shelf-head draw">
 				<span className="mark">projects</span>
-				<h2 id="projects-h">made on my own</h2>
+				<h2 className="area-title" id="projects-h">
+					made on my own
+				</h2>
 				<p className="note">three here, the rest on the projects page</p>
 				<Link className="ln" href="/projects">
 					every project

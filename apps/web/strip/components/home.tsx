@@ -366,11 +366,6 @@ export function Home({
 				<h2 className="statement" id="outro-title">
 					let's have a chat
 				</h2>
-				<nav aria-label="the five tabs" className="s-sign-off" data-sign-off="">
-					{SIGN_OFF.map((area, step) => (
-						<SignOffStroke area={area} key={area} step={step} />
-					))}
-				</nav>
 				<div className="actions">
 					<Magnetic>
 						<EmailPopover className="btn btn-solid">
@@ -392,6 +387,11 @@ export function Home({
 						</button>
 					</Magnetic>
 				</div>
+				<nav aria-label="the five tabs" className="s-sign-off" data-sign-off="">
+					{SIGN_OFF.map((area, step) => (
+						<SignOffStroke area={area} key={area} step={step} />
+					))}
+				</nav>
 			</StripArea>
 		</div>
 	);

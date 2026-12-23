@@ -579,7 +579,8 @@ kbd,
 	row-gap: var(--space-xl);
 	padding-top: var(--space-2xl);
 	padding-bottom: var(--space-lg);
-	margin-top: var(--space-3xl);
+	/* the page above brings its own room, so this adds only a little */
+	margin-top: var(--space-md);
 	font-size: var(--text-small);
 	color: var(--ink-2);
 	border-top: 1px solid var(--rule);
@@ -587,7 +588,7 @@ kbd,
 
 .colo-mark {
 	display: grid;
-	grid-column: 1 / span 3;
+	grid-column: 1 / span 2;
 	gap: var(--space-sm);
 	align-content: start;
 	justify-items: start;
@@ -603,7 +604,7 @@ kbd,
 }
 
 .colo-index {
-	grid-column: 4 / span 3;
+	grid-column: 3 / span 3;
 }
 
 /* the index in two even columns, so no row is left with a hole */
@@ -653,7 +654,7 @@ kbd,
 }
 
 .colo-elsewhere {
-	grid-column: 7 / span 2;
+	grid-column: 6 / span 1;
 }
 
 .colo-links {
@@ -667,7 +668,7 @@ kbd,
 
 .colo-note {
 	display: grid;
-	grid-column: 9 / span 4;
+	grid-column: 1 / span 6;
 	gap: var(--space-xs);
 	align-content: start;
 }
@@ -801,6 +802,37 @@ kbd,
 	display: grid;
 	grid-column: 1 / -1;
 	gap: var(--space-sm);
+	align-content: start;
+}
+
+/* on a desktop the board fills the foot's right half, beside what there is
+   to read, so a short page isn't mostly foot */
+@media (min-width: 901px) {
+	.colo-mark {
+		grid-row: 1;
+	}
+
+	.colo-note {
+		grid-row: 2;
+	}
+
+	.colo-game {
+		grid-row: 1 / span 2;
+		grid-column: 7 / -1;
+	}
+
+	.colo-elsewhere,
+	.colo-index {
+		grid-row: 1;
+	}
+
+	.colo-note {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs) var(--space-lg);
+		align-items: baseline;
+		align-self: end;
+	}
 }
 
 .game-head {
@@ -938,6 +970,16 @@ kbd,
 
 	.masthead-in {
 		padding-top: var(--space-2xs);
+	}
+}
+
+@media (max-width: 640px) {
+	.colophon {
+		row-gap: var(--space-lg);
+	}
+
+	.colo-index ul {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
@@ -2165,15 +2207,15 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .yt-1 {
-	fill: color-mix(in oklab, var(--ink) 26%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 20%, var(--paper));
 }
 
 .yt-2 {
-	fill: color-mix(in oklab, var(--ink) 46%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 42%, var(--paper));
 }
 
 .yt-3 {
-	fill: color-mix(in oklab, var(--ink) 70%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 68%, var(--paper));
 }
 
 .yt-4 {
@@ -2883,7 +2925,29 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 /* a diagram wider than its box fades out at the edge it runs past, and
    says there's more, until it's scrolled to the end */
 .diagram {
+	padding: var(--space-lg);
 	margin-block: var(--space-lg);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+}
+
+@media (max-width: 640px) {
+	.diagram {
+		padding: 0;
+		border: 0;
+	}
+}
+
+@media (min-width: 641px) {
+	.demo-stage {
+		padding: var(--space-lg);
+		background: color-mix(in oklab, var(--c) 26%, var(--paper));
+		border-radius: 14px;
+	}
+
+	.dark .demo-stage {
+		background: oklch(from var(--c) 0.28 0.05 h);
+	}
 }
 
 .diagram[data-more] .mermaid-diagram {
@@ -3532,6 +3596,13 @@ a.outcome:focus-visible .ln {
 		color-mix(in oklab, var(--plate) 60%, transparent);
 }
 
+@media (max-width: 640px) {
+	/* a mat keeps clear of the words over it */
+	.spread > .close-ups {
+		margin-top: var(--space-lg);
+	}
+}
+
 .close-up > img {
 	position: absolute;
 	top: var(--top);
@@ -3541,6 +3612,19 @@ a.outcome:focus-visible .ln {
 	height: auto;
 	border: 0;
 	border-radius: 0;
+}
+
+/* a phone shows its own part of the picture */
+@media (max-width: 640px) {
+	.close-up {
+		aspect-ratio: var(--phone-shape);
+	}
+
+	.close-up > img {
+		top: var(--phone-top);
+		left: var(--phone-left);
+		width: var(--phone-width);
+	}
 }
 
 /* the tall part at one side, the two wide ones stacked beside it */
@@ -3625,12 +3709,40 @@ a.outcome:focus-visible .ln {
 		border-top: 0;
 	}
 
+	/* one gap over and under every mat */
 	.case-story.prose-hl > .spread {
-		margin-bottom: var(--space-2xl);
+		margin-block: 0 var(--space-xl);
+	}
+
+	/* a spread's words stand in the first column, what they're about in the
+	   second */
+	.case-story.prose-hl > .spread {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	.case-story.prose-hl > .spread .spread-text {
+		display: block;
+		padding-right: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > .spread .spread-text > * {
+		padding: 0;
+		border: 0;
+	}
+
+	.case-story.prose-hl > .spread .spread-text > p {
+		margin-top: var(--space-md);
+	}
+
+	.case-story.prose-hl > .spread > :is(.close-ups, .shots) {
+		margin: 0;
 	}
 
 	.case-story.prose-hl > .close-ups {
-		margin-bottom: var(--space-lg);
+		margin-block: 0 var(--space-xl);
 	}
 }
 
@@ -3674,7 +3786,14 @@ a.outcome:focus-visible .ln {
 	text-wrap: balance;
 }
 
-.chapter > :is(.chapter-number, .chapter-drop) {
+.chapter
+	> :is(
+		.chapter-number,
+		.chapter-drop,
+		.chapter-parts,
+		.chapter-twins,
+		.chapter-steps
+	) {
 	margin-top: var(--space-lg);
 }
 
@@ -3700,11 +3819,100 @@ a.outcome:focus-visible .ln {
 	letter-spacing: -0.03em;
 }
 
+/* a file in parts: the sent ones in ink, the cut where it was picked up */
+.chapter-parts,
+.chapter-twins {
+	display: grid;
+	gap: var(--space-md);
+	margin: 0;
+}
+
+.parts-row {
+	display: grid;
+	grid-template-columns: repeat(24, minmax(0, 1fr));
+	gap: var(--space-3xs);
+}
+
+.parts-row > * {
+	height: var(--space-xl);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--space-3xs);
+}
+
+.parts-row > [data-sent] {
+	background: var(--c);
+	border-color: transparent;
+}
+
+.parts-row > [data-cut] {
+	margin-left: var(--space-sm);
+	box-shadow:
+		calc(-1 * var(--space-xs)) 0 0 -1px var(--paper),
+		calc(-1 * var(--space-xs) - 2px) 0 0 -1px var(--ink);
+}
+
+/* the same ticks twice, the copy a moment behind */
+.twin {
+	display: grid;
+	gap: var(--space-xs);
+}
+
+.twin-ticks {
+	height: var(--space-xl);
+	background: repeating-linear-gradient(
+		to right,
+		var(--ink) 0 2px,
+		transparent 2px 11px,
+		var(--ink) 11px 13px,
+		transparent 13px 29px
+	);
+}
+
+.twin + .twin .twin-ticks {
+	background: repeating-linear-gradient(
+		to right,
+		var(--c) 0 5px,
+		transparent 5px 11px,
+		var(--c) 11px 16px,
+		transparent 16px 29px
+	);
+}
+
+/* the steps, numbered across the page */
+.chapter-steps {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.chapter-steps > li {
+	padding: 0 0 0 var(--space-md);
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	counter-increment: step;
+	border-left: 3px solid var(--c);
+}
+
+.chapter-steps > li::before {
+	display: block;
+	margin-bottom: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	content: counter(step);
+}
+
 /* drawn to scale: the longer bar is the full width */
 .drop-bar {
 	grid-column: 1 / -1;
 	width: calc(var(--share) * 100%);
-	height: var(--space-xl);
+	height: var(--space-lg);
 	background: var(--rule-2);
 	border-radius: var(--radius-swipe);
 }
@@ -3735,27 +3943,56 @@ a.outcome:focus-visible .ln {
 		font-size: var(--text-body);
 	}
 
-	:where(.case)
-		.chapter:is([data-shape="words"], [data-shape="under"])
-		> .chapter-body,
+	:where(.case) .chapter[data-shape="steps"] > .chapter-body,
 	:where(.case)
 		.chapter[data-shape="number"]
 		> :is(.chapter-head, .chapter-body) {
 		grid-column: 2;
 	}
 
-	.case
-		.chapter:is([data-shape="words"], [data-shape="under"])
-		> .chapter-body {
+	.case .chapter[data-shape="steps"] > .chapter-body {
 		grid-row: 1 / span 2;
 	}
 
-	:where(.case) .chapter[data-shape="under"] > .shots {
+	:where(.case) .chapter[data-shape="steps"] > .chapter-steps {
 		grid-column: 1 / -1;
 		margin-top: var(--space-lg);
 	}
 
+	:where(.case) .chapter[data-shape="under"] > .shots {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+	}
+
+	/* only words: they run in two columns under their title */
+	:where(.case)
+		.chapter[data-shape="words"]
+		> :is(.chapter-head, .chapter-body) {
+		grid-column: 1 / -1;
+	}
+
+	:where(.case) .chapter[data-shape="words"] > .chapter-body {
+		max-width: none;
+		padding-right: 0;
+		columns: 2;
+		column-gap: var(--space-2xl);
+	}
+
+	:where(.case) .chapter[data-shape="words"] > .chapter-head {
+		grid-row: 1;
+	}
+
+	:where(.case) .chapter[data-shape="words"] > .chapter-body {
+		grid-row: 2;
+	}
+
+	:where(.case) .chapter[data-shape="words"] > .chapter-body > * {
+		break-inside: avoid;
+	}
+
 	:where(.case) .chapter[data-shape="drop"] > .chapter-drop,
+	:where(.case) .chapter[data-shape="parts"] > .chapter-parts,
+	:where(.case) .chapter[data-shape="twins"] > .chapter-twins,
 	:where(.case) .chapter[data-shape="beside"] > .shots {
 		grid-row: 1 / span 2;
 		grid-column: 2;
@@ -3891,6 +4128,10 @@ a.outcome:focus-visible .ln {
 }
 
 @media (max-width: 640px) {
+	.chapter-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
 	.case-facts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -4104,7 +4345,7 @@ a.outcome:focus-visible .ln {
 .axis {
 	--text-col: 5fr;
 
-	padding-block: var(--space-3xl) var(--space-3xl);
+	padding-block: var(--space-3xl) var(--space-2xl);
 }
 
 .axis-years,
@@ -4189,15 +4430,31 @@ a.outcome:focus-visible .ln {
 	transition: height var(--dur-short) var(--ease-out);
 }
 
-/* the months beside the bar, on whichever side has room */
+/* where the bars say when, the words needn't show it: they still say it to a
+   screen reader, which the bars are hidden from */
+@media (min-width: 901px) {
+	.axis-years-said {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		white-space: nowrap;
+		clip-path: inset(50%);
+	}
+}
+
+/* the months beside the bar, on whichever side has room, on paper of their
+   own so no year's line runs through them */
 .axis-when {
 	position: absolute;
 	top: calc(var(--space-lg) + var(--space-xl) / 2);
 	right: calc((1 - var(--from)) * 100% + var(--space-sm));
+	padding-inline: var(--space-2xs);
 	font-family: var(--font-label);
 	font-size: var(--text-label);
 	color: var(--ink-3);
 	white-space: nowrap;
+	background: var(--paper);
 	translate: 0 -50%;
 }
 
@@ -4392,7 +4649,7 @@ a.outcome:focus-visible .ln {
 }
 
 .trove-wall {
-	padding-bottom: var(--space-3xl);
+	padding-bottom: var(--space-2xl);
 }
 
 .pieces {
@@ -4652,13 +4909,8 @@ a.outcome:focus-visible .ln {
 	margin-bottom: var(--space-lg);
 }
 
-.shelf-head h2 {
+.shelf-head .area-title {
 	margin: 0;
-	font-family: var(--font-display);
-	font-size: var(--text-h3);
-	font-weight: 400;
-	line-height: 1.2;
-	letter-spacing: -0.012em;
 }
 
 .shelf-head .note {
@@ -4674,14 +4926,13 @@ a.outcome:focus-visible .ln {
 	padding-block: var(--space-2xl);
 }
 
-/* the apps on one mat, stepped, all cut by its foot */
+/* the apps on one mat, a named pair a team, all cut by its foot */
 .shipped {
 	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
-	gap: var(--space-lg);
-	align-items: start;
-	height: 340px;
-	padding: var(--space-xl) var(--space-2xl) 0;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-2xl);
+	height: 400px;
+	padding: var(--space-lg) var(--space-2xl) 0;
 	margin: 0 0 var(--space-xl);
 	overflow: hidden;
 	list-style: none;
@@ -4693,29 +4944,48 @@ a.outcome:focus-visible .ln {
 	background: oklch(from var(--ink-work) 0.28 0.05 h);
 }
 
-.shipped > :nth-child(even) {
+.shipped > li {
+	display: grid;
+	grid-template-rows: auto auto;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-md) var(--space-lg);
+	align-content: start;
+	align-items: start;
+}
+
+.shipped-name {
+	grid-column: 1 / -1;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+}
+
+.shipped .plate + .plate {
 	margin-top: var(--space-xl);
 }
 
 @media (max-width: 900px) {
+	/* two in view and the third a swipe away, its edge showing */
 	.shipped {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, 43%);
 		gap: var(--space-md);
-		height: 210px;
-		padding: var(--space-lg) var(--space-lg) 0;
+		height: 320px;
+		padding: var(--space-md) var(--space-md) 0;
+		overflow: auto hidden;
+		scrollbar-width: none;
 	}
 
-	.shipped > :nth-child(even) {
+	.shipped > li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.shipped .plate + .plate {
 		display: none;
-	}
-
-	.shipped > :nth-child(3) {
-		margin-top: var(--space-lg);
 	}
 }
 
 /* a team's mark, the height of its name's capitals and a little over */
-.roll-mark {
+.team-mark {
 	display: inline-grid;
 	place-items: center;
 	width: 0.95em;
@@ -4727,7 +4997,7 @@ a.outcome:focus-visible .ln {
 	border-radius: 22%;
 }
 
-.roll-mark img {
+.team-mark img {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
@@ -4854,6 +5124,12 @@ a.outcome:focus-visible .ln {
 	margin-top: var(--space-xl);
 }
 
+@media (max-width: 900px) {
+	.home-paper .numeral:not(.numeral-quiet) .numeral-n {
+		font-size: var(--text-figure-2x);
+	}
+}
+
 @media (min-width: 901px) {
 	.home-paper .pub {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4865,9 +5141,9 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* the page's last section: the footer brings its own space */
+/* the page's last section */
 .home-about.home-section {
-	padding-bottom: 0;
+	padding-bottom: var(--space-2xl);
 }
 
 .home-about {
@@ -4905,7 +5181,7 @@ a.outcome:focus-visible .ln {
 
 /* ───────── blog, the index: a front page, then the years ───────── */
 .front {
-	padding-block: var(--space-2xl) var(--space-3xl);
+	padding-block: var(--space-2xl);
 }
 
 /* the page's own name stays small: the newest post is what's set large */
@@ -5102,6 +5378,26 @@ a.outcome:focus-visible .ln {
 	}
 }
 
+.post-head > .lead-figure {
+	padding: var(--space-xl);
+}
+
+/* what's looked at runs on past what's read, to the page's right edge: the
+   two columns the words leave, as a share of the seven they take */
+@media (min-width: 1101px) {
+	.post:not(:has(.post-notes))
+		.prose-hl
+		> :is(.diagram, figure.shiki, .not-prose),
+	.post:not(:has(.post-notes)) .post-head > .lead-figure {
+		width: 129.565%;
+		max-width: none;
+	}
+}
+
+:is(.post, .case, .me) {
+	padding-bottom: var(--space-2xl);
+}
+
 /* ───────── watch: a dark room with one film on, the rest outside ───────── */
 .screening {
 	--ink: var(--on-plate);
@@ -5148,12 +5444,12 @@ a.outcome:focus-visible .ln {
 }
 
 .screening-rest {
-	padding-block: var(--space-2xl) var(--space-3xl);
+	padding-block: var(--space-2xl);
 }
 
 /* ───────── publications: a paper as a poster ───────── */
 .posters {
-	padding-block: var(--space-2xl) var(--space-3xl);
+	padding-block: var(--space-2xl);
 }
 
 .posters-head {
@@ -5373,7 +5669,7 @@ a.outcome:focus-visible .ln {
 
 /* ───────── gear: the desk as a grid of parts ───────── */
 .desk {
-	padding-block: var(--space-2xl) var(--space-3xl);
+	padding-block: var(--space-2xl);
 }
 
 .desk-head .home-tag {
@@ -5491,7 +5787,7 @@ a.outcome:focus-visible .ln {
 
 .made-rest {
 	row-gap: var(--space-2xl);
-	padding-block: var(--space-3xl);
+	padding-block: var(--space-3xl) var(--space-2xl);
 }
 
 .made-rest h2 {
@@ -5501,9 +5797,8 @@ a.outcome:focus-visible .ln {
 	border-bottom: 1px solid var(--rule-2);
 }
 
+/* a register: a project to a line, name, what it does, what it is */
 .project-index {
-	display: grid;
-	gap: 0 var(--space-lg);
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -5516,9 +5811,8 @@ a.outcome:focus-visible .ln {
 .project-entry {
 	display: grid;
 	gap: var(--space-2xs);
-	align-content: start;
-	height: 100%;
-	padding-block: var(--space-md);
+	align-items: baseline;
+	padding-block: var(--space-sm);
 	color: var(--ink);
 	text-decoration: none;
 }
@@ -5540,17 +5834,18 @@ a.outcome:focus-visible .ln {
 	text-underline-offset: 0.16em;
 }
 
-@media (min-width: 901px) {
-	.made-also {
-		grid-column: 1 / span 4;
+.made-rest > section {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 641px) {
+	.project-entry {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+		column-gap: var(--space-lg);
 	}
 
-	.made-old {
-		grid-column: 5 / -1;
-	}
-
-	.made-old .project-index {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.project-entry .label {
+		text-align: right;
 	}
 }
 

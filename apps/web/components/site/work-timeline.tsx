@@ -5,6 +5,7 @@ import { shortWorkName, workMonths, workYears } from "@/lib/work-format";
 import { workScreens } from "@/lib/work-screens";
 import { RoleScreens, WorkRows } from "./lists";
 import { Plate, PlateImage } from "./plate";
+import { TeamMark } from "./team-mark";
 
 const PHONE = 1170 / 2532;
 
@@ -136,10 +137,14 @@ export function WorkTimeline({
 								>
 									<span className="axis-text">
 										<span className="axis-name">
+											<TeamMark logo={item.logo} />
 											<span className="ln">{shortWorkName(item.title)}</span>
 										</span>
 										<span className="axis-meta">
-											{item.role}, {workYears(item.startDate, item.endDate)}
+											{item.role}
+											<span className="axis-years-said">
+												, {workYears(item.startDate, item.endDate)}
+											</span>
 										</span>
 										<span className="axis-desc">
 											{item === current ? item.subtitle : item.description}

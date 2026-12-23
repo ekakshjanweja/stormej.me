@@ -38,8 +38,8 @@ const STILLS = new Map<string, TroveStill>([
 	),
 	still("app-dialog", "half", 0.86, "a dialog asking to delete a workout"),
 	still("app-popup", "half", 0.4, "a menu of four actions, open"),
-	still("app-text-field", "third", 0.84, "an email field with a helper line"),
-	still("app-button", "third", 0.84, "a continue button"),
+	still("app-text-field", "third", 0.84, "an empty email field"),
+	still("app-button", "third", 0.44, "a continue button"),
 	still("app-toast", "third", 0.62, "a toast saying changes saved"),
 ]);
 

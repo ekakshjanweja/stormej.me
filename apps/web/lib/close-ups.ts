@@ -8,9 +8,18 @@ interface Picture {
 	width: number;
 }
 
+interface Box {
+	height: number;
+	width: number;
+	x: number;
+	y: number;
+}
+
 export interface CloseUp {
 	alt: string;
-	box: { height: number; width: number; x: number; y: number };
+	box: Box;
+	/** a phone shows less of it, still at a size that reads */
+	phone?: Box;
 	picture: Picture;
 }
 
@@ -41,11 +50,13 @@ const CLOSE_UPS: Record<string, ProjectCloseUps> = {
 				{
 					alt: "the reel in umber's preview, its caption over the shot",
 					box: { height: 542, width: 1396, x: 46, y: 2 },
+					phone: { height: 542, width: 560, x: 465, y: 2 },
 					picture: EDITOR,
 				},
 				{
 					alt: "umber's prompt: ask umber to change anything, e.g. make the hook faster",
 					box: { height: 174, width: 1396, x: 46, y: 1150 },
+					phone: { height: 174, width: 660, x: 46, y: 1150 },
 					picture: EDITOR,
 				},
 			],
@@ -55,6 +66,7 @@ const CLOSE_UPS: Record<string, ProjectCloseUps> = {
 				{
 					alt: "umber's timeline: text, overlays, clips, captions, music, voice and sounds, each on its own row",
 					box: { height: 576, width: 1418, x: 30, y: 558 },
+					phone: { height: 576, width: 776, x: 30, y: 558 },
 					picture: EDITOR,
 				},
 			],

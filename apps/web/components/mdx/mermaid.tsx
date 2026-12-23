@@ -43,7 +43,7 @@ function toRgb(colour: string, context: CanvasRenderingContext2D | null) {
 }
 
 /** the diagram's colours come from the site's own tokens, light or dark */
-function siteThemeVariables() {
+function siteThemeVariables(area: string) {
 	const tokens = getComputedStyle(document.documentElement);
 	const canvas = document.createElement("canvas");
 	canvas.width = 1;
@@ -52,7 +52,11 @@ function siteThemeVariables() {
 	const token = (name: string) =>
 		toRgb(tokens.getPropertyValue(name).trim(), context);
 	const background = token("--background");
-	const card = token("--card");
+	/* the boxes are the area's mat, so a diagram belongs to its page */
+	const card = toRgb(
+		`color-mix(in oklab, ${area || token("--card")} 26%, ${background})`,
+		context
+	);
 	const foreground = token("--foreground");
 	const muted = token("--muted-foreground");
 	return {
@@ -86,6 +90,7 @@ export function Mermaid({ chart }: { chart: string }) {
 	const [phone, setPhone] = useState<boolean | null>(null);
 	/** part of the diagram is past the box's right edge */
 	const [more, setMore] = useState(false);
+	const rootRef = useRef<HTMLDivElement>(null);
 	const boxRef = useRef<HTMLDivElement>(null);
 	const bindRef = useRef<((el: Element) => void) | null>(null);
 
@@ -140,7 +145,11 @@ export function Mermaid({ chart }: { chart: string }) {
 				startOnLoad: false,
 				theme: "base",
 				themeCSS: DIAGRAM_CSS,
-				themeVariables: siteThemeVariables(),
+				themeVariables: siteThemeVariables(
+					rootRef.current
+						? getComputedStyle(rootRef.current).getPropertyValue("--c").trim()
+						: ""
+				),
 			});
 			const result = await mermaid.render(
 				renderId,
@@ -163,12 +172,13 @@ export function Mermaid({ chart }: { chart: string }) {
 		};
 	}, [chart, phone, resolvedTheme, id]);
 
-	if (!svg) {
-		return null;
-	}
-
 	return (
-		<div className="diagram" data-more={more ? "" : undefined}>
+		<div
+			className="diagram"
+			data-more={more ? "" : undefined}
+			hidden={!svg}
+			ref={rootRef}
+		>
 			<div
 				className="mermaid-diagram overflow-x-auto text-foreground [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full"
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: mermaid renders the svg itself; there is no react tree to mount
