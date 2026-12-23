@@ -21,6 +21,53 @@ export interface Screen {
 	light: string;
 }
 
+/** every screen, laid over one another, the shown one up */
+function Screens({
+	ready,
+	screens,
+	shown,
+}: {
+	/** near enough to be seen: the one after the shown one loads too */
+	ready: boolean;
+	screens: Screen[];
+	shown: number;
+}) {
+	return screens.map(({ dark, light }, index) => {
+		const loadFull =
+			index === shown || (ready && index === (shown + 1) % screens.length);
+		const themed = dark !== light;
+		return (
+			<span
+				aria-hidden="true"
+				className="cycle-screen"
+				data-shown={index === shown ? "" : undefined}
+				key={light}
+			>
+				<span className={themed ? "cycle-light" : "cycle-both"}>
+					<ProgressiveImage
+						alt=""
+						fill
+						loadFull={loadFull}
+						sizes={SIZES}
+						src={light}
+					/>
+				</span>
+				{themed ? (
+					<span className="cycle-dark">
+						<ProgressiveImage
+							alt=""
+							fill
+							loadFull={loadFull}
+							sizes={SIZES}
+							src={dark}
+						/>
+					</span>
+				) : null}
+			</span>
+		);
+	});
+}
+
 /* several screens in the space of one: they take turns, each rising
    softly into place as the last fades. the lit dot fills while a screen
    is up and the next one comes when it's full, so it waits while it's off
@@ -90,42 +137,19 @@ export function ShotCycle({
 				ref={frameRef}
 				type="button"
 			>
-				{screens.map(({ dark, light }, index) => {
-					const loadFull =
-						index === shown ||
-						(visible && index === (shown + 1) % screens.length);
-					const themed = dark !== light;
-					return (
-						<span
-							aria-hidden="true"
-							className="cycle-screen"
-							data-shown={index === shown ? "" : undefined}
-							key={light}
-						>
-							<span className={themed ? "cycle-light" : "cycle-both"}>
-								<ProgressiveImage
-									alt=""
-									fill
-									loadFull={loadFull}
-									sizes={SIZES}
-									src={light}
-								/>
-							</span>
-							{themed ? (
-								<span className="cycle-dark">
-									<ProgressiveImage
-										alt=""
-										fill
-										loadFull={loadFull}
-										sizes={SIZES}
-										src={dark}
-									/>
-								</span>
-							) : null}
-						</span>
-					);
-				})}
+				<Screens ready={visible} screens={screens} shown={shown} />
 			</button>
+			{/* the one that comes next, standing beside it where there's room
+			    (sideways, area.css) */}
+			{screens.length > 1 ? (
+				<span aria-hidden="true" className="cycle cycle-next">
+					<Screens
+						ready={visible}
+						screens={screens}
+						shown={(shown + 1) % screens.length}
+					/>
+				</span>
+			) : null}
 			{screens.length > 1 ? (
 				<span
 					className="cycle-dots"

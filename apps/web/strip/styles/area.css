@@ -814,24 +814,34 @@ dialog.film:not([open]) {
 		padding-top: var(--header-h);
 	}
 
-	/* each section is one panel: the margin a narrow column at its left,
-	   the body beside it, the whole thing centred in the screen's height */
+	/* each section is one panel, exactly one screen of the ride: its tag on
+	   the first line, its body in all the height that's left. what's in the
+	   body reaches from the top of it to the foot, each panel in its own way */
 	.sw-track > .wrap {
 		max-width: none;
 		margin-inline: 0;
 	}
 
-	.sw-track > .s-area,
-	.sw-track > .s-intro {
-		grid-template-columns: 9rem auto;
-		column-gap: clamp(2rem, 4vw, 4rem);
-		/* every panel hangs from one line, so the ride reads along it */
-		align-content: start;
-		align-items: start;
-		width: max-content;
-		padding: calc(var(--header-h) + 9vh) clamp(3rem, 6vw, 6rem) 7vh;
+	.sw-track {
+		--edge: max(var(--gutter), (100vw - var(--container)) / 2);
+		--head: calc(var(--header-h) + 5vh);
+		--foot: 9vh;
+	}
+
+	.sw-track > .s-area {
+		position: relative;
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 2.5vh;
+		width: 100vw;
+		height: 100vh;
+		padding: var(--head) var(--edge) var(--foot);
 		border-top: 0;
 		border-left: 1px solid var(--rule);
+	}
+
+	.sw-track > .s-area[data-untagged] {
+		grid-template-rows: minmax(0, 1fr);
 	}
 
 	.sw-track > .s-area > .area-side,
@@ -839,12 +849,15 @@ dialog.film:not([open]) {
 		grid-column: auto;
 	}
 
-	.sw-track > .s-area[data-untagged] {
-		grid-template-columns: auto;
-	}
-
 	.sw-track .area-side-in {
 		position: static;
+		display: flex;
+		gap: var(--space-md);
+		align-items: baseline;
+	}
+
+	.sw-track .area-side-in .note {
+		max-width: none;
 	}
 
 	/* the hero keeps the header's edges: the words on its left edge, the
@@ -855,8 +868,8 @@ dialog.film:not([open]) {
 		align-content: center;
 		align-items: center;
 		width: 100vw;
-		padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
-		border-left: 0;
+		padding: calc(var(--header-h) + 7vh) var(--edge) 7vh;
+		border-top: 0;
 	}
 
 	.sw-track .hero-copy,
@@ -879,20 +892,50 @@ dialog.film:not([open]) {
 		font-size: min(var(--text-display), 10vh);
 	}
 
+	/* four words, a quarter of the height each */
 	.sw-track .s-expert .area-body {
-		width: min(62vw, 56rem);
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.sw-track .s-words {
+		grid-auto-rows: minmax(0, 1fr);
+		margin: 0;
 	}
 
 	.sw-track .s-word-mask > span {
 		font-size: min(var(--text-figure), 13vh);
 	}
 
+	/* the heading at one side, top to foot, and the posts at the other, a
+	   quarter of the height each */
 	.sw-track .s-blog .area-body {
-		width: min(62vw, 58rem);
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		column-gap: var(--space-xl);
+	}
+
+	.sw-track .s-blog .area-title {
+		font-size: var(--text-display);
+		line-height: 1;
+	}
+
+	.sw-track .s-blog .area-more {
+		align-self: end;
+		justify-self: start;
+		margin: 0;
+	}
+
+	.sw-track .s-blog .post-lines {
+		display: grid;
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		grid-auto-rows: minmax(0, 1fr);
 	}
 
 	.sw-track .s-blog .post-line {
-		padding-block: 3.6vh;
+		padding-block: 2vh;
 	}
 
 	.sw-track .s-blog .post-line .t {
@@ -901,12 +944,42 @@ dialog.film:not([open]) {
 		letter-spacing: -0.022em;
 	}
 
+	/* the figure as large as the panel takes it, what it counts along the foot */
 	.sw-track .s-paper .area-body {
-		width: min(50vw, 46rem);
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+		gap: 3vh var(--space-xl);
+	}
+
+	.sw-track .s-paper .numeral {
+		display: flex;
+		grid-column: 1 / -1;
+		gap: var(--space-lg);
+		align-items: end;
+		align-self: center;
+		justify-content: space-between;
 	}
 
 	.sw-track .s-paper .numeral-n {
-		font-size: min(var(--text-figure-2x), 26vh);
+		font-size: min(var(--text-poster), 58vh);
+		line-height: 0.8;
+		letter-spacing: -0.05em;
+	}
+
+	.sw-track .s-paper .numeral-cap {
+		max-width: 16ch;
+	}
+
+	.sw-track .s-paper :is(.pub-title, .pub-by, .pub-links) {
+		align-self: start;
+		margin: 0;
+	}
+
+	.sw-track .s-paper .pub-links {
+		display: grid;
+		gap: var(--space-xs);
+		justify-items: start;
 	}
 
 	/* the tabs ride over moving panels here, so they get a gutter of paper
@@ -920,26 +993,27 @@ dialog.film:not([open]) {
 		background: var(--paper);
 	}
 
-	/* the app stands at the left, as tall as the panel lets it; what the job
-	   was is beside its top, and the teams to pick from beside its foot */
+	/* the job at the left, the teams to pick from at its foot; the app on a
+	   mat that takes the other half, edge to edge */
+	.sw-track > .s-work {
+		padding-right: 58vw;
+	}
+
+	.sw-track .s-work .area-body {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
 	.sw-track .s-work-grid {
-		grid-template-rows: 1fr auto;
-		grid-template-columns: auto 32rem;
-		gap: var(--space-lg) var(--space-2xl);
+		display: flex;
+		flex-direction: column-reverse;
+		gap: var(--space-lg);
+		align-items: stretch;
+		justify-content: space-between;
 	}
 
 	.sw-track .s-work-panel {
-		display: grid;
-		grid-template-rows: subgrid;
-		grid-template-columns: subgrid;
-		grid-row: 1 / span 2;
-		grid-column: 1 / span 2;
-		gap: inherit;
-	}
-
-	.sw-track .s-work-panel .s-shots {
-		grid-row: 1 / span 2;
-		margin-bottom: 0;
+		display: block;
 	}
 
 	.sw-track .s-work-panel .s-process-meta {
@@ -947,10 +1021,7 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-glance-col {
-		z-index: 1;
-		grid-row: 2;
-		grid-column: 2;
-		align-self: end;
+		align-self: stretch;
 	}
 
 	.sw-track .s-logos {
@@ -958,59 +1029,119 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-shots {
-		width: auto;
-		height: min(60vh, 38rem);
-	}
+		--phone: min(19vw, 31vh);
 
-	/* the list hangs from the film's top edge, beside it */
-	.sw-track .s-builds-body {
+		position: absolute;
+		inset: var(--header-h) 0 0 auto;
 		display: flex;
-		gap: var(--space-xl);
-		align-items: flex-start;
+		gap: 4vw;
+		align-items: center;
+		justify-content: center;
+		width: 54vw;
+		aspect-ratio: auto;
+		margin: 0;
+		background: color-mix(in oklab, var(--c) 26%, var(--paper));
 	}
 
-	/* every project's stage is the same width, so switching never changes
-	   how long the strip is */
+	.dark .sw-track .s-shots {
+		background: oklch(from var(--c) 0.28 0.05 h);
+	}
+
+	.sw-track .s-shots > .cycle {
+		flex: none;
+		width: var(--phone);
+		height: auto;
+		aspect-ratio: 1170 / 2532;
+		margin-bottom: 6vh;
+	}
+
+	.sw-track .s-shots > .cycle-next {
+		display: block;
+		margin-top: 6vh;
+		margin-bottom: 0;
+	}
+
+	.sw-track .s-shots > .cycle-dots {
+		top: auto;
+		bottom: 3vh;
+	}
+
+	/* the film as wide as its height allows, and the three to pick from as
+	   three rows of a column as tall */
+	.sw-track .s-builds .area-body {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.sw-track .s-builds-body {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-xl);
+		align-items: stretch;
+	}
+
+	/* every project's stage is the same width, so switching never moves the
+	   list */
 	.sw-track .s-builds .hm-feature {
-		width: calc(50vh * 16 / 9);
+		width: min(60vw, 52vh * 16 / 9);
 	}
 
 	.sw-track .s-builds .hm-feature-frame {
 		width: auto;
-		height: 50vh;
-	}
-
-	.sw-track .s-builds .hm-feature-film {
-		width: 100%;
 		height: auto;
 	}
 
 	.sw-track .s-builds .hm-list {
-		width: 15rem;
+		height: 100%;
 	}
 
-	/* the margin is as wide as the faces scatter in it */
+	.sw-track .s-builds .hm-tabs {
+		flex: 1;
+	}
+
+	.sw-track .s-builds .hm-list-link {
+		flex: 1;
+		gap: var(--space-xs);
+		padding: var(--space-md) 0 0;
+		border-top: 1px solid var(--rule);
+		border-left: 0;
+	}
+
+	.sw-track .s-builds .hm-list-link[aria-selected="true"] {
+		border-top: 3px solid color-mix(in oklab, var(--c) 72%, var(--ink));
+	}
+
+	.sw-track .s-builds .hm-list-name {
+		font-size: var(--text-h2);
+	}
+
+	/* the slogan as large as four words were, and the year along the whole
+	   foot. the margin is as wide as the faces scatter in it */
 	.sw-track > .s-contact {
-		grid-template-columns: 12.5rem auto;
+		grid-template-columns: 14rem minmax(0, 1fr);
+		column-gap: var(--space-lg);
 	}
 
-	/* the slogan, with the year on github beside it */
-	.sw-track .s-contact .area-body {
-		display: grid;
-		grid-template-rows: auto 1fr;
-		grid-template-columns: min(48vw, 42rem) 34rem;
-		column-gap: var(--space-3xl);
+	.sw-track .s-contact .area-side-in {
+		flex-wrap: wrap;
+		row-gap: var(--space-sm);
 	}
 
-	.sw-track .s-contact .area-body > .year {
-		grid-row: 1 / span 2;
-		grid-column: 2;
-		align-self: start;
-		margin-top: 0;
+	.sw-track > .s-contact > .area-body {
+		display: contents;
 	}
 
 	.sw-track .s-contact .statement {
-		font-size: min(var(--text-display), 11vh);
+		font-size: min(var(--text-figure), 12vh);
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+	}
+
+	.sw-track .s-contact .year {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		align-self: end;
+		margin-top: 0;
 	}
 
 	.sw-track .ab-spin {
@@ -1075,63 +1206,56 @@ dialog.film:not([open]) {
 	}
 }
 
-/* sideways, the year's column is a third of the panel: folded in two rows
-   its days and months are big enough to read. a short screen has no room
-   for the second row and keeps the year in one */
-@media (min-width: 1200px) and (min-height: 860px) and (hover: hover) and (
-		pointer: fine
-	) and (prefers-reduced-motion: no-preference) {
-	.sw-track .year-long {
-		display: none;
-	}
-
-	.sw-track .year-folded {
-		display: block;
-	}
-}
-
-/* sideways on a short window: a panel can't be scrolled down to, so each one
-   gives up size until all of it is in view */
+/* sideways on a short window: a panel can't be scrolled down to, so its
+   margins give way first */
 @media (min-width: 1200px) and (min-height: 600px) and (max-height: 820px) and (
 		hover: hover
 	) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.sw-track > .s-area {
-		padding-block: calc(var(--header-h) + 5vh) 5vh;
+	.sw-track {
+		--head: calc(var(--header-h) + 3vh);
+		--foot: 8vh;
 	}
 
 	.sw-track .area-title {
 		margin-bottom: var(--space-md);
 	}
 
-	.sw-track .s-word-mask > span {
-		font-size: min(var(--text-figure), 11vh);
-	}
-
-	.sw-track .s-shots {
-		height: min(54vh, 30rem);
-	}
-
-	.sw-track .s-builds .hm-feature {
-		width: calc(38vh * 16 / 9);
-	}
-
-	.sw-track .s-builds .hm-feature-frame:not(.hm-feature-film) {
-		height: 38vh;
-	}
-
-	.sw-track .s-blog .post-line {
-		padding-block: 1.8vh;
+	.sw-track .s-hero-figure {
+		width: calc(64vh * min(0.9, var(--clip-ratio)));
 	}
 
 	.sw-track .s-blog .post-line .t {
 		font-size: var(--text-h3);
 	}
 
-	.sw-track .s-paper .numeral-n {
-		font-size: min(var(--text-figure-2x), 20vh);
+	.sw-track .s-glance-title {
+		font-size: var(--text-h3);
 	}
 
-	.sw-track .s-paper .pub-title {
-		margin-top: var(--space-lg);
+	.sw-track .s-glance-col {
+		gap: var(--space-sm);
+	}
+
+	.sw-track .s-stats > div {
+		display: flex;
+		gap: var(--space-xs);
+		align-items: baseline;
+	}
+
+	.sw-track .s-stats dd {
+		font-size: var(--text-h3);
+	}
+
+	.sw-track .s-tabs-hint {
+		margin: 0;
+	}
+
+	.sw-track .s-builds .hm-feature {
+		width: min(60vw, 43vh * 16 / 9);
+	}
+
+	/* the year stands under the slogan, clear of the faces */
+	.sw-track .s-contact .year {
+		grid-column: 2;
 	}
 }

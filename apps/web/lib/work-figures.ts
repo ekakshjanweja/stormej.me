@@ -10,7 +10,7 @@ export interface Amount {
 }
 
 export type ChapterFigure =
-	/** what it was and what it became, as two bars drawn to scale */
+	/** one amount against another, as two bars drawn to scale */
 	| { after: Amount; before: Amount; caption: string; kind: "drop" }
 	/** one number that holds a mat on its own */
 	| { caption: string; kind: "number"; value: string }

@@ -512,6 +512,11 @@
 		0 24px 50px -28px color-mix(in oklab, var(--night) 45%, transparent);
 }
 
+/* stacked there's room for one */
+.cycle-next {
+	display: none;
+}
+
 .cycle-screen {
 	position: absolute;
 	inset: 0;

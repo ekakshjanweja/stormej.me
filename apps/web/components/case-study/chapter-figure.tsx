@@ -41,6 +41,7 @@ function Drop({
 	before: Amount;
 	caption: string;
 }) {
+	const largest = Math.max(before.size, after.size);
 	return (
 		<figure className="chapter-drop">
 			<figcaption className="label">{caption}</figcaption>
@@ -51,7 +52,7 @@ function Drop({
 					<span
 						aria-hidden="true"
 						className="drop-bar"
-						style={{ "--share": amount.size / before.size } as CSSProperties}
+						style={{ "--share": amount.size / largest } as CSSProperties}
 					/>
 				</div>
 			))}

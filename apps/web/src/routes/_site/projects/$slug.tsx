@@ -4,6 +4,7 @@ import browserCollections from "collections/browser";
 import type { ComponentProps, ComponentType } from "react";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
 import { CaseLayout } from "@/components/case-study/case-layout";
+import { Figure } from "@/components/case-study/chapter-figure";
 import { CloseUps } from "@/components/case-study/close-up";
 import { Spread } from "@/components/case-study/spread";
 import { getMDXComponents } from "@/components/mdx";
@@ -141,17 +142,28 @@ function componentsFor(slug: string) {
 	const Heading = (base.h3 ?? "h3") as ComponentType<ComponentProps<"h3">>;
 	return getMDXComponents({
 		h3: (props) => {
-			const parts = closeUps.steps[props.id ?? ""];
+			const step = closeUps.steps[props.id ?? ""];
 			return (
 				<>
-					{parts ? <CloseUps parts={parts} /> : null}
+					{step ? (
+						<div className="step-shown">
+							{step.figure ? <Figure figure={step.figure} /> : null}
+							{step.closeUp ? <CloseUps parts={[step.closeUp]} /> : null}
+						</div>
+					) : null}
 					<Heading {...props} />
 				</>
 			);
 		},
-		Spread: (props: ComponentProps<typeof Spread>) => (
-			<Spread {...props} closeUps={closeUps.spreads[props.label]} />
-		),
+		Spread: (props: ComponentProps<typeof Spread>) => {
+			const after = closeUps.after[props.label];
+			return (
+				<>
+					<Spread {...props} closeUps={closeUps.spreads[props.label]} />
+					{after ? <CloseUps parts={after} /> : null}
+				</>
+			);
+		},
 	});
 }
 

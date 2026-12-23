@@ -3654,13 +3654,23 @@ a.outcome:focus-visible .ln {
 	}
 }
 
+/* two parts at one height: each as wide as its own shape */
+@media (min-width: 641px) {
+	.close-ups[data-count="2"] {
+		display: flex;
+	}
+
+	.close-ups[data-count="2"] > .close-up {
+		flex: var(--shape) 1 0;
+	}
+}
+
 /* a project's story has headings, not chapters: each opens a ruled row, its
    name in the first column and its words in the second */
 @media (min-width: 901px) {
-	.case-story,
-	.case-story > .spread .spread-text {
+	.case-story {
 		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		grid-template-columns: repeat(12, minmax(0, 1fr));
 		align-items: stretch;
 		max-width: none;
 	}
@@ -3668,14 +3678,14 @@ a.outcome:focus-visible .ln {
 	/* the prose sets margins by what a paragraph follows; here the rows do */
 	.case-story.prose-hl > *,
 	.case-story.prose-hl > .spread .spread-text > * {
-		grid-column: 2;
+		grid-column: 6 / -1;
 		min-width: 0;
 		margin-block: 0;
 	}
 
 	.case-story.prose-hl > :is(h2, h3),
 	.case-story.prose-hl > .spread .spread-text > h3 {
-		grid-column: 1;
+		grid-column: 1 / span 5;
 		max-width: none;
 		padding-right: var(--space-lg);
 	}
@@ -3709,7 +3719,7 @@ a.outcome:focus-visible .ln {
 		margin-top: var(--space-2xl);
 	}
 
-	.case-story.prose-hl > h2:has(+ h3) {
+	.case-story.prose-hl > h2:has(+ :is(h3, .step, .spread)) {
 		grid-column: 1 / -1;
 		padding-top: 0;
 		border-top: 0;
@@ -3718,6 +3728,11 @@ a.outcome:focus-visible .ln {
 	/* one gap over and under every mat */
 	.case-story.prose-hl > .spread {
 		margin-block: 0 var(--space-xl);
+	}
+
+	.case-story.prose-hl > .spread .spread-text > h3 {
+		font-size: var(--text-h2);
+		line-height: 1.12;
 	}
 
 	/* a spread's words stand in the first column, what they're about in the
@@ -3748,7 +3763,65 @@ a.outcome:focus-visible .ln {
 	}
 
 	.case-story.prose-hl > .close-ups {
-		margin-block: 0 var(--space-xl);
+		margin-block: 0 var(--space-md);
+	}
+
+	/* a step is a row of its own */
+	.case-story.prose-hl > .step {
+		display: grid;
+		grid-template-columns: subgrid;
+		align-content: start;
+	}
+
+	.case-story.prose-hl > .step > * {
+		grid-column: 6 / -1;
+		margin: 0;
+	}
+
+	.case-story.prose-hl > .step > h3 {
+		grid-column: 1 / span 5;
+	}
+
+	/* and two of them stand side by side: what each shows, its name and its
+	   words, on lines the pair shares */
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) {
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		grid-column: span 6;
+		padding-right: var(--space-xl);
+	}
+
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > * {
+		grid-column: 1 / -1;
+		max-width: none;
+		padding: 0;
+		border: 0;
+	}
+
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > h3 {
+		font-size: var(--text-h2);
+		line-height: 1.12;
+	}
+
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > p {
+		padding-block: var(--space-sm) var(--space-2xl);
+	}
+
+	.case-story.prose-hl > .step > .step-shown {
+		align-self: end;
+		margin-bottom: var(--space-lg);
+	}
+
+	/* a last part in three paragraphs: three columns under its heading */
+	.case-story.prose-hl > h2:has(+ p + p + p:last-child) {
+		grid-column: 1 / -1;
+	}
+
+	.case-story.prose-hl > h2:has(+ p + p + p:last-child) ~ p {
+		grid-column: span 4;
+		padding: 0 var(--space-xl) 0 0;
+		margin: 0;
+		border-top: 0;
 	}
 }
 
@@ -3927,14 +4000,28 @@ a.outcome:focus-visible .ln {
 	background: var(--c);
 }
 
-/* every chapter stands on one rule and one pair of columns: what it says on
-   the left, what there is to see on the right. a number swaps the two */
+/* a chapter is set by what it has to show. two that draw a small figure
+   stand side by side, the figure over the words; a number takes most of the
+   page; screens and the words about them share one mat across it; steps run
+   the width under their words; and one that only has words is a heading and
+   a column */
 @media (min-width: 901px) {
+	.case-main:not(.case-story) {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--space-lg);
+		max-width: none;
+	}
+
+	.case-main:not(.case-story) > * {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+
 	:where(.case) .chapter {
 		display: grid;
-		grid-template-rows: auto 1fr;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		gap: var(--space-md) var(--space-lg);
+		grid-template-columns: subgrid;
+		row-gap: var(--space-md);
 		align-items: start;
 		padding-top: var(--space-lg);
 		border-top: 1px solid var(--rule);
@@ -3944,71 +4031,110 @@ a.outcome:focus-visible .ln {
 		margin-top: 0;
 	}
 
-	:where(.case) .chapter .chapter-body {
-		padding-right: var(--space-xl);
+	:where(.case) .chapter > .chapter-head {
+		grid-column: 1 / span 5;
+	}
+
+	:where(.case) .chapter > .chapter-body {
+		grid-column: 6 / -1;
 		font-size: var(--text-body);
-	}
-
-	:where(.case) .chapter[data-shape="steps"] > .chapter-body,
-	:where(.case)
-		.chapter[data-shape="number"]
-		> :is(.chapter-head, .chapter-body) {
-		grid-column: 2;
-	}
-
-	.case .chapter[data-shape="steps"] > .chapter-body {
-		grid-row: 1 / span 2;
 	}
 
 	:where(.case) .chapter[data-shape="steps"] > .chapter-steps {
 		grid-column: 1 / -1;
-		margin-top: var(--space-lg);
+		margin-top: var(--space-xl);
 	}
 
-	:where(.case) .chapter[data-shape="under"] > .shots {
-		grid-row: 1 / span 2;
-		grid-column: 2;
+	/* side by side, on lines the pair shares: figure, name, words */
+	.case
+	.chapter:is([data-shape="drop"], [data-shape="parts"], [data-shape="twins"]) {
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		grid-column: span 6;
 	}
 
-	/* only words: they run in two columns under their title */
-	:where(.case)
-		.chapter[data-shape="words"]
-		> :is(.chapter-head, .chapter-body) {
+	.case
+		.chapter:is([data-shape="drop"], [data-shape="parts"], [data-shape="twins"])
+		> * {
 		grid-column: 1 / -1;
+		padding-right: var(--space-xl);
 	}
 
-	:where(.case) .chapter[data-shape="words"] > .chapter-body {
-		max-width: none;
-		padding-right: 0;
-		columns: 2;
-		column-gap: var(--space-2xl);
+	.case .chapter > :is(.chapter-drop, .chapter-parts, .chapter-twins) {
+		align-self: end;
+		order: -1;
+		padding-block: var(--space-md) var(--space-lg);
+		margin: 0;
 	}
 
-	:where(.case) .chapter[data-shape="words"] > .chapter-head {
-		grid-row: 1;
+	.case .chapter > :is(.chapter-drop, .chapter-parts) .drop-value {
+		font-size: var(--text-display);
 	}
 
-	:where(.case) .chapter[data-shape="words"] > .chapter-body {
-		grid-row: 2;
+	.case .chapter .twin-ticks {
+		height: var(--space-2xl);
 	}
 
-	:where(.case) .chapter[data-shape="words"] > .chapter-body > * {
-		break-inside: avoid;
+	/* the number, as large as seven columns take it */
+	.case .chapter[data-shape="number"] {
+		grid-template-rows: auto 1fr;
+		border-top: 0;
 	}
 
-	:where(.case) .chapter[data-shape="drop"] > .chapter-drop,
-	:where(.case) .chapter[data-shape="parts"] > .chapter-parts,
-	:where(.case) .chapter[data-shape="twins"] > .chapter-twins,
-	:where(.case) .chapter[data-shape="beside"] > .shots {
+	.case .chapter[data-shape="number"] > .chapter-number {
 		grid-row: 1 / span 2;
-		grid-column: 2;
+		grid-column: 1 / span 7;
+		align-self: stretch;
+		min-height: 26rem;
+		margin: 0;
 	}
 
-	:where(.case) .chapter[data-shape="number"] > .chapter-number {
+	.case .chapter[data-shape="number"] > .chapter-number .numeral-n {
+		font-size: min(var(--text-figure-2x), 13vw);
+	}
+
+	.case .chapter[data-shape="number"] > :is(.chapter-head, .chapter-body) {
+		grid-column: 8 / -1;
+		padding-left: var(--space-lg);
+	}
+
+	/* words and screens on one mat */
+	.case .chapter:is([data-shape="under"], [data-shape="beside"]) {
+		grid-template-rows: 1fr auto;
+		padding: var(--space-xl);
+		background: color-mix(in oklab, var(--m) 26%, var(--paper));
+		border-top: 0;
+		border-radius: 14px;
+	}
+
+	.dark .case .chapter:is([data-shape="under"], [data-shape="beside"]) {
+		background: oklch(from var(--m) 0.28 0.05 h);
+	}
+
+	.case
+		.chapter:is([data-shape="under"], [data-shape="beside"])
+		> :is(.chapter-head, .chapter-body) {
+		grid-column: 1 / span 5;
+	}
+
+	.case .chapter:is([data-shape="under"], [data-shape="beside"]) h2 {
+		font-size: var(--text-h1);
+		line-height: 1.05;
+		text-wrap: balance;
+	}
+
+	.case .chapter[data-shape="under"] > .shots:not(.shots-wide) {
+		grid-template-columns: repeat(2, minmax(0, 270px));
+		gap: var(--space-lg);
+	}
+
+	.case .chapter:is([data-shape="under"], [data-shape="beside"]) > .shots {
 		grid-row: 1 / span 2;
-		grid-column: 1;
-		min-height: 18rem;
-		margin-right: var(--space-lg);
+		grid-column: 7 / -1;
+		justify-content: end;
+		padding: 0;
+		margin: 0;
+		background: none;
 	}
 }
 
