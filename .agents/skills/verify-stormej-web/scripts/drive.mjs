@@ -21,6 +21,23 @@ const results = [];
 
 const browser = await chromium.launch();
 
+/** strip with one of its panels in front, once it has settled */
+async function toStripPanel(page, selector) {
+	await page.locator(".face-button").first().waitFor();
+	await page.waitForTimeout(600);
+	await page.evaluate((name) => {
+		const panel = document.querySelector(name);
+		const sideways = document.querySelector(".pin-spacer");
+		window.scrollTo({
+			behavior: "instant",
+			top: sideways
+				? panel.offsetLeft
+				: panel.getBoundingClientRect().top + window.scrollY,
+		});
+	}, selector);
+	await page.waitForTimeout(1800);
+}
+
 async function open(path, { layout = "classic", ...options } = {}) {
 	const context = await browser.newContext({ viewport: DESKTOP, ...options });
 	await context.route("**/ingest/**", (route) =>
@@ -688,6 +705,7 @@ const checks = [
 		["/work", "classic", "h1", "where i've worked"],
 		["/", "classic", "#work-h", "where i've worked"],
 		["/", "classic", "#projects-h", "projects"],
+		["/", "strip", "#glance-title", "where i've worked"],
 		["/", "strip", "#expert-title", "what i do"],
 		["/", "strip", "#builds-title", "projects"],
 	].map(([path, layout, selector, words]) => [
@@ -932,6 +950,256 @@ const checks = [
 			return `${widths.length} steps, ${widths[0]}px each`;
 		},
 	],
+	...[
+		["one team", ["merlin"], 0, {}],
+		["three teams in a hurry", ["fpv-labs", "digital-domi", "merlin"], 90, {}],
+		["the team with no screens, and back", ["team-black-box", "zuai"], 700, {}],
+		["one team, stacked", ["merlin"], 0, { viewport: PHONE }],
+		["one team, less motion", ["merlin"], 0, { reducedMotion: "reduce" }],
+	].map(([name, picks, apart, options]) => [
+		`picking ${name}: the phones and their mat stay where they are`,
+		"/",
+		{ layout: "strip", ...options },
+		async (page) => {
+			await toStripPanel(page, ".s-work");
+			const moves = await page.evaluate(
+				async ([slugs, gap]) => {
+					const wait = (time) =>
+						new Promise((done) => {
+							setTimeout(done, time);
+						});
+					/* the mat, and every phone of the team that's up */
+					const spots = () => {
+						const teams = document.querySelectorAll(".s-shots .s-team");
+						const up = teams.length > 0 ? [...teams].at(-1) : document;
+						return [
+							document.querySelector(".s-shots"),
+							...up.querySelectorAll(".cycle"),
+						]
+							.map((item) => item.getBoundingClientRect())
+							.filter((box) => box.width > 0)
+							.map(({ height, left, top, width }) => [
+								left,
+								top,
+								width,
+								height,
+							]);
+					};
+					/* two teams with a different number of phones never show at once */
+					let crowd = 0;
+					const shown = () =>
+						[...document.querySelectorAll(".s-shots .s-team")].filter(
+							(team) =>
+								getComputedStyle(team).opacity *
+									getComputedStyle(team.firstElementChild).opacity >
+								0.25
+						);
+					let seen = [];
+					for (const [index, slug] of slugs.entries()) {
+						document.querySelector(`[data-slug="${slug}"]`).click();
+						seen = [];
+						const until = index === slugs.length - 1 ? 600 : gap;
+						const start = performance.now();
+						while (performance.now() - start < until) {
+							await new Promise(requestAnimationFrame);
+							seen.push(spots());
+							const counts = shown().map(
+								(team) => team.querySelectorAll(".cycle").length
+							);
+							if (new Set(counts).size > 1) {
+								crowd += 1;
+							}
+						}
+					}
+					await wait(600);
+					const rest = spots();
+					return {
+						crowd,
+						frames: seen.length,
+						most: Math.round(
+							Math.max(
+								...seen.flatMap((frame) =>
+									frame.flatMap((box, item) =>
+										box.map((side, at) => Math.abs(side - rest[item][at]))
+									)
+								)
+							)
+						),
+						teams: document.querySelectorAll(".s-shots .s-team").length,
+						up: document.querySelector(".s-process-title").innerText,
+					};
+				},
+				[picks, apart]
+			);
+			must(moves.most <= 16, `they move ${moves.most}px`);
+			must(moves.crowd === 0, `three phones at once for ${moves.crowd} frames`);
+			must(moves.teams <= 1, `${moves.teams} teams are left on the mat`);
+			return `${moves.most}px at most over ${moves.frames} frames`;
+		},
+	]),
+	[
+		"a phone pressed with a mouse shows no focus ring, one reached by tab does",
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			await toStripPanel(page, ".s-work");
+			const phone = page.locator(".s-shots button.cycle").last();
+			const ring = () =>
+				phone.evaluate((item) => getComputedStyle(item).outlineStyle);
+			await phone.click();
+			await page.keyboard.press("ArrowDown");
+			await page.waitForTimeout(200);
+			must((await ring()) === "none", "a ring after a press and a key");
+			await page.locator('[data-slug="bullzeye"]').focus();
+			await page.keyboard.press("Tab");
+			must((await ring()) === "solid", "no ring for the keyboard");
+			return "none, then solid";
+		},
+	],
+	[
+		"a team picked with the mouse after the arrow keys is the only one outlined",
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			await toStripPanel(page, ".s-work");
+			await page.locator('[data-slug="bullzeye"]').focus();
+			await page.keyboard.press("ArrowRight");
+			await page.keyboard.press("ArrowRight");
+			await page.locator('[data-slug="merlin"]').click();
+			await page.waitForTimeout(300);
+			const outlined = await page
+				.locator(".s-logo")
+				.evaluateAll((tiles) =>
+					tiles
+						.filter((tile) => getComputedStyle(tile).outlineStyle !== "none")
+						.map((tile) => tile.dataset.slug)
+				);
+			must(outlined.join() === "merlin", outlined.join(", "));
+			return "merlin";
+		},
+	],
+	[
+		"picking a project keeps its stage where it is",
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			await toStripPanel(page, ".s-builds");
+			const most = await page.evaluate(async () => {
+				const spots = () =>
+					[
+						...document.querySelectorAll(
+							".hm-stage .hm-feature-media, .hm-tabs"
+						),
+					]
+						.map((item) => item.getBoundingClientRect())
+						.map(({ left, top }) => [left, top]);
+				let far = 0;
+				for (const slug of ["burrow", "aarthiqai", "umber"]) {
+					document.querySelector(`.hm-list-link[data-slug="${slug}"]`).click();
+					const seen = [];
+					const start = performance.now();
+					while (performance.now() - start < 600) {
+						await new Promise(requestAnimationFrame);
+						seen.push(spots());
+					}
+					const rest = spots();
+					for (const frame of seen) {
+						for (const [item, box] of frame.entries()) {
+							for (const [at, side] of box.entries()) {
+								far = Math.max(far, Math.abs(side - rest[item][at]));
+							}
+						}
+					}
+				}
+				return Math.round(far);
+			});
+			must(most <= 16, `it moves ${most}px`);
+			return `${most}px at most`;
+		},
+	],
+	...[150, 300, 800].map((apart) => [
+		`four page keys ${apart}ms apart turn four panels`,
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			await page.locator(".face-button").first().waitFor();
+			await page.waitForTimeout(600);
+			for (let press = 0; press < 4; press += 1) {
+				await page.keyboard.press("PageDown");
+				await page.waitForTimeout(apart);
+			}
+			await page.waitForTimeout(1500);
+			const at = await page.evaluate(() => scrollY / innerWidth);
+			must(Math.abs(at - 4) < 0.01, `they reach panel ${at.toFixed(2)}`);
+			return "panel 4";
+		},
+	]),
+	...[
+		[1440, 900],
+		[1280, 720],
+	].map(([width, height]) => [
+		`page up from strip's foot stops on its last panel at ${width}`,
+		"/",
+		{ layout: "strip", viewport: { height, width } },
+		async (page) => {
+			await page.locator(".face-button").first().waitFor();
+			await page.waitForTimeout(600);
+			await page.evaluate(() =>
+				window.scrollTo({
+					behavior: "instant",
+					top: document.body.scrollHeight,
+				})
+			);
+			await page.waitForTimeout(600);
+			const stops = [];
+			for (let press = 0; press < 4; press += 1) {
+				await page.keyboard.press("PageUp");
+				await page.waitForTimeout(1500);
+				stops.push(await page.evaluate(() => scrollY / innerWidth));
+			}
+			const on = stops.filter((stop) => stop <= 6);
+			must(on.length > 0 && on[0] === 6, `it stops at ${stops.join(", ")}`);
+			must(
+				on.every((stop) => Number.isInteger(stop)),
+				`it stops at ${stops.join(", ")}`
+			);
+			return stops.map((stop) => stop.toFixed(2)).join(", ");
+		},
+	]),
+	...[
+		["a reel", "/watch", "classic", ".watch-reel", ".player-frame", {}],
+		["a film", "/watch", "classic", ".watch-film", ".player-frame", {}],
+		["strip's film", "/", "strip", ".hm-feature-film", ".film-frame", {}],
+		[
+			"a reel on a phone",
+			"/watch",
+			"classic",
+			".watch-reel",
+			".player-frame",
+			PHONE_TOUCH,
+		],
+	].map(([name, path, layout, cover, frame, options]) => [
+		`a press beside ${name} closes it, a press on it doesn't`,
+		path,
+		{ layout, ...options },
+		async (page) => {
+			if (layout === "strip") {
+				await toStripPanel(page, ".s-builds");
+			}
+			await page.locator(cover).first().click();
+			const picture = page.locator(`dialog[open] ${frame}`);
+			await picture.waitFor();
+			await page.waitForTimeout(1200);
+			const { height, width, x, y } = await picture.boundingBox();
+			await page.mouse.click(x + width / 2, y + height / 2);
+			await page.waitForTimeout(300);
+			must(await picture.isVisible(), "a press on the picture closed it");
+			await page.mouse.click(4, page.viewportSize().height / 2);
+			await page.waitForTimeout(1200);
+			must(!(await picture.isVisible()), "a press beside it left it open");
+			return "closed";
+		},
+	]),
 	...["PageDown", "Space"].map((key) => [
 		`${key} turns strip one panel at a time`,
 		"/",
