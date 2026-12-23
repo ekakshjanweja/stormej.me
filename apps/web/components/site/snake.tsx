@@ -18,7 +18,7 @@ import { playSound } from "@/lib/sound";
 
 const CELL = 16;
 const ROWS_WIDE = 9;
-const ROWS_NARROW = 14;
+const ROWS_NARROW = 11;
 const NARROW = 640;
 const START_LENGTH = 4;
 const WAIT_FROM_FOOT = 2;

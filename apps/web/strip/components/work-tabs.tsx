@@ -7,12 +7,10 @@ import {
 	useRef,
 	useState,
 } from "react";
-import type { YearGraphData } from "@/components/home/year-graph";
 import { firstYear, STATS, WORK } from "@/lib/strip/profile";
 import { playSfx } from "@/lib/strip/sfx";
 import { useMovable } from "../lib/movable";
 import { StripArea } from "./area";
-import { GithubActivity } from "./github-activity";
 import { PageLink } from "./page-link";
 import { ProgressiveImage } from "./progressive-image";
 import { type Screen, ShotCycle } from "./shot-cycle";
@@ -159,7 +157,7 @@ function LogoTab({
 	);
 }
 
-export function WorkTabs({ github }: { github: YearGraphData | null }) {
+export function WorkTabs() {
 	const id = useId();
 	const [selected, setSelected] = useState(FIRST);
 	const tabsRef = useRef<HTMLDivElement>(null);
@@ -216,7 +214,6 @@ export function WorkTabs({ github }: { github: YearGraphData | null }) {
 							<dd>{firstYear()}</dd>
 						</div>
 					</dl>
-					<GithubActivity github={github} />
 					<p className="s-tabs-hint">pick a team</p>
 					<div
 						aria-label="teams"

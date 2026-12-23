@@ -26,6 +26,7 @@ import {
 import { tocFrom } from "@/lib/toc";
 import type { WorkImageAsset } from "@/lib/types/types";
 import { getWork, listWork, type WorkFrontmatter } from "@/lib/work";
+import { chapterFigure } from "@/lib/work-figures";
 import { shortWorkName, workYears } from "@/lib/work-format";
 import { workScreens } from "@/lib/work-screens";
 
@@ -131,6 +132,7 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 			return (
 				<Chapter
 					{...props}
+					figure={chapterFigure(slug, props.id)}
 					index={idx}
 					landscape={nav?.landscape}
 					media={nav?.media?.filter(offStage)}

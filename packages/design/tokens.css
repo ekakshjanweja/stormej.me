@@ -92,6 +92,8 @@
 	--radius-inner: 6px;
 	--radius-control: 6px;
 	/* a marker swipe: uneven ends */
+	/* the same ends on large type, sized by the type */
+	--radius-stroke: 0.07em 0.2em 0.09em 0.26em / 0.2em 0.07em 0.24em 0.1em;
 	--radius-swipe: 3px 7px 4px 9px / 7px 3px 8px 4px;
 
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);

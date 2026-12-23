@@ -2,7 +2,14 @@
 
 import { type PointerEvent, useCallback, useRef } from "react";
 import type { YearGraphData } from "@/components/home/year-graph";
-import { LINKS, PERSON, PORTRAITS, SITE } from "@/lib/strip/profile";
+import {
+	LINKS,
+	PERSON,
+	PORTRAITS,
+	PROJECTS,
+	SITE,
+	WORK,
+} from "@/lib/strip/profile";
 import { playPluck, playSfx } from "@/lib/strip/sfx";
 import {
 	gsap,
@@ -18,10 +25,12 @@ import { StripArea } from "./area";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { type FacePhoto, Faces, type Spot } from "./faces";
+import { GithubActivity } from "./github-activity";
 import { HeroReel } from "./hero-reel";
 import { HomeBuilds, HomeMore } from "./home-more";
 import { LiquidButton } from "./liquid-button";
 import { Magnetic, MagneticFace } from "./magnetic";
+import { PageLink } from "./page-link";
 import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
 import { BlogPanel, PaperPanel, type StripWriting } from "./writing";
@@ -42,13 +51,30 @@ const END_SPOTS: Spot[] = [
 	{ left: "62%", tilt: -3, top: "16%" },
 ];
 
-/* what i do: four words, each in its area's tab colour */
+/* what i do: four words, each in a tab colour when it's reached for, and
+   the things on the site that show it */
 const SKILLS = [
-	{ area: "work", word: "mobile" },
-	{ area: "projects", word: "ai" },
-	{ area: "trove", word: "native" },
-	{ area: "blog", word: "full stack" },
+	{
+		area: "work",
+		shown: ["bullzeye", "fpv-labs", "digital-domi"],
+		word: "mobile",
+	},
+	{ area: "projects", shown: ["umber", "aarthiqai"], word: "ai" },
+	{ area: "trove", shown: ["burrow", "umber"], word: "native" },
+	{ area: "blog", shown: ["umber", "aarthiqai"], word: "full stack" },
 ] as const;
+
+/** the name and page of a role or a project, and the tab it lives under */
+const shownBy = (slug: string) => {
+	const job = WORK.find((item) => item.slug === slug);
+	if (job) {
+		return { area: "work", href: job.href, name: job.company };
+	}
+	const project = PROJECTS.find((item) => item.slug === slug);
+	return project
+		? { area: "projects", href: project.href, name: project.title }
+		: null;
+};
 
 /* the hero, once the curtain lifts: masked lines rise and
    un-squash, the clip springs up */
@@ -277,17 +303,31 @@ export function Home({
 						i build the product, and the plumbing behind it
 					</h2>
 					<ul aria-label="what i do" className="s-words">
-						{SKILLS.map(({ area, word }) => (
+						{SKILLS.map(({ area, shown, word }) => (
 							<li className={`s-word a-${area}`} key={word}>
 								<span className="s-word-mask">
 									<span data-strip-word="">{word}</span>
+								</span>
+								<span className="s-word-shown">
+									{shown.map(shownBy).map((item) =>
+										item ? (
+											<PageLink
+												className={`ln a-${item.area}`}
+												href={item.href}
+												key={item.name}
+												label={item.name}
+											>
+												{item.name}
+											</PageLink>
+										) : null
+									)}
 								</span>
 							</li>
 						))}
 					</ul>
 				</StripArea>
 
-				<WorkTabs github={github} />
+				<WorkTabs />
 
 				<HomeBuilds />
 
@@ -305,6 +345,7 @@ export function Home({
 						turning messy ideas into fast, polished software
 					</h2>
 					<Faces photos={END_FACES} spots={END_SPOTS} />
+					<GithubActivity github={github} />
 				</StripArea>
 
 				{/* the music closes the strip, just before the chat */}

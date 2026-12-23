@@ -37,6 +37,8 @@ body {
 	font-synthesis: none;
 	line-height: 1.55;
 	color: var(--ink);
+	/* the text face's space is narrow (0.23em): a little more, so words part */
+	word-spacing: 0.05em;
 	letter-spacing: -0.006em;
 	background: var(--paper);
 	text-rendering: optimizeLegibility;
@@ -181,31 +183,42 @@ a:focus-visible > .ln {
    arrives; with less motion, or before scripts, it is simply there.
    scripts/check-design.mjs fails a stroke on anything that may wrap */
 .hl {
-	padding-inline: 0.06em;
+	position: relative;
+	display: inline-block;
+	padding-inline: 0.08em;
 	color: var(--on-mark);
 	white-space: nowrap;
-	background-image: linear-gradient(
-		var(--c, var(--ink-pencil)),
-		var(--c, var(--ink-pencil))
-	);
-	background-repeat: no-repeat;
-	background-position: 0 50%;
-	background-size: 100% 88%;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
+	isolation: isolate;
+}
+
+/* the same stroke as an area tag's, its ends sized by the type */
+.hl::before {
+	position: absolute;
+	inset: 0.06em -0.03em 0.02em;
+	z-index: -1;
+	content: "";
+	background: var(--c, var(--ink-pencil));
+	border-radius: var(--radius-stroke);
+	transform: rotate(-0.7deg) skewX(-5deg);
+	transform-origin: left center;
 }
 
 /* it draws on once, left to right, as the heading arrives */
 @media (prefers-reduced-motion: no-preference) {
 	.js .hl {
-		transition:
-			background-size 200ms var(--ease-out),
-			color 200ms var(--ease-out);
+		transition: color 200ms var(--ease-out);
+	}
+
+	.js .hl::before {
+		transition: transform 260ms var(--ease-out);
 	}
 
 	.js .hl:not(.in) {
 		color: var(--ink);
-		background-size: 0% 88%;
+	}
+
+	.js .hl:not(.in)::before {
+		transform: rotate(-0.7deg) skewX(-5deg) scaleX(0);
 	}
 }
 
@@ -937,15 +950,20 @@ kbd,
 	}
 
 	.navlinks {
-		gap: 0;
+		gap: var(--space-3xs);
 		order: 3;
 		width: 100%;
-		margin-left: calc(-1 * var(--space-xs));
 	}
 
 	.navlinks a {
 		padding: var(--space-xs);
 		font-size: var(--text-caption);
+	}
+}
+
+@media (max-width: 340px) {
+	.navlinks {
+		gap: 0;
 	}
 }
 
@@ -1609,7 +1627,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .feature-mat {
-	--m: var(--ink-pencil);
+	--m: var(--ink-projects);
 
 	display: grid;
 	place-items: center;
@@ -1624,7 +1642,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .dark .feature-mat {
-	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
+	background: oklch(from var(--m) 0.28 0.05 h);
 }
 
 .feature-link:is(:hover, :focus-visible) .feature-mat {
@@ -1632,7 +1650,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .dark .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: color-mix(in oklab, var(--m) 24%, var(--paper-2));
+	background: oklch(from var(--m) 0.33 0.06 h);
 }
 
 .feature-frame {
@@ -1650,8 +1668,13 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	background: color-mix(in oklab, var(--m) 46%, var(--paper));
 }
 
+/* a shadow is darker than its mat in dark too */
+.dark :is(.feature-frame, .features-compact .feature-frame) {
+	box-shadow: 0 24px 48px -24px var(--paper);
+}
+
 .dark .feature-frame {
-	background: color-mix(in oklab, var(--m) 28%, var(--paper-2));
+	background: oklch(from var(--m) 0.36 0.06 h);
 }
 
 .feature-frame > :is(img, video) {
@@ -1719,6 +1742,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .feature-go {
+	justify-self: end;
 	margin: 0;
 	font-size: var(--text-small);
 	color: var(--ink);
@@ -2137,23 +2161,44 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .yt-0 {
-	fill: color-mix(in oklab, var(--ink) 11%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 9%, var(--paper));
 }
 
 .yt-1 {
-	fill: color-mix(in oklab, var(--ink) 24%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 26%, var(--paper));
 }
 
 .yt-2 {
-	fill: color-mix(in oklab, var(--ink) 42%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 46%, var(--paper));
 }
 
 .yt-3 {
-	fill: color-mix(in oklab, var(--ink) 62%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 70%, var(--paper));
 }
 
 .yt-4 {
-	fill: color-mix(in oklab, var(--ink) 85%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 96%, var(--paper));
+}
+
+/* on black the low steps need more ink to part from the page */
+.dark .yt-0 {
+	fill: color-mix(in oklab, var(--ink) 17%, var(--paper));
+}
+
+.dark .yt-1 {
+	fill: color-mix(in oklab, var(--ink) 38%, var(--paper));
+}
+
+.dark .yt-2 {
+	fill: color-mix(in oklab, var(--ink) 58%, var(--paper));
+}
+
+.dark .yt-3 {
+	fill: color-mix(in oklab, var(--ink) 78%, var(--paper));
+}
+
+.dark .yt-4 {
+	fill: var(--ink);
 }
 
 .year-figure b {
@@ -2241,6 +2286,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 	.feature-meta {
 		grid-row: 2;
+	}
+
+	.feature-go {
+		justify-self: start;
 	}
 
 	.book .mark {
@@ -2480,10 +2529,15 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	overflow-wrap: anywhere;
 }
 
+/* only a long page has the twelve columns this span counts: anywhere else it
+   would make columns of its own */
+:where(.post) > .post-end {
+	grid-column: 4 / span 7;
+}
+
 .post-end {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	grid-column: 4 / span 7;
 	gap: var(--space-lg);
 	padding-top: var(--space-xl);
 	border-top: 1px solid var(--rule);
@@ -3324,11 +3378,10 @@ a.outcome:focus-visible .ln {
 	letter-spacing: -0.03em;
 }
 
-/* a name this large needs its descenders on the stroke: off it they are
-   dark on black */
-:is(.case-title, .now-role-name) .hl {
-	padding-bottom: 0.1em;
-	background-size: 100% 100%;
+/* a name this large is set tight: its stroke reaches past the line for the
+   descenders, which off it are dark on black */
+:is(.case-title, .now-role-name) .hl::before {
+	inset-block: 0.04em -0.1em;
 }
 
 .case-lede {
@@ -3363,7 +3416,7 @@ a.outcome:focus-visible .ln {
 }
 
 .dark :is(.case-stage, .case .shots) {
-	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
+	background: oklch(from var(--m) 0.28 0.05 h);
 }
 
 .case-stage {
@@ -3418,6 +3471,7 @@ a.outcome:focus-visible .ln {
 }
 
 .case-body {
+	display: grid;
 	row-gap: var(--space-2xl);
 	padding-top: var(--space-lg);
 }
@@ -3429,18 +3483,210 @@ a.outcome:focus-visible .ln {
 	border-top: 0;
 }
 
+/* the contents, as a few short columns on a rule */
+.case-contents .toc {
+	padding-top: var(--space-md);
+	border-top: 1px solid var(--rule-2);
+}
+
+.case-contents .toc ol {
+	grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+	gap: var(--space-3xs) var(--space-lg);
+}
+
+/* side by side, a heading and the ones under it are one list at one size */
+.case-contents .toc .toc-sub a {
+	margin-left: calc(-1 * var(--space-xs));
+	font-size: var(--text-small);
+}
+
 @media (min-width: 901px) {
-	.case-main {
-		grid-column: 4 / -1;
+	.case-contents .toc {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+		column-gap: var(--space-lg);
+	}
+}
+
+/* a project's story has headings, not chapters: each stands in the first
+   column, its words in the second */
+@media (min-width: 901px) {
+	.case-main:not(:has(> .chapter)) {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 1.1em var(--space-lg);
+		align-items: baseline;
 	}
 
-	.case .post-end {
-		grid-column: 4 / -1;
+	.case-main:not(:has(> .chapter)) > * {
+		grid-column: 2;
+		min-width: 0;
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	.case-main:not(:has(> .chapter)) > :is(h2, h3) {
+		grid-column: 1;
+	}
+
+	.case-main:not(:has(> .chapter)) > :is(section, div, figure) {
+		grid-column: 1 / -1;
+	}
+
+	.case-main:not(:has(> .chapter)) > h2 {
+		padding-top: var(--space-xl);
+	}
+
+	.case-main:not(:has(> .chapter)) > h2 + p {
+		padding-top: var(--space-xl);
+	}
+
+	/* a spread keeps the same two columns, its shot under both */
+	.case-main > .spread .spread-text {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 0 var(--space-lg);
+		align-items: baseline;
+		max-width: none;
+	}
+
+	.case-main:not(:has(> .chapter)) > .spread {
+		margin-block: var(--space-md) var(--space-lg);
+	}
+
+	.case-main > .spread .spread-text > * {
+		grid-column: 2;
+		margin-top: 0;
+	}
+
+	.case-main > .spread .spread-text > h3 {
+		grid-column: 1;
+	}
+}
+
+/* the first words of a project's story, a size up */
+.case-main:not(:has(> .chapter)) > p:first-child {
+	max-width: 34ch;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+@media (min-width: 901px) {
+	.case-main:not(:has(> .chapter)) > p:first-child {
+		grid-column: 1 / -1;
+		margin-bottom: var(--space-xl);
+	}
+}
+
+/* a chapter that turns on a number */
+.chapter-number {
+	display: grid;
+	gap: var(--space-md);
+	align-content: center;
+	justify-items: center;
+	padding: var(--space-2xl) var(--space-lg);
+	margin: 0;
+	text-align: center;
+	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	border-radius: 14px;
+}
+
+.dark .chapter-number {
+	background: oklch(from var(--m) 0.28 0.05 h);
+}
+
+.chapter-number .numeral-cap {
+	max-width: 26ch;
+	margin: 0;
+	color: var(--ink-2);
+	text-wrap: balance;
+}
+
+.chapter > :is(.chapter-number, .chapter-drop) {
+	margin-top: var(--space-lg);
+}
+
+.chapter-drop {
+	display: grid;
+	gap: var(--space-md);
+	margin: 0;
+}
+
+.drop-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+}
+
+.drop-value {
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+/* drawn to scale: the longer bar is the full width */
+.drop-bar {
+	grid-column: 1 / -1;
+	width: calc(var(--share) * 100%);
+	height: var(--space-xl);
+	background: var(--rule-2);
+	border-radius: var(--radius-swipe);
+}
+
+.drop-row:last-child .drop-bar {
+	background: var(--c);
+}
+
+@media (min-width: 901px) {
+	.chapter:is([data-shape="drop"], [data-shape="number"]) {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+		gap: var(--space-md) var(--space-2xl);
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	.chapter:is([data-shape="drop"], [data-shape="number"]) > * + * {
+		margin-top: 0;
+	}
+
+	.chapter[data-shape="drop"] > .chapter-drop {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		margin-top: 0;
+	}
+
+	/* the number leads, its words on the right */
+	.chapter[data-shape="number"] {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.chapter[data-shape="number"] > .chapter-number {
+		grid-row: 1 / span 2;
+		grid-column: 1;
+		min-height: 22rem;
+		margin-top: 0;
+	}
+
+	.chapter[data-shape="number"] > :is(.chapter-head, .chapter-body) {
+		grid-column: 2;
+	}
+
+	.chapter[data-shape="number"] > .chapter-head {
+		align-self: end;
 	}
 }
 
 .case .prose-hl > section {
-	margin-top: var(--space-3xl);
+	margin-top: var(--space-2xl);
 }
 
 .case .prose-hl > :first-child {
@@ -3479,8 +3725,8 @@ a.outcome:focus-visible .ln {
 @media (min-width: 901px) {
 	.chapter[data-shape="words"] {
 		display: grid;
-		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-		gap: var(--space-xl);
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: var(--space-lg);
 		align-items: start;
 		padding-top: var(--space-lg);
 		border-top: 1px solid var(--rule);
@@ -3740,7 +3986,7 @@ a.outcome:focus-visible .ln {
 }
 
 .dark .now-role {
-	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
+	background: oklch(from var(--m) 0.28 0.05 h);
 }
 
 .now-role:is(:hover, :focus-visible) {
@@ -3748,7 +3994,7 @@ a.outcome:focus-visible .ln {
 }
 
 .dark .now-role:is(:hover, :focus-visible) {
-	background: color-mix(in oklab, var(--m) 24%, var(--paper-2));
+	background: oklch(from var(--m) 0.33 0.06 h);
 }
 
 .now-role p {
@@ -3906,6 +4152,10 @@ a.outcome:focus-visible .ln {
 	height: var(--space-2xl);
 }
 
+.axis-chart {
+	display: none;
+}
+
 /* a role still running stops square, at a line for today */
 .axis-bar[data-now] {
 	border-start-end-radius: 0;
@@ -3979,9 +4229,14 @@ a.outcome:focus-visible .ln {
 		margin-top: var(--space-xl);
 	}
 
-	/* the axis turns under the words: a thinner bar on its own line */
-	.axis-years,
-	.axis-role {
+	/* the axis is one chart over the roles: every bar under the same years,
+	   named beside it on whichever side has room */
+	.axis {
+		display: grid;
+		padding-top: var(--space-2xl);
+	}
+
+	.axis-years {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -3989,19 +4244,60 @@ a.outcome:focus-visible .ln {
 		grid-column: 1;
 	}
 
-	.axis-text {
-		padding-block: var(--space-lg) var(--space-md);
+	.axis-chart {
+		display: grid;
+		order: 1;
+		margin-bottom: var(--space-xl);
+		background-image: linear-gradient(
+			to right,
+			var(--rule) 1px,
+			transparent 1px
+		);
+		background-size: calc(100% / var(--years)) 100%;
+		border-block: 1px solid var(--rule);
+	}
+
+	.axis-roles {
+		order: 2;
+	}
+
+	.chart-role {
+		position: relative;
+		height: 36px;
+	}
+
+	.axis-chart .axis-bar {
+		top: var(--space-xs);
+		height: 20px;
+	}
+
+	.axis-chart .chart-role:first-child .axis-bar {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+		box-shadow: 2px 0 0 var(--ink);
+	}
+
+	.chart-name {
+		position: absolute;
+		top: 50%;
+		right: calc((1 - var(--from)) * 100% + var(--space-xs));
+		font-size: var(--text-caption);
+		color: var(--ink-2);
+		white-space: nowrap;
+		translate: 0 -50%;
+	}
+
+	.chart-role[data-early] .chart-name {
+		right: auto;
+		left: calc((var(--from) + var(--span)) * 100% + var(--space-xs));
+	}
+
+	.axis-role {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.axis-track {
-		height: var(--space-xl);
-		margin-bottom: var(--space-md);
-	}
-
-	.axis-bar,
-	.axis-role:is(:hover, :focus-visible) .axis-bar {
-		top: 0;
-		height: var(--space-lg);
+		display: none;
 	}
 }
 
@@ -4796,9 +5092,7 @@ a.outcome:focus-visible .ln {
 	margin-top: 0;
 }
 
-/* these stand outside the twelve columns a long page gives them */
 .me .post-end {
-	grid-column: auto;
 	padding-top: 0;
 	border-top: 0;
 }
@@ -4963,6 +5257,7 @@ a.outcome:focus-visible .ln {
 }
 
 .made-rest h2 {
+	max-width: none;
 	padding-bottom: var(--space-sm);
 	font-weight: 400;
 	border-bottom: 1px solid var(--rule-2);

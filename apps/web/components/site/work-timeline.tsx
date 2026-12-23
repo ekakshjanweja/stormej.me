@@ -91,6 +91,31 @@ export function WorkTimeline({
 				className="axis"
 				style={{ "--years": years.length } as CSSProperties}
 			>
+				{/* a phone has no room for years beside the words: the whole span is
+				    one chart above them */}
+				<div aria-hidden="true" className="axis-chart">
+					{items.map((item) => {
+						const from = place(item.startDate);
+						return (
+							<div
+								className="chart-role"
+								data-early={from < 0.5 ? "" : undefined}
+								key={item.slug}
+								style={
+									{
+										"--from": from,
+										"--span": place(item.endDate ?? now) - from,
+									} as CSSProperties
+								}
+							>
+								<span className="axis-bar" />
+								<span className="chart-name">
+									{shortWorkName(item.title).split(" (")[0]}
+								</span>
+							</div>
+						);
+					})}
+				</div>
 				<div aria-hidden="true" className="axis-years">
 					<div className="axis-years-in">
 						{years.map((year) => (

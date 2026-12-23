@@ -41,8 +41,8 @@ export function StageScreens({
 
 /** a role or a project, told at length. it opens across the whole page: the
     name large, the facts in one row, then the thing itself on a mat in the
-    area's ink. the story runs under it with its contents beside it, and its
-    screens take the width the words don't */
+    area's ink. its contents are a line of their own under that, so the story
+    has the page's full width for its numbers and screens */
 export function CaseLayout({
 	area,
 	areaHref,
@@ -122,12 +122,12 @@ export function CaseLayout({
 					))}
 				</ol>
 			) : null}
-			<div className="wrap cols case-body">
-				<aside className="post-side">
-					<div className="post-side-in">
-						<Toc items={toc} />
-					</div>
-				</aside>
+			{toc.length > 0 ? (
+				<div className="wrap case-contents">
+					<Toc items={toc} />
+				</div>
+			) : null}
+			<div className="wrap case-body">
 				{children ? <div className="case-main prose-hl">{children}</div> : null}
 				<PostEnds items={end} />
 			</div>

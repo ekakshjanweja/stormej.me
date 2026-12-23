@@ -21,11 +21,14 @@ export function BlogPanel({ posts }: { posts: BlogListItem[] }) {
 	return (
 		<StripArea
 			area="blog"
-			aria-label="blog"
+			aria-labelledby="writing-title"
 			className="s-blog"
 			label="blog"
 			note="what broke, and what fixed it"
 		>
+			<h2 className="area-title" id="writing-title">
+				writing
+			</h2>
 			<ol className="post-lines">
 				{posts.map((post) => (
 					<li key={post.slug}>

@@ -204,25 +204,25 @@ dialog.film:not([open]) {
 	border-bottom: 1px solid var(--rule);
 }
 
-/* each word's own colour, as a tab at the line's far end */
-.s-word::after {
-	flex: none;
-	width: var(--space-2xl);
-	height: var(--space-lg);
-	content: "";
-	background: var(--c);
-	border-radius: var(--radius-swipe);
-	transform: rotate(-1.1deg) skewX(-7deg);
+/* what shows it, at the line's far end */
+.s-word-shown {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	justify-content: flex-end;
+	font-size: var(--text-small);
 }
 
-/* the narrowest phones: the longest word and its tab share the column */
-@media (max-width: 360px) {
+@media (max-width: 640px) {
 	.s-word {
-		gap: var(--space-sm);
+		flex-direction: column;
+		gap: var(--space-xs);
+		align-items: flex-start;
+		padding-block: var(--space-xs) var(--space-md);
 	}
 
-	.s-word::after {
-		width: var(--space-xl);
+	.s-word-shown {
+		justify-content: flex-start;
 	}
 }
 
@@ -244,22 +244,44 @@ dialog.film:not([open]) {
 /* reach for a word and the site's heading marker (.hl, site.css) draws
    behind it in its own tab colour, with the letters in on-mark ink */
 .s-word-mask > span {
-	padding-inline: 0.06em;
+	position: relative;
+	width: max-content;
+	padding-inline: 0.08em;
 	white-space: nowrap;
-	background: linear-gradient(var(--c), var(--c)) 0 50% / 0% 88% no-repeat;
-	transition:
-		background-size var(--dur-short) var(--ease-out),
-		color var(--dur-short) var(--ease-out);
+	isolation: isolate;
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+.s-word-mask > span::before {
+	position: absolute;
+	inset: 0.08em -0.02em 0;
+	z-index: -1;
+	content: "";
+	background: var(--c);
+	border-radius: var(--radius-stroke);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform var(--dur-short) var(--ease-out);
 }
 
 .s-word:is(:hover, :focus-within) .s-word-mask > span {
 	color: var(--on-mark);
-	background-size: 100% 88%;
+}
+
+.s-word:is(:hover, :focus-within) .s-word-mask > span::before {
+	transform: none;
 }
 
 /* the paper on its own grey panel, its figure leading */
 .s-paper {
 	background: var(--paper-2);
+}
+
+.s-blog .post-line .t {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.012em;
 }
 
 .s-paper .pub-title {
@@ -739,10 +761,11 @@ dialog.film:not([open]) {
 	.sw-track > .s-intro {
 		grid-template-columns: 12rem auto;
 		column-gap: clamp(2rem, 4vw, 4rem);
-		align-content: center;
+		/* every panel hangs from one line, so the ride reads along it */
+		align-content: start;
 		align-items: start;
 		width: max-content;
-		padding: calc(var(--header-h) + 4vh) clamp(3rem, 6vw, 6rem) 9vh;
+		padding: calc(var(--header-h) + 9vh) clamp(3rem, 6vw, 6rem) 7vh;
 		border-top: 0;
 		border-left: 1px solid var(--rule);
 	}
@@ -761,6 +784,7 @@ dialog.film:not([open]) {
 	.sw-track > .s-intro {
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 6vw;
+		align-content: center;
 		align-items: center;
 		width: 100vw;
 		padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
@@ -788,7 +812,7 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-expert .area-body {
-		width: min(56vw, 50rem);
+		width: min(62vw, 56rem);
 	}
 
 	.sw-track .s-word-mask > span {
@@ -796,11 +820,25 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-blog .area-body {
-		width: min(52vw, 46rem);
+		width: min(62vw, 58rem);
+	}
+
+	.sw-track .s-blog .post-line {
+		padding-block: 2.6vh;
+	}
+
+	.sw-track .s-blog .post-line .t {
+		font-size: var(--text-h2);
+		line-height: 1.2;
+		letter-spacing: -0.022em;
 	}
 
 	.sw-track .s-paper .area-body {
-		width: min(44vw, 38rem);
+		width: min(50vw, 46rem);
+	}
+
+	.sw-track .s-paper .numeral-n {
+		font-size: min(var(--text-figure-2x), 26vh);
 	}
 
 	/* the tabs ride over moving panels here, so they get a gutter of paper
@@ -814,13 +852,46 @@ dialog.film:not([open]) {
 		background: var(--paper);
 	}
 
+	/* the app stands at the left, as tall as the panel lets it; what the job
+	   was is beside its top, and the teams to pick from beside its foot */
 	.sw-track .s-work-grid {
-		grid-template-columns: 19rem auto;
+		grid-template-rows: 1fr auto;
+		grid-template-columns: auto 32rem;
+		gap: var(--space-lg) var(--space-2xl);
+	}
+
+	.sw-track .s-work-panel {
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-template-columns: subgrid;
+		grid-row: 1 / span 2;
+		grid-column: 1 / span 2;
+		gap: inherit;
+	}
+
+	.sw-track .s-work-panel .s-shots {
+		grid-row: 1 / span 2;
+		margin-bottom: 0;
+	}
+
+	.sw-track .s-work-panel .s-process-meta {
+		max-width: none;
+	}
+
+	.sw-track .s-glance-col {
+		z-index: 1;
+		grid-row: 2;
+		grid-column: 2;
+		align-self: end;
+	}
+
+	.sw-track .s-logos {
+		grid-template-columns: repeat(6, max-content);
 	}
 
 	.sw-track .s-shots {
 		width: auto;
-		height: min(52vh, 30rem);
+		height: min(60vh, 38rem);
 	}
 
 	/* the list hangs from the film's top edge, beside it */
@@ -833,12 +904,12 @@ dialog.film:not([open]) {
 	/* every project's stage is the same width, so switching never changes
 	   how long the strip is */
 	.sw-track .s-builds .hm-feature {
-		width: calc(36vh * 16 / 9);
+		width: calc(44vh * 16 / 9);
 	}
 
 	.sw-track .s-builds .hm-feature-frame {
 		width: auto;
-		height: 36vh;
+		height: 44vh;
 	}
 
 	.sw-track .s-builds .hm-feature-film {
@@ -850,8 +921,22 @@ dialog.film:not([open]) {
 		width: 15rem;
 	}
 
+	/* the slogan and the faces, with the year on github beside them */
 	.sw-track .s-contact .area-body {
-		width: min(50vw, 44rem);
+		display: grid;
+		grid-template-rows: auto 1fr;
+		grid-template-columns: min(48vw, 42rem) 30rem;
+		column-gap: var(--space-3xl);
+	}
+
+	.sw-track .s-contact .area-body > .year {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		align-self: end;
+	}
+
+	.sw-track .s-contact .faces {
+		--size: min(13rem, 24vh);
 	}
 
 	.sw-track .s-contact .statement {
