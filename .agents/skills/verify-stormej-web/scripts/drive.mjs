@@ -72,6 +72,49 @@ function must(value, message) {
 const isDark = (page) =>
 	page.evaluate(() => document.documentElement.classList.contains("dark"));
 
+/** in the page: the blocks of each chapter, of each story and of the foot.
+    no two of one parent may share any ground, and a title comes first */
+function overlaps() {
+	const share = (a, b) =>
+		Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+		Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+	const boxesOf = (parent) =>
+		[...parent.children]
+			.filter((child) => child.checkVisibility())
+			.map((child) => ({
+				box: child.getBoundingClientRect(),
+				name: child.className || child.tagName,
+			}));
+	const parents = [
+		...document.querySelectorAll(".chapter, .case-story, .spread, .colophon"),
+	];
+	const pairs = parents.flatMap((parent) => {
+		const boxes = boxesOf(parent);
+		return boxes.flatMap((first, index) =>
+			boxes.slice(index + 1).map((second) => [first, second])
+		);
+	});
+	const upside = [...document.querySelectorAll(".chapter-head")].filter(
+		(head) => {
+			const body = head.parentElement.querySelector(":scope > .chapter-body");
+			return (
+				body &&
+				head.getBoundingClientRect().top >
+					body.getBoundingClientRect().bottom - 2
+			);
+		}
+	);
+	return {
+		compared: pairs.length,
+		hits: [
+			...pairs
+				.filter(([first, second]) => share(first.box, second.box))
+				.map(([first, second]) => `${first.name} and ${second.name}`),
+			...upside.map(() => "a title under its own text"),
+		],
+	};
+}
+
 const checks = [
 	[
 		"layout switches to strip and back",
@@ -615,7 +658,10 @@ const checks = [
 			must(when.includes("jan 2023 to jun 2023"), when);
 			await page.goto(`${ORIGIN}/work`);
 			await page.waitForLoadState("networkidle");
-			const roles = await page.locator(".axis-meta").allInnerTexts();
+			/* the text a screen reader gets: on a desktop the bars show the dates */
+			const roles = await page.locator(".axis-meta").allTextContents();
+			const shown = await page.locator(".axis-when").allInnerTexts();
+			must(shown.includes("jan 2023 to jun 2023"), shown.join("; "));
 			must(roles.includes("mobile intern, 2023"), roles.join("; "));
 			must(errors.length === 0, errors.join("; ").slice(0, 120));
 			return "2023, no hydration error";
@@ -1035,11 +1081,16 @@ const checks = [
 					range.selectNodeContents(element);
 					return range.getClientRects()[0].top;
 				};
-				return [
-					...document.querySelectorAll(".case-story :is(h2, h3) + p"),
-				].map((text) =>
-					Math.round(top(text.previousElementSibling) - top(text))
-				);
+				/* a label over its text, as beside a picture, has no level to keep */
+				return [...document.querySelectorAll(".case-story :is(h2, h3) + p")]
+					.filter(
+						(text) =>
+							text.getBoundingClientRect().left >
+							text.previousElementSibling.getBoundingClientRect().left + 40
+					)
+					.map((text) =>
+						Math.round(top(text.previousElementSibling) - top(text))
+					);
 			});
 			must(drops.length > 0, "no rows");
 			must(
@@ -1049,6 +1100,21 @@ const checks = [
 			return `${drops.length} rows, off by ${drops.join(", ")}px`;
 		},
 	],
+	...[1440, 1024, 390].map((width) => [
+		`nothing lies on anything else at ${width}`,
+		"/work/fpv-labs",
+		{ reducedMotion: "reduce", viewport: { height: 900, width } },
+		async (page) => {
+			let pairs = 0;
+			for (const path of ["/work/fpv-labs", "/projects/umber", "/gear"]) {
+				await page.goto(ORIGIN + path);
+				const found = await page.evaluate(overlaps);
+				must(found.hits.length === 0, `${path}: ${found.hits.join("; ")}`);
+				pairs += found.compared;
+			}
+			return `${pairs} pairs`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
