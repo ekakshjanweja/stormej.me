@@ -170,9 +170,11 @@ export function FeatureFilm({ project }: { project: Project }) {
 			event.preventDefault();
 			close();
 		};
-		/* a click on the backdrop lands on the dialog itself */
+		/* what's in the dialog fills it, so beside the film is anywhere that
+		   isn't the film or the words about it */
 		const onClick = (event: MouseEvent) => {
-			if (event.target === dialog) {
+			const target = event.target as Element;
+			if (!target.closest(".film-frame, .film-side")) {
 				close();
 			}
 		};

@@ -135,9 +135,11 @@ export function ReelPlayer({
 			video.pause();
 			takeSound(video);
 		};
-		/* a click on the backdrop lands on the dialog itself */
+		/* what's in the dialog fills it, so beside the picture is anywhere
+		   that isn't the picture or the words about it */
 		const onClick = (event: MouseEvent) => {
-			if (event.target === dialog) {
+			const target = event.target as Element;
+			if (!target.closest(".player-frame, .player-side")) {
 				close();
 			}
 		};
