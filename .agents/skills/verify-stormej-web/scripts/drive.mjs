@@ -1025,6 +1025,31 @@ const checks = [
 		},
 	]),
 	[
+		"a project's row labels stand level with their text",
+		"/projects/umber",
+		{},
+		async (page) => {
+			const drops = await page.evaluate(() => {
+				const top = (element) => {
+					const range = document.createRange();
+					range.selectNodeContents(element);
+					return range.getClientRects()[0].top;
+				};
+				return [
+					...document.querySelectorAll(".case-story :is(h2, h3) + p"),
+				].map((text) =>
+					Math.round(top(text.previousElementSibling) - top(text))
+				);
+			});
+			must(drops.length > 0, "no rows");
+			must(
+				drops.every((drop) => Math.abs(drop) <= 8),
+				`labels sit ${drops.join(", ")}px off their text`
+			);
+			return `${drops.length} rows, off by ${drops.join(", ")}px`;
+		},
+	],
+	[
 		"github's error state is designed",
 		"/dev/states",
 		{},
