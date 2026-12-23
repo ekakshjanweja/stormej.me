@@ -25,9 +25,7 @@ function WorkPage() {
 						{items.length} roles, {first} to now
 					</p>
 				</div>
-				<h1 className="page-title work-title">
-					from flutter intern to founding engineer
-				</h1>
+				<h1 className="page-title work-title">where i've worked</h1>
 				<p className="post-lede">
 					the teams i've built for. each one opens into what i did there.
 				</p>

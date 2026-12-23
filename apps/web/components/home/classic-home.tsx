@@ -149,7 +149,7 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 					</p>
 				</div>
 				<h2 className="page-title" id="work-h">
-					from flutter intern to founding engineer
+					where i've worked
 				</h2>
 			</header>
 			<Shipped rows={work.rows} />
