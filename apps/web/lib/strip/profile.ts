@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
 		summary: "drop in your clips, get a reel in your voice.",
 		title: "umber",
 		/* a silent 10 s cut of umber's launch film */
-		video: "/media/umber.mp4",
+		video: "/videos/umber/loop.mp4",
 		year: 2026,
 	},
 	{

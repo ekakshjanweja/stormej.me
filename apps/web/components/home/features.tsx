@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Image } from "@/components/site/image";
 import { Link } from "@/components/site/link";
 import { Plate, PlateClip, PlateImage } from "@/components/site/plate";
+import { cropFor } from "@/lib/cover-crops";
 import type { Feature } from "@/lib/showcase";
 
 /* a few projects, each given room: one film or one still, large, on a mat
@@ -79,8 +80,11 @@ export function Features({
 					key={feature.slug}
 				>
 					<Link className="feature-link" href={feature.href}>
-						<div className="feature-mat">
-							<Plate className="feature-frame">
+						<div
+							className="feature-mat"
+							style={cropFor(feature.slug, compact ? "small" : "full")}
+						>
+							<Plate className="feature-frame cropped">
 								<FeatureMedia compact={compact} feature={feature} />
 							</Plate>
 						</div>

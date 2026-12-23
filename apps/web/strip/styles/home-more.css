@@ -387,6 +387,16 @@
 	border-left: 1px solid var(--line);
 }
 
+/* its cover, small, beside its name */
+.hm-list-cover {
+	position: relative;
+	display: none;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 6px;
+	box-shadow: 0 0 0 1px var(--rule-2);
+}
+
 /* the dim goes on the words: the link's own opacity is held by its reveal */
 .hm-list-link > * {
 	transition: opacity 300ms var(--ease-out);
