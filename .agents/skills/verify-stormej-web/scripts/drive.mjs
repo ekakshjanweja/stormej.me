@@ -1115,6 +1115,26 @@ const checks = [
 			return `${pairs} pairs`;
 		},
 	]),
+	...["classic", "strip"].map((layout) => [
+		`the foot fills the page's width, ${layout}`,
+		"/",
+		{ layout, reducedMotion: "reduce" },
+		async (page) => {
+			const { left, right } = await page.evaluate(() => {
+				const boxes = [...document.querySelector(".colophon").children]
+					.filter(
+						(child) => child.checkVisibility() && !child.matches(".colo-base")
+					)
+					.map((child) => child.getBoundingClientRect());
+				return {
+					left: Math.min(...boxes.map((box) => box.left)),
+					right: Math.max(...boxes.map((box) => box.right)),
+				};
+			});
+			must(left <= 121 && right >= 1319, `it stands from ${left} to ${right}`);
+			return `${left} to ${right}`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
