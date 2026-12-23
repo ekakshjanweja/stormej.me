@@ -31,6 +31,39 @@ const turnOf = (event: KeyboardEvent): number => {
 	return 0;
 };
 
+/* a page key's scroll carries where it's going. lenis forgets it when the
+   scroll lands, or when a wheel or another scroll takes over */
+const GOING_TO = "goingTo";
+
+/** the left edge of the panel a page key turns to, or nothing when the key
+    is the browser's */
+const panelAfter = (
+	track: HTMLElement,
+	trigger: ScrollTrigger,
+	turn: number
+): number | undefined => {
+	/* counted from where the ride is going, not from where it is: a key
+	   pressed mid-slide would only ask for the same panel again */
+	const lenis = getLenis();
+	const going = lenis?.userData[GOING_TO];
+	const from =
+		typeof going === "number" ? going : (lenis?.targetScroll ?? window.scrollY);
+	const along = from - trigger.start;
+	const ride = trigger.end - trigger.start;
+	/* down in the foot a page is the browser's, until one more would carry
+	   it back into the ride: then it stops at the last panel */
+	const inFoot = along > ride + ON_EDGE_PX;
+	if (inFoot && (turn > 0 || along - window.innerHeight > ride)) {
+		return;
+	}
+	const edges = [...track.children]
+		.map((panel) => (panel as HTMLElement).offsetLeft)
+		.filter((edge) => edge <= ride + ON_EDGE_PX);
+	return turn > 0
+		? edges.find((edge) => edge > along + ON_EDGE_PX)
+		: edges.findLast((edge) => edge < along - ON_EDGE_PX);
+};
+
 /** builds a page's scroll reveals. `along` is the sideways tween when the
     page runs sideways, so triggers can hang off it */
 export type Reveal = (along: Along) => void;
@@ -130,22 +163,15 @@ export function Sideways({
 			if (document.querySelector("dialog[open]")) {
 				return;
 			}
-			const along = window.scrollY - trigger.start;
-			const edges = [...track.children]
-				.map((panel) => (panel as HTMLElement).offsetLeft)
-				.filter((edge) => edge <= trigger.end - trigger.start + ON_EDGE_PX);
-			const next =
-				turn > 0
-					? edges.find((edge) => edge > along + ON_EDGE_PX)
-					: edges.findLast((edge) => edge < along - ON_EDGE_PX);
-			if (next === undefined || along > trigger.end - trigger.start) {
+			const next = panelAfter(track, trigger, turn);
+			if (next === undefined) {
 				return;
 			}
 			event.preventDefault();
 			const y = trigger.start + next;
 			const lenis = getLenis();
 			if (lenis) {
-				lenis.scrollTo(y);
+				lenis.scrollTo(y, { userData: { [GOING_TO]: y } });
 			} else {
 				window.scrollTo({ behavior: "smooth", top: y });
 			}
