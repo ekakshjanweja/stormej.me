@@ -7,7 +7,6 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { cropFor } from "@/lib/cover-crops";
 import type { Project } from "@/lib/strip/profile";
 import { playSfx } from "@/lib/strip/sfx";
 import { getLenis, gsap, reducedMotion } from "../lib/gsap";
@@ -213,11 +212,7 @@ export function FeatureFilm({ project }: { project: Project }) {
 				ref={thumbRef}
 				type="button"
 			>
-				<span
-					className="hm-feature-media cropped"
-					ref={mediaRef}
-					style={cropFor(project.slug, "full")}
-				>
+				<span className="hm-feature-media" ref={mediaRef}>
 					{project.image ? (
 						<ProgressiveImage alt="" fill sizes="40vw" src={project.image} />
 					) : null}

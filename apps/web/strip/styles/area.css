@@ -676,10 +676,6 @@ dialog.film:not([open]) {
 }
 
 /* the picked project's picture on the projects' mat, as on its own page */
-.s-builds .cropped {
-	--crop-round: var(--radius-inner);
-}
-
 .s-builds .hm-feature-media {
 	background: color-mix(in oklab, var(--c) 26%, var(--paper));
 	border-radius: 14px;
@@ -1073,7 +1069,7 @@ dialog.film:not([open]) {
 	/* every project's stage is the same width, so switching never moves the
 	   list */
 	.sw-track .s-builds .hm-feature {
-		width: min(61vw, 58vh * 16 / 9);
+		width: min(60vw, 52vh * 16 / 9);
 	}
 
 	.sw-track .s-builds .hm-feature-frame {
@@ -1089,32 +1085,20 @@ dialog.film:not([open]) {
 		flex: 1;
 	}
 
-	/* each one's cover beside its name, a third of the column each */
 	.sw-track .s-builds .hm-list-link {
-		display: grid;
 		flex: 1;
-		grid-template-rows: auto 1fr;
-		grid-template-columns: 7.5rem minmax(0, 1fr);
-		gap: var(--space-2xs) var(--space-md);
-		align-content: start;
+		gap: var(--space-xs);
 		padding: var(--space-md) 0 0;
 		border-top: 1px solid var(--rule);
 		border-left: 0;
-	}
-
-	.sw-track .s-builds .hm-list-cover {
-		display: block;
-		grid-row: 1 / span 2;
-		align-self: start;
 	}
 
 	.sw-track .s-builds .hm-list-link[aria-selected="true"] {
 		border-top: 3px solid color-mix(in oklab, var(--c) 72%, var(--ink));
 	}
 
-	/* the picked one is named in the list, so not again under its film */
-	.sw-track .s-builds :is(.hm-build-name, .hm-build-meta) {
-		display: none;
+	.sw-track .s-builds .hm-list-name {
+		font-size: var(--text-h2);
 	}
 
 	/* the slogan as large as four words were, and the year along the whole
@@ -1251,7 +1235,7 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-builds .hm-feature {
-		width: min(58vw, 50vh * 16 / 9);
+		width: min(60vw, 43vh * 16 / 9);
 	}
 
 	/* the year stands under the slogan, clear of the faces */

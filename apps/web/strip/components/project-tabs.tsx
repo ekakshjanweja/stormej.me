@@ -8,7 +8,6 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { cropFor } from "@/lib/cover-crops";
 import { PROJECTS, type Project, SITE } from "@/lib/strip/profile";
 import { playSfx } from "@/lib/strip/sfx";
 import { FeatureCaption, FeatureFilm } from "./feature-film";
@@ -179,19 +178,6 @@ export function ProjectTabs() {
 								tabIndex={active ? 0 : -1}
 								type="button"
 							>
-								{item.image ? (
-									<span
-										className="hm-list-cover cropped"
-										style={cropFor(item.slug, "full")}
-									>
-										<ProgressiveImage
-											alt=""
-											fill
-											sizes="160px"
-											src={item.image}
-										/>
-									</span>
-								) : null}
 								<span className="hm-list-name">{item.title}</span>
 								<span className="hm-list-meta">{item.summary}</span>
 							</button>
