@@ -4713,7 +4713,11 @@ a.outcome:focus-visible .ln {
 	margin-top: var(--space-xl);
 }
 
-.me-photo {
+/* as wide as a phone and no wider: on a tablet it would fill the screen */
+.me-photo,
+.me-photos {
+	width: 100%;
+	max-width: 26rem;
 	margin: 0;
 }
 
