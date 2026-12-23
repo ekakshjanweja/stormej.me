@@ -22,9 +22,11 @@ import {
 	troveSource,
 	workSource,
 } from "@/lib/source";
+import { PLAYABLE_REELS, reelCode, reelDate } from "@/lib/strip/profile";
 import { listTrove } from "@/lib/trove";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 import { formatVideoDuration, listVideos, videoHref } from "@/lib/videos";
+import { listFilms } from "@/lib/watch";
 import { listWork } from "@/lib/work";
 
 /** the group a result is listed under: an area, or the two that aren't */
@@ -143,7 +145,25 @@ export function searchIndexes(): AdvancedIndex[] {
 				`a ${formatVideoDuration(video.durationSeconds)} video on youtube`
 			)
 		),
-		entry("watch", "/watch", "watch", "talks and videos", ["youtube playlist"]),
+		...PLAYABLE_REELS.map((reel) =>
+			entry(
+				"watch",
+				`/watch#reel-${reelCode(reel)}`,
+				reel.title,
+				`a reel, ${reelDate(reel.date)}`
+			)
+		),
+		...listFilms().map((film) =>
+			entry(
+				"watch",
+				`/watch#film-${film.slug}`,
+				`${film.title}, the film`,
+				`a ${film.seconds} second film`
+			)
+		),
+		entry("watch", "/watch", "watch", "reels, films and sessions", [
+			"youtube playlist",
+		]),
 		entry(
 			"about",
 			"/about",

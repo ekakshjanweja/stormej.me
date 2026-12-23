@@ -410,6 +410,21 @@ export const PLAYABLE_REELS = REELS.filter(
 	(item): item is Reel & { video: string } => item.video !== undefined
 );
 
+/** its code on instagram, which its files here are named by */
+export const reelCode = (item: Reel) =>
+	item.href.split("/").filter(Boolean).at(-1) ?? "";
+
+/** "2026-11-18" said as "nov 18, 2026" */
+export const reelDate = (iso: string) =>
+	new Date(iso)
+		.toLocaleDateString("en-US", {
+			day: "numeric",
+			month: "short",
+			timeZone: "UTC",
+			year: "numeric",
+		})
+		.toLowerCase();
+
 export const STACK = [
 	"flutter",
 	"dart",

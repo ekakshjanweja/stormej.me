@@ -11,7 +11,6 @@ import { troveStill } from "@/lib/trove-stills";
 import {
 	formatVideoDuration,
 	type Video,
-	videoFrameUrl,
 	videoHref,
 	videoThumbnailUrl,
 } from "@/lib/videos";
@@ -212,29 +211,6 @@ function FilmText({ film }: { film: Video }) {
 				{formatVideoDuration(film.durationSeconds)}
 			</span>
 		</>
-	);
-}
-
-/** the film the page opens on, large */
-export function FilmLead({ film }: { film: Video }) {
-	return (
-		<a
-			className="film film-lead"
-			href={videoHref(film.id)}
-			rel="noopener noreferrer"
-			target="_blank"
-		>
-			<Plate>
-				<Image
-					alt=""
-					height={720}
-					priority
-					src={videoFrameUrl(film.id)}
-					width={1280}
-				/>
-			</Plate>
-			<FilmText film={film} />
-		</a>
 	);
 }
 

@@ -5,7 +5,7 @@ import { listProjects } from "./projects";
 import { listPublications } from "./publication";
 import { listTrove } from "./trove";
 import { TROVE_ENABLED } from "./trove-config";
-import { listVideos } from "./videos";
+import { watchCount } from "./watch";
 import { listWork } from "./work";
 
 /** areas with no section on the home page; their line opens their page */
@@ -68,7 +68,7 @@ export function homeContents(): ContentsLine[] {
 			: []),
 		{
 			area: "watch",
-			count: listVideos().length,
+			count: watchCount(),
 			label: "watch",
 			what: "videos",
 		},
