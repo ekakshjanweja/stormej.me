@@ -1135,6 +1135,124 @@ const checks = [
 			return `${left} to ${right}`;
 		},
 	]),
+	...["/projects/lumen", "/projects/aarthiqai"].map((path) => [
+		`a heading and its list share a row, ${path}`,
+		path,
+		{},
+		async (page) => {
+			const gaps = await page.evaluate(() =>
+				[...document.querySelectorAll(".case-story > :is(h2, h3) + ul")].map(
+					(list) =>
+						Math.round(
+							list.getBoundingClientRect().top -
+								list.previousElementSibling.getBoundingClientRect().top
+						)
+				)
+			);
+			must(gaps.length > 0, "no lists");
+			must(
+				gaps.every((gap) => Math.abs(gap) <= 2),
+				`the list starts ${gaps.join(", ")}px off its heading`
+			);
+			return `${gaps.length} lists`;
+		},
+	]),
+	...[
+		[1200, 620],
+		[1280, 720],
+		[1440, 900],
+	].map(([width, height]) => [
+		`strip's panels fit a ${width} by ${height} window`,
+		"/",
+		{ layout: "strip", viewport: { height, width } },
+		async (page) => {
+			await page.waitForTimeout(900);
+			const over = await page.evaluate(() => {
+				/* everything written or shown in a panel, against the window: the
+				   ride can't be scrolled down to what falls off it */
+				const items = document.querySelectorAll(
+					".sw-track .area-body :is(p, a, h2, li, img, button, span)"
+				);
+				return [...items]
+					.filter(
+						(item) =>
+							item.checkVisibility({ visibilityProperty: true }) &&
+							/* closed cards, words waiting to rise behind their mask and a
+							   figure's rolling digits are not on show */
+							!item.closest(".face-card, [data-strip-word], .odo, .sr-only") &&
+							item.getBoundingClientRect().bottom > window.innerHeight
+					)
+					.map((item) => item.textContent.slice(0, 24) || item.className);
+			});
+			must(over.length === 0, `off the bottom: ${over.slice(0, 4).join("; ")}`);
+			return "everything in view";
+		},
+	]),
+	[
+		"pressing watch hands the keyboard to the player",
+		"/projects/umber",
+		{},
+		async (page) => {
+			await page.getByRole("button", { name: "watch with sound" }).focus();
+			await page.keyboard.press("Enter");
+			await page.waitForTimeout(500);
+			await page.keyboard.press("Space");
+			await page.waitForTimeout(400);
+			const paused = await page.evaluate(
+				() => document.querySelector(".video-player video").paused
+			);
+			must(paused, "space did not pause the film");
+			await page.keyboard.press("Tab");
+			const inside = await page.evaluate(() =>
+				Boolean(document.activeElement.closest(".video-player"))
+			);
+			must(inside, "tab left the player");
+			return "space pauses, tab reaches the controls";
+		},
+	],
+	...[901, 960, 1101, 1440].map((width) => [
+		`the foot's columns stand apart at ${width}`,
+		"/gear",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const least = await page.evaluate(() => {
+				/* what's seen of a column: its text and its board, not its box */
+				const seen = (column) => {
+					const parts = [
+						...column.querySelectorAll("a, p, h2, .wordmark, .game-board"),
+					]
+						.map((part) => {
+							const range = document.createRange();
+							range.selectNodeContents(part.querySelector(".mark") ?? part);
+							return part.matches(".game-board")
+								? part.getBoundingClientRect()
+								: (range.getClientRects()[0] ?? null);
+						})
+						.filter(Boolean);
+					return {
+						bottom: Math.max(...parts.map((part) => part.bottom)),
+						left: Math.min(...parts.map((part) => part.left)),
+						right: Math.max(...parts.map((part) => part.right)),
+						top: Math.min(...parts.map((part) => part.top)),
+					};
+				};
+				const boxes = [
+					...document.querySelectorAll(
+						".colo-mark, .colo-index, .colo-elsewhere, .colo-game"
+					),
+				].map(seen);
+				const gaps = boxes.flatMap((a, index) =>
+					boxes
+						.slice(index + 1)
+						.filter((b) => b.top < a.bottom && a.top < b.bottom)
+						.map((b) => Math.max(b.left - a.right, a.left - b.right))
+				);
+				return Math.round(Math.min(...gaps));
+			});
+			must(least >= 20, `${least}px between two columns`);
+			return `${least}px or more`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
