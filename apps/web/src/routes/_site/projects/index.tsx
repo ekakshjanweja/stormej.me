@@ -38,7 +38,10 @@ function Projects() {
 					</p>
 				</div>
 			</header>
-			<section aria-label="the first three" className="wrap a-projects">
+			<section aria-labelledby="first-h" className="wrap a-projects">
+				<h2 className="sr-only" id="first-h">
+					the first three
+				</h2>
 				<Features items={features} />
 			</section>
 			<div className="wrap cols made-rest">

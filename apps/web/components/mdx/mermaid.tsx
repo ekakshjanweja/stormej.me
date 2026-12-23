@@ -21,7 +21,13 @@ const MIN_SCALE = 0.8;
 const PHONE = "(max-width: 640px)";
 /* a phone's diagrams are packed tighter, so most fit without shrinking far */
 const ROOMY = { nodeSpacing: 50, padding: 14, rankSpacing: 50 };
-const TIGHT = { nodeSpacing: 10, padding: 6, rankSpacing: 36 };
+const TIGHT = {
+	nodeSpacing: 10,
+	padding: 6,
+	rankSpacing: 36,
+	/* the padding is what kept a group's title off its first box */
+	subGraphTitleMargin: { bottom: 12, top: 4 },
+};
 
 /** mermaid only reads hex and rgb, and the tokens are oklch, so each one
     is painted once on a 1px canvas and read back as rgb */
