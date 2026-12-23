@@ -657,6 +657,83 @@ const checks = [
 			return tags.join(" / ") || "no tag";
 		},
 	]),
+	...[
+		[1200, 620],
+		[1280, 720],
+		[1440, 900],
+		[1920, 1080],
+	].map(([width, height]) => [
+		`each strip panel is one full screen at ${width} by ${height}`,
+		"/",
+		{ layout: "strip", viewport: { height, width } },
+		async (page) => {
+			await page.locator(".face-button").first().waitFor();
+			const panels = await page.evaluate(() =>
+				[...document.querySelectorAll(".sw-track > .s-area")].map((panel) => {
+					const box = panel.getBoundingClientRect();
+					const name = panel.getAttribute("aria-labelledby");
+					/* the lowest thing on it, text or picture */
+					const low = [...panel.querySelectorAll("a, p, li, button, svg, img")]
+						.filter(
+							(item) => !item.closest(".face-card, .cycle-screen, dialog")
+						)
+						.map((item) => item.getBoundingClientRect())
+						.filter((item) => item.width && item.height);
+					/* nothing in the text column may stand on what's under it */
+					const stack = [
+						...panel.querySelectorAll(
+							".area-title, .s-process-meta, .s-glance-col, .area-side-in, .year, .hm-feature, .s-more-link"
+						),
+					].map((item) => item.getBoundingClientRect());
+					const over = stack.some((a, index) =>
+						stack
+							.slice(index + 1)
+							.some(
+								(b) =>
+									Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+									Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2
+							)
+					);
+					return {
+						foot: Math.max(...low.map((item) => item.bottom)) / innerHeight,
+						name,
+						over,
+						wide: Math.round(box.width) === innerWidth,
+					};
+				})
+			);
+			must(panels.length >= 6, `${panels.length} panels`);
+			for (const { foot, name, over, wide } of panels) {
+				must(wide, `${name} isn't a screen wide`);
+				must(!over, `${name}: one part stands on another`);
+				must(foot > 0.8 && foot <= 1, `${name} ends at ${foot.toFixed(2)}`);
+			}
+			return `${panels.length} panels`;
+		},
+	]),
+	...["fpv-labs", "digital-domi", "merlin", "bullzeye"].map((slug) => [
+		`no chapter leaves a column empty, ${slug}`,
+		`/work/${slug}`,
+		{},
+		async (page) => {
+			const empty = await page.evaluate(() =>
+				[...document.querySelectorAll(".chapter")].flatMap((chapter) => {
+					const title = chapter.querySelector("h2").textContent;
+					const body = chapter.querySelector(".chapter-body");
+					const screens = chapter.querySelector(".shots");
+					if (body && getComputedStyle(body).columnCount !== "auto") {
+						return [`${title}: a line stranded in a second column`];
+					}
+					const mat = getComputedStyle(chapter).backgroundColor;
+					return screens && mat === "rgba(0, 0, 0, 0)"
+						? [`${title}: bare paper beside the screens`]
+						: [];
+				})
+			);
+			must(empty.length === 0, empty.join("; "));
+			return "none";
+		},
+	]),
 	...["/", "/work"].map((path) => [
 		`the tab index never covers a role's name, ${path}`,
 		path,
