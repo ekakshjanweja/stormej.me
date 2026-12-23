@@ -713,9 +713,68 @@
 	cursor: pointer;
 }
 
-/* a newly picked job eases in */
-.s-work-panel {
+/* a newly picked job's words ease in. only the words: its phones stand on a
+   mat placed against the whole panel, and a transform on anything between
+   the two would take the mat's place away while it ran */
+.s-process-meta {
 	animation: work-in 520ms var(--ease-out);
+}
+
+/* a team's phones fill the mat, over any team before them */
+.s-team,
+.s-team-phones {
+	position: absolute;
+	inset: 0;
+}
+
+.s-team[data-picked] {
+	animation: team-in 420ms var(--ease-out);
+}
+
+/* covered by now, unless the next team has fewer phones */
+.s-team-phones[data-leaving] {
+	animation: team-out 560ms linear forwards;
+}
+
+/* a team with no screens has one phone, in the middle, where the others have
+   two: laid over each other they'd be three, so here one goes, then the
+   other comes */
+.s-team:has(.cycle-empty) > .s-team-phones[data-leaving],
+.s-team:has(+ .s-team .cycle-empty) > .s-team-phones[data-leaving] {
+	animation: team-out-first 180ms var(--ease-out) forwards;
+}
+
+.s-team[data-picked]:has(.cycle-empty),
+.s-team:has(.cycle-empty) + .s-team[data-picked] {
+	animation-delay: 160ms;
+	animation-fill-mode: backwards;
+}
+
+.s-team-phones[data-leaving] .cycle-dots {
+	visibility: hidden;
+}
+
+@keyframes team-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes team-out-first {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes team-out {
+	0%,
+	60% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
 }
 
 @keyframes work-in {
@@ -755,7 +814,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.s-work-panel {
+	.s-process-meta {
 		animation: none;
 	}
 }

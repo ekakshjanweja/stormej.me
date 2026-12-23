@@ -1,6 +1,7 @@
 "use client";
 
 import {
+	type AnimationEvent,
 	type KeyboardEvent,
 	useCallback,
 	useId,
@@ -99,7 +100,6 @@ const years = (start: string, end: string | null) => {
 	return from === to ? from : `${from}–${to.slice(-2)}`;
 };
 
-const NOW = WORK.find((job) => job.end === null);
 const FIRST = "bullzeye";
 
 /** a team's logo, as a tab. it can be picked up and flung about; let go
@@ -122,8 +122,15 @@ function LogoTab({
 	const src = LOGOS[slug];
 
 	const pick = useCallback(() => {
-		if (!movedRef.current) {
-			onPick(slug);
+		if (movedRef.current) {
+			return;
+		}
+		onPick(slug);
+		/* a mouse doesn't focus a tile, since it can be dragged. but if the
+		   arrow keys left the focus on another one, it comes along */
+		const tile = ref.current;
+		if (tile?.parentElement?.contains(document.activeElement)) {
+			tile.focus({ preventScroll: true });
 		}
 	}, [movedRef, onPick, slug]);
 
@@ -158,9 +165,84 @@ function LogoTab({
 	);
 }
 
+/* picks made faster than teams fade never pile up past this many */
+const MOST_TEAMS = 4;
+
+/** a team's phones, on the mat. a picked team is laid over the one before
+    it and fades in; the one under it goes once it's covered. the phones
+    stand in the same places, so only what's on them changes */
+function TeamScreens({
+	job,
+	leaving,
+	onGone,
+	pick,
+}: {
+	job: (typeof WORK)[number];
+	leaving: boolean;
+	onGone: (pick: number) => void;
+	pick: number;
+}) {
+	const screens = screensFor(job.slug);
+	const logo = LOGOS[job.slug];
+	const onAnimationEnd = useCallback(
+		(event: AnimationEvent) => {
+			if (event.animationName.startsWith("team-out")) {
+				onGone(pick);
+			}
+		},
+		[onGone, pick]
+	);
+	return (
+		<div
+			className="s-team"
+			data-picked={pick > 0 ? "" : undefined}
+			inert={leaving}
+		>
+			<div
+				className="s-team-phones"
+				data-leaving={leaving ? "" : undefined}
+				onAnimationEnd={onAnimationEnd}
+			>
+				{screens.length > 0 ? (
+					<ShotCycle alt={`the ${job.company} app`} screens={screens} />
+				) : (
+					<span className="cycle cycle-empty">
+						{logo ? (
+							<span className="cycle-logo">
+								<ProgressiveImage alt="" fill sizes="160px" src={logo} />
+							</span>
+						) : null}
+						<span className="cycle-note">screens coming soon</span>
+					</span>
+				)}
+			</div>
+		</div>
+	);
+}
+
 export function WorkTabs() {
 	const id = useId();
-	const [selected, setSelected] = useState(FIRST);
+	/* the team that's up is the last; any before it are on their way out */
+	const [teams, setTeams] = useState([{ pick: 0, slug: FIRST }]);
+	const selected = teams.at(-1)?.slug ?? FIRST;
+	const setSelected = useCallback(
+		(slug: string) =>
+			setTeams((current) => {
+				const up = current.at(-1);
+				return up?.slug === slug
+					? current
+					: [
+							...current.slice(1 - MOST_TEAMS),
+							{ pick: (up?.pick ?? 0) + 1, slug },
+						];
+			}),
+		[]
+	);
+	const onGone = useCallback(
+		(pick: number) =>
+			setTeams((current) => current.filter((team) => team.pick !== pick)),
+		[]
+	);
 	const tabsRef = useRef<HTMLDivElement>(null);
 	const job = WORK.find((item) => item.slug === selected) ?? WORK[0];
 
@@ -182,15 +264,12 @@ export function WorkTabs() {
 					?.focus();
 			}
 		},
-		[selected]
+		[selected, setSelected]
 	);
 
 	if (!job) {
 		return null;
 	}
-	const screens = screensFor(job.slug);
-	const logo = LOGOS[job.slug];
-
 	return (
 		<StripArea
 			area="work"
@@ -201,7 +280,7 @@ export function WorkTabs() {
 			note="at a glance"
 		>
 			<h2 className="area-title s-glance-title" id="glance-title">
-				right now: {NOW?.role ?? "building"} at {NOW?.company ?? "bullzeye"}.
+				where i've worked
 			</h2>
 			<div className="s-work-grid">
 				<div className="s-glance-col" data-process-index="">
@@ -240,24 +319,23 @@ export function WorkTabs() {
 					aria-labelledby={`${id}-${job.slug}`}
 					className="s-process-body s-work-panel"
 					id={`${id}-panel`}
-					key={job.slug}
 					role="tabpanel"
 				>
 					<div className="s-shots" data-process-shot="">
-						{screens.length > 0 ? (
-							<ShotCycle alt={`the ${job.company} app`} screens={screens} />
-						) : (
-							<span className="cycle cycle-empty">
-								{logo ? (
-									<span className="cycle-logo">
-										<ProgressiveImage alt="" fill sizes="160px" src={logo} />
-									</span>
-								) : null}
-								<span className="cycle-note">screens coming soon</span>
-							</span>
-						)}
+						{teams.map(({ pick, slug }) => {
+							const team = WORK.find((item) => item.slug === slug);
+							return team ? (
+								<TeamScreens
+									job={team}
+									key={pick}
+									leaving={pick !== teams.at(-1)?.pick}
+									onGone={onGone}
+									pick={pick}
+								/>
+							) : null;
+						})}
 					</div>
-					<div className="s-process-meta">
+					<div className="s-process-meta" key={job.slug}>
 						<p className="s-caption">
 							<span>{years(job.start, job.end)}</span>
 							<span>{job.role}</span>

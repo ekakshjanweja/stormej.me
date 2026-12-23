@@ -21,6 +21,10 @@ export interface Screen {
 	light: string;
 }
 
+/* a press with a mouse leaves the focus where it was: kept here, the next
+   key pressed, for scrolling or anything else, would draw a ring round it */
+const keepFocus = (event: MouseEvent) => event.preventDefault();
+
 /** every screen, laid over one another, the shown one up */
 function Screens({
 	ready,
@@ -132,6 +136,7 @@ export function ShotCycle({
 				onBlur={release}
 				onClick={next}
 				onFocus={holdFocus}
+				onMouseDown={keepFocus}
 				onMouseEnter={hold}
 				onMouseLeave={release}
 				ref={frameRef}
@@ -167,6 +172,7 @@ export function ShotCycle({
 							onBlur={release}
 							onClick={pick}
 							onFocus={holdFocus}
+							onMouseDown={keepFocus}
 							type="button"
 						>
 							<span />

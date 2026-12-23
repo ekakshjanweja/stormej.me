@@ -402,6 +402,8 @@ dialog.film:not([open]) {
 
 .s-process-title {
 	margin: 0;
+	/* its lines rise into place from under it, not through the words below */
+	overflow: clip;
 	font-family: var(--font-display);
 	font-size: var(--text-h2);
 	font-weight: 400;
@@ -1033,10 +1035,6 @@ dialog.film:not([open]) {
 
 		position: absolute;
 		inset: var(--header-h) 0 0 auto;
-		display: flex;
-		gap: 4vw;
-		align-items: center;
-		justify-content: center;
 		width: 54vw;
 		aspect-ratio: auto;
 		margin: 0;
@@ -1047,7 +1045,14 @@ dialog.film:not([open]) {
 		background: oklch(from var(--c) 0.28 0.05 h);
 	}
 
-	.sw-track .s-shots > .cycle {
+	.sw-track .s-team-phones {
+		display: flex;
+		gap: 4vw;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.sw-track .s-team-phones > .cycle {
 		flex: none;
 		width: var(--phone);
 		height: auto;
@@ -1055,13 +1060,13 @@ dialog.film:not([open]) {
 		margin-bottom: 6vh;
 	}
 
-	.sw-track .s-shots > .cycle-next {
+	.sw-track .s-team-phones > .cycle-next {
 		display: block;
 		margin-top: 6vh;
 		margin-bottom: 0;
 	}
 
-	.sw-track .s-shots > .cycle-dots {
+	.sw-track .s-team-phones > .cycle-dots {
 		top: auto;
 		bottom: 3vh;
 	}
