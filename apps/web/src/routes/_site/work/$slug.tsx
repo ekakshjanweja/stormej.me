@@ -184,6 +184,7 @@ const clientLoader = browserCollections.work.createClientLoader<WorkPage>({
 				area="work"
 				areaHref="/work"
 				areaLabel="work"
+				chapters={chapters.length > 0}
 				end={end}
 				facts={[
 					{ label: "role", value: fm.role },

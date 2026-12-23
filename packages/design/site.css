@@ -3320,18 +3320,19 @@ a.outcome:focus-visible .ln {
 	overflow-wrap: anywhere;
 }
 
-/* fumadocs cards: a quiet well, the title in the serif, no icon gap */
+/* fumadocs cards: an entry on a rule, the title in the serif, no icon gap */
 /* fumadocs also marks heading anchors data-card; those stay plain */
 .prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] {
-	padding: var(--space-md) var(--space-lg);
-	background: var(--paper-2);
-	border-color: var(--rule);
-	border-radius: var(--radius-plate);
+	padding: var(--space-md) 0;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--rule-2);
+	border-radius: 0;
 }
 
 .prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] h3 {
-	margin: 0 0 var(--space-2xs);
-	font-size: var(--text-lede);
+	margin: 0 0 var(--space-xs);
+	font-size: var(--text-h3);
 	line-height: 1.25;
 }
 
@@ -3508,64 +3509,127 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* a project's story has headings, not chapters: each stands in the first
-   column, its words in the second */
+/* parts of a screen up close, on a mat in the area's ink */
+.close-ups {
+	display: grid;
+	gap: var(--space-lg);
+	align-items: center;
+	padding: clamp(var(--space-md), 4%, var(--space-xl));
+	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	border-radius: 14px;
+}
+
+.dark .close-ups {
+	background: oklch(from var(--m) 0.28 0.05 h);
+}
+
+.close-up {
+	position: relative;
+	aspect-ratio: var(--shape);
+	overflow: hidden;
+	border-radius: var(--radius-plate);
+	box-shadow: 0 16px 36px -24px
+		color-mix(in oklab, var(--plate) 60%, transparent);
+}
+
+.close-up > img {
+	position: absolute;
+	top: var(--top);
+	left: var(--left);
+	width: var(--width);
+	max-width: none;
+	height: auto;
+	border: 0;
+	border-radius: 0;
+}
+
+/* the tall part at one side, the two wide ones stacked beside it */
+@media (min-width: 641px) {
+	.close-ups[data-count="3"] {
+		grid-template-rows: auto auto;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		align-content: center;
+	}
+
+	.close-ups[data-count="3"] > .close-up:first-child {
+		grid-row: 1 / span 2;
+	}
+
+	.close-ups[data-count="3"] > .close-up:nth-child(2) {
+		align-self: end;
+	}
+
+	.close-ups[data-count="3"] > .close-up:nth-child(3) {
+		align-self: start;
+	}
+}
+
+/* a project's story has headings, not chapters: each opens a ruled row, its
+   name in the first column and its words in the second */
 @media (min-width: 901px) {
-	.case-main:not(:has(> .chapter)) {
+	.case-story,
+	.case-story > .spread .spread-text {
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		gap: 1.1em var(--space-lg);
-		align-items: baseline;
-	}
-
-	.case-main:not(:has(> .chapter)) > * {
-		grid-column: 2;
-		min-width: 0;
-		margin-top: 0;
-		margin-bottom: 0;
-	}
-
-	.case-main:not(:has(> .chapter)) > :is(h2, h3) {
-		grid-column: 1;
-	}
-
-	.case-main:not(:has(> .chapter)) > :is(section, div, figure) {
-		grid-column: 1 / -1;
-	}
-
-	.case-main:not(:has(> .chapter)) > h2 {
-		padding-top: var(--space-xl);
-	}
-
-	.case-main:not(:has(> .chapter)) > h2 + p {
-		padding-top: var(--space-xl);
-	}
-
-	/* a spread keeps the same two columns, its shot under both */
-	.case-main > .spread .spread-text {
-		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		gap: 0 var(--space-lg);
-		align-items: baseline;
+		align-items: stretch;
 		max-width: none;
 	}
 
-	.case-main:not(:has(> .chapter)) > .spread {
-		margin-block: var(--space-md) var(--space-lg);
-	}
-
-	.case-main > .spread .spread-text > * {
+	/* the prose sets margins by what a paragraph follows; here the rows do */
+	.case-story.prose-hl > *,
+	.case-story.prose-hl > .spread .spread-text > * {
 		grid-column: 2;
-		margin-top: 0;
+		min-width: 0;
+		margin-block: 0;
 	}
 
-	.case-main > .spread .spread-text > h3 {
+	.case-story.prose-hl > :is(h2, h3),
+	.case-story.prose-hl > .spread .spread-text > h3 {
 		grid-column: 1;
+		max-width: none;
+		padding-right: var(--space-lg);
+	}
+
+	.case-story.prose-hl > :is(section, div, figure) {
+		grid-column: 1 / -1;
+	}
+
+	.case-story.prose-hl :is(h2, h3),
+	.case-story.prose-hl :is(h2, h3) + p {
+		padding-block: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	.case-story.prose-hl > p + p {
+		padding-bottom: var(--space-md);
+	}
+
+	/* a heading over other headings has no words of its own: it stands clear */
+	.case-story.prose-hl > h2 {
+		margin-top: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > h2 + p {
+		margin-top: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > h2:has(+ h3) {
+		grid-column: 1 / -1;
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.case-story.prose-hl > .spread {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > .close-ups {
+		margin-bottom: var(--space-lg);
 	}
 }
 
 /* the first words of a project's story, a size up */
-.case-main:not(:has(> .chapter)) > p:first-child {
+.case-story > p:first-child {
 	max-width: 34ch;
 	font-family: var(--font-display);
 	font-size: var(--text-h2);
@@ -3574,7 +3638,7 @@ a.outcome:focus-visible .ln {
 }
 
 @media (min-width: 901px) {
-	.case-main:not(:has(> .chapter)) > p:first-child {
+	.case-story > p:first-child {
 		grid-column: 1 / -1;
 		margin-bottom: var(--space-xl);
 	}
@@ -3643,45 +3707,59 @@ a.outcome:focus-visible .ln {
 	background: var(--c);
 }
 
+/* every chapter stands on one rule and one pair of columns: what it says on
+   the left, what there is to see on the right. a number swaps the two */
 @media (min-width: 901px) {
-	.chapter:is([data-shape="drop"], [data-shape="number"]) {
+	:where(.case) .chapter {
 		display: grid;
 		grid-template-rows: auto 1fr;
-		grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-		gap: var(--space-md) var(--space-2xl);
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: var(--space-md) var(--space-lg);
+		align-items: start;
 		padding-top: var(--space-lg);
 		border-top: 1px solid var(--rule);
 	}
 
-	.chapter:is([data-shape="drop"], [data-shape="number"]) > * + * {
+	:where(.case) .chapter > * + * {
 		margin-top: 0;
 	}
 
-	.chapter[data-shape="drop"] > .chapter-drop {
+	:where(.case) .chapter .chapter-body {
+		padding-right: var(--space-xl);
+		font-size: var(--text-body);
+	}
+
+	:where(.case)
+		.chapter:is([data-shape="words"], [data-shape="under"])
+		> .chapter-body,
+	:where(.case)
+		.chapter[data-shape="number"]
+		> :is(.chapter-head, .chapter-body) {
+		grid-column: 2;
+	}
+
+	.case
+		.chapter:is([data-shape="words"], [data-shape="under"])
+		> .chapter-body {
+		grid-row: 1 / span 2;
+	}
+
+	:where(.case) .chapter[data-shape="under"] > .shots {
+		grid-column: 1 / -1;
+		margin-top: var(--space-lg);
+	}
+
+	:where(.case) .chapter[data-shape="drop"] > .chapter-drop,
+	:where(.case) .chapter[data-shape="beside"] > .shots {
 		grid-row: 1 / span 2;
 		grid-column: 2;
-		margin-top: 0;
 	}
 
-	/* the number leads, its words on the right */
-	.chapter[data-shape="number"] {
-		padding-top: 0;
-		border-top: 0;
-	}
-
-	.chapter[data-shape="number"] > .chapter-number {
+	:where(.case) .chapter[data-shape="number"] > .chapter-number {
 		grid-row: 1 / span 2;
 		grid-column: 1;
-		min-height: 22rem;
-		margin-top: 0;
-	}
-
-	.chapter[data-shape="number"] > :is(.chapter-head, .chapter-body) {
-		grid-column: 2;
-	}
-
-	.chapter[data-shape="number"] > .chapter-head {
-		align-self: end;
+		min-height: 18rem;
+		margin-right: var(--space-lg);
 	}
 }
 
@@ -3716,51 +3794,8 @@ a.outcome:focus-visible .ln {
 	border-radius: 0;
 }
 
-/* a chapter with only words: the title in one column, the words in the
-   next, on a rule */
 .chapter .chapter-head h2 {
 	margin-bottom: 0;
-}
-
-@media (min-width: 901px) {
-	.chapter[data-shape="words"] {
-		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		gap: var(--space-lg);
-		align-items: start;
-		padding-top: var(--space-lg);
-		border-top: 1px solid var(--rule);
-	}
-
-	.chapter[data-shape="words"] > * + * {
-		margin-top: 0;
-	}
-
-	.chapter[data-shape="words"] .chapter-body {
-		font-size: var(--text-body);
-	}
-
-	/* one screen: the words stand beside it */
-	.chapter[data-shape="beside"] {
-		display: grid;
-		grid-template-rows: auto 1fr;
-		grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-		gap: var(--space-md) var(--space-2xl);
-	}
-
-	.chapter[data-shape="beside"] > * + * {
-		margin-top: 0;
-	}
-
-	.chapter[data-shape="beside"] .chapter-head {
-		align-self: end;
-	}
-
-	.case .chapter[data-shape="beside"] .shots {
-		grid-row: 1 / span 2;
-		grid-column: 2;
-		margin-top: 0;
-	}
 }
 
 /* screens on a mat, at a size that shows them */
@@ -4107,7 +4142,7 @@ a.outcome:focus-visible .ln {
 .axis-text {
 	display: grid;
 	gap: var(--space-2xs);
-	padding-block: var(--space-lg);
+	padding-block: var(--space-md) var(--space-lg);
 }
 
 .axis-name {
@@ -4146,6 +4181,23 @@ a.outcome:focus-visible .ln {
 	background: var(--c);
 	border-radius: var(--radius-swipe);
 	transition: height var(--dur-short) var(--ease-out);
+}
+
+/* the months beside the bar, on whichever side has room */
+.axis-when {
+	position: absolute;
+	top: calc(var(--space-lg) + var(--space-xl) / 2);
+	right: calc((1 - var(--from)) * 100% + var(--space-sm));
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	white-space: nowrap;
+	translate: 0 -50%;
+}
+
+.axis-role[data-early] .axis-when {
+	right: auto;
+	left: calc((var(--from) + var(--span)) * 100% + var(--space-sm));
 }
 
 .axis-role:is(:hover, :focus-visible) .axis-bar {
@@ -4378,52 +4430,74 @@ a.outcome:focus-visible .ln {
 	border-radius: var(--radius-plate);
 }
 
+/* each piece stands whole on a mat in the trove's ink, at a size that keeps
+   the set in proportion */
 .piece-still {
+	--m: var(--c);
+
+	display: grid;
 	grid-column: 1 / -1;
+	place-items: center;
 	align-self: stretch;
 	aspect-ratio: 4 / 3;
-	background: var(--paper-2);
+	overflow: hidden;
+	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	border-radius: 14px;
+	transition: background-color var(--dur-short) var(--ease-out);
 }
 
-/* the tall one fills its two rows, whatever they come to */
+.dark .piece-still {
+	background: oklch(from var(--m) 0.28 0.05 h);
+}
+
+.piece:is(:hover, :focus-visible) .piece-still {
+	background: color-mix(in oklab, var(--m) 40%, var(--paper));
+}
+
+.dark .piece:is(:hover, :focus-visible) .piece-still {
+	background: oklch(from var(--m) 0.34 0.06 h);
+}
+
+.piece-still > img {
+	width: calc(var(--fill) * 100%);
+	height: auto;
+	filter: drop-shadow(
+		0 10px 18px color-mix(in oklab, var(--plate) 22%, transparent)
+	);
+	transition: transform var(--dur-long) var(--ease-out);
+}
+
+.piece:is(:hover, :focus-visible) .piece-still > img {
+	transform: translateY(calc(-1 * var(--space-2xs)));
+}
+
+/* the tall one fills its two rows, whatever they come to, and its sheet
+   rises from the tile's foot as it does from a screen's */
 .pieces > [data-shape="tall"] .piece {
 	height: 100%;
 }
 
 .pieces > [data-shape="tall"] .piece-still {
+	place-items: end center;
 	aspect-ratio: auto;
-}
-
-.pieces > [data-shape="tall"] .piece-still > img {
-	position: absolute;
-	inset: 0;
-	object-position: bottom center;
 }
 
 .pieces > [data-shape="wide"] .piece-still {
-	aspect-ratio: 70 / 33;
+	aspect-ratio: 3;
 }
 
-.pieces > [data-shape="half"] .piece-still {
-	aspect-ratio: 5 / 4;
-}
-
-/* the narrower of the pair stands as high as the other */
-.pieces > [data-shape="half"]:nth-child(3) .piece {
+/* the pair stand equally high */
+.pieces > [data-shape="half"] .piece {
 	height: 100%;
 }
 
-.pieces > [data-shape="half"]:nth-child(3) .piece-still {
+.pieces > [data-shape="half"] .piece-still {
+	min-height: 17rem;
 	aspect-ratio: auto;
 }
 
-.piece-still > img {
-	object-position: top center;
-	transition: transform var(--dur-long) var(--ease-out);
-}
-
-.piece:is(:hover, :focus-visible) .piece-still > img {
-	transform: scale(1.02);
+.pieces > [data-shape="third"] .piece-still {
+	aspect-ratio: 3 / 2;
 }
 
 .piece .name,
@@ -4509,8 +4583,13 @@ a.outcome:focus-visible .ln {
 		aspect-ratio: 1;
 	}
 
-	.pieces > [data-shape="half"]:nth-child(3) .piece-still {
-		aspect-ratio: 5 / 4;
+	.pieces > :is([data-shape="half"], [data-shape="third"]) .piece-still {
+		min-height: 0;
+		aspect-ratio: 1;
+	}
+
+	.pieces > :last-child .piece-still {
+		aspect-ratio: 5 / 2;
 	}
 
 	/* two to a row, there's room for one thing on a line */
@@ -4546,21 +4625,106 @@ a.outcome:focus-visible .ln {
 	max-width: none;
 }
 
-.home-head {
+/* the work opens on its line, as large as a page's own title */
+.home-lead {
+	display: grid;
+	gap: var(--space-lg);
+	margin-bottom: var(--space-2xl);
+}
+
+.roll-more {
+	margin: var(--space-lg) 0 0;
+	font-size: var(--text-small);
+}
+
+/* the projects are a shelf: one line, then the three */
+.shelf-head {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-lg) var(--space-xl);
-	align-items: end;
-	justify-content: space-between;
-	margin-bottom: var(--space-xl);
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+	margin-bottom: var(--space-lg);
 }
 
-.home-head .home-tag {
-	flex: 1 1 100%;
-}
-
-.home-head .area-title {
+.shelf-head h2 {
 	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.shelf-head .note {
+	max-width: none;
+}
+
+.shelf-head .ln {
+	margin-left: auto;
+	font-size: var(--text-small);
+}
+
+.home-shelf.home-section {
+	padding-block: var(--space-2xl);
+}
+
+/* the apps on one mat, stepped, all cut by its foot */
+.shipped {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--space-lg);
+	align-items: start;
+	height: 340px;
+	padding: var(--space-xl) var(--space-2xl) 0;
+	margin: 0 0 var(--space-xl);
+	overflow: hidden;
+	list-style: none;
+	background: color-mix(in oklab, var(--ink-work) 26%, var(--paper));
+	border-radius: 14px;
+}
+
+.dark .shipped {
+	background: oklch(from var(--ink-work) 0.28 0.05 h);
+}
+
+.shipped > :nth-child(even) {
+	margin-top: var(--space-xl);
+}
+
+@media (max-width: 900px) {
+	.shipped {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-md);
+		height: 210px;
+		padding: var(--space-lg) var(--space-lg) 0;
+	}
+
+	.shipped > :nth-child(even) {
+		display: none;
+	}
+
+	.shipped > :nth-child(3) {
+		margin-top: var(--space-lg);
+	}
+}
+
+/* a team's mark, the height of its name's capitals and a little over */
+.roll-mark {
+	display: inline-grid;
+	place-items: center;
+	width: 0.95em;
+	height: 0.95em;
+	margin-right: 0.28em;
+	overflow: hidden;
+	vertical-align: -0.12em;
+	background: var(--paper-2);
+	border-radius: 22%;
+}
+
+.roll-mark img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 }
 
 /* the teams, a line each across the page */
@@ -4637,7 +4801,27 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* the posts: the date leads, so the titles share one edge of their own */
+/* the posts: their heading stands beside them, at a page title's size */
+.home-blog {
+	row-gap: var(--space-lg);
+	align-items: start;
+}
+
+.home-blog-head {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+}
+
+.home-blog-head .ln {
+	margin-top: var(--space-md);
+	font-size: var(--text-small);
+}
+
+.home-blog .post-line {
+	padding-block: var(--space-md);
+}
+
 .home-blog .post-line .t {
 	font-family: var(--font-display);
 	font-size: var(--text-h3);
@@ -4646,24 +4830,12 @@ a.outcome:focus-visible .ln {
 }
 
 @media (min-width: 901px) {
-	.home-blog .post-line {
-		gap: var(--space-lg);
-		padding-block: var(--space-md);
+	.home-blog-head {
+		grid-column: 1 / span 4;
 	}
 
-	.home-blog .post-line .m {
-		order: -1;
-		width: 25%;
-		margin-left: 0;
-	}
-
-	.home-blog .post-line .t {
-		flex: 1;
-	}
-
-	.home-blog .post-go {
-		position: static;
-		translate: none;
+	.home-blog-posts {
+		grid-column: 5 / -1;
 	}
 }
 
@@ -4690,11 +4862,6 @@ a.outcome:focus-visible .ln {
 /* the page's last section: the footer brings its own space */
 .home-about.home-section {
 	padding-bottom: 0;
-}
-
-/* the projects close with the same room the sections around them have */
-#projects.area {
-	padding-bottom: var(--space-3xl);
 }
 
 .home-about {
@@ -4766,11 +4933,12 @@ a.outcome:focus-visible .ln {
 
 @media (min-width: 901px) {
 	.front-head {
-		grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr);
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
 	}
 
+	/* the name and its line share the posts' own column */
 	.front-lede {
-		text-align: right;
+		grid-column: 2;
 	}
 }
 
@@ -4806,6 +4974,67 @@ a.outcome:focus-visible .ln {
 	transform: translateX(var(--space-2xs));
 }
 
+/* a post with a drawing sets it beside its title */
+@media (min-width: 901px) {
+	.headline[data-drawn] {
+		grid-template-rows: auto auto 1fr;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		column-gap: var(--space-2xl);
+	}
+
+	:where(.headline[data-drawn]) > :where(:not(.lead-figure)) {
+		grid-column: 1;
+	}
+
+	:where(.headline[data-drawn]) > .lead-figure {
+		grid-row: 1 / span 3;
+		grid-column: 2;
+	}
+}
+
+.lead-figure {
+	display: grid;
+	gap: var(--space-lg);
+	align-content: center;
+	padding: var(--space-lg);
+	background: color-mix(in oklab, var(--c) 26%, var(--paper));
+	border-radius: 14px;
+}
+
+.dark .lead-figure {
+	background: oklch(from var(--c) 0.28 0.05 h);
+}
+
+.lead-figure .label {
+	color: var(--ink-2);
+}
+
+.lead-figure-cap {
+	padding-top: var(--space-xs);
+	border-top: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+}
+
+.stream {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+}
+
+.stream-name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+}
+
+/* one stroke a reading, spaced as they come */
+.stream-ticks {
+	grid-column: 1 / -1;
+	height: var(--space-xl);
+	background-image: linear-gradient(to right, var(--ink) 3px, transparent 3px);
+	background-size: calc(100% / var(--ticks)) 100%;
+}
+
 .headline-line {
 	max-width: 54ch;
 	margin: 0;
@@ -4824,19 +5053,22 @@ a.outcome:focus-visible .ln {
 
 .post-year {
 	display: grid;
-	gap: var(--space-md) var(--space-lg);
-	padding-block: var(--space-lg) var(--space-2xl);
+	gap: var(--space-xs) var(--space-lg);
+	align-items: baseline;
+	padding-block: var(--space-md);
 	border-top: 1px solid var(--rule-2);
 }
 
+/* the year marks the margin; the titles are what's read */
 .post-year-n {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: var(--text-figure);
+	font-size: var(--text-h1);
 	font-weight: 400;
 	font-variant-numeric: lining-nums;
-	line-height: 0.9;
-	letter-spacing: -0.04em;
+	line-height: 1;
+	color: var(--ink-3);
+	letter-spacing: -0.03em;
 }
 
 .post-year .post-lines > li:first-child {
@@ -4853,14 +5085,14 @@ a.outcome:focus-visible .ln {
 
 .post-year .post-line .t {
 	font-family: var(--font-display);
-	font-size: var(--text-h3);
-	line-height: 1.25;
-	letter-spacing: -0.012em;
+	font-size: var(--text-h2);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
 }
 
 @media (min-width: 901px) {
 	.post-year {
-		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
 	}
 }
 

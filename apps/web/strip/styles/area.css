@@ -129,6 +129,17 @@ dialog.film:not([open]) {
 	inset: 0;
 }
 
+/* a black film on black, or a pale one on paper, keeps its edge */
+.drag-frame::after {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	content: "";
+	border-radius: var(--radius-plate);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
 .drag-inner img,
 .drag-inner video {
 	position: absolute;
@@ -247,6 +258,8 @@ dialog.film:not([open]) {
 	position: relative;
 	width: max-content;
 	padding-inline: 0.08em;
+	/* the marker's room hangs outside, so the word keeps the heading's edge */
+	margin-left: -0.08em;
 	white-space: nowrap;
 	isolation: isolate;
 	transition: color var(--dur-short) var(--ease-out);
@@ -674,29 +687,30 @@ dialog.film:not([open]) {
 	outline-color: var(--ink);
 }
 
-/* ─── the sign-off: five tab colours, drawn across ─────── */
+/* ─── the sign-off: the five tabs, drawn across ─────── */
 .s-sign-off {
 	display: flex;
+	flex-wrap: wrap;
 	gap: var(--space-xs);
 	margin: var(--space-md) 0 var(--space-lg);
 }
 
-/* each stroke can be plucked (home.tsx), so it reaches past its thin
-   band for the pointer */
+/* each stroke can be plucked (home.tsx), and opens its tab */
 .s-sign-off > span {
 	position: relative;
 	display: block;
-	width: var(--space-2xl);
-	height: var(--space-xs);
 	background: var(--c);
 	border-radius: var(--radius-swipe);
 	transform: rotate(-1.1deg) skewX(-7deg);
 }
 
-.s-sign-off > span::after {
-	position: absolute;
-	inset: -0.75rem -0.125rem;
-	content: "";
+.s-sign-off a {
+	display: block;
+	padding: var(--space-xs) var(--space-md);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	line-height: 1.5;
+	color: var(--on-mark);
 }
 
 /* ─── narrower ───────────────────────────────────────────── */

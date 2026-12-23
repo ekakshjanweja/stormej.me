@@ -165,7 +165,7 @@ const reveals = (along: Along) => {
 };
 
 /* arriving at "let's have a chat" signs the page off: the five tab
-   colours draw across under it as short marker strokes, one after the
+   draw across under it as marker strokes in their colours, one after the
    other, with a quiet paper sweep (when sound is on). no tick: it comes
    from scrolling, and haptics only follow a tap. it fires arriving from
    either direction, and never under reduced motion (reveals don't run
@@ -242,7 +242,11 @@ function SignOffStroke({
 		},
 		[step]
 	);
-	return <span className={`a-${area}`} onPointerEnter={pluck} />;
+	return (
+		<span className={`a-${area}`} onPointerEnter={pluck}>
+			<a href={`${SITE}/${area}`}>{area}</a>
+		</span>
+	);
 }
 
 export function Home({
@@ -362,11 +366,11 @@ export function Home({
 				<h2 className="statement" id="outro-title">
 					let's have a chat
 				</h2>
-				<span aria-hidden="true" className="s-sign-off" data-sign-off="">
+				<nav aria-label="the five tabs" className="s-sign-off" data-sign-off="">
 					{SIGN_OFF.map((area, step) => (
 						<SignOffStroke area={area} key={area} step={step} />
 					))}
-				</span>
+				</nav>
 				<div className="actions">
 					<Magnetic>
 						<EmailPopover className="btn btn-solid">

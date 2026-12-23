@@ -1,7 +1,7 @@
 import { Features } from "@/components/home/features";
 import { YearGraph, type YearGraphData } from "@/components/home/year-graph";
-import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
+import { Image } from "@/components/site/image";
 import { Link } from "@/components/site/link";
 import {
 	Paper,
@@ -9,6 +9,7 @@ import {
 	RoleScreens,
 	WorkRows,
 } from "@/components/site/lists";
+import { Plate, PlateImage } from "@/components/site/plate";
 import { TrackedLink } from "@/components/site/tracked-link";
 import type { BlogListItem } from "@/lib/blog";
 import { cal, resume } from "@/lib/constants/links";
@@ -16,8 +17,10 @@ import { type ContentsLine, padCount } from "@/lib/home";
 import type { PublicationListItem } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd } from "@/lib/schema";
 import type { Feature } from "@/lib/showcase";
+import type { WorkLogoAsset } from "@/lib/types/types";
 import type { WorkListItem } from "@/lib/work";
 import { shortWorkName, workYears } from "@/lib/work-format";
+import { workScreens } from "@/lib/work-screens";
 
 export interface ClassicHomeData {
 	contents: ContentsLine[];
@@ -28,6 +31,7 @@ export interface ClassicHomeData {
 	year: YearGraphData | null;
 }
 
+const PHONE = 1170 / 2532;
 const STATEMENT =
 	"founding engineer building products from idea to production.";
 const LEDE =
@@ -100,41 +104,57 @@ function Hero({ contents }: { contents: ContentsLine[] }) {
 	);
 }
 
-/** the head of a home section that runs the full measure: its mark and a
-    line, then the title with the way to the rest at its far end */
-function SectionHead({
-	href,
-	id,
-	label,
-	more,
-	note,
-	title,
-}: {
-	href: string;
-	id: string;
-	label: string;
-	more: string;
-	note: string;
-	title: string;
-}) {
+/** a team's own mark, so the list has something of theirs in it at rest */
+function TeamMark({ logo }: { logo?: WorkLogoAsset }) {
+	if (!logo) {
+		return null;
+	}
+	const image = (src: string, className?: string) => (
+		<Image alt="" className={className} height={96} src={src} width={96} />
+	);
 	return (
-		<header className="home-head">
-			<div className="home-tag draw">
-				<span className="mark">{label}</span>
-				<p className="note">{note}</p>
-			</div>
-			<h2 className="area-title" id={`${id}-h`}>
-				{title}
-			</h2>
-			<Link className="ln" href={href}>
-				{more}
-			</Link>
-		</header>
+		<span aria-hidden="true" className="roll-mark">
+			{typeof logo === "string" ? (
+				image(logo)
+			) : (
+				<>
+					{image(logo.light, "only-light")}
+					{image(logo.dark, "only-dark")}
+				</>
+			)}
+		</span>
 	);
 }
 
-/** the teams as a roll across the page: each name as large as a page title,
-    what it was beside it, the app's screens between the two on hover */
+/** the apps the roll below is about, on one mat cut by its foot: the first
+    pictures of the page. a team with no screens adds none */
+function Shipped({ rows }: { rows: WorkListItem[] }) {
+	const screens = rows.flatMap((item) =>
+		workScreens(item.slug).map((screen) => ({ ...screen, slug: item.slug }))
+	);
+	if (screens.length === 0) {
+		return null;
+	}
+	return (
+		<ul aria-label="screens from these apps" className="shipped">
+			{screens.map((screen) => (
+				<li key={`${screen.slug}-${screen.caption}`}>
+					<Plate aspect={PHONE}>
+						<PlateImage
+							alt={screen.alt}
+							sizes="(max-width: 900px) 30vw, 180px"
+							src={screen.src}
+						/>
+					</Plate>
+				</li>
+			))}
+		</ul>
+	);
+}
+
+/** the teams as a roll across the page, under a line as large as they are:
+    each one's mark and name, what it was beside it, its app's screens on
+    hover */
 function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 	return (
 		<section
@@ -143,14 +163,18 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 			data-area=""
 			id="work"
 		>
-			<SectionHead
-				href="/work"
-				id="work"
-				label="work"
-				more={`all ${work.count} roles`}
-				note={`${work.count} roles, ${work.firstYear} to now`}
-				title="from flutter intern to founding engineer"
-			/>
+			<header className="home-lead">
+				<div className="home-tag draw">
+					<span className="mark">work</span>
+					<p className="note">
+						{work.count} roles, {work.firstYear} to now
+					</p>
+				</div>
+				<h2 className="page-title" id="work-h">
+					from flutter intern to founding engineer
+				</h2>
+			</header>
+			<Shipped rows={work.rows} />
 			{work.rows.length === 0 ? (
 				<WorkRows items={[]} />
 			) : (
@@ -159,6 +183,7 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 						<li key={item.slug}>
 							<Link className="roll-row" href={item.url}>
 								<span className="roll-name">
+									<TeamMark logo={item.logo} />
 									<span className="ln">{shortWorkName(item.title)}</span>
 								</span>
 								<span className="roll-text">
@@ -176,50 +201,59 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 					))}
 				</ol>
 			)}
+			<p className="roll-more">
+				<Link className="ln" href="/work">
+					all {work.count} roles
+				</Link>
+			</p>
 		</section>
 	);
 }
 
+/** three pictures with the least said over them: everything on one line */
 function ProjectsArea({ features }: { features: Feature[] }) {
 	return (
-		<AreaSection
-			area="projects"
+		<section
+			aria-labelledby="projects-h"
+			className="wrap home-section home-shelf a-projects"
+			data-area=""
 			id="projects"
-			label="projects"
-			note="things i made on my own. three here, the rest on the projects page"
-			wide
 		>
-			<div className="area-head">
-				<h2 className="area-title" id="projects-h">
-					made on my own
-				</h2>
+			<header className="shelf-head draw">
+				<span className="mark">projects</span>
+				<h2 id="projects-h">made on my own</h2>
+				<p className="note">three here, the rest on the projects page</p>
 				<Link className="ln" href="/projects">
 					every project
 				</Link>
-			</div>
+			</header>
 			<Features compact items={features} />
-		</AreaSection>
+		</section>
 	);
 }
 
-/** the posts at the full measure, every one the same: when, what, how long */
+/** the posts, every one the same, with their heading standing beside them */
 function BlogArea({ posts }: { posts: BlogListItem[] }) {
 	return (
 		<section
 			aria-labelledby="blog-h"
-			className="wrap home-section home-blog a-blog"
+			className="wrap cols home-section home-blog a-blog"
 			data-area=""
 			id="blog"
 		>
-			<SectionHead
-				href="/blog"
-				id="blog"
-				label="blog"
-				more="every post"
-				note="what broke, and what fixed it"
-				title="writing"
-			/>
-			<PostRows items={posts} />
+			<header className="home-blog-head draw">
+				<span className="mark">blog</span>
+				<h2 className="page-title" id="blog-h">
+					writing
+				</h2>
+				<p className="note">what broke, and what fixed it</p>
+				<Link className="ln" href="/blog">
+					every post
+				</Link>
+			</header>
+			<div className="home-blog-posts">
+				<PostRows items={posts} />
+			</div>
 		</section>
 	);
 }

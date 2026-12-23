@@ -16,3 +16,16 @@ export function workYears(start: Date, end?: Date) {
 	const to = end.getUTCFullYear();
 	return from === to ? `${from}` : `${from} to ${to}`;
 }
+
+const month = (date: Date) =>
+	date
+		.toLocaleString("en-US", {
+			month: "short",
+			timeZone: "UTC",
+			year: "numeric",
+		})
+		.toLowerCase();
+
+/** "oct 2024 to jun 2026", or "since sep 2026" while it lasts */
+export const workMonths = (start: Date, end?: Date) =>
+	end ? `${month(start)} to ${month(end)}` : `since ${month(start)}`;

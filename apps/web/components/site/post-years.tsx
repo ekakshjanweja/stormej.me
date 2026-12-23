@@ -1,6 +1,7 @@
 import { Link } from "@/components/site/link";
 import type { BlogListItem } from "@/lib/blog";
 import { readingMinutes } from "@/lib/reading";
+import { hasLeadFigure, LeadFigure } from "./lead-figure";
 import { PostRows } from "./lists";
 
 /* the blog as a front page: the newest post headlines it, and every other
@@ -8,8 +9,13 @@ import { PostRows } from "./lists";
 
 function Headline({ post }: { post: BlogListItem }) {
 	return (
-		<Link className="headline" href={post.url}>
+		<Link
+			className="headline"
+			data-drawn={hasLeadFigure(post.slug) ? "" : undefined}
+			href={post.url}
+		>
 			<h2 className="headline-title">{post.title}</h2>
+			<LeadFigure slug={post.slug} />
 			<p className="headline-line">{post.description}</p>
 			<p className="headline-meta">
 				the newest, {post.shortDate} · {readingMinutes(post.words)} min{" "}

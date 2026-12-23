@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link } from "@/components/site/link";
 import type { WorkListItem } from "@/lib/work";
-import { shortWorkName, workYears } from "@/lib/work-format";
+import { shortWorkName, workMonths, workYears } from "@/lib/work-format";
 import { workScreens } from "@/lib/work-screens";
 import { RoleScreens, WorkRows } from "./lists";
 import { Plate, PlateImage } from "./plate";
@@ -141,9 +141,9 @@ export function WorkTimeline({
 										<span className="axis-meta">
 											{item.role}, {workYears(item.startDate, item.endDate)}
 										</span>
-										{item === current ? null : (
-											<span className="axis-desc">{item.description}</span>
-										)}
+										<span className="axis-desc">
+											{item === current ? item.subtitle : item.description}
+										</span>
 									</span>
 									<span aria-hidden="true" className="axis-track">
 										<span
@@ -156,6 +156,14 @@ export function WorkTimeline({
 												} as CSSProperties
 											}
 										/>
+										<span
+											className="axis-when"
+											style={
+												{ "--from": from, "--span": to - from } as CSSProperties
+											}
+										>
+											{workMonths(item.startDate, item.endDate)}
+										</span>
 									</span>
 									<RoleScreens slug={item.slug} />
 								</Link>

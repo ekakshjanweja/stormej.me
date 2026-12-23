@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Image } from "@/components/site/image";
 import { Link } from "@/components/site/link";
 import type { BlogListItem } from "@/lib/blog";
@@ -179,13 +180,16 @@ function Specimen({ piece }: { piece: TroveListItem }) {
 	return (
 		<li data-shape={picture.shape}>
 			<Link className="piece" href={piece.url}>
-				<Plate className="piece-still">
+				<span
+					className="piece-still"
+					style={{ "--fill": picture.fill } as CSSProperties}
+				>
 					<PlateImage
 						alt={picture.alt}
-						sizes="(max-width: 640px) 100vw, 60vw"
+						sizes="(max-width: 640px) 100vw, 40vw"
 						src={picture.src}
 					/>
-				</Plate>
+				</span>
 				<span className="name">
 					<span className="ln">{piece.title}</span>
 				</span>

@@ -47,6 +47,7 @@ export function CaseLayout({
 	area,
 	areaHref,
 	areaLabel,
+	chapters = false,
 	children,
 	end,
 	facts,
@@ -60,6 +61,8 @@ export function CaseLayout({
 	area: Area;
 	areaHref: string;
 	areaLabel: string;
+	/** the body is numbered chapters, not headings and paragraphs */
+	chapters?: boolean;
 	children?: ReactNode;
 	end: PostEnd[];
 	facts: PostFact[];
@@ -128,7 +131,11 @@ export function CaseLayout({
 				</div>
 			) : null}
 			<div className="wrap case-body">
-				{children ? <div className="case-main prose-hl">{children}</div> : null}
+				{children ? (
+					<div className={`case-main prose-hl ${chapters ? "" : "case-story"}`}>
+						{children}
+					</div>
+				) : null}
 				<PostEnds items={end} />
 			</div>
 		</article>
