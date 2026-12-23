@@ -767,6 +767,43 @@ const checks = [
 			return `${panels.length} panels`;
 		},
 	]),
+	...["PageDown", "Space"].map((key) => [
+		`${key} turns strip one panel at a time`,
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			await page.locator(".face-button").first().waitFor();
+			await page.waitForTimeout(600);
+			/* how far the panel nearest the left edge stands from it */
+			const off = () =>
+				page.evaluate(() =>
+					Math.min(
+						...[...document.querySelectorAll(".sw-track > *")].map((panel) =>
+							Math.abs(Math.round(panel.getBoundingClientRect().left))
+						)
+					)
+				);
+			const panels = await page.locator(".sw-track > *").count();
+			for (let press = 1; press < panels; press += 1) {
+				await page.keyboard.press(key);
+				await page.waitForTimeout(1500);
+				const gap = await off();
+				must(gap <= 4, `press ${press} stops ${gap}px between two panels`);
+				const at = await page.evaluate(() => scrollY / innerWidth);
+				must(Math.round(at) === press, `press ${press} is at panel ${at}`);
+			}
+			await page.keyboard.press(key === "Space" ? "Shift+Space" : "PageUp");
+			await page.waitForTimeout(1500);
+			const back = await page.evaluate(() => scrollY / innerWidth);
+			must(Math.round(back) === panels - 2, `back goes to ${back}`);
+			const before = await page.evaluate(() => scrollY);
+			await page.keyboard.press("ArrowDown");
+			await page.waitForTimeout(700);
+			const arrow = (await page.evaluate(() => scrollY)) - before;
+			must(arrow > 0 && arrow < 400, `an arrow key moves ${arrow}px`);
+			return `${panels} panels, an arrow still moves ${Math.round(arrow)}px`;
+		},
+	]),
 	...["fpv-labs", "digital-domi", "merlin", "bullzeye"].map((slug) => [
 		`no chapter leaves a column empty, ${slug}`,
 		`/work/${slug}`,
@@ -1346,7 +1383,7 @@ const checks = [
 	]),
 	[
 		"a project's row labels stand level with their text",
-		"/projects/umber",
+		"/projects/burrow",
 		{},
 		async (page) => {
 			const drops = await page.evaluate(() => {
