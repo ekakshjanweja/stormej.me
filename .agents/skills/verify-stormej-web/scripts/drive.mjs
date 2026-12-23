@@ -16,6 +16,7 @@ const ANY_URL = /.*/;
 const PRINTED_TAG = /<\/?[a-z][^>]*>/i;
 const DESKTOP = { height: 900, width: 1440 };
 const PHONE = { height: 844, width: 390 };
+const PHONE_TOUCH = { hasTouch: true, isMobile: true, viewport: PHONE };
 const results = [];
 
 const browser = await chromium.launch();
@@ -767,6 +768,147 @@ const checks = [
 			return `${panels.length} panels`;
 		},
 	]),
+	[
+		"watch has reels, films and sessions, the reels newest first",
+		"/watch",
+		{},
+		async (page) => {
+			const groups = await page.locator("main h2").allInnerTexts();
+			must(groups.join() === "reels,films,sessions", groups.join());
+			const dates = await page.locator(".watch-reel .film-run").allInnerTexts();
+			must(dates.length === 8, `${dates.length} reels`);
+			const times = dates.map((date) => new Date(date).getTime());
+			must(
+				times.every((time, index) => index === 0 || time <= times[index - 1]),
+				dates.join("; ")
+			);
+			const films = await page
+				.locator(".watch-film-name")
+				.evaluateAll((links) => links.map((link) => link.pathname));
+			must(
+				films.join() === "/projects/umber,/projects/aarthiqai",
+				films.join()
+			);
+			const sessions = await page.locator(".films > li").count();
+			must(sessions === 5, `${sessions} sessions`);
+			const total = 8 + films.length + sessions;
+			const note = await page.locator("main .note").first().innerText();
+			must(note === `${total} in total`, note);
+			await page.goto(`${ORIGIN}/`);
+			const line = await page.locator(".book .a-watch .n").innerText();
+			must(Number.parseInt(line.replace(/\D/g, ""), 10) === total, line);
+			return `8 reels, ${films.length} films, ${sessions} sessions`;
+		},
+	],
+	...[
+		["a reel", ".watch-reel", 2, "/media/reels/", {}],
+		["a film", ".watch-film", 0, "/videos/umber/launch.mp4", {}],
+		["a reel on a phone", ".watch-reel", 1, "/media/reels/", PHONE_TOUCH],
+	].map(([name, selector, index, file, options]) => [
+		`${name} plays with sound when it's pressed, and not before`,
+		"/",
+		options,
+		async (page) => {
+			const asked = [];
+			page.on("request", (request) => {
+				if (request.url().includes(".mp4")) {
+					asked.push(new URL(request.url()).pathname);
+				}
+			});
+			await page.goto(`${ORIGIN}/watch`);
+			await page.evaluate(async () => {
+				for (let y = 0; y < document.body.scrollHeight; y += 500) {
+					window.scrollTo(0, y);
+					await new Promise((done) => setTimeout(done, 100));
+				}
+				window.scrollTo(0, 0);
+			});
+			must(asked.length === 0, `${asked[0]} was fetched before a press`);
+			const cover = page.locator(selector).nth(index);
+			await cover.focus();
+			await page.keyboard.press("Enter");
+			await page.waitForFunction(
+				() => {
+					const film = document.querySelector("dialog[open] video");
+					return film && !film.paused && film.currentTime > 0.2;
+				},
+				undefined,
+				{ timeout: 8000 }
+			);
+			const playing = await page.evaluate(() => ({
+				captions: document.querySelector("dialog[open] track").src,
+				count: [...document.querySelectorAll("video")].filter(
+					(film) => !film.paused
+				).length,
+				/* a phone's window grows with a page that is too wide, so it's the
+				   screen that is asked */
+				frame: document
+					.querySelector("dialog[open] .player-frame")
+					.getBoundingClientRect()
+					.toJSON(),
+				muted: document.querySelector("dialog[open] video").muted,
+				page: document.documentElement.scrollWidth,
+			}));
+			const screen = page.viewportSize();
+			must(!playing.muted, "it is muted");
+			must(playing.count === 1, `${playing.count} play at once`);
+			must(playing.page <= screen.width, `the page is ${playing.page}px wide`);
+			const { bottom, left, right, top } = playing.frame;
+			must(
+				left >= 0 &&
+					right <= screen.width &&
+					top >= 0 &&
+					bottom <= screen.height,
+				`the picture is off the screen: ${left},${top} to ${right},${bottom}`
+			);
+			must(
+				asked.every((path) => path.includes(file)),
+				asked.join(", ")
+			);
+			must(
+				selector === ".watch-film" || playing.captions.endsWith(".vtt"),
+				"no captions"
+			);
+			await shot(page, `watch-${name.replaceAll(" ", "-")}`);
+			await page.keyboard.press("Escape");
+			await page.waitForTimeout(300);
+			const after = await page.evaluate(() => ({
+				open: Boolean(document.querySelector("dialog[open]")),
+				playing: [...document.querySelectorAll("video")].some(
+					(film) => !film.paused
+				),
+			}));
+			must(!(after.open || after.playing), "escape leaves it playing");
+			const back = await cover.evaluate(
+				(button) => button === document.activeElement
+			);
+			must(back, "the focus is not back on its cover");
+			return "sound on, escape gives the focus back";
+		},
+	]),
+	[
+		"a reel and a film found in search open on watch",
+		"/blog",
+		{},
+		async (page) => {
+			for (const [query, id] of [
+				["dwarka", "reel-DerCwzLCNFR"],
+				["umber film", "film-umber"],
+			]) {
+				await page.keyboard.press("s");
+				await page.locator('input[aria-label="search"]').fill(query);
+				await page.locator(`[aria-label="results"] a[href$="#${id}"]`).click();
+				await page.waitForURL(`**/watch#${id}`, { timeout: 5000 });
+				await page.locator(`[id="${id}"]`).waitFor({ timeout: 5000 });
+				await page.waitForTimeout(600);
+				const { bottom, top } = await page
+					.locator(`[id="${id}"]`)
+					.evaluate((item) => item.getBoundingClientRect().toJSON());
+				must(top >= 0 && bottom <= 960, `${id} stands at ${top} to ${bottom}`);
+			}
+			return "2 of 2";
+		},
+	],
 	[
 		"two steps side by side reach both edges of the page",
 		"/projects/umber",
