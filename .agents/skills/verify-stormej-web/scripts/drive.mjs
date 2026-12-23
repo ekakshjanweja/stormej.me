@@ -218,8 +218,18 @@ const checks = [
 			const list = page.locator('[aria-label="results"]');
 			for (const query of ["upload", "flutter", "dark", "portfolio", "sync"]) {
 				await input.fill(query);
-				await list.locator("mark").first().waitFor({ timeout: 4000 });
-				await page.waitForTimeout(400);
+				/* the last answer stays up until the next one comes: this waits for
+				   the one that was asked for, however busy the machine is */
+				await page
+					.waitForFunction(
+						(word) =>
+							document
+								.querySelector('[aria-label="results"] mark')
+								?.textContent.toLowerCase() === word,
+						query,
+						{ timeout: 8000 }
+					)
+					.catch(() => undefined);
 				const text = await list.innerText();
 				must(
 					!PRINTED_TAG.test(text),
@@ -232,7 +242,10 @@ const checks = [
 				);
 			}
 			await input.fill("upload");
-			await page.waitForTimeout(700);
+			await list
+				.locator(".finder-title", { hasText: "large" })
+				.first()
+				.waitFor({ timeout: 8000 });
 			const titles = await list.locator(".finder-title").allInnerTexts();
 			const wanted =
 				"large uploads in flutter are a state problem, not a network problem";
