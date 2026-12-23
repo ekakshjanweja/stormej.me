@@ -3788,7 +3788,14 @@ a.outcome:focus-visible .ln {
 		grid-template-rows: subgrid;
 		grid-row: span 3;
 		grid-column: span 6;
-		padding-right: var(--space-xl);
+	}
+
+	.case-story.prose-hl > .step:has(+ .step) {
+		padding-right: var(--space-sm);
+	}
+
+	.case-story.prose-hl > .step + .step {
+		padding-left: var(--space-sm);
 	}
 
 	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > * {
