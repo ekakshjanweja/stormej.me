@@ -14,6 +14,25 @@ export interface PostEnd {
 	title: string;
 }
 
+/** where to go next, at the foot of a long page */
+export function PostEnds({ items }: { items: PostEnd[] }) {
+	if (items.length === 0) {
+		return null;
+	}
+	return (
+		<nav aria-label="where next" className="post-end">
+			{items.map((item) => (
+				<Link href={item.href} key={item.href}>
+					<span className="k">{item.kicker}</span>
+					<span className="t">
+						<span className="ln">{item.title}</span>
+					</span>
+				</Link>
+			))}
+		</nav>
+	);
+}
+
 /** every long page on the site, set like a book's inner page: the area's
     mark, the facts and the contents in the margin, the title, lede and
     prose in the measure, sources or notes in the outer margin, and where to
@@ -109,18 +128,7 @@ export function PostLayout({
 				</aside>
 			) : null}
 
-			{end.length > 0 ? (
-				<nav aria-label="where next" className="post-end">
-					{end.map((item) => (
-						<Link href={item.href} key={item.href}>
-							<span className="k">{item.kicker}</span>
-							<span className="t">
-								<span className="ln">{item.title}</span>
-							</span>
-						</Link>
-					))}
-				</nav>
-			) : null}
+			<PostEnds items={end} />
 		</div>
 	);
 }

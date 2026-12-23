@@ -39,8 +39,10 @@ function formatTime(seconds: number) {
 const iconButton =
 	"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-(--on-plate) transition-colors hover:bg-(--on-plate)/15 hover:text-(--on-plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--on-plate)/60";
 
-/** the preview's one call to action: restart with sound */
-function PreviewOverlay({
+/** the preview's one call to action: restart with sound. a wide film keeps
+    it under the frame, because its picture is mostly words; a tall one has
+    room at its foot */
+function WatchButton({
 	portrait,
 	silent,
 	duration,
@@ -53,32 +55,18 @@ function PreviewOverlay({
 }) {
 	const label = portrait || silent ? "watch" : "watch with sound";
 	return (
-		<div
-			className={cn(
-				"pointer-events-none absolute inset-0 flex",
-				// a tall frame can be narrow: a short label, centred at its foot.
-				// a wide film keeps its button at the top, clear of the caption
-				// line films carry along their bottom edge
-				portrait
-					? "items-end justify-center bg-gradient-to-t from-(--plate)/45 via-transparent to-transparent p-3"
-					: "items-start justify-start bg-gradient-to-b from-(--plate)/45 via-transparent to-transparent p-4 sm:p-5"
-			)}
+		<button
+			aria-label={silent ? "watch from the start" : label}
+			className={cn("btn btn-sm", portrait ? "film-watch-on" : "btn-solid")}
+			onClick={onWatch}
+			type="button"
 		>
-			<button
-				aria-label={silent ? "watch from the start" : label}
-				className="text-(length:--text-caption) pointer-events-auto inline-flex items-center gap-2 whitespace-nowrap rounded-(--radius-control) bg-(--on-plate) px-4 py-2 font-medium text-(--plate) transition-transform duration-150 hover:scale-[1.03] focus:outline-none focus-visible:ring-(--on-plate)/70 focus-visible:ring-2 active:scale-[0.98] motion-reduce:transition-none"
-				onClick={onWatch}
-				type="button"
-			>
-				<Play aria-hidden className="h-3.5 w-3.5 fill-current" />
-				{label}
-				{!portrait && duration > 0 && (
-					<span className="text-(--plate) tabular-nums">
-						· {formatTime(duration)}
-					</span>
-				)}
-			</button>
-		</div>
+			<Play aria-hidden className="h-3.5 w-3.5 fill-current" />
+			{label}
+			{!portrait && duration > 0 && (
+				<span className="tabular-nums">· {formatTime(duration)}</span>
+			)}
+		</button>
 	);
 }
 
@@ -287,6 +275,9 @@ export function VideoPlayer({
 		setMuted(false);
 		setEnded(false);
 		setMode("watching");
+		/* the button that was pressed goes away: without this the keyboard would
+		   fall back to the page, and space would scroll it */
+		frame.current?.focus({ preventScroll: true });
 		el.play().catch(() => {
 			// a blocked play leaves the controls showing a play button
 		});
@@ -409,83 +400,100 @@ export function VideoPlayer({
 	const showControls = mode === "watching" && (!(playing && idle) || ended);
 
 	return (
-		// biome-ignore lint/a11y/noNoninteractiveElementInteractions: a media player frame takes keyboard shortcuts and wakes its controls on pointer movement, like a native player
-		<figure
-			aria-label={`${title} demo video`}
-			className={cn(
-				"video-player group relative isolate overflow-hidden rounded-(--radius-plate) border border-(--plate-rule) bg-(--plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
-				// a tall film starts on the text edge at a phone's width
-				portrait
-					? "aspect-[9/16] w-full max-w-[20rem]"
-					: !aspect && "aspect-video",
-				mode === "watching" && idle && playing && "cursor-none"
-			)}
-			onKeyDown={onKeyDown}
-			onPointerMove={mode === "watching" ? wake : undefined}
-			ref={frame}
-			style={aspect && !portrait ? { aspectRatio: aspect } : undefined}
-			// biome-ignore lint/a11y/noNoninteractiveTabindex: the frame takes keyboard shortcuts like a native player
-			tabIndex={0}
-		>
-			<video
+		<div className="film-stand">
+			{/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: a media player frame takes keyboard shortcuts and wakes its controls on pointer movement, like a native player */}
+			<figure
+				aria-label={`${title} demo video`}
 				className={cn(
-					"h-full w-full cursor-pointer",
-					// full screen and tall films letterbox instead of cropping
-					portrait || fullscreen ? "object-contain" : "object-cover"
+					"video-player group relative isolate overflow-hidden rounded-(--radius-plate) border border-(--plate-rule) bg-(--plate) focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+					// a tall film starts on the text edge at a phone's width
+					portrait
+						? "aspect-[9/16] w-full max-w-[20rem]"
+						: !aspect && "aspect-video",
+					mode === "watching" && idle && playing && "cursor-none"
 				)}
-				loop={mode === "preview"}
-				muted={muted}
-				onClick={toggle}
-				onDurationChange={onLoadedMetadata}
-				onEnded={onEnded}
-				onLoadedMetadata={onLoadedMetadata}
-				onPause={onPause}
-				onPlay={onPlay}
-				onTimeUpdate={onTimeUpdate}
-				playsInline
-				poster={poster}
-				preload="metadata"
-				ref={video}
-				src={src}
-			/>
-
-			{mode === "preview" && (
-				<PreviewOverlay
-					duration={duration}
-					onWatch={watch}
-					portrait={portrait}
-					silent={silent}
+				onKeyDown={onKeyDown}
+				onPointerMove={mode === "watching" ? wake : undefined}
+				ref={frame}
+				style={aspect && !portrait ? { aspectRatio: aspect } : undefined}
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: the frame takes keyboard shortcuts like a native player
+				tabIndex={0}
+			>
+				<video
+					className={cn(
+						"h-full w-full cursor-pointer",
+						// full screen and tall films letterbox instead of cropping
+						portrait || fullscreen ? "object-contain" : "object-cover"
+					)}
+					loop={mode === "preview"}
+					muted={muted}
+					onClick={toggle}
+					onDurationChange={onLoadedMetadata}
+					onEnded={onEnded}
+					onLoadedMetadata={onLoadedMetadata}
+					onPause={onPause}
+					onPlay={onPlay}
+					onTimeUpdate={onTimeUpdate}
+					playsInline
+					poster={poster}
+					preload="metadata"
+					ref={video}
+					src={src}
 				/>
-			)}
 
-			{mode === "watching" && ended && (
-				<div className="absolute inset-0 flex items-center justify-center bg-(--plate)/40">
-					<button
-						className="text-(length:--text-caption) inline-flex items-center gap-2 rounded-(--radius-control) bg-(--on-plate) px-4 py-2 font-medium text-(--plate) focus:outline-none focus-visible:ring-(--on-plate)/70 focus-visible:ring-2"
-						onClick={toggle}
-						type="button"
-					>
-						<RotateCcw aria-hidden className="h-3.5 w-3.5" />
-						watch again
-					</button>
+				{mode === "preview" && portrait && (
+					<div className="film-foot">
+						<WatchButton
+							duration={duration}
+							onWatch={watch}
+							portrait
+							silent={silent}
+						/>
+					</div>
+				)}
+
+				{mode === "watching" && ended && (
+					<div className="absolute inset-0 flex items-center justify-center bg-(--plate)/40">
+						<button
+							className="text-(length:--text-caption) inline-flex items-center gap-2 rounded-(--radius-control) bg-(--on-plate) px-4 py-2 font-medium text-(--plate) focus:outline-none focus-visible:ring-(--on-plate)/70 focus-visible:ring-2"
+							onClick={toggle}
+							type="button"
+						>
+							<RotateCcw aria-hidden className="h-3.5 w-3.5" />
+							watch again
+						</button>
+					</div>
+				)}
+
+				{mode === "watching" && (
+					<ControlBar
+						duration={duration}
+						fullscreen={fullscreen}
+						muted={muted}
+						onScrub={onScrub}
+						onToggle={toggle}
+						onToggleFullscreen={toggleFullscreen}
+						onToggleMute={toggleMute}
+						playing={playing}
+						portrait={portrait}
+						time={time}
+						visible={showControls}
+					/>
+				)}
+			</figure>
+			{portrait ? null : (
+				<div
+					className="film-under"
+					data-gone={mode === "watching" ? "" : undefined}
+				>
+					<WatchButton
+						duration={duration}
+						onWatch={watch}
+						portrait={false}
+						silent={silent}
+					/>
 				</div>
 			)}
-
-			{mode === "watching" && (
-				<ControlBar
-					duration={duration}
-					fullscreen={fullscreen}
-					muted={muted}
-					onScrub={onScrub}
-					onToggle={toggle}
-					onToggleFullscreen={toggleFullscreen}
-					onToggleMute={toggleMute}
-					playing={playing}
-					portrait={portrait}
-					time={time}
-					visible={showControls}
-				/>
-			)}
-		</figure>
+		</div>
 	);
 }

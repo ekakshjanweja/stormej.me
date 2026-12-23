@@ -1,9 +1,15 @@
 import { Features } from "@/components/home/features";
 import { YearGraph, type YearGraphData } from "@/components/home/year-graph";
-import { AreaSection } from "@/components/site/area-section";
 import { Clock } from "@/components/site/clock";
 import { Link } from "@/components/site/link";
-import { Paper, PostRows, WorkRows } from "@/components/site/lists";
+import {
+	Paper,
+	PostRows,
+	RoleScreens,
+	WorkRows,
+} from "@/components/site/lists";
+import { Plate, PlateImage } from "@/components/site/plate";
+import { TeamMark } from "@/components/site/team-mark";
 import { TrackedLink } from "@/components/site/tracked-link";
 import type { BlogListItem } from "@/lib/blog";
 import { cal, resume } from "@/lib/constants/links";
@@ -12,6 +18,8 @@ import type { PublicationListItem } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd } from "@/lib/schema";
 import type { Feature } from "@/lib/showcase";
 import type { WorkListItem } from "@/lib/work";
+import { shortWorkName, workYears } from "@/lib/work-format";
+import { workScreens } from "@/lib/work-screens";
 
 export interface ClassicHomeData {
 	contents: ContentsLine[];
@@ -22,6 +30,7 @@ export interface ClassicHomeData {
 	year: YearGraphData | null;
 }
 
+const PHONE = 1170 / 2532;
 const STATEMENT =
 	"founding engineer building products from idea to production.";
 const LEDE =
@@ -94,109 +103,197 @@ function Hero({ contents }: { contents: ContentsLine[] }) {
 	);
 }
 
+/** the apps the roll below is about, on one mat cut by its foot: the first
+    pictures of the page. a team with no screens adds none */
+function Shipped({ rows }: { rows: WorkListItem[] }) {
+	const teams = rows.filter((item) => workScreens(item.slug).length > 0);
+	if (teams.length === 0) {
+		return null;
+	}
+	return (
+		<ul aria-label="screens from these apps" className="shipped">
+			{teams.map((item) => (
+				<li key={item.slug}>
+					<span className="shipped-name">{shortWorkName(item.title)}</span>
+					{workScreens(item.slug).map((screen) => (
+						<Plate aspect={PHONE} key={screen.caption}>
+							<PlateImage
+								alt={screen.alt}
+								sizes="(max-width: 900px) 30vw, 180px"
+								src={screen.src}
+							/>
+						</Plate>
+					))}
+				</li>
+			))}
+		</ul>
+	);
+}
+
+/** the teams as a roll across the page, under a line as large as they are:
+    each one's mark and name, what it was beside it, its app's screens on
+    hover */
 function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 	return (
-		<AreaSection
-			area="work"
+		<section
+			aria-labelledby="work-h"
+			className="wrap home-section a-work"
+			data-area=""
 			id="work"
-			label="work"
-			note={`${work.count} roles, ${work.firstYear} to now`}
-			title="from flutter intern to founding engineer"
 		>
-			<WorkRows items={work.rows} />
-			<p className="area-more">
+			<header className="home-lead">
+				<div className="home-tag draw">
+					<span className="mark">work</span>
+					<p className="note">
+						{work.count} roles, {work.firstYear} to now
+					</p>
+				</div>
+				<h2 className="page-title" id="work-h">
+					where i've worked
+				</h2>
+			</header>
+			<Shipped rows={work.rows} />
+			{work.rows.length === 0 ? (
+				<WorkRows items={[]} />
+			) : (
+				<ol className="roll">
+					{work.rows.map((item) => (
+						<li key={item.slug}>
+							<Link className="roll-row" href={item.url}>
+								<span className="roll-name">
+									<TeamMark logo={item.logo} />
+									<span className="ln">{shortWorkName(item.title)}</span>
+								</span>
+								<span className="roll-meta">
+									<span>{item.role}</span>
+									<span className="label">
+										{workYears(item.startDate, item.endDate)}
+									</span>
+								</span>
+								<RoleScreens slug={item.slug} />
+							</Link>
+						</li>
+					))}
+				</ol>
+			)}
+			<p className="roll-more">
 				<Link className="ln" href="/work">
 					all {work.count} roles
 				</Link>
 			</p>
-		</AreaSection>
+		</section>
 	);
 }
 
+/** three pictures with the least said over them: everything on one line */
 function ProjectsArea({ features }: { features: Feature[] }) {
 	return (
-		<AreaSection
-			area="projects"
+		<section
+			aria-labelledby="projects-h"
+			className="wrap home-section home-shelf a-projects"
+			data-area=""
 			id="projects"
-			label="projects"
-			note="things i made on my own. three here, the rest on the projects page"
-			wide
 		>
-			<div className="area-head">
+			<header className="shelf-head draw">
 				<h2 className="area-title" id="projects-h">
-					made on my own
+					<span className="hl">projects</span>
 				</h2>
 				<Link className="ln" href="/projects">
 					every project
 				</Link>
-			</div>
+			</header>
 			<Features compact items={features} />
-		</AreaSection>
+		</section>
 	);
 }
 
+/** the posts, every one the same, with their heading standing beside them */
 function BlogArea({ posts }: { posts: BlogListItem[] }) {
 	return (
-		<AreaSection
-			area="blog"
+		<section
+			aria-labelledby="blog-h"
+			className="wrap cols home-section home-blog a-blog"
+			data-area=""
 			id="blog"
-			label="blog"
-			note="what broke, and what fixed it"
 		>
-			<PostRows items={posts} />
-			<p className="area-more">
+			<header className="home-blog-head draw">
+				<span className="mark">blog</span>
+				<h2 className="page-title" id="blog-h">
+					writing
+				</h2>
+				<p className="note">what broke, and what fixed it</p>
 				<Link className="ln" href="/blog">
 					every post
 				</Link>
-			</p>
-		</AreaSection>
+			</header>
+			<div className="home-blog-posts">
+				<PostRows items={posts} />
+			</div>
+		</section>
 	);
 }
 
+/** the paper on its band: its live figure on the page's left edge, as tall
+    as the title beside it */
 function PublicationArea({ paper }: { paper: PublicationListItem | null }) {
 	if (!paper) {
 		return null;
 	}
 	return (
 		<div className="band">
-			<AreaSection
-				area="publication"
+			<section
+				aria-label="publication"
+				className="wrap home-section home-paper a-publication"
+				data-area=""
 				id="publication"
-				label="publication"
-				note={[paper.venue, paper.year]
-					.filter(Boolean)
-					.join(", ")
-					.toLowerCase()}
 			>
+				<div className="home-tag draw">
+					<span className="mark">publication</span>
+					<p className="note">
+						{[paper.venue, paper.year].filter(Boolean).join(", ").toLowerCase()}
+					</p>
+				</div>
 				<Paper paper={paper} />
-			</AreaSection>
+			</section>
 		</div>
 	);
 }
 
+/** who this is, large, beside what he does; the year on github under both
+    at the full measure */
 function AboutArea({ year }: { year: YearGraphData | null }) {
 	return (
-		<AreaSection
-			area="about"
+		<section
+			aria-labelledby="about-h"
+			className="wrap cols home-section home-about a-about"
+			data-area=""
 			id="about"
-			label="about"
-			note="new delhi, ist"
-			title="ekaksh janweja, stormej most places"
 		>
-			<p className="about-text">
-				i work across product, mobile and ai: consumer apps, developer tools,
-				and the odd thing that probably doesn't need to exist but was fun to
-				build.
-			</p>
-			<p className="about-text">
-				the{" "}
-				<Link className="ln" href="/about">
-					longer version
-				</Link>{" "}
-				is on its own page.
-			</p>
-			<YearGraph data={year} />
-		</AreaSection>
+			<div className="home-tag draw">
+				<span className="mark">about</span>
+				<p className="note">new delhi, ist</p>
+			</div>
+			<h2 className="page-title" id="about-h">
+				ekaksh janweja, stormej most places
+			</h2>
+			<div className="home-about-text">
+				<p className="about-text">
+					i work across product, mobile and ai: consumer apps, developer tools,
+					and the odd thing that probably doesn't need to exist but was fun to
+					build.
+				</p>
+				<p className="about-text">
+					the{" "}
+					<Link className="ln" href="/about">
+						longer version
+					</Link>{" "}
+					is on its own page.
+				</p>
+			</div>
+			<div className="home-about-year">
+				<YearGraph data={year} />
+			</div>
+		</section>
 	);
 }
 

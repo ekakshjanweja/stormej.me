@@ -21,6 +21,9 @@
 	--paper: #fbfaf7;
 	--paper-2: #f2f0eb;
 	--paper-3: #efede7;
+	/* behind every picture and film, in every area: the same quiet step the
+	   wells take. an area's colour stays in its tabs, tags and strokes */
+	--mat: #f2f0eb;
 	--ink: #191816;
 	--ink-2: #4e4c46;
 	--ink-3: #6c6962;
@@ -69,6 +72,10 @@
 	--text-micro: 0.6875rem;
 	--text-prose: 1.125rem;
 	--text-figure: clamp(4rem, 2rem + 6vw, 7rem);
+	/* a figure that holds half a section on its own */
+	--text-figure-2x: calc(var(--text-figure) * 2);
+	/* one number that is the page */
+	--text-poster: clamp(7.5rem, 33vw, 29rem);
 
 	--space-3xs: 2px;
 	--space-2xs: 4px;
@@ -88,6 +95,8 @@
 	--radius-inner: 6px;
 	--radius-control: 6px;
 	/* a marker swipe: uneven ends */
+	/* the same ends on large type, sized by the type */
+	--radius-stroke: 0.07em 0.2em 0.09em 0.26em / 0.2em 0.07em 0.24em 0.1em;
 	--radius-swipe: 3px 7px 4px 9px / 7px 3px 8px 4px;
 
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -107,6 +116,9 @@
 	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0e0d0c, a one-line flip */
 	--paper-2: #191817;
 	--paper-3: #211f1e;
+	/* behind every picture and film. pure grey, whatever the tint: a tinted
+	   near-black reads as a colour of its own */
+	--mat: #161616;
 	--ink: #eeece8;
 	--ink-2: #b9b6b0;
 	--ink-3: #9f9b94;
@@ -128,6 +140,7 @@
 	--paper: #fafafa;
 	--paper-2: #f0f0f0;
 	--paper-3: #ededed;
+	--mat: #f0f0f0;
 	--ink: #161616;
 	--ink-2: #4c4c4c;
 	--ink-3: #6b6b6b;
@@ -146,6 +159,7 @@
 	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0c0c, a one-line flip */
 	--paper-2: #171717;
 	--paper-3: #1f1f1f;
+	--mat: #161616;
 	--ink: #ededed;
 	--ink-2: #b7b7b7;
 	--ink-3: #9c9c9c;
@@ -165,6 +179,7 @@
 	--paper: #f8f9fb;
 	--paper-2: #eef0f3;
 	--paper-3: #ebedf0;
+	--mat: #eef0f3;
 	--ink: #15171a;
 	--ink-2: #474b51;
 	--ink-3: #646971;
@@ -183,6 +198,7 @@
 	--paper: #000000; /* pitch black (statement 5); the tint's own near-black is #0c0d0f, a one-line flip */
 	--paper-2: #16181b;
 	--paper-3: #1d2024;
+	--mat: #161616;
 	--ink: #eceef1;
 	--ink-2: #b4b8bf;
 	--ink-3: #989da6;

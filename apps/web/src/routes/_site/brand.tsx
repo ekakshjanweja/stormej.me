@@ -145,9 +145,7 @@ function Brand() {
 				<ul className="brand-faces">
 					<li>
 						<p className="brand-face-name note">erode · statements</p>
-						<p className="brand-face brand-face-display">
-							from flutter intern to founding engineer
-						</p>
+						<p className="brand-face brand-face-display">where i've worked</p>
 					</li>
 					<li>
 						<p className="brand-face-name note">stormej sans · reading</p>

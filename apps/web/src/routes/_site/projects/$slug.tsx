@@ -1,17 +1,19 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import browserCollections from "collections/browser";
+import type { ComponentProps, ComponentType } from "react";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
+import { CaseLayout } from "@/components/case-study/case-layout";
+import { Figure } from "@/components/case-study/chapter-figure";
+import { CloseUps } from "@/components/case-study/close-up";
+import { Spread } from "@/components/case-study/spread";
 import { getMDXComponents } from "@/components/mdx";
 import { Plate, PlateImage } from "@/components/site/plate";
-import {
-	type PostEnd,
-	type PostFact,
-	PostLayout,
-} from "@/components/site/post-layout";
+import type { PostEnd, PostFact } from "@/components/site/post-layout";
 import { Shots } from "@/components/site/shots";
 import { YouTubeVideo } from "@/components/video-component";
 import { VideoPlayer } from "@/components/video-player";
+import { closeUpsFor } from "@/lib/close-ups";
 import { plainFrontmatter } from "@/lib/frontmatter";
 import { pageHead } from "@/lib/head";
 import {
@@ -130,6 +132,41 @@ function projectFacts(fm: ProjectFrontmatter): PostFact[] {
 	].filter((fact) => fact !== null);
 }
 
+/** the story's components, with this project's close-ups where it has them */
+function componentsFor(slug: string) {
+	const closeUps = closeUpsFor(slug);
+	const base = getMDXComponents();
+	if (!closeUps) {
+		return base;
+	}
+	const Heading = (base.h3 ?? "h3") as ComponentType<ComponentProps<"h3">>;
+	return getMDXComponents({
+		h3: (props) => {
+			const step = closeUps.steps[props.id ?? ""];
+			return (
+				<>
+					{step ? (
+						<div className="step-shown">
+							{step.figure ? <Figure figure={step.figure} /> : null}
+							{step.closeUp ? <CloseUps parts={[step.closeUp]} /> : null}
+						</div>
+					) : null}
+					<Heading {...props} />
+				</>
+			);
+		},
+		Spread: (props: ComponentProps<typeof Spread>) => {
+			const after = closeUps.after[props.label];
+			return (
+				<>
+					<Spread {...props} closeUps={closeUps.spreads[props.label]} />
+					{after ? <CloseUps parts={after} /> : null}
+				</>
+			);
+		},
+	});
+}
+
 const loadProject = createServerFn({ method: "GET" })
 	.validator((slug: string) => slug)
 	.handler(({ data: slug }): ProjectPage => {
@@ -163,7 +200,7 @@ const loadProject = createServerFn({ method: "GET" })
 
 const clientLoader =
 	browserCollections.projects.createClientLoader<ProjectPage>({
-		component: ({ default: MDX, structuredData, toc }, { end, fm }) => {
+		component: ({ default: MDX, structuredData, toc }, { end, fm, slug }) => {
 			// a few projects are frontmatter only: no story, just screens
 			const hasBody = structuredData.contents.length > 0;
 			const images = (fm.images ?? []).map((image) =>
@@ -171,25 +208,23 @@ const clientLoader =
 			);
 			const showGallery = !fm.inlineGallery && images.length > 0;
 			return (
-				<PostLayout
+				<CaseLayout
 					area="projects"
 					areaHref="/projects"
 					areaLabel="projects"
 					end={end}
 					facts={projectFacts(fm)}
-					head={projectDemo(fm)}
 					lede={fm.description ?? fm.subtitle}
 					meta={[
 						[fm.kind, fm.year].filter(Boolean).join(", ") || null,
 						fm.status ?? null,
 					].filter(Boolean)}
 					notes={fm.highlights}
-					notesTitle="in short"
+					stage={projectDemo(fm)}
 					title={fm.title}
-					titleIsName
 					toc={hasBody ? tocFrom(toc) : []}
 				>
-					{hasBody ? <MDX components={getMDXComponents()} /> : null}
+					{hasBody ? <MDX components={componentsFor(slug)} /> : null}
 					{showGallery ? (
 						<section className="screens" id="gallery">
 							{hasBody ? <h2>screens</h2> : null}
@@ -200,7 +235,7 @@ const clientLoader =
 							/>
 						</section>
 					) : null}
-				</PostLayout>
+				</CaseLayout>
 			);
 		},
 		id: "projects",

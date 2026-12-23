@@ -8,7 +8,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import type { Reel } from "@/lib/strip/profile";
+import { type Reel, reelDate } from "@/lib/strip/profile";
 import { gsap, reducedMotion } from "../lib/gsap";
 import { giveSound, takeSound } from "../lib/sound";
 import { SoundButton } from "./sound-button";
@@ -17,16 +17,30 @@ export interface ReelPlayerHandle {
 	open: (index: number) => void;
 }
 
-type PlayableReel = Reel & { video: string };
+/** something the player can show: a reel, or a project's film */
+export type PlayableClip = Pick<
+	Reel,
+	"captions" | "cover" | "date" | "href" | "title"
+> & {
+	/** where href goes, in words, when it isn't instagram */
+	link?: string;
+	video: string;
+	/** 16:9, not 9:16 */
+	wide?: boolean;
+};
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /* a reel, big, with its sound. it opens because someone clicked, so the
    browser lets it play out loud straight away. arrows step through the
    rest; esc, the close button or a click outside ends it */
 export function ReelPlayer({
+	label = "reels from stormej.studio",
 	reels,
 	ref,
 }: {
-	reels: PlayableReel[];
+	label?: string;
+	reels: PlayableClip[];
 	ref: Ref<ReelPlayerHandle>;
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
@@ -121,9 +135,11 @@ export function ReelPlayer({
 			video.pause();
 			takeSound(video);
 		};
-		/* a click on the backdrop lands on the dialog itself */
+		/* what's in the dialog fills it, so beside the picture is anywhere
+		   that isn't the picture or the words about it */
 		const onClick = (event: MouseEvent) => {
-			if (event.target === dialog) {
+			const target = event.target as Element;
+			if (!target.closest(".player-frame, .player-side")) {
 				close();
 			}
 		};
@@ -148,13 +164,13 @@ export function ReelPlayer({
 	}, [close, next, previous]);
 
 	return (
-		<dialog
-			aria-label="reels from stormej.studio"
-			className="player"
-			ref={dialogRef}
-		>
+		<dialog aria-label={label} className="player" ref={dialogRef}>
 			<div className="player-body">
-				<div className="player-frame" data-reel-frame="">
+				<div
+					className="player-frame"
+					data-reel-frame=""
+					data-wide={reel?.wide ? "" : undefined}
+				>
 					<video
 						aria-label={reel?.title}
 						loop
@@ -164,6 +180,7 @@ export function ReelPlayer({
 						ref={videoRef}
 						src={reel?.video}
 					>
+						{/* a film has no captions of its own: its words are in the picture */}
 						<track
 							key={reel?.captions}
 							kind="captions"
@@ -179,7 +196,11 @@ export function ReelPlayer({
 						{String(reels.length).padStart(2, "0")}
 					</p>
 					<p className="player-title">{reel?.title}</p>
-					<p className="player-date">{reel?.date}</p>
+					<p className="player-date">
+						{reel && ISO_DATE.test(reel.date)
+							? reelDate(reel.date)
+							: reel?.date}
+					</p>
 					<div className="player-toggles">
 						<SoundButton
 							audible={audible}
@@ -195,9 +216,13 @@ export function ReelPlayer({
 							next →
 						</button>
 					</div>
-					<a href={reel?.href} rel="noopener" target="_blank">
-						on instagram ↗
-					</a>
+					{reel?.link ? (
+						<a href={reel.href}>{reel.link}</a>
+					) : (
+						<a href={reel?.href} rel="noopener" target="_blank">
+							on instagram ↗
+						</a>
+					)}
 					<button className="player-close" onClick={close} type="button">
 						close <kbd>esc</kbd>
 					</button>

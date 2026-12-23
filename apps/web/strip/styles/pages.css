@@ -1576,150 +1576,15 @@
 }
 
 /* the player */
-.player {
-	width: 100%;
-	max-width: none;
-	height: 100%;
-	max-height: none;
-	padding: 0;
-	margin: 0;
-	color: var(--on-night);
-	background: transparent;
-	border: 0;
-}
-
-.player::backdrop {
-	background: color-mix(in oklab, var(--night) 92%, transparent);
-	backdrop-filter: blur(6px);
-}
-
-.player-body {
-	display: flex;
-	gap: 3rem;
-	align-items: center;
-	justify-content: center;
-	height: 100%;
-	padding: 2rem var(--pad);
-}
-
-.player-frame {
-	position: relative;
-	height: min(86vh, 900px);
-	aspect-ratio: 9 / 16;
-	overflow: hidden;
-	background: var(--night-deep);
-	border-radius: 18px;
-}
-
-.player-frame video {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.player-side {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	align-items: flex-start;
-	width: 16rem;
-	font-size: 0.875rem;
-}
-
-.player-count,
-.player-date {
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	color: var(--on-night-soft);
-}
-
-.player-title {
-	font-family: var(--font-serif);
-	font-size: 2.25rem;
-	line-height: 1;
-}
-
-.player-steps {
-	display: flex;
-	gap: 1.25rem;
-	margin-top: 1rem;
-}
-
-.player-side a,
-.player-steps button {
-	color: var(--on-night-soft);
-}
-
-.player-side a:hover,
-.player-steps button:hover {
-	color: var(--on-night);
-}
-
-.player-close {
-	display: flex;
-	gap: 0.5rem;
-	align-items: center;
-	margin-top: 1.5rem;
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	color: var(--on-night-soft);
-}
-
-.player-close kbd {
-	padding: 0.1rem 0.4rem;
-	font-family: inherit;
-	border: 1px solid color-mix(in oklab, var(--paper) 30%, transparent);
-	border-radius: 4px;
-}
-
-.player :focus-visible {
-	outline-color: var(--on-night);
-}
-
-@media (max-width: 767px) {
-	.player-body {
-		flex-direction: column;
-		gap: 1.25rem;
-		padding: 1.25rem;
-	}
-
-	.player-frame {
-		height: min(68vh, 640px);
-	}
-
-	.player-side {
-		width: 100%;
-	}
-
-	.player-title {
-		font-size: 1.5rem;
-	}
-}
-
 .reel-title {
 	font-size: 0.8125rem;
 	line-height: 1.35;
 	color: var(--ink-soft);
 }
 
-.player-toggles {
-	display: flex;
-	gap: 0.5rem;
-}
-
-.player video::cue {
-	font-family: var(--font-sans);
-	font-size: 0.9rem;
-	background: color-mix(in oklab, var(--night) 75%, transparent);
-}
-
 @media (max-width: 1199px) {
 	.reels {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.player-side {
-		width: 12rem;
 	}
 }
 

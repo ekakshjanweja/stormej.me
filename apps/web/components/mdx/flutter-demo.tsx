@@ -224,7 +224,7 @@ export function FlutterDemo({
 	return (
 		<div
 			className={cn(
-				"not-prose relative my-6 flex w-full justify-center",
+				"demo-stage not-prose relative my-6 flex w-full justify-center",
 				className
 			)}
 			ref={containerRef}

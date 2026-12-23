@@ -53,7 +53,6 @@ export interface Job {
 	role: string;
 	slug: string;
 	start: string;
-	summary: string;
 	tech: string[];
 }
 
@@ -66,8 +65,6 @@ export const WORK: Job[] = [
 		role: "founding engineer",
 		slug: "bullzeye",
 		start: "2026-09",
-		summary:
-			"the iphone pro's lidar reads a putting green and the app draws the line, the aim and the pace on it. when the scan isn't good enough to trust, it asks for another instead of guessing.",
 		tech: ["flutter", "swift", "arkit", "lidar"],
 	},
 	{
@@ -78,8 +75,6 @@ export const WORK: Job[] = [
 		role: "mobile engineer",
 		slug: "fpv-labs",
 		start: "2025-11",
-		summary:
-			"built the flutter capture app on arkit and arcore, and the multipart upload pipeline that gets field data off the phone.",
 		tech: ["flutter", "arkit", "arcore", "uploads"],
 	},
 	{
@@ -90,8 +85,6 @@ export const WORK: Job[] = [
 		role: "founding mobile engineer",
 		slug: "digital-domi",
 		start: "2024-10",
-		summary:
-			"first mobile hire. built the flutter mailbox app from zero for ios, android and web.",
 		tech: ["flutter", "dart"],
 	},
 	{
@@ -102,8 +95,6 @@ export const WORK: Job[] = [
 		role: "mobile intern",
 		slug: "merlin",
 		start: "2024-05",
-		summary:
-			"android widgets and shortcuts, a typed dart api client, and wallflower, an ai image-gen app i led.",
 		tech: ["flutter", "firebase", "kotlin", "jetpack glance"],
 	},
 	{
@@ -113,8 +104,6 @@ export const WORK: Job[] = [
 		role: "mobile intern",
 		slug: "team-black-box",
 		start: "2023-01",
-		summary:
-			"three react native apps: a custom sips flow, natural-language reminder parsing and land plots drawn with skia.",
 		tech: ["react native", "skia", "firebase"],
 	},
 	{
@@ -125,8 +114,6 @@ export const WORK: Job[] = [
 		role: "flutter intern",
 		slug: "zuai",
 		start: "2021-10",
-		summary:
-			"first internship, first real codebase. shipped features on a flutter app with 500k+ users.",
 		tech: ["flutter", "firebase"],
 	},
 ];
@@ -422,6 +409,21 @@ export const REELS: Reel[] = [
 export const PLAYABLE_REELS = REELS.filter(
 	(item): item is Reel & { video: string } => item.video !== undefined
 );
+
+/** its code on instagram, which its files here are named by */
+export const reelCode = (item: Reel) =>
+	item.href.split("/").filter(Boolean).at(-1) ?? "";
+
+/** "2026-11-18" said as "nov 18, 2026" */
+export const reelDate = (iso: string) =>
+	new Date(iso)
+		.toLocaleDateString("en-US", {
+			day: "numeric",
+			month: "short",
+			timeZone: "UTC",
+			year: "numeric",
+		})
+		.toLowerCase();
 
 export const STACK = [
 	"flutter",

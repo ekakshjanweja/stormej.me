@@ -4,8 +4,8 @@ import { Link } from "@/components/site/link";
 import { Plate, PlateClip, PlateImage } from "@/components/site/plate";
 import type { Feature } from "@/lib/showcase";
 
-/* a few projects, each given room: one film or one still, large, on a mat
-   tinted with an ink of its own, and under it the name, one line, the
+/* a few projects, each given room: one film or one still, large, on a mat,
+   and under it the name, one line, the
    year and kind, and the way in. the first runs the column's width, the
    next two share a row. every frame has one shape, so a project's cover
    can be swapped in its content file without the layout moving. on the
@@ -79,10 +79,7 @@ export function Features({
 					key={feature.slug}
 				>
 					<Link className="feature-link" href={feature.href}>
-						<div
-							className="feature-mat"
-							style={{ "--m": `var(--ink-${feature.ink})` } as CSSProperties}
-						>
+						<div className="feature-mat">
 							<Plate className="feature-frame">
 								<FeatureMedia compact={compact} feature={feature} />
 							</Plate>

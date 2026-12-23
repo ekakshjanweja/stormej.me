@@ -15,7 +15,9 @@ export function StripArea({
 }: Omit<ComponentProps<"section">, "children"> & {
 	area: Area;
 	children: ReactNode;
-	label: string;
+	/** the tag. left out where the heading is the area's own name: it carries
+	    the stroke itself, and the body takes the margin too */
+	label?: string;
 	note?: ReactNode;
 	/** anything else the margin holds under the note, such as faces */
 	side?: ReactNode;
@@ -23,15 +25,18 @@ export function StripArea({
 	return (
 		<section
 			className={`wrap cols area s-area a-${area} ${className ?? ""}`}
+			data-untagged={label ? undefined : ""}
 			{...rest}
 		>
-			<div className="area-side">
-				<div className="area-side-in">
-					<span className="mark">{label}</span>
-					{note ? <p className="note">{note}</p> : null}
-					{side}
+			{label ? (
+				<div className="area-side">
+					<div className="area-side-in">
+						<span className="mark">{label}</span>
+						{note ? <p className="note">{note}</p> : null}
+						{side}
+					</div>
 				</div>
-			</div>
+			) : null}
 			<div className="area-body">{children}</div>
 		</section>
 	);

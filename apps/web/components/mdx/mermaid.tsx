@@ -14,10 +14,20 @@ const DIAGRAM_CSS = `
 /** mermaid pins each svg's natural width as an inline max-width */
 const NATURAL_WIDTH = /max-width:\s*([\d.]+)px/;
 /**
- * the smallest a diagram may shrink to. below this its labels stop being
- * readable, so on a phone it scrolls sideways instead
+ * the smallest a diagram may shrink to, its 14px labels still over 11px.
+ * one that is wider even then scrolls sideways, and says so
  */
-const MIN_SCALE = 0.85;
+const MIN_SCALE = 0.8;
+const PHONE = "(max-width: 640px)";
+/* a phone's diagrams are packed tighter, so most fit without shrinking far */
+const ROOMY = { nodeSpacing: 50, padding: 14, rankSpacing: 50 };
+const TIGHT = {
+	nodeSpacing: 10,
+	padding: 6,
+	rankSpacing: 36,
+	/* the padding is what kept a group's title off its first box */
+	subGraphTitleMargin: { bottom: 12, top: 4 },
+};
 
 /** mermaid only reads hex and rgb, and the tokens are oklch, so each one
     is painted once on a 1px canvas and read back as rgb */
@@ -42,7 +52,8 @@ function siteThemeVariables() {
 	const token = (name: string) =>
 		toRgb(tokens.getPropertyValue(name).trim(), context);
 	const background = token("--background");
-	const card = token("--card");
+	/* the boxes are the mat pictures stand on */
+	const card = token("--mat");
 	const foreground = token("--foreground");
 	const muted = token("--muted-foreground");
 	return {
@@ -71,11 +82,47 @@ export function Mermaid({ chart }: { chart: string }) {
 	const id = useId().replace(/:/g, "");
 	const { resolvedTheme } = useTheme();
 	const [svg, setSvg] = useState<string>("");
+	/** null until the screen is known: mermaid keeps one config for the whole
+	    page, so a first render at the wrong size would race the right one */
+	const [phone, setPhone] = useState<boolean | null>(null);
+	/** part of the diagram is past the box's right edge */
+	const [more, setMore] = useState(false);
+	const rootRef = useRef<HTMLDivElement>(null);
+	const boxRef = useRef<HTMLDivElement>(null);
 	const bindRef = useRef<((el: Element) => void) | null>(null);
 
 	const renders = useRef(0);
 
 	useEffect(() => {
+		const query = window.matchMedia(PHONE);
+		const update = () => setPhone(query.matches);
+		update();
+		query.addEventListener("change", update);
+		return () => query.removeEventListener("change", update);
+	}, []);
+
+	const measure = useCallback(() => {
+		const box = boxRef.current;
+		if (box) {
+			setMore(box.scrollLeft + box.clientWidth < box.scrollWidth - 1);
+		}
+	}, []);
+
+	useEffect(() => {
+		const box = boxRef.current;
+		if (!(svg && box)) {
+			return;
+		}
+		bindRef.current?.(box);
+		const observer = new ResizeObserver(measure);
+		observer.observe(box);
+		return () => observer.disconnect();
+	}, [measure, svg]);
+
+	useEffect(() => {
+		if (phone === null) {
+			return;
+		}
 		let cancelled = false;
 		/* a theme change can start a render while one is still measuring;
 		   mermaid measures in a scratch element named after the id, so each
@@ -86,7 +133,7 @@ export function Mermaid({ chart }: { chart: string }) {
 			const { default: mermaid } = await import("mermaid");
 			mermaid.initialize({
 				darkMode: resolvedTheme === "dark",
-				flowchart: { curve: "basis", padding: 14 },
+				flowchart: { curve: "basis", ...(phone ? TIGHT : ROOMY) },
 				// measure labels with the page's real font, or they get clipped
 				fontFamily: getComputedStyle(document.body).fontFamily,
 				securityLevel: "loose",
@@ -116,24 +163,25 @@ export function Mermaid({ chart }: { chart: string }) {
 		return () => {
 			cancelled = true;
 		};
-	}, [chart, resolvedTheme, id]);
-
-	const bindContainer = useCallback((container: HTMLDivElement | null) => {
-		if (container) {
-			bindRef.current?.(container);
-		}
-	}, []);
-
-	if (!svg) {
-		return null;
-	}
+	}, [chart, phone, resolvedTheme, id]);
 
 	return (
 		<div
-			className="mermaid-diagram my-6 overflow-x-auto text-foreground [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full"
-			// biome-ignore lint/security/noDangerouslySetInnerHtml: mermaid renders the svg itself; there is no react tree to mount
-			dangerouslySetInnerHTML={{ __html: svg }}
-			ref={bindContainer}
-		/>
+			className="diagram"
+			data-more={more ? "" : undefined}
+			hidden={!svg}
+			ref={rootRef}
+		>
+			<div
+				className="mermaid-diagram overflow-x-auto text-foreground [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: mermaid renders the svg itself; there is no react tree to mount
+				dangerouslySetInnerHTML={{ __html: svg }}
+				onScroll={measure}
+				ref={boxRef}
+			/>
+			<p aria-hidden="true" className="diagram-more">
+				more this way →
+			</p>
+		</div>
 	);
 }

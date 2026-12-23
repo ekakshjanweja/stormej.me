@@ -102,6 +102,7 @@ const WWW = /^www\./;
 const MD_IMAGE = /!\[[^\]]*\]\([^)]*\)/g;
 const MD_LINK = /\[([^\]]*)\]\([^)]*\)/g;
 const JSX_TITLE = /<[^>]*\btitle="([^"]*)"[^>]*>/g;
+const ENGINE_MARK = /<\/?mark>/g;
 const TAG = /<[^>]*>/g;
 const EMPHASIS = /\*\*|__|~~|`|\*/g;
 const PIPES = /\s*\|\s*/g;
@@ -110,6 +111,13 @@ const BLOCK_MARK = /^\s*(#+|>|[-+]|\d+\.)\s+/gm;
 const SPACES = /\s+/g;
 const SPECIAL = /[.*+?^${}()|[\]\\]/g;
 const LEADING_WORD = /^\S*\s/;
+
+/** the engine wraps each match in a mark tag. the list marks matches itself,
+    so an answer is unwrapped as it arrives and is plain words from there on */
+const unwrapped = (result: Result): Result => ({
+	...result,
+	content: result.content.replace(ENGINE_MARK, ""),
+});
 
 const isExternal = (url: string) => EXTERNAL.test(url);
 
@@ -405,7 +413,8 @@ export function Finder() {
 				if (!response.ok) {
 					throw new Error(`search answered ${response.status}`);
 				}
-				const results = (await response.json()) as Result[];
+				const answer = (await response.json()) as Result[];
+				const results = answer.map(unwrapped);
 				cache.current.set(typed, results);
 				setFound({ query: typed, results });
 				setStatus("idle");

@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import browserCollections from "collections/browser";
 import { ContentViewTracker } from "@/components/analytics/content-view-tracker";
 import { getMDXComponents } from "@/components/mdx";
+import { hasLeadFigure, LeadFigure } from "@/components/site/lead-figure";
 import { type PostEnd, PostLayout } from "@/components/site/post-layout";
 import { listBlogs } from "@/lib/blog";
 import { pageHead } from "@/lib/head";
@@ -92,6 +93,7 @@ const clientLoader = browserCollections.docs.createClientLoader<BlogPost>({
 				areaHref="/blog"
 				areaLabel="blog"
 				end={post.end}
+				head={hasLeadFigure(post.slug) ? <LeadFigure slug={post.slug} /> : null}
 				lede={post.description}
 				meta={[
 					dateText ? (

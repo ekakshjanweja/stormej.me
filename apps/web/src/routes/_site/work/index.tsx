@@ -1,29 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { WorkRows } from "@/components/site/lists";
-import { PageHead, PageSection } from "@/components/site/page-head";
+import { WorkTimeline } from "@/components/site/work-timeline";
 import { pageHead } from "@/lib/head";
 import { listWork } from "@/lib/work";
 
 const description = "roles, case studies, and the apps i've built at startups";
 
-const loadWork = createServerFn({ method: "GET" }).handler(() => listWork());
+const loadWork = createServerFn({ method: "GET" }).handler(() => ({
+	items: listWork(),
+	now: new Date(),
+}));
 
 function WorkPage() {
-	const items = Route.useLoaderData();
-	const first = Math.min(...items.map((item) => item.startDate.getFullYear()));
+	const { items, now } = Route.useLoaderData();
+	const first = Math.min(
+		...items.map((item) => item.startDate.getUTCFullYear())
+	);
 	return (
 		<>
-			<PageHead
-				area="work"
-				label="work"
-				lede="the teams i've built for. each one opens into what i did there."
-				note={`${items.length} roles, ${first} to now`}
-				title="from flutter intern to founding engineer"
-			/>
-			<PageSection area="work">
-				<WorkRows items={items} />
-			</PageSection>
+			<header className="wrap cols work-head a-work">
+				<div className="work-head-tag draw">
+					<span className="mark">work</span>
+					<p className="note">
+						{items.length} roles, {first} to now
+					</p>
+				</div>
+				<h1 className="page-title work-title">where i've worked</h1>
+				<p className="post-lede">
+					the teams i've built for. each one opens into what i did there.
+				</p>
+			</header>
+			<WorkTimeline items={items} now={now} />
 		</>
 	);
 }

@@ -19,6 +19,7 @@ import { SITE_TAGLINE } from "@/lib/schema";
 import { listFeatures } from "@/lib/showcase";
 import { listWork, listWorkForHome } from "@/lib/work";
 import { Home as StripHome } from "@/strip/components/home";
+import type { StripWriting } from "@/strip/components/writing";
 import { StripLayout } from "@/strip/layout";
 import stripCss from "@/strip/styles/index.css?url";
 import siteCss from "@/styles/site.css?url";
@@ -63,6 +64,13 @@ const loadClassic = createServerFn({ method: "GET" }).handler(
 	}
 );
 
+const loadWriting = createServerFn({ method: "GET" }).handler(
+	async (): Promise<StripWriting> => {
+		const [paper] = await withHuggingFaceDownloads(listPublications());
+		return { paper: paper ?? null, posts: listBlogs().slice(0, HOME_POSTS) };
+	}
+);
+
 /* the two layouts never share a document, or one's scripts would run under
    the other's page. strip links out with plain anchors; coming home from a
    classic page with strip saved loads / in full */
@@ -71,7 +79,11 @@ const inStripDocument = () =>
 
 type HomeData =
 	| { layout: "classic"; classic: ClassicHomeData }
-	| { layout: "strip"; github: YearGraphData | null };
+	| {
+			layout: "strip";
+			github: YearGraphData | null;
+			writing: StripWriting;
+	  };
 
 // biome-ignore assist/source/useSortedKeys: loader comes before head, which reads its data; tanstack infers the types in order
 export const Route = createFileRoute("/")({
@@ -83,7 +95,11 @@ export const Route = createFileRoute("/")({
 				window.location.assign("/");
 				await new Promise<void>(() => undefined);
 			}
-			return { github: await loadYearGraph(), layout };
+			const [github, writing] = await Promise.all([
+				loadYearGraph(),
+				loadWriting(),
+			]);
+			return { github, layout, writing };
 		}
 		return { classic: await loadClassic(), layout };
 	},
@@ -119,7 +135,7 @@ function HomeRoute() {
 	if (data.layout === "strip") {
 		return (
 			<StripLayout>
-				<StripHome github={data.github} />
+				<StripHome github={data.github} writing={data.writing} />
 			</StripLayout>
 		);
 	}

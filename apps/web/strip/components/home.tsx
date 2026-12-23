@@ -2,7 +2,14 @@
 
 import { type PointerEvent, useCallback, useRef } from "react";
 import type { YearGraphData } from "@/components/home/year-graph";
-import { LINKS, PERSON, PORTRAITS, SITE } from "@/lib/strip/profile";
+import {
+	LINKS,
+	PERSON,
+	PORTRAITS,
+	PROJECTS,
+	SITE,
+	WORK,
+} from "@/lib/strip/profile";
 import { playPluck, playSfx } from "@/lib/strip/sfx";
 import {
 	gsap,
@@ -18,12 +25,15 @@ import { StripArea } from "./area";
 import { EmailPopover } from "./email-popover";
 import { ExternalLink } from "./external-link";
 import { type FacePhoto, Faces, type Spot } from "./faces";
+import { GithubActivity } from "./github-activity";
 import { HeroReel } from "./hero-reel";
 import { HomeBuilds, HomeMore } from "./home-more";
 import { LiquidButton } from "./liquid-button";
 import { Magnetic, MagneticFace } from "./magnetic";
+import { PageLink } from "./page-link";
 import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
+import { BlogPanel, PaperPanel, type StripWriting } from "./writing";
 
 /* about's faces: three, scattered under its tag, in every layout. reached
    for, each opens a card of what the about page said */
@@ -36,21 +46,38 @@ const END_FACES: FacePhoto[] = [
    spots on a loose three by two grid, never close enough to overlap, and
    each visit deals three of them with their size and tilt */
 const END_SPOTS: Spot[] = [
-	{ left: "0rem", size: 3.75, tilt: -7, top: "0.4rem" },
-	{ left: "4.4rem", size: 3.5, tilt: 6, top: "0rem" },
-	{ left: "8.6rem", size: 3.6, tilt: -4, top: "0.8rem" },
-	{ left: "0.6rem", size: 3.5, tilt: 5, top: "4.9rem" },
-	{ left: "4.8rem", size: 3.75, tilt: -5, top: "4.3rem" },
-	{ left: "8.9rem", size: 3.4, tilt: 8, top: "5.1rem" },
+	{ size: 3.75, tilt: -7, x: 0, y: 0.4 },
+	{ size: 3.5, tilt: 6, x: 4.4, y: 0 },
+	{ size: 3.6, tilt: -4, x: 8.6, y: 0.8 },
+	{ size: 3.5, tilt: 5, x: 0.6, y: 4.9 },
+	{ size: 3.75, tilt: -5, x: 4.8, y: 4.3 },
+	{ size: 3.4, tilt: 8, x: 8.9, y: 5.1 },
 ];
 
-/* what i do: four words, each in its area's tab colour */
+/* what i do: four words, each in a tab colour when it's reached for, and
+   the things on the site that show it */
 const SKILLS = [
-	{ area: "work", word: "mobile" },
-	{ area: "projects", word: "ai" },
-	{ area: "trove", word: "native" },
-	{ area: "blog", word: "full stack" },
+	{
+		area: "work",
+		shown: ["bullzeye", "fpv-labs", "digital-domi"],
+		word: "mobile",
+	},
+	{ area: "projects", shown: ["umber", "aarthiqai"], word: "ai" },
+	{ area: "trove", shown: ["burrow", "umber"], word: "native" },
+	{ area: "blog", shown: ["umber", "aarthiqai"], word: "full stack" },
 ] as const;
+
+/** the name and page of a role or a project, and the tab it lives under */
+const shownBy = (slug: string) => {
+	const job = WORK.find((item) => item.slug === slug);
+	if (job) {
+		return { area: "work", href: job.href, name: job.company };
+	}
+	const project = PROJECTS.find((item) => item.slug === slug);
+	return project
+		? { area: "projects", href: project.href, name: project.title }
+		: null;
+};
 
 /* the hero, once the curtain lifts: masked lines rise and
    un-squash, the clip springs up */
@@ -62,6 +89,7 @@ const heroEntrance = () => {
 			SplitText.create(element, {
 				aria: "auto",
 				autoSplit: true,
+				linesClass: "s-line",
 				mask: "lines",
 				onSplit: (self) =>
 					gsap.from(self.lines, {
@@ -140,7 +168,7 @@ const reveals = (along: Along) => {
 };
 
 /* arriving at "let's have a chat" signs the page off: the five tab
-   colours draw across under it as short marker strokes, one after the
+   draw across under it as marker strokes in their colours, one after the
    other, with a quiet paper sweep (when sound is on). no tick: it comes
    from scrolling, and haptics only follow a tap. it fires arriving from
    either direction, and never under reduced motion (reveals don't run
@@ -217,10 +245,20 @@ function SignOffStroke({
 		},
 		[step]
 	);
-	return <span className={`a-${area}`} onPointerEnter={pluck} />;
+	return (
+		<span className={`a-${area}`} onPointerEnter={pluck}>
+			<a href={`${SITE}/${area}`}>{area}</a>
+		</span>
+	);
 }
 
-export function Home({ github }: { github: YearGraphData | null }) {
+export function Home({
+	github,
+	writing,
+}: {
+	github: YearGraphData | null;
+	writing: StripWriting;
+}) {
 	const rootRef = useRef<HTMLDivElement>(null);
 
 	useEntrance(rootRef, heroEntrance);
@@ -266,25 +304,41 @@ export function Home({ github }: { github: YearGraphData | null }) {
 					area="pencil"
 					aria-labelledby="expert-title"
 					className="s-expert"
-					label="what i do"
 				>
 					<h2 className="area-title" id="expert-title">
-						i build the product, and the plumbing behind it
+						<span className="hl">what i do</span>
 					</h2>
-					<ul aria-label="what i do" className="s-words">
-						{SKILLS.map(({ area, word }) => (
+					<ul className="s-words">
+						{SKILLS.map(({ area, shown, word }) => (
 							<li className={`s-word a-${area}`} key={word}>
 								<span className="s-word-mask">
 									<span data-strip-word="">{word}</span>
+								</span>
+								<span className="s-word-shown">
+									{shown.map(shownBy).map((item) =>
+										item ? (
+											<PageLink
+												className={`ln a-${item.area}`}
+												href={item.href}
+												key={item.name}
+												label={item.name}
+											>
+												{item.name}
+											</PageLink>
+										) : null
+									)}
 								</span>
 							</li>
 						))}
 					</ul>
 				</StripArea>
 
-				<WorkTabs github={github} />
+				<WorkTabs />
 
 				<HomeBuilds />
+
+				<BlogPanel posts={writing.posts} />
+				<PaperPanel paper={writing.paper} />
 
 				<StripArea
 					area="about"
@@ -303,6 +357,7 @@ export function Home({ github }: { github: YearGraphData | null }) {
 					<h2 className="statement s-slogan" id="contact-title">
 						turning messy ideas into fast, polished software
 					</h2>
+					<GithubActivity github={github} />
 				</StripArea>
 
 				{/* the music closes the strip, just before the chat */}
@@ -319,11 +374,6 @@ export function Home({ github }: { github: YearGraphData | null }) {
 				<h2 className="statement" id="outro-title">
 					let's have a chat
 				</h2>
-				<span aria-hidden="true" className="s-sign-off" data-sign-off="">
-					{SIGN_OFF.map((area, step) => (
-						<SignOffStroke area={area} key={area} step={step} />
-					))}
-				</span>
 				<div className="actions">
 					<Magnetic>
 						<EmailPopover className="btn btn-solid">
@@ -345,6 +395,11 @@ export function Home({ github }: { github: YearGraphData | null }) {
 						</button>
 					</Magnetic>
 				</div>
+				<nav aria-label="the five tabs" className="s-sign-off" data-sign-off="">
+					{SIGN_OFF.map((area, step) => (
+						<SignOffStroke area={area} key={area} step={step} />
+					))}
+				</nav>
 			</StripArea>
 		</div>
 	);

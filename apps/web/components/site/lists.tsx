@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Image } from "@/components/site/image";
 import { Link } from "@/components/site/link";
 import type { BlogListItem } from "@/lib/blog";
@@ -6,6 +7,7 @@ import type { ProjectListItem } from "@/lib/projects";
 import type { PublicationListItem } from "@/lib/publication";
 import { readingMinutes } from "@/lib/reading";
 import type { TroveListItem } from "@/lib/trove";
+import { troveStill } from "@/lib/trove-stills";
 import {
 	formatVideoDuration,
 	type Video,
@@ -55,7 +57,7 @@ export function WorkRows({ items }: { items: WorkListItem[] }) {
     margin when the row is pointed at or focused (the css places and shows
     them). the role's page has them large, so here they're pictures in the
     link, not extra names for it */
-function RoleScreens({ slug }: { slug: string }) {
+export function RoleScreens({ slug }: { slug: string }) {
 	const screens = workScreens(slug);
 	if (screens.length === 0) {
 		return null;
@@ -100,29 +102,25 @@ export function PostRows({ items }: { items: BlogListItem[] }) {
 	);
 }
 
-export function ProjectRows({ items }: { items: ProjectListItem[] }) {
-	if (items.length === 0) {
-		return null;
-	}
+/** the projects that aren't features, small and close together: a name and
+    what it is on one line, what it does under it */
+export function ProjectIndex({ items }: { items: ProjectListItem[] }) {
 	return (
-		<ol className="rows rows-compact">
+		<ol className="project-index">
 			{items.map((project) => (
 				<li key={project.slug}>
-					<Link className="row" href={project.url}>
-						<span className="when">
-							{project.year ? String(project.year) : "earlier"}
+					<Link className="project-entry" href={project.url}>
+						<span className="name">
+							<span className="ln">{project.title}</span>
 						</span>
-						<span className="main">
-							<span className="name">
-								<span className="ln">{project.title}</span>
-							</span>
-							{project.subtitle || project.description ? (
-								<span className="desc">
-									{project.subtitle ?? project.description}
-								</span>
-							) : null}
+						<span className="desc">
+							{project.subtitle ?? project.description}
 						</span>
-						<span className="side mono">{project.kind ?? ""}</span>
+						<span className="label">
+							{[project.kind, project.year ?? "earlier"]
+								.filter(Boolean)
+								.join(", ")}
+						</span>
 					</Link>
 				</li>
 			))}
@@ -130,6 +128,9 @@ export function ProjectRows({ items }: { items: ProjectListItem[] }) {
 	);
 }
 
+/** the trove as a wall: each piece shown as it looks in an app, at a size
+    that suits it, with its file and length under it. a piece with nothing
+    to show (the agent prompt) is a line of its own at the foot */
 export function Pieces({ items }: { items: TroveListItem[] }) {
 	if (items.length === 0) {
 		return (
@@ -139,36 +140,77 @@ export function Pieces({ items }: { items: TroveListItem[] }) {
 			/>
 		);
 	}
+	const shown = items.filter((piece) => troveStill(piece.slug));
+	const unseen = items.filter((piece) => !troveStill(piece.slug));
 	return (
-		<ul className="pieces">
-			{items.map((piece) => (
-				<li key={piece.slug}>
-					<div className="piece">
-						<p className="piece-file">
-							<span className="piece-path">
-								{piece.sourceFile ?? "llms.txt"}
-							</span>
-							<span>
-								{piece.lines ? `${piece.lines} lines` : "agent prompt"}
-							</span>
-						</p>
-						<span className="name">
-							<Link href={piece.url}>
+		<>
+			<ul className="pieces">
+				{shown.map((piece) => (
+					<Specimen key={piece.slug} piece={piece} />
+				))}
+			</ul>
+			<ul className="piece-lines">
+				{unseen.map((piece) => (
+					<li key={piece.slug}>
+						<Link className="piece-line" href={piece.url}>
+							<span className="name">
 								<span className="ln">{piece.title}</span>
-							</Link>
-						</span>
-						<p className="desc">{piece.description}</p>
-						<span className="tags">
-							{piece.tech.slice(0, 3).map((tech) => (
-								<span className="tag" key={tech}>
-									{tech}
-								</span>
-							))}
-						</span>
-					</div>
-				</li>
-			))}
-		</ul>
+							</span>
+							<span className="desc">{piece.description}</span>
+							<span className="piece-file">{pieceFile(piece)}</span>
+						</Link>
+					</li>
+				))}
+			</ul>
+		</>
+	);
+}
+
+const pieceFile = (piece: TroveListItem) =>
+	piece.sourceFile
+		? `${piece.sourceFile.split("/").pop()}, ${piece.lines} lines`
+		: "llms.txt, an agent prompt";
+
+function Specimen({ piece }: { piece: TroveListItem }) {
+	const picture = troveStill(piece.slug);
+	if (!picture) {
+		return null;
+	}
+	return (
+		<li data-shape={picture.shape}>
+			<Link className="piece" href={piece.url}>
+				<span
+					className="piece-still"
+					style={{ "--fill": picture.fill } as CSSProperties}
+				>
+					<PlateImage
+						alt={picture.alt}
+						sizes="(max-width: 640px) 100vw, 40vw"
+						src={picture.src}
+					/>
+				</span>
+				<span className="name">
+					<span className="ln">{piece.title}</span>
+				</span>
+				<span className="piece-file">{pieceFile(piece)}</span>
+			</Link>
+		</li>
+	);
+}
+
+/** a film's name and how long it runs, under its picture: laid over it, the
+    length covered what the thumbnails say */
+function FilmText({ film }: { film: Video }) {
+	return (
+		<>
+			<span className="name">
+				<span className="ln">{film.title.toLowerCase()}</span>
+				<span className="sr-only"> (opens youtube)</span>
+			</span>
+			<span className="film-run">
+				{formatVideoDuration(film.durationSeconds)}
+			</span>
+		</>
 	);
 }
 
@@ -193,14 +235,8 @@ export function Films({ items }: { items: Video[] }) {
 								src={videoThumbnailUrl(film.id)}
 								width={480}
 							/>
-							<span className="film-run">
-								{formatVideoDuration(film.durationSeconds)}
-							</span>
 						</Plate>
-						<span className="name">
-							<span className="ln">{film.title.toLowerCase()}</span>
-							<span className="sr-only"> (opens youtube)</span>
-						</span>
+						<FilmText film={film} />
 					</a>
 				</li>
 			))}

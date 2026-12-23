@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { Features } from "@/components/home/features";
-import { ProjectRows } from "@/components/site/lists";
-import { PageHead, PageSection } from "@/components/site/page-head";
+import { ProjectIndex } from "@/components/site/lists";
 import { pageHead } from "@/lib/head";
 import { listProjects } from "@/lib/projects";
 import { FEATURED_SLUGS, listFeatures } from "@/lib/showcase";
@@ -24,26 +23,45 @@ function Projects() {
 	const { activeCount, archived, features, rest } = Route.useLoaderData();
 	return (
 		<>
-			<PageHead
-				area="projects"
-				label="projects"
-				lede="built and shipped on my own: apps, packages and the odd experiment. the three i'd show first, then the rest."
-				note={`${activeCount} live, ${archived.length} archived`}
-				title="things i made"
-			/>
-			<PageSection area="projects" wide>
+			<header className="wrap made-head a-projects">
+				<div className="home-tag draw">
+					<span className="mark">projects</span>
+					<p className="note">
+						{activeCount} live, {archived.length} archived
+					</p>
+				</div>
+				<div className="made-line">
+					<h1>things i made.</h1>{" "}
+					<p>
+						built and shipped on my own: apps, packages and the odd experiment.
+						the three i'd show first, then the rest.
+					</p>
+				</div>
+			</header>
+			<section aria-labelledby="first-h" className="wrap a-projects">
+				<h2 className="sr-only" id="first-h">
+					the first three
+				</h2>
 				<Features items={features} />
-			</PageSection>
-			{rest.length > 0 ? (
-				<PageSection area="projects" label="also">
-					<ProjectRows items={rest} />
-				</PageSection>
-			) : null}
-			{archived.length > 0 ? (
-				<PageSection area="pencil" label="archived, older work">
-					<ProjectRows items={archived} />
-				</PageSection>
-			) : null}
+			</section>
+			<div className="wrap cols made-rest">
+				{rest.length > 0 ? (
+					<section aria-labelledby="also-h" className="made-also a-projects">
+						<h2 className="note" id="also-h">
+							also
+						</h2>
+						<ProjectIndex items={rest} />
+					</section>
+				) : null}
+				{archived.length > 0 ? (
+					<section aria-labelledby="old-h" className="made-old a-pencil">
+						<h2 className="note" id="old-h">
+							archived, older work
+						</h2>
+						<ProjectIndex items={archived} />
+					</section>
+				) : null}
+			</div>
 		</>
 	);
 }

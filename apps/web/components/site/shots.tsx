@@ -26,6 +26,7 @@ export function Shots({
 		<ul
 			aria-label={`${label}, screens`}
 			className={landscape ? "shots shots-wide" : "shots"}
+			data-count={images.length}
 		>
 			{images.map((asset, index) => (
 				<li key={nameOf(asset)}>

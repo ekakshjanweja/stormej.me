@@ -18,9 +18,10 @@ import { playSound } from "@/lib/sound";
 
 const CELL = 16;
 const ROWS_WIDE = 9;
-const ROWS_NARROW = 14;
+const ROWS_NARROW = 10;
 const NARROW = 640;
 const START_LENGTH = 4;
+const WAIT_FROM_FOOT = 2;
 const START_MS = 125;
 const FASTEST_MS = 70;
 const FASTER_BY_MS = 2;
@@ -97,7 +98,19 @@ function placeFood(body: Point[], cols: number, rows: number): Game["food"] {
 }
 
 function newGame(cols: number, rows: number): Game {
-	const y = Math.floor(rows / 2);
+	return gameFrom(cols, rows, Math.floor(rows / 2));
+}
+
+/** the board before play: the snake waits near its foot, the first ink ahead
+    of it on the same row, because the words and the button stand in the
+    middle, and on a phone they reach across the whole board */
+function waitingGame(cols: number, rows: number): Game {
+	const y = rows - WAIT_FROM_FOOT;
+	const game = gameFrom(cols, rows, y);
+	return { ...game, food: { ...game.food, x: Math.floor(cols / 2), y } };
+}
+
+function gameFrom(cols: number, rows: number, y: number): Game {
 	const head = Math.min(START_LENGTH + 1, cols - 1);
 	const body = Array.from({ length: START_LENGTH }, (_, i) => ({
 		x: head - i,
@@ -221,7 +234,7 @@ export function Snake() {
 		const rows = width < NARROW ? ROWS_NARROW : ROWS_WIDE;
 		const game = gameRef.current;
 		if (!game || game.cols !== cols || game.rows !== rows) {
-			gameRef.current = newGame(cols, rows);
+			gameRef.current = waitingGame(cols, rows);
 		}
 		draw(canvas, gameRef.current as Game);
 	}, []);

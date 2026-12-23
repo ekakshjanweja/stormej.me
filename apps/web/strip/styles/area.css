@@ -129,6 +129,17 @@ dialog.film:not([open]) {
 	inset: 0;
 }
 
+/* a black film on black, or a pale one on paper, keeps its edge */
+.drag-frame::after {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	content: "";
+	border-radius: var(--radius-plate);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
 .drag-inner img,
 .drag-inner video {
 	position: absolute;
@@ -183,22 +194,47 @@ dialog.film:not([open]) {
 
 /* ─── what i do ──────────────────────────────────────────── */
 
-/* four words in a row. a quiet slash
-   sits in the gap between two words, so the words still read as one line */
+/* four words, each a line of its own as large as the site's figures, ruled
+   off from the next like the entries of an index */
 .s-words {
-	--word-gap: var(--space-2xl);
 	display: grid;
-	grid-template-columns: repeat(4, max-content);
-	gap: var(--space-xl) var(--word-gap);
 	margin-bottom: var(--space-xl);
 	list-style: none;
 }
 
 .s-word {
-	position: relative;
-	display: grid;
-	gap: var(--space-sm);
-	align-content: start;
+	display: flex;
+	gap: var(--space-lg);
+	align-items: center;
+	justify-content: space-between;
+	padding-block: var(--space-2xs);
+	border-top: 1px solid var(--rule);
+}
+
+.s-word:last-child {
+	border-bottom: 1px solid var(--rule);
+}
+
+/* what shows it, at the line's far end */
+.s-word-shown {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	justify-content: flex-end;
+	font-size: var(--text-small);
+}
+
+@media (max-width: 640px) {
+	.s-word {
+		flex-direction: column;
+		gap: var(--space-xs);
+		align-items: flex-start;
+		padding-block: var(--space-xs) var(--space-md);
+	}
+
+	.s-word-shown {
+		justify-content: flex-start;
+	}
 }
 
 .s-word-mask {
@@ -206,52 +242,70 @@ dialog.film:not([open]) {
 	overflow: hidden;
 }
 
-.s-word-mask > span,
-.s-word + .s-word::before {
+.s-word-mask > span {
 	display: block;
 	font-family: var(--font-display);
-	font-size: var(--text-h1);
+	font-size: var(--text-figure);
 	font-weight: 400;
-	line-height: 1.15;
-	/* the site's h1 titles (.post-title) */
-	letter-spacing: -0.028em;
+	line-height: 1.05;
+	/* the site's figures (.numeral-n) */
+	letter-spacing: -0.04em;
 }
 
 /* reach for a word and the site's heading marker (.hl, site.css) draws
    behind it in its own tab colour, with the letters in on-mark ink */
 .s-word-mask > span {
-	padding-inline: 0.06em;
+	position: relative;
+	width: max-content;
+	padding-inline: 0.08em;
+	/* the marker's room hangs outside, so the word keeps the heading's edge */
+	margin-left: -0.08em;
 	white-space: nowrap;
-	background: linear-gradient(var(--c), var(--c)) 0 50% / 0% 88% no-repeat;
-	transition:
-		background-size var(--dur-short) var(--ease-out),
-		color var(--dur-short) var(--ease-out);
+	isolation: isolate;
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+.s-word-mask > span::before {
+	position: absolute;
+	inset: 0.08em -0.02em 0;
+	z-index: -1;
+	content: "";
+	background: var(--c);
+	border-radius: var(--radius-stroke);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform var(--dur-short) var(--ease-out);
 }
 
 .s-word:is(:hover, :focus-within) .s-word-mask > span {
 	color: var(--on-mark);
-	background-size: 100% 88%;
 }
 
-.s-word + .s-word::before {
-	position: absolute;
-	top: 0;
-	left: calc(var(--word-gap) / -2);
-	color: var(--ink-3);
-	content: "/";
-	translate: -50% 0;
+.s-word:is(:hover, :focus-within) .s-word-mask > span::before {
+	transform: none;
 }
 
-/* on a phone the four sit two by two, so no line starts on a slash */
-@media (max-width: 640px) {
-	.s-words {
-		--word-gap: var(--space-xl);
-		grid-template-columns: repeat(2, max-content);
-	}
+/* the paper on its own grey panel, its figure leading */
+.s-paper {
+	background: var(--paper-2);
+}
 
-	.s-word:nth-child(odd)::before {
-		content: none;
-	}
+.s-blog .post-line .t {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.012em;
+}
+
+.s-paper .pub-title {
+	margin-top: var(--space-2xl);
+}
+
+/* a line's letters hang below it: the box that masks a rising line leaves
+   them room, or their feet are cut flat */
+.s-line-mask {
+	padding-bottom: 0.16em;
+	margin-bottom: -0.16em;
 }
 
 /* ─── work ───────────────────────────────────────────────── */
@@ -294,7 +348,7 @@ dialog.film:not([open]) {
    the year's days under the line */
 .s-github {
 	padding-top: var(--space-md);
-	margin: 0;
+	margin: var(--space-xl) 0 0;
 	border-top: 1px solid var(--rule);
 }
 
@@ -348,6 +402,8 @@ dialog.film:not([open]) {
 
 .s-process-title {
 	margin: 0;
+	/* its lines rise into place from under it, not through the words below */
+	overflow: clip;
 	font-family: var(--font-display);
 	font-size: var(--text-h2);
 	font-weight: 400;
@@ -410,6 +466,11 @@ dialog.film:not([open]) {
    line, so they never cover the words (reading.css lays them out) */
 .area-side .faces {
 	margin-top: var(--space-sm);
+}
+
+/* no tag, so nothing stands in the margin: the body has the whole width */
+.s-area[data-untagged] > .area-body {
+	grid-column: 1 / -1;
 }
 
 .s-slogan {
@@ -639,29 +700,60 @@ dialog.film:not([open]) {
 	outline-color: var(--ink);
 }
 
-/* ─── the sign-off: five tab colours, drawn across ─────── */
-.s-sign-off {
-	display: flex;
-	gap: var(--space-xs);
-	margin: var(--space-md) 0 var(--space-lg);
+/* the picked project's picture on the projects' mat, as on its own page */
+.s-builds .hm-feature-media {
+	background: var(--mat);
+	border-radius: 14px;
 }
 
-/* each stroke can be plucked (home.tsx), so it reaches past its thin
-   band for the pointer */
+.dark .s-builds .hm-feature-media {
+	box-shadow: none;
+}
+
+.s-builds .hm-feature-media > :is(.progressive-image, video) {
+	inset: var(--space-md);
+	width: calc(100% - 2 * var(--space-md));
+	height: calc(100% - 2 * var(--space-md));
+	overflow: hidden;
+	background: none;
+	border-radius: var(--radius-inner);
+}
+
+/* which one is picked: the area's stroke beside its name */
+.s-builds .hm-list-link[aria-selected="true"] {
+	border-left: 3px solid color-mix(in oklab, var(--c) 72%, var(--ink));
+}
+
+.s-work [role="tab"][aria-selected="true"] {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 34%;
+}
+
+/* ─── the sign-off: the five tabs, drawn across ─────── */
+.s-sign-off {
+	display: flex;
+	gap: var(--space-2xs);
+	margin: var(--space-2xl) 0 var(--space-lg);
+}
+
+/* each stroke can be plucked (home.tsx), and opens its tab */
 .s-sign-off > span {
 	position: relative;
 	display: block;
-	width: var(--space-2xl);
-	height: var(--space-xs);
 	background: var(--c);
 	border-radius: var(--radius-swipe);
 	transform: rotate(-1.1deg) skewX(-7deg);
 }
 
-.s-sign-off > span::after {
-	position: absolute;
-	inset: -0.75rem -0.125rem;
-	content: "";
+/* five across a phone: as wide as the words and no wider */
+.s-sign-off a {
+	display: block;
+	padding: var(--space-xs) var(--space-sm);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	line-height: 1.5;
+	color: var(--on-mark);
 }
 
 /* ─── narrower ───────────────────────────────────────────── */
@@ -723,23 +815,34 @@ dialog.film:not([open]) {
 		padding-top: var(--header-h);
 	}
 
-	/* each section is one panel: the margin a narrow column at its left,
-	   the body beside it, the whole thing centred in the screen's height */
+	/* each section is one panel, exactly one screen of the ride: its tag on
+	   the first line, its body in all the height that's left. what's in the
+	   body reaches from the top of it to the foot, each panel in its own way */
 	.sw-track > .wrap {
 		max-width: none;
 		margin-inline: 0;
 	}
 
-	.sw-track > .s-area,
-	.sw-track > .s-intro {
-		grid-template-columns: 12rem auto;
-		column-gap: clamp(2rem, 4vw, 4rem);
-		align-content: center;
-		align-items: start;
-		width: max-content;
-		padding: calc(var(--header-h) + 4vh) clamp(3rem, 6vw, 6rem) 9vh;
+	.sw-track {
+		--edge: max(var(--gutter), (100vw - var(--container)) / 2);
+		--head: calc(var(--header-h) + 5vh);
+		--foot: 9vh;
+	}
+
+	.sw-track > .s-area {
+		position: relative;
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 2.5vh;
+		width: 100vw;
+		height: 100vh;
+		padding: var(--head) var(--edge) var(--foot);
 		border-top: 0;
 		border-left: 1px solid var(--rule);
+	}
+
+	.sw-track > .s-area[data-untagged] {
+		grid-template-rows: minmax(0, 1fr);
 	}
 
 	.sw-track > .s-area > .area-side,
@@ -747,9 +850,15 @@ dialog.film:not([open]) {
 		grid-column: auto;
 	}
 
-	/* the panel, not the margin, is what the faces scatter across */
 	.sw-track .area-side-in {
 		position: static;
+		display: flex;
+		gap: var(--space-md);
+		align-items: baseline;
+	}
+
+	.sw-track .area-side-in .note {
+		max-width: none;
 	}
 
 	/* the hero keeps the header's edges: the words on its left edge, the
@@ -757,10 +866,11 @@ dialog.film:not([open]) {
 	.sw-track > .s-intro {
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 6vw;
+		align-content: center;
 		align-items: center;
 		width: 100vw;
-		padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
-		border-left: 0;
+		padding: calc(var(--header-h) + 7vh) var(--edge) 7vh;
+		border-top: 0;
 	}
 
 	.sw-track .hero-copy,
@@ -783,57 +893,255 @@ dialog.film:not([open]) {
 		font-size: min(var(--text-display), 10vh);
 	}
 
+	/* four words, a quarter of the height each */
 	.sw-track .s-expert .area-body {
-		width: max-content;
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
 	}
 
-	.sw-track .s-word-mask > span,
-	.sw-track .s-word + .s-word::before {
-		font-size: min(var(--text-h1), 7vh);
+	.sw-track .s-words {
+		grid-auto-rows: minmax(0, 1fr);
+		margin: 0;
+	}
+
+	.sw-track .s-word-mask > span {
+		font-size: min(var(--text-figure), 13vh);
+	}
+
+	/* the heading at one side, top to foot, and the posts at the other, a
+	   quarter of the height each */
+	.sw-track .s-blog .area-body {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		column-gap: var(--space-xl);
+	}
+
+	.sw-track .s-blog .area-title {
+		font-size: var(--text-display);
+		line-height: 1;
+	}
+
+	.sw-track .s-blog .area-more {
+		align-self: end;
+		justify-self: start;
+		margin: 0;
+	}
+
+	.sw-track .s-blog .post-lines {
+		display: grid;
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		grid-auto-rows: minmax(0, 1fr);
+	}
+
+	.sw-track .s-blog .post-line {
+		padding-block: 2vh;
+	}
+
+	.sw-track .s-blog .post-line .t {
+		font-size: var(--text-h2);
+		line-height: 1.2;
+		letter-spacing: -0.022em;
+	}
+
+	/* the figure as large as the panel takes it, what it counts along the foot */
+	.sw-track .s-paper .area-body {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+		gap: 3vh var(--space-xl);
+	}
+
+	.sw-track .s-paper .numeral {
+		display: flex;
+		grid-column: 1 / -1;
+		gap: var(--space-lg);
+		align-items: end;
+		align-self: center;
+		justify-content: space-between;
+	}
+
+	.sw-track .s-paper .numeral-n {
+		font-size: min(var(--text-poster), 58vh);
+		line-height: 0.8;
+		letter-spacing: -0.05em;
+	}
+
+	.sw-track .s-paper .numeral-cap {
+		max-width: 16ch;
+	}
+
+	.sw-track .s-paper :is(.pub-title, .pub-by, .pub-links) {
+		align-self: start;
+		margin: 0;
+	}
+
+	.sw-track .s-paper .pub-links {
+		display: grid;
+		gap: var(--space-xs);
+		justify-items: start;
+	}
+
+	/* the tabs ride over moving panels here, so they get a gutter of paper
+	   for the words to pass behind */
+	.thumbs::before {
+		position: absolute;
+		inset: -100vh auto -100vh 0;
+		z-index: -1;
+		width: var(--space-lg);
+		content: "";
+		background: var(--paper);
+	}
+
+	/* the job at the left, the teams to pick from at its foot; the app on a
+	   mat that takes the other half, edge to edge */
+	.sw-track > .s-work {
+		padding-right: 58vw;
+	}
+
+	.sw-track .s-work .area-body {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
 	}
 
 	.sw-track .s-work-grid {
-		grid-template-columns: 19rem auto;
+		display: flex;
+		flex-direction: column-reverse;
+		gap: var(--space-lg);
+		align-items: stretch;
+		justify-content: space-between;
+	}
+
+	.sw-track .s-work-panel {
+		display: block;
+	}
+
+	.sw-track .s-work-panel .s-process-meta {
+		max-width: none;
+	}
+
+	.sw-track .s-glance-col {
+		align-self: stretch;
+	}
+
+	.sw-track .s-logos {
+		grid-template-columns: repeat(6, max-content);
 	}
 
 	.sw-track .s-shots {
-		width: auto;
-		height: min(52vh, 30rem);
+		--phone: min(19vw, 31vh);
+
+		position: absolute;
+		inset: var(--header-h) 0 0 auto;
+		width: 54vw;
+		aspect-ratio: auto;
+		margin: 0;
+		background: var(--mat);
 	}
 
-	/* the list hangs from the film's top edge, beside it */
-	.sw-track .s-builds-body {
+	.sw-track .s-team-phones {
 		display: flex;
-		gap: var(--space-xl);
-		align-items: flex-start;
+		gap: 4vw;
+		align-items: center;
+		justify-content: center;
 	}
 
-	/* every project's stage is the same width, so switching never changes
-	   how long the strip is */
+	.sw-track .s-team-phones > .cycle {
+		flex: none;
+		width: var(--phone);
+		height: auto;
+		aspect-ratio: 1170 / 2532;
+		margin-bottom: 6vh;
+	}
+
+	.sw-track .s-team-phones > .cycle-next {
+		display: block;
+		margin-top: 6vh;
+		margin-bottom: 0;
+	}
+
+	.sw-track .s-team-phones > .cycle-dots {
+		top: auto;
+		bottom: 3vh;
+	}
+
+	/* the film as wide as its height allows, and the three to pick from as
+	   three rows of a column as tall */
+	.sw-track .s-builds .area-body {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.sw-track .s-builds-body {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-xl);
+		align-items: stretch;
+	}
+
+	/* every project's stage is the same width, so switching never moves the
+	   list */
 	.sw-track .s-builds .hm-feature {
-		width: calc(36vh * 16 / 9);
+		width: min(60vw, 52vh * 16 / 9);
 	}
 
 	.sw-track .s-builds .hm-feature-frame {
 		width: auto;
-		height: 36vh;
-	}
-
-	.sw-track .s-builds .hm-feature-film {
-		width: 100%;
 		height: auto;
 	}
 
 	.sw-track .s-builds .hm-list {
-		width: 15rem;
+		height: 100%;
 	}
 
-	.sw-track .s-contact .area-body {
-		width: min(50vw, 44rem);
+	.sw-track .s-builds .hm-tabs {
+		flex: 1;
+	}
+
+	.sw-track .s-builds .hm-list-link {
+		flex: 1;
+		gap: var(--space-xs);
+		padding: var(--space-md) 0 0;
+		border-top: 1px solid var(--rule);
+		border-left: 0;
+	}
+
+	.sw-track .s-builds .hm-list-link[aria-selected="true"] {
+		border-top: 3px solid color-mix(in oklab, var(--c) 72%, var(--ink));
+	}
+
+	.sw-track .s-builds .hm-list-name {
+		font-size: var(--text-h2);
+	}
+
+	/* the slogan as large as four words were, and the year along the whole
+	   foot. the margin is as wide as the faces scatter in it */
+	.sw-track > .s-contact {
+		grid-template-columns: 14rem minmax(0, 1fr);
+		column-gap: var(--space-lg);
+	}
+
+	.sw-track .s-contact .area-side-in {
+		flex-wrap: wrap;
+		row-gap: var(--space-sm);
+	}
+
+	.sw-track > .s-contact > .area-body {
+		display: contents;
 	}
 
 	.sw-track .s-contact .statement {
-		font-size: min(var(--text-display), 11vh);
+		font-size: min(var(--text-figure), 12vh);
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+	}
+
+	.sw-track .s-contact .year {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		align-self: end;
+		margin-top: 0;
 	}
 
 	.sw-track .ab-spin {
@@ -875,11 +1183,6 @@ dialog.film:not([open]) {
 	display: none;
 }
 
-/* in dark the tiles go deep sky instead of glaring light */
-.dark .s-logo {
-	background: color-mix(in oklab, var(--ink-work) 36%, var(--paper));
-}
-
 /* a dark film on pitch black keeps its edge */
 .dark .hm-feature-media {
 	box-shadow: 0 0 0 1px var(--rule-2);
@@ -895,5 +1198,59 @@ dialog.film:not([open]) {
 @media (min-width: 1200px) {
 	.colophon {
 		padding-bottom: var(--space-2xl);
+	}
+}
+
+/* sideways on a short window: a panel can't be scrolled down to, so its
+   margins give way first */
+@media (min-width: 1200px) and (min-height: 600px) and (max-height: 820px) and (
+		hover: hover
+	) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.sw-track {
+		--head: calc(var(--header-h) + 3vh);
+		--foot: 8vh;
+	}
+
+	.sw-track .area-title {
+		margin-bottom: var(--space-md);
+	}
+
+	.sw-track .s-hero-figure {
+		width: calc(64vh * min(0.9, var(--clip-ratio)));
+	}
+
+	.sw-track .s-blog .post-line .t {
+		font-size: var(--text-h3);
+	}
+
+	.sw-track .s-glance-title {
+		font-size: var(--text-h3);
+	}
+
+	.sw-track .s-glance-col {
+		gap: var(--space-sm);
+	}
+
+	.sw-track .s-stats > div {
+		display: flex;
+		gap: var(--space-xs);
+		align-items: baseline;
+	}
+
+	.sw-track .s-stats dd {
+		font-size: var(--text-h3);
+	}
+
+	.sw-track .s-tabs-hint {
+		margin: 0;
+	}
+
+	.sw-track .s-builds .hm-feature {
+		width: min(60vw, 43vh * 16 / 9);
+	}
+
+	/* the year stands under the slogan, clear of the faces */
+	.sw-track .s-contact .year {
+		grid-column: 2;
 	}
 }

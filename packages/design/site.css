@@ -37,6 +37,8 @@ body {
 	font-synthesis: none;
 	line-height: 1.55;
 	color: var(--ink);
+	/* the text face's space is narrow (0.23em): a little more, so words part */
+	word-spacing: 0.05em;
 	letter-spacing: -0.006em;
 	background: var(--paper);
 	text-rendering: optimizeLegibility;
@@ -181,31 +183,42 @@ a:focus-visible > .ln {
    arrives; with less motion, or before scripts, it is simply there.
    scripts/check-design.mjs fails a stroke on anything that may wrap */
 .hl {
-	padding-inline: 0.06em;
+	position: relative;
+	display: inline-block;
+	padding-inline: 0.08em;
 	color: var(--on-mark);
 	white-space: nowrap;
-	background-image: linear-gradient(
-		var(--c, var(--ink-pencil)),
-		var(--c, var(--ink-pencil))
-	);
-	background-repeat: no-repeat;
-	background-position: 0 50%;
-	background-size: 100% 88%;
-	box-decoration-break: clone;
-	-webkit-box-decoration-break: clone;
+	isolation: isolate;
+}
+
+/* the same stroke as an area tag's, its ends sized by the type */
+.hl::before {
+	position: absolute;
+	inset: 0.06em -0.03em 0.02em;
+	z-index: -1;
+	content: "";
+	background: var(--c, var(--ink-pencil));
+	border-radius: var(--radius-stroke);
+	transform: rotate(-0.7deg) skewX(-5deg);
+	transform-origin: left center;
 }
 
 /* it draws on once, left to right, as the heading arrives */
 @media (prefers-reduced-motion: no-preference) {
 	.js .hl {
-		transition:
-			background-size 200ms var(--ease-out),
-			color 200ms var(--ease-out);
+		transition: color 200ms var(--ease-out);
+	}
+
+	.js .hl::before {
+		transition: transform 260ms var(--ease-out);
 	}
 
 	.js .hl:not(.in) {
 		color: var(--ink);
-		background-size: 0% 88%;
+	}
+
+	.js .hl:not(.in)::before {
+		transform: rotate(-0.7deg) skewX(-5deg) scaleX(0);
 	}
 }
 
@@ -490,6 +503,9 @@ kbd,
 	gap: var(--space-2xs);
 	padding: 0;
 	margin: 0;
+	/* the list is as wide as an open tab and lies over the page: only the
+	   tabs themselves answer to the pointer, never the room they open into */
+	pointer-events: none;
 	list-style: none;
 	transform: translateY(-50%);
 }
@@ -506,6 +522,7 @@ kbd,
 	font-size: var(--text-label);
 	color: var(--on-mark);
 	text-decoration: none;
+	pointer-events: auto;
 	background: var(--c);
 	border-radius: 0 5px 5px 0;
 	transform: translateX(calc(-100% + 8px));
@@ -562,7 +579,8 @@ kbd,
 	row-gap: var(--space-xl);
 	padding-top: var(--space-2xl);
 	padding-bottom: var(--space-lg);
-	margin-top: var(--space-3xl);
+	/* the page above brings its own room, so this adds only a little */
+	margin-top: var(--space-md);
 	font-size: var(--text-small);
 	color: var(--ink-2);
 	border-top: 1px solid var(--rule);
@@ -586,7 +604,7 @@ kbd,
 }
 
 .colo-index {
-	grid-column: 4 / span 3;
+	grid-column: 4 / span 4;
 }
 
 /* the index in two even columns, so no row is left with a hole */
@@ -636,7 +654,7 @@ kbd,
 }
 
 .colo-elsewhere {
-	grid-column: 7 / span 2;
+	grid-column: 8 / span 2;
 }
 
 .colo-links {
@@ -650,7 +668,7 @@ kbd,
 
 .colo-note {
 	display: grid;
-	grid-column: 9 / span 4;
+	grid-column: 10 / span 3;
 	gap: var(--space-xs);
 	align-content: start;
 }
@@ -784,6 +802,42 @@ kbd,
 	display: grid;
 	grid-column: 1 / -1;
 	gap: var(--space-sm);
+	align-content: start;
+}
+
+/* with room for it, the board fills the foot's right half, beside what there
+   is to read, so a short page isn't mostly foot. strip's foot has no board
+   and keeps the four columns */
+@media (min-width: 1101px) {
+	.colophon:has(.colo-game) > .colo-mark {
+		grid-row: 1;
+		grid-column: 1 / span 2;
+	}
+
+	.colophon:has(.colo-game) > .colo-index {
+		grid-row: 1;
+		grid-column: 3 / span 3;
+	}
+
+	.colophon:has(.colo-game) > .colo-elsewhere {
+		grid-row: 1;
+		grid-column: 6 / span 1;
+	}
+
+	.colophon:has(.colo-game) > .colo-note {
+		display: flex;
+		flex-wrap: wrap;
+		grid-row: 2;
+		grid-column: 1 / span 6;
+		gap: var(--space-xs) var(--space-lg);
+		align-items: baseline;
+		align-self: end;
+	}
+
+	.colophon:has(.colo-game) > .colo-game {
+		grid-row: 1 / span 2;
+		grid-column: 7 / -1;
+	}
 }
 
 .game-head {
@@ -849,10 +903,10 @@ kbd,
 }
 
 .game-hint {
-	max-width: 34ch;
 	margin: 0;
 	font-size: var(--text-caption);
 	color: var(--ink-3);
+	text-wrap: balance;
 }
 
 /* ───────── responsive chrome ───────── */
@@ -925,6 +979,16 @@ kbd,
 }
 
 @media (max-width: 640px) {
+	.colophon {
+		row-gap: var(--space-lg);
+	}
+
+	.colo-index ul {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
 	.masthead-in {
 		flex-wrap: wrap;
 		row-gap: var(--space-2xs);
@@ -933,15 +997,20 @@ kbd,
 	}
 
 	.navlinks {
-		gap: 0;
+		gap: var(--space-3xs);
 		order: 3;
 		width: 100%;
-		margin-left: calc(-1 * var(--space-xs));
 	}
 
 	.navlinks a {
 		padding: var(--space-xs);
 		font-size: var(--text-caption);
+	}
+}
+
+@media (max-width: 340px) {
+	.navlinks {
+		gap: 0;
 	}
 }
 
@@ -1526,14 +1595,6 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	font-size: var(--text-body);
 }
 
-.rows-compact .row {
-	padding: var(--space-sm) 0;
-}
-
-.rows-compact .row .name {
-	font-size: var(--text-lede);
-}
-
 /* ───────── plates: every screenshot and clip sits on one mount ───────── */
 .plate {
 	position: relative;
@@ -1554,8 +1615,16 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	object-fit: cover;
 }
 
+/* under a picture the board is pale: the dark one, there for films and dark
+   screens, showed through the soft edge of every rounded corner */
+.plate:where(:has(> img)) {
+	background: var(--paper-3);
+	box-shadow: none;
+}
+
 /* a hairline over the media, so light screenshots keep an edge on paper */
-.plate::after {
+.plate::after,
+.close-up::after {
 	position: absolute;
 	inset: 0;
 	z-index: 2;
@@ -1578,12 +1647,11 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 /* ───────── projects: three features ─────────
    few things, each given room (after the three sites ekaksh named): one
-   film or still per project, large, on a mat tinted with an ink of its
-   own, the words kept to a name, one line, year and kind, and the way in.
+   film or still per project, large, on the site's one mat, the
+   words kept to a name, one line, year and kind, and the way in.
    the first runs the column, the next two share a row. the frame has one
    shape (16:9, a film's), so a cover swapped in the content file never moves the
-   layout; the media fills it. in dark the mat is the ink deep on black,
-   still a step off the page so a dark app screen keeps its edge */
+   layout; the media fills it */
 .features {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1606,12 +1674,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .feature-mat {
-	--m: var(--ink-pencil);
-
 	display: grid;
 	place-items: center;
 	padding: clamp(var(--space-md), 7%, var(--space-3xl));
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
 	transition: background-color var(--dur-short) var(--ease-out);
 }
@@ -1620,16 +1686,8 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	padding: clamp(var(--space-md), 8%, var(--space-4xl));
 }
 
-.dark .feature-mat {
-	background: color-mix(in oklab, var(--m) 16%, var(--paper-2));
-}
-
 .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: color-mix(in oklab, var(--m) 34%, var(--paper));
-}
-
-.dark .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: color-mix(in oklab, var(--m) 24%, var(--paper-2));
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
 }
 
 .feature-frame {
@@ -1641,14 +1699,15 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 		color-mix(in oklab, var(--night, var(--ink)) 55%, transparent);
 }
 
-/* until the media arrives the frame shows its mat's ink, deeper, not a
+/* until the media arrives the frame is a step deeper than its mat, not a
    black hole in a pale card */
 .feature-frame {
-	background: color-mix(in oklab, var(--m) 46%, var(--paper));
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
 }
 
-.dark .feature-frame {
-	background: color-mix(in oklab, var(--m) 28%, var(--paper-2));
+/* a shadow is darker than its mat in dark too */
+.dark :is(.feature-frame, .features-compact .feature-frame) {
+	box-shadow: 0 24px 48px -24px var(--paper);
 }
 
 .feature-frame > :is(img, video) {
@@ -1716,6 +1775,7 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .feature-go {
+	justify-self: end;
 	margin: 0;
 	font-size: var(--text-small);
 	color: var(--ink);
@@ -1844,89 +1904,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	font-size: var(--text-small);
 }
 
-/* ───────── trove: pieces of source ───────── */
-.pieces {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space-lg);
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-
-.piece {
-	position: relative;
-	display: grid;
-	grid-template-rows: auto auto 1fr auto;
-	gap: var(--space-sm);
-	height: 100%;
-	padding: var(--space-lg);
-	color: var(--ink);
-	text-decoration: none;
-	background: var(--paper-2);
-	border-radius: var(--radius-plate);
-	transition: background-color var(--dur-short) var(--ease-out);
-}
-
-.piece:hover,
-.piece:focus-within {
-	background: var(--paper-3);
-}
-
-.piece-file {
-	display: flex;
-	gap: var(--space-sm);
-	justify-content: space-between;
-	padding-bottom: var(--space-sm);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--ink-3);
-	border-bottom: 1px solid var(--rule);
-}
-
-.piece-path {
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.piece .name {
-	font-family: var(--font-display);
-	font-size: var(--text-h3);
-	line-height: 1.2;
-	letter-spacing: -0.012em;
-}
-
-.piece .name a {
-	color: inherit;
-	text-decoration: none;
-}
-
-.piece .name a::after {
-	position: absolute;
-	inset: 0;
-	content: "";
-	border-radius: var(--radius-plate);
-}
-
-.piece .desc {
-	max-width: 46ch;
-	margin: 0;
-	font-size: var(--text-small);
-	color: var(--ink-2);
-}
-
-.piece:hover .ln,
-.piece:focus-within .ln {
-	text-decoration-color: var(--ink);
-	text-underline-offset: 0.16em;
-}
-
 /* ───────── watch: a strip of films ───────── */
 .films {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: var(--space-xl) var(--space-lg);
 	padding: 0;
 	margin: 0;
@@ -1935,7 +1916,8 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 .film {
 	display: grid;
-	gap: var(--space-sm);
+	gap: var(--space-xs);
+	align-content: start;
 	color: var(--ink);
 	text-decoration: none;
 }
@@ -1953,16 +1935,9 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .film-run {
-	position: absolute;
-	right: var(--space-sm);
-	bottom: var(--space-sm);
-	z-index: 3;
-	padding: var(--space-3xs) var(--space-xs);
 	font-family: var(--font-label);
 	font-size: var(--text-label);
-	color: var(--on-plate);
-	background: color-mix(in oklab, var(--plate) 88%, transparent);
-	border-radius: 4px;
+	color: var(--ink-3);
 }
 
 .film .name {
@@ -2219,11 +2194,11 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .yt-0 {
-	fill: color-mix(in oklab, var(--ink) 11%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 9%, var(--paper));
 }
 
 .yt-1 {
-	fill: color-mix(in oklab, var(--ink) 24%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 20%, var(--paper));
 }
 
 .yt-2 {
@@ -2231,11 +2206,32 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .yt-3 {
-	fill: color-mix(in oklab, var(--ink) 62%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 68%, var(--paper));
 }
 
 .yt-4 {
-	fill: color-mix(in oklab, var(--ink) 85%, var(--paper));
+	fill: color-mix(in oklab, var(--ink) 96%, var(--paper));
+}
+
+/* on black the low steps need more ink to part from the page */
+.dark .yt-0 {
+	fill: color-mix(in oklab, var(--ink) 17%, var(--paper));
+}
+
+.dark .yt-1 {
+	fill: color-mix(in oklab, var(--ink) 38%, var(--paper));
+}
+
+.dark .yt-2 {
+	fill: color-mix(in oklab, var(--ink) 58%, var(--paper));
+}
+
+.dark .yt-3 {
+	fill: color-mix(in oklab, var(--ink) 78%, var(--paper));
+}
+
+.dark .yt-4 {
+	fill: var(--ink);
 }
 
 .year-figure b {
@@ -2307,11 +2303,6 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 		font-size: var(--text-label);
 	}
 
-	.pieces,
-	.films {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
 	.elsewhere {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-lg) var(--space-md);
@@ -2328,6 +2319,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 	.feature-meta {
 		grid-row: 2;
+	}
+
+	.feature-go {
+		justify-self: start;
 	}
 
 	.book .mark {
@@ -2567,10 +2562,15 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	overflow-wrap: anywhere;
 }
 
+/* only a long page has the twelve columns this span counts: anywhere else it
+   would make columns of its own */
+:where(.post) > .post-end {
+	grid-column: 4 / span 7;
+}
+
 .post-end {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	grid-column: 4 / span 7;
 	gap: var(--space-lg);
 	padding-top: var(--space-xl);
 	border-top: 1px solid var(--rule);
@@ -2901,8 +2901,61 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	background: var(--c, var(--ink-pencil));
 }
 
-.prose-hl :is(.fd-step, [data-accordion]) :is(h3, h4) {
+/* a step's heading and an accordion's label bring their own space: the
+   prose's heading margins would add to it, unevenly */
+.prose-hl .fd-step + .fd-step {
+	margin-top: var(--space-xl);
+}
+
+.prose-hl .fd-step :is(h3, h4),
+.prose-hl h3[data-accordion-value],
+.prose-hl h3[data-accordion-value] + * {
 	margin-top: 0;
+}
+
+/* a diagram wider than its box fades out at the edge it runs past, and
+   says there's more, until it's scrolled to the end */
+.diagram {
+	padding: var(--space-lg);
+	margin-block: var(--space-lg);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-plate);
+}
+
+@media (max-width: 640px) {
+	.diagram {
+		padding: 0;
+		border: 0;
+	}
+}
+
+@media (min-width: 641px) {
+	.demo-stage {
+		padding: var(--space-lg);
+		background: var(--mat);
+		border-radius: 14px;
+	}
+}
+
+.diagram[data-more] .mermaid-diagram {
+	mask-image: linear-gradient(
+		to right,
+		var(--ink) calc(100% - var(--space-2xl)),
+		transparent
+	);
+}
+
+.diagram-more {
+	display: none;
+	margin-top: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	text-align: right;
+}
+
+.diagram[data-more] .diagram-more {
+	display: block;
 }
 
 .compare {
@@ -3201,6 +3254,35 @@ a.outcome:focus-visible .ln {
 	height: auto;
 }
 
+/* a wide film's button stands under it, and keeps its place once pressed:
+   the film's picture is mostly words, so anything laid on it hides some */
+.film-stand {
+	width: 100%;
+}
+
+.film-under {
+	display: flex;
+	justify-content: center;
+	margin-top: var(--space-md);
+}
+
+.film-under[data-gone] {
+	visibility: hidden;
+}
+
+.film-foot {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	justify-content: center;
+	padding: var(--space-sm);
+}
+
+.film-watch-on {
+	color: var(--plate);
+	background: var(--on-plate);
+}
+
 /* the media that opens a project: its film or its first screens */
 .post-film .plate {
 	max-width: 100%;
@@ -3289,18 +3371,19 @@ a.outcome:focus-visible .ln {
 	overflow-wrap: anywhere;
 }
 
-/* fumadocs cards: a quiet well, the title in the serif, no icon gap */
+/* fumadocs cards: an entry on a rule, the title in the serif, no icon gap */
 /* fumadocs also marks heading anchors data-card; those stay plain */
 .prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] {
-	padding: var(--space-md) var(--space-lg);
-	background: var(--paper-2);
-	border-color: var(--rule);
-	border-radius: var(--radius-plate);
+	padding: var(--space-md) 0;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--rule-2);
+	border-radius: 0;
 }
 
 .prose-hl :not(:is(h1, h2, h3, h4, h5, h6)) > [data-card] h3 {
-	margin: 0 0 var(--space-2xs);
-	font-size: var(--text-lede);
+	margin: 0 0 var(--space-xs);
+	font-size: var(--text-h3);
 	line-height: 1.25;
 }
 
@@ -3308,6 +3391,895 @@ a.outcome:focus-visible .ln {
 	font-size: var(--text-small);
 	line-height: 1.5;
 	color: var(--ink-2);
+}
+
+/* ───────── case studies: the page ─────────
+   a role or a project opens across the whole measure and keeps its screens
+   on mats, so it never reads like a blog post */
+.case {
+	display: grid;
+	gap: var(--space-2xl);
+	padding-top: var(--space-2xl);
+}
+
+.case-head {
+	row-gap: var(--space-lg);
+	align-items: end;
+}
+
+.case-tag {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 1 / -1;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+}
+
+.case-tag .note {
+	max-width: none;
+}
+
+.case-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+/* a name this large is set tight: its stroke reaches past the line for the
+   descenders, which off it are dark on black */
+:is(.case-title, .now-role-name, .page-title, .area-title, .front-title)
+	.hl::before {
+	inset-block: 0.04em -0.1em;
+}
+
+.case-lede {
+	margin: 0;
+}
+
+.case-facts {
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	grid-column: 1 / -1;
+	gap: var(--space-lg);
+	margin-top: var(--space-md);
+}
+
+@media (min-width: 901px) {
+	.case-title {
+		grid-column: 1 / span 7;
+	}
+
+	.case-lede {
+		grid-column: 8 / span 5;
+	}
+}
+
+.case-facts > div {
+	align-content: start;
+}
+
+.case-stage,
+.case .shots {
+	background: var(--mat);
+	border-radius: 14px;
+}
+
+.case-stage {
+	display: grid;
+	justify-items: center;
+	padding: clamp(var(--space-md), 5%, var(--space-2xl));
+	overflow: hidden;
+}
+
+.case-stage > * {
+	width: 100%;
+}
+
+/* three screens, the middle one a step up. this page is where they're shown
+   whole, so the mat never cuts them */
+.stage-screens {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 280px));
+	gap: var(--space-xl);
+	align-items: start;
+	justify-content: center;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.stage-screens > li {
+	margin-top: var(--space-2xl);
+}
+
+.stage-screens > li:nth-child(2) {
+	margin-top: 0;
+}
+
+/* the points worth knowing first, side by side */
+.case-notes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: var(--space-lg);
+	margin-block: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	list-style: none;
+}
+
+.case-notes > li {
+	display: grid;
+	gap: var(--space-xs);
+	align-content: start;
+	padding-top: var(--space-sm);
+	border-top: 1px solid var(--rule);
+}
+
+.case-body {
+	display: grid;
+	row-gap: var(--space-2xl);
+	padding-top: var(--space-lg);
+}
+
+.case-main {
+	min-width: 0;
+	padding-top: 0;
+	margin-top: 0;
+	border-top: 0;
+}
+
+/* the contents, as a few short columns on a rule */
+.case-contents .toc {
+	padding-top: var(--space-md);
+	border-top: 1px solid var(--rule-2);
+}
+
+.case-contents .toc ol {
+	grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+	gap: var(--space-3xs) var(--space-lg);
+}
+
+/* side by side, a heading and the ones under it are one list at one size */
+.case-contents .toc .toc-sub a {
+	margin-left: calc(-1 * var(--space-xs));
+	font-size: var(--text-small);
+}
+
+@media (min-width: 901px) {
+	.case-contents .toc {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+		column-gap: var(--space-lg);
+	}
+}
+
+/* parts of a screen up close, on a mat */
+.close-ups {
+	display: grid;
+	gap: var(--space-lg);
+	align-items: center;
+	padding: clamp(var(--space-md), 4%, var(--space-xl));
+	background: var(--mat);
+	border-radius: 14px;
+}
+
+.close-up {
+	position: relative;
+	aspect-ratio: var(--shape);
+	overflow: hidden;
+	border-radius: var(--radius-plate);
+	box-shadow: 0 16px 36px -24px
+		color-mix(in oklab, var(--plate) 60%, transparent);
+}
+
+@media (max-width: 640px) {
+	/* a mat keeps clear of the words over it */
+	.spread > .close-ups {
+		margin-top: var(--space-lg);
+	}
+}
+
+.close-up > img {
+	position: absolute;
+	top: var(--top);
+	left: var(--left);
+	width: var(--width);
+	max-width: none;
+	height: auto;
+	border: 0;
+	border-radius: 0;
+}
+
+/* a phone shows its own part of the picture */
+@media (max-width: 640px) {
+	.close-up {
+		aspect-ratio: var(--phone-shape);
+	}
+
+	.close-up > img {
+		top: var(--phone-top);
+		left: var(--phone-left);
+		width: var(--phone-width);
+	}
+}
+
+/* the tall part at one side, the two wide ones stacked beside it */
+@media (min-width: 641px) {
+	.close-ups[data-count="3"] {
+		grid-template-rows: auto auto;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		align-content: center;
+	}
+
+	.close-ups[data-count="3"] > .close-up:first-child {
+		grid-row: 1 / span 2;
+	}
+
+	.close-ups[data-count="3"] > .close-up:nth-child(2) {
+		align-self: end;
+	}
+
+	.close-ups[data-count="3"] > .close-up:nth-child(3) {
+		align-self: start;
+	}
+}
+
+/* two parts at one height: each as wide as its own shape */
+@media (min-width: 641px) {
+	.close-ups[data-count="2"] {
+		display: flex;
+	}
+
+	.close-ups[data-count="2"] > .close-up {
+		flex: var(--shape) 1 0;
+	}
+}
+
+/* a project's story has headings, not chapters: each opens a ruled row, its
+   name in the first column and its words in the second */
+@media (min-width: 901px) {
+	.case-story {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: stretch;
+		max-width: none;
+	}
+
+	/* the prose sets margins by what a paragraph follows; here the rows do */
+	.case-story.prose-hl > *,
+	.case-story.prose-hl > .spread .spread-text > * {
+		grid-column: 6 / -1;
+		min-width: 0;
+		margin-block: 0;
+	}
+
+	.case-story.prose-hl > :is(h2, h3),
+	.case-story.prose-hl > .spread .spread-text > h3 {
+		grid-column: 1 / span 5;
+		max-width: none;
+		padding-right: var(--space-lg);
+	}
+
+	.case-story.prose-hl > :is(section, div, figure) {
+		grid-column: 1 / -1;
+	}
+
+	.case-story.prose-hl :is(h2, h3),
+	.case-story.prose-hl :is(h2, h3) + :is(p, ul, ol) {
+		padding-block: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	.case-story.prose-hl > :is(p, ul, ol) + :is(p, ul, ol) {
+		padding-bottom: var(--space-md);
+	}
+
+	/* a heading over other headings has no words of its own: it stands clear */
+	/* the framework sets a heading as a centred row: stretched to its text, the
+	   words would sink to the middle of it */
+	.case-story.prose-hl :is(h2, h3) {
+		align-items: flex-start;
+	}
+
+	.case-story.prose-hl > h2 {
+		margin-top: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > h2 + :is(p, ul, ol) {
+		margin-top: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > h2:has(+ :is(h3, .step, .spread)) {
+		grid-column: 1 / -1;
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	/* one gap over and under every mat */
+	.case-story.prose-hl > .spread {
+		margin-block: 0 var(--space-xl);
+	}
+
+	.case-story.prose-hl > .spread .spread-text > h3 {
+		font-size: var(--text-h2);
+		line-height: 1.12;
+	}
+
+	/* a spread's words stand in the first column, what they're about in the
+	   second */
+	.case-story.prose-hl > .spread {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	.case-story.prose-hl > .spread .spread-text {
+		display: block;
+		padding-right: var(--space-2xl);
+	}
+
+	.case-story.prose-hl > .spread .spread-text > * {
+		padding: 0;
+		border: 0;
+	}
+
+	.case-story.prose-hl > .spread .spread-text > p {
+		margin-top: var(--space-md);
+	}
+
+	.case-story.prose-hl > .spread > :is(.close-ups, .shots) {
+		margin: 0;
+	}
+
+	.case-story.prose-hl > .close-ups {
+		margin-block: 0 var(--space-md);
+	}
+
+	/* a step is a row of its own */
+	.case-story.prose-hl > .step {
+		display: grid;
+		grid-template-columns: subgrid;
+		align-content: start;
+	}
+
+	.case-story.prose-hl > .step > * {
+		grid-column: 6 / -1;
+		margin: 0;
+	}
+
+	.case-story.prose-hl > .step > h3 {
+		grid-column: 1 / span 5;
+	}
+
+	/* and two of them stand side by side: what each shows, its name and its
+	   words, on lines the pair shares */
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) {
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		grid-column: span 6;
+	}
+
+	.case-story.prose-hl > .step:has(+ .step) {
+		padding-right: var(--space-sm);
+	}
+
+	.case-story.prose-hl > .step + .step {
+		padding-left: var(--space-sm);
+	}
+
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > * {
+		grid-column: 1 / -1;
+		max-width: none;
+		padding: 0;
+		border: 0;
+	}
+
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > h3 {
+		font-size: var(--text-h2);
+		line-height: 1.12;
+	}
+
+	.case-story.prose-hl > .step:is(:has(+ .step), .step + .step) > p {
+		padding-block: var(--space-sm) var(--space-2xl);
+	}
+
+	.case-story.prose-hl > .step > .step-shown {
+		align-self: end;
+		margin-bottom: var(--space-lg);
+	}
+
+	/* a last part in three paragraphs: three columns under its heading */
+	.case-story.prose-hl > h2:has(+ p + p + p:last-child) {
+		grid-column: 1 / -1;
+	}
+
+	.case-story.prose-hl > h2:has(+ p + p + p:last-child) ~ p {
+		grid-column: span 4;
+		padding: 0 var(--space-xl) 0 0;
+		margin: 0;
+		border-top: 0;
+	}
+}
+
+/* the first words of a project's story, a size up */
+.case-story > p:first-child {
+	max-width: 34ch;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+@media (min-width: 901px) {
+	.case-story > p:first-child {
+		grid-column: 1 / -1;
+		margin-bottom: var(--space-xl);
+	}
+}
+
+/* a chapter that turns on a number */
+.chapter-number {
+	display: grid;
+	gap: var(--space-md);
+	align-content: center;
+	justify-items: center;
+	padding: var(--space-2xl) var(--space-lg);
+	margin: 0;
+	text-align: center;
+	background: var(--mat);
+	border-radius: 14px;
+}
+
+.chapter-number .numeral-cap {
+	max-width: 26ch;
+	margin: 0;
+	color: var(--ink-2);
+	text-wrap: balance;
+}
+
+.chapter
+	> :is(
+		.chapter-number,
+		.chapter-drop,
+		.chapter-parts,
+		.chapter-twins,
+		.chapter-steps
+	) {
+	margin-top: var(--space-lg);
+}
+
+.chapter-drop {
+	display: grid;
+	gap: var(--space-md);
+	margin: 0;
+}
+
+.drop-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+}
+
+.drop-value {
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+/* a file in parts: the sent ones in ink, the cut where it was picked up */
+.chapter-parts,
+.chapter-twins {
+	display: grid;
+	gap: var(--space-md);
+	margin: 0;
+}
+
+.parts-row {
+	display: grid;
+	grid-template-columns: repeat(24, minmax(0, 1fr));
+	gap: var(--space-3xs);
+}
+
+.parts-row > * {
+	height: var(--space-xl);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--space-3xs);
+}
+
+.parts-row > [data-sent] {
+	background: var(--c);
+	border-color: transparent;
+}
+
+.parts-row > [data-cut] {
+	margin-left: var(--space-sm);
+	box-shadow:
+		calc(-1 * var(--space-xs)) 0 0 -1px var(--paper),
+		calc(-1 * var(--space-xs) - 2px) 0 0 -1px var(--ink);
+}
+
+/* the same ticks twice, the copy a moment behind */
+.twin {
+	display: grid;
+	gap: var(--space-xs);
+}
+
+.twin-ticks {
+	height: var(--space-xl);
+	background: repeating-linear-gradient(
+		to right,
+		var(--ink) 0 2px,
+		transparent 2px 11px,
+		var(--ink) 11px 13px,
+		transparent 13px 29px
+	);
+}
+
+.twin + .twin .twin-ticks {
+	background: repeating-linear-gradient(
+		to right,
+		var(--c) 0 5px,
+		transparent 5px 11px,
+		var(--c) 11px 16px,
+		transparent 16px 29px
+	);
+}
+
+/* the steps, numbered across the page */
+.chapter-steps {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.chapter-steps > li {
+	padding: 0 0 0 var(--space-md);
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	counter-increment: step;
+	border-left: 3px solid var(--c);
+}
+
+.chapter-steps > li::before {
+	display: block;
+	margin-bottom: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	content: counter(step);
+}
+
+/* drawn to scale: the longer bar is the full width */
+.drop-bar {
+	grid-column: 1 / -1;
+	width: calc(var(--share) * 100%);
+	height: var(--space-lg);
+	background: var(--rule-2);
+	border-radius: var(--radius-swipe);
+}
+
+.drop-row:last-child .drop-bar {
+	background: var(--c);
+}
+
+/* a chapter is set by what it has to show. two that draw a small figure
+   stand side by side, the figure over the words; a number takes most of the
+   page; screens and the words about them share one mat across it; steps run
+   the width under their words; and one that only has words is a heading and
+   a column */
+@media (min-width: 901px) {
+	.case-main:not(.case-story) {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--space-lg);
+		max-width: none;
+	}
+
+	.case-main:not(.case-story) > * {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+
+	:where(.case) .chapter {
+		display: grid;
+		grid-template-columns: subgrid;
+		row-gap: var(--space-md);
+		align-items: start;
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--rule);
+	}
+
+	:where(.case) .chapter > * + * {
+		margin-top: 0;
+	}
+
+	:where(.case) .chapter > .chapter-head {
+		grid-column: 1 / span 5;
+	}
+
+	:where(.case) .chapter > .chapter-body {
+		grid-column: 6 / -1;
+		font-size: var(--text-body);
+	}
+
+	:where(.case) .chapter[data-shape="steps"] > .chapter-steps {
+		grid-column: 1 / -1;
+		margin-top: var(--space-xl);
+	}
+
+	/* side by side, on lines the pair shares: figure, name, words */
+	.case
+	.chapter:is([data-shape="drop"], [data-shape="parts"], [data-shape="twins"]) {
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		grid-column: span 6;
+	}
+
+	.case
+		.chapter:is([data-shape="drop"], [data-shape="parts"], [data-shape="twins"])
+		> * {
+		grid-column: 1 / -1;
+		padding-right: var(--space-xl);
+	}
+
+	.case .chapter > :is(.chapter-drop, .chapter-parts, .chapter-twins) {
+		align-self: end;
+		order: -1;
+		padding-block: var(--space-md) var(--space-lg);
+		margin: 0;
+	}
+
+	.case .chapter > :is(.chapter-drop, .chapter-parts) .drop-value {
+		font-size: var(--text-display);
+	}
+
+	.case .chapter .twin-ticks {
+		height: var(--space-2xl);
+	}
+
+	/* the number, as large as seven columns take it */
+	.case .chapter[data-shape="number"] {
+		grid-template-rows: auto 1fr;
+		border-top: 0;
+	}
+
+	.case .chapter[data-shape="number"] > .chapter-number {
+		grid-row: 1 / span 2;
+		grid-column: 1 / span 7;
+		align-self: stretch;
+		min-height: 26rem;
+		margin: 0;
+	}
+
+	.case .chapter[data-shape="number"] > .chapter-number .numeral-n {
+		font-size: min(var(--text-figure-2x), 13vw);
+	}
+
+	.case .chapter[data-shape="number"] > :is(.chapter-head, .chapter-body) {
+		grid-column: 8 / -1;
+		padding-left: var(--space-lg);
+	}
+
+	/* words and screens on one mat */
+	.case .chapter:is([data-shape="under"], [data-shape="beside"]) {
+		grid-template-rows: 1fr auto;
+		padding: var(--space-xl);
+		background: var(--mat);
+		border-top: 0;
+		border-radius: 14px;
+	}
+
+	.case
+		.chapter:is([data-shape="under"], [data-shape="beside"])
+		> :is(.chapter-head, .chapter-body) {
+		grid-column: 1 / span 5;
+	}
+
+	.case .chapter:is([data-shape="under"], [data-shape="beside"]) h2 {
+		font-size: var(--text-h1);
+		line-height: 1.05;
+		text-wrap: balance;
+	}
+
+	.case .chapter[data-shape="under"] > .shots:not(.shots-wide) {
+		grid-template-columns: repeat(2, minmax(0, 270px));
+		gap: var(--space-lg);
+	}
+
+	.case .chapter:is([data-shape="under"], [data-shape="beside"]) > .shots {
+		grid-row: 1 / span 2;
+		grid-column: 7 / -1;
+		justify-content: end;
+		padding: 0;
+		margin: 0;
+		background: none;
+	}
+}
+
+.case .prose-hl > section {
+	margin-top: var(--space-2xl);
+}
+
+.case .prose-hl > :first-child {
+	margin-top: 0;
+}
+
+/* notable and tldr share a row: one in a well, one a plain list */
+.case .lead {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: var(--space-xl);
+	align-items: start;
+}
+
+.case .prose-hl > .lead > * {
+	margin-top: 0;
+}
+
+.case .callout {
+	font-size: var(--text-body);
+	line-height: 1.6;
+}
+
+.case .tldr {
+	padding: var(--space-lg) 0 0;
+	background: none;
+	border-top: 1px solid var(--rule-2);
+	border-radius: 0;
+}
+
+.chapter .chapter-head h2 {
+	margin-bottom: 0;
+}
+
+/* screens on a mat, at a size that shows them */
+.case .shots {
+	grid-template-columns: repeat(auto-fit, minmax(0, 270px));
+	gap: var(--space-xl);
+	justify-content: center;
+	padding: var(--space-2xl) var(--space-xl);
+	margin-top: var(--space-xl);
+	overflow: hidden;
+}
+
+.case .spread > .shots {
+	margin-top: var(--space-lg);
+}
+
+.case .shots-wide {
+	grid-template-columns: minmax(0, 1fr);
+	padding: clamp(var(--space-md), 5%, var(--space-2xl));
+}
+
+/* what it came to, as large figures in a row */
+.case .outcomes .outcomes-h {
+	margin-bottom: var(--space-lg);
+}
+
+/* figure over caption, on two lines the whole row shares: a figure long
+   enough to wrap moves every caption, not just its own */
+.case .outcomes ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+	gap: var(--space-sm) var(--space-xl);
+	max-width: none;
+	border-top: 0;
+}
+
+.case .outcomes ul > li,
+.case .outcome {
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-row: span 2;
+	margin: 0;
+	border-bottom: 0;
+}
+
+.case .outcome {
+	padding: var(--space-md) 0 0;
+	border-top: 1px solid var(--rule-2);
+}
+
+/* no room for four beside each other: two and two, never three and one */
+@media (max-width: 1100px) {
+	.case .outcomes ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* sized so the longest one fits a quarter of the page on one line */
+.case .outcome-metric {
+	font-size: var(--text-h2);
+	line-height: 1.1;
+	letter-spacing: -0.022em;
+	text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+	.case {
+		gap: var(--space-xl);
+		padding-top: var(--space-xl);
+	}
+
+	.case-body .post-side {
+		display: none;
+	}
+
+	.case-notes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* the narrowest phones: a long name that can't wrap still ends on screen */
+@media (max-width: 360px) {
+	.case-title {
+		font-size: var(--text-h1);
+	}
+}
+
+@media (max-width: 640px) {
+	.chapter-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.case-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* two in view and the third a swipe away, its edge showing */
+	.stage-screens {
+		grid-template-columns: repeat(3, 44%);
+		gap: var(--space-md);
+		justify-content: start;
+		overflow: auto hidden;
+		scrollbar-width: none;
+	}
+
+	.stage-screens > li {
+		margin-top: 0;
+	}
+
+	.stage-screens > li:nth-child(2) {
+		margin-top: var(--space-xl);
+	}
+
+	.case .shots {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-md);
+		padding: var(--space-lg);
+	}
+
+	.case .shots[data-count="1"] {
+		grid-template-columns: minmax(0, 220px);
+		margin-top: var(--space-lg);
+	}
+
+	.case .shots-wide,
+	.case .shots-wide[data-count="1"] {
+		grid-template-columns: minmax(0, 1fr);
+		padding: var(--space-md);
+	}
+
+	.case .outcomes ul {
+		gap: var(--space-xs) var(--space-lg);
+	}
+
+	.case .outcome-metric {
+		font-size: var(--text-h2);
+	}
 }
 
 /* ───────── index pages ───────── */
@@ -3343,7 +4315,1957 @@ a.outcome:focus-visible .ln {
 	padding-top: var(--space-2xs);
 }
 
-/* the gear list: a ledger of label and value */
+/* ───────── work, the index: a spread and an axis of years ───────── */
+.work-head {
+	row-gap: var(--space-lg);
+	align-items: end;
+	padding-top: var(--space-2xl);
+	padding-bottom: var(--space-2xl);
+}
+
+.work-head-tag {
+	display: flex;
+	grid-column: 1 / -1;
+	gap: var(--space-md);
+	align-items: baseline;
+}
+
+.work-head-tag .note {
+	max-width: none;
+}
+
+.work-title {
+	max-width: 15ch;
+	font-size: var(--text-display);
+	line-height: 1;
+}
+
+.work-head .post-lede {
+	margin: 0;
+}
+
+@media (min-width: 901px) {
+	.work-title {
+		grid-column: 1 / span 8;
+	}
+
+	.work-head .post-lede {
+		grid-column: 9 / span 4;
+	}
+}
+
+/* the role held now: a mat, the screens cut by its foot */
+.now-role {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: var(--space-2xl);
+	padding-inline: var(--space-2xl);
+	overflow: hidden;
+	color: var(--ink);
+	text-decoration: none;
+	background: var(--mat);
+	border-radius: 14px;
+	transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.now-role:is(:hover, :focus-visible) {
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
+}
+
+.now-role p {
+	margin: 0;
+}
+
+.now-role-text {
+	display: grid;
+	gap: var(--space-md);
+	align-content: center;
+	justify-items: start;
+	padding-block: var(--space-3xl);
+}
+
+.now-role-when {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+}
+
+.now-role-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.now-role-role {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+}
+
+.now-role-desc {
+	max-width: 44ch;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+.now-role-go {
+	font-size: var(--text-small);
+	font-weight: 500;
+}
+
+.now-role:is(:hover, :focus-visible) .go-arrow {
+	transform: translateX(var(--space-2xs));
+}
+
+/* two screens, the second a step lower, both running past the mat's foot */
+.now-role-screens {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-lg);
+	align-items: start;
+	max-height: 520px;
+	padding-top: var(--space-2xl);
+}
+
+.now-role-screens > :nth-child(2) {
+	margin-top: var(--space-3xl);
+}
+
+/* every role as a bar on one axis; the text sits left of the years */
+.axis {
+	--text-col: 5fr;
+
+	padding-block: var(--space-3xl) var(--space-2xl);
+}
+
+.axis-years,
+.axis-role {
+	display: grid;
+	grid-template-columns: minmax(0, var(--text-col)) minmax(0, 7fr);
+	column-gap: var(--space-2xl);
+}
+
+.axis-years {
+	padding-bottom: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-3);
+}
+
+.axis-years-in {
+	display: grid;
+	grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+	grid-column: 2;
+}
+
+.axis-roles {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.axis-role {
+	position: relative;
+	color: var(--ink);
+	text-decoration: none;
+	border-top: 1px solid var(--rule);
+}
+
+.axis-roles > li:last-child .axis-role {
+	border-bottom: 1px solid var(--rule);
+}
+
+.axis-text {
+	display: grid;
+	gap: var(--space-2xs);
+	padding-block: var(--space-md);
+}
+
+.axis-name {
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.12;
+	letter-spacing: -0.022em;
+}
+
+.axis-meta {
+	font-size: var(--text-small);
+	color: var(--ink);
+}
+
+/* the years are ruled down the track, one line at the start of each */
+.axis-track {
+	position: relative;
+	background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+	background-size: calc(100% / var(--years)) 100%;
+}
+
+.axis-bar {
+	position: absolute;
+	top: var(--space-lg);
+	left: calc(var(--from) * 100%);
+	width: calc(var(--span) * 100%);
+	height: var(--space-xl);
+	background: var(--c);
+	border-radius: var(--radius-swipe);
+	transition: height var(--dur-short) var(--ease-out);
+}
+
+/* where the bars say when, the words needn't show it: they still say it to a
+   screen reader, which the bars are hidden from */
+@media (min-width: 901px) {
+	.axis-years-said {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		white-space: nowrap;
+		clip-path: inset(50%);
+	}
+}
+
+/* the months beside the bar, on whichever side has room, on paper of their
+   own so no year's line runs through them */
+.axis-when {
+	position: absolute;
+	top: calc(var(--space-lg) + var(--space-xl) / 2);
+	right: calc((1 - var(--from)) * 100% + var(--space-sm));
+	padding-inline: var(--space-2xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+	white-space: nowrap;
+	background: var(--paper);
+	translate: 0 -50%;
+}
+
+.axis-role[data-early] .axis-when {
+	right: auto;
+	left: calc((var(--from) + var(--span)) * 100% + var(--space-sm));
+}
+
+.axis-role:is(:hover, :focus-visible) .axis-bar {
+	height: var(--space-2xl);
+}
+
+.axis-chart {
+	display: none;
+}
+
+/* a role still running stops square, at a line for today */
+.axis-bar[data-now] {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+	box-shadow: 2px 0 0 var(--ink);
+}
+
+.axis-role:is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+/* its screens, on hover: over the half of the track the bar leaves empty,
+   so they never cover the words or the bar */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+	.axis-role .row-preview {
+		right: auto;
+		left: calc(5 / 12 * 100% + var(--space-xl));
+	}
+
+	.axis-role[data-early] .row-preview {
+		right: var(--space-lg);
+		left: auto;
+	}
+
+	a.axis-role:is(:hover, :focus-visible) .row-preview {
+		display: flex;
+		opacity: 1;
+		transform: translate(0, -50%);
+	}
+
+	/* a narrow track: the screens give way to the dates beside them */
+	@media (max-width: 1280px) {
+		.axis-role .row-peek {
+			width: 48px;
+		}
+	}
+
+	/* the first row is short: its screens hang down from it, clear of the
+	   years above */
+	.axis-roles > li:first-child .axis-role .row-preview {
+		top: var(--space-xs);
+		translate: 0 50%;
+	}
+
+	.axis-roles:has(a.axis-role:hover)
+		a.axis-role:focus-visible:not(:hover)
+		.row-preview {
+		display: none;
+	}
+
+	@starting-style {
+		a.axis-role:is(:hover, :focus-visible) .row-preview {
+			opacity: 0;
+			transform: translate(-6px, -50%);
+		}
+	}
+}
+
+@media (max-width: 900px) {
+	.now-role {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding-inline: var(--space-lg);
+	}
+
+	.now-role-text {
+		padding-block: var(--space-xl) 0;
+	}
+
+	.now-role-screens {
+		gap: var(--space-md);
+		max-height: 380px;
+		padding-top: var(--space-xl);
+	}
+
+	.now-role-screens > :nth-child(2) {
+		margin-top: var(--space-xl);
+	}
+
+	/* the axis is one chart over the roles: every bar under the same years,
+	   named beside it on whichever side has room */
+	.axis {
+		display: grid;
+		padding-top: var(--space-2xl);
+	}
+
+	.axis-years {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.axis-years-in {
+		grid-column: 1;
+	}
+
+	.axis-chart {
+		display: grid;
+		order: 1;
+		margin-bottom: var(--space-xl);
+		background-image: linear-gradient(
+			to right,
+			var(--rule) 1px,
+			transparent 1px
+		);
+		background-size: calc(100% / var(--years)) 100%;
+		border-block: 1px solid var(--rule);
+	}
+
+	.axis-roles {
+		order: 2;
+	}
+
+	.chart-role {
+		position: relative;
+		height: 36px;
+	}
+
+	.axis-chart .axis-bar {
+		top: var(--space-xs);
+		height: 20px;
+	}
+
+	.axis-chart .chart-role:first-child .axis-bar {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+		box-shadow: 2px 0 0 var(--ink);
+	}
+
+	.chart-name {
+		position: absolute;
+		top: 50%;
+		right: calc((1 - var(--from)) * 100% + var(--space-xs));
+		font-size: var(--text-caption);
+		color: var(--ink-2);
+		white-space: nowrap;
+		translate: 0 -50%;
+	}
+
+	.chart-role[data-early] .chart-name {
+		right: auto;
+		left: calc((var(--from) + var(--span)) * 100% + var(--space-xs));
+	}
+
+	.axis-role {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.axis-track {
+		display: none;
+	}
+}
+
+/* ───────── trove: a wall of pieces ───────── */
+.trove-head {
+	display: grid;
+	gap: var(--space-md);
+	justify-items: center;
+	padding-block: var(--space-3xl) var(--space-2xl);
+	text-align: center;
+}
+
+.trove-title {
+	max-width: 14ch;
+	font-size: var(--text-display);
+	line-height: 1;
+}
+
+.trove-head-tag {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+	justify-content: center;
+	order: -1;
+}
+
+.trove-head-tag .note {
+	max-width: none;
+}
+
+.trove-head .post-lede {
+	margin: 0;
+}
+
+.trove-wall {
+	padding-bottom: var(--space-2xl);
+}
+
+.pieces {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-xl) var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pieces > li {
+	grid-column: span 4;
+}
+
+.pieces > [data-shape="tall"] {
+	grid-row: span 2;
+	grid-column: span 5;
+}
+
+.pieces > [data-shape="wide"] {
+	grid-column: span 7;
+}
+
+.pieces > [data-shape="half"] {
+	grid-column: span 3;
+}
+
+.pieces > [data-shape="half"]:nth-child(4) {
+	grid-column: span 4;
+}
+
+.piece {
+	display: grid;
+	grid-template-rows: 1fr auto;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--space-sm);
+	align-items: baseline;
+	color: var(--ink);
+	text-decoration: none;
+	border-radius: var(--radius-plate);
+}
+
+/* each piece stands whole on a mat, at a size that keeps
+   the set in proportion */
+.piece-still {
+	display: grid;
+	grid-column: 1 / -1;
+	place-items: center;
+	align-self: stretch;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: var(--mat);
+	border-radius: 14px;
+	transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.piece:is(:hover, :focus-visible) .piece-still {
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
+}
+
+.piece-still > img {
+	width: calc(var(--fill) * 100%);
+	height: auto;
+	filter: drop-shadow(
+		0 10px 18px color-mix(in oklab, var(--plate) 22%, transparent)
+	);
+	transition: transform var(--dur-long) var(--ease-out);
+}
+
+.piece:is(:hover, :focus-visible) .piece-still > img {
+	transform: translateY(calc(-1 * var(--space-2xs)));
+}
+
+/* the tall one fills its two rows, whatever they come to, and its sheet
+   rises from the tile's foot as it does from a screen's */
+.pieces > [data-shape="tall"] .piece {
+	height: 100%;
+}
+
+.pieces > [data-shape="tall"] .piece-still {
+	place-items: end center;
+	aspect-ratio: auto;
+}
+
+.pieces > [data-shape="wide"] .piece-still {
+	aspect-ratio: 3;
+}
+
+/* the pair stand equally high */
+.pieces > [data-shape="half"] .piece {
+	height: 100%;
+}
+
+.pieces > [data-shape="half"] .piece-still {
+	min-height: 17rem;
+	aspect-ratio: auto;
+}
+
+.pieces > [data-shape="third"] .piece-still {
+	aspect-ratio: 3 / 2;
+}
+
+.piece .name,
+.piece-line .name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.piece-file {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+/* a narrow tile stacks its name over its file */
+.pieces > [data-shape="half"] .piece-file,
+.pieces > [data-shape="third"] .piece-file {
+	grid-column: 1 / -1;
+	margin-top: calc(-1 * var(--space-xs));
+}
+
+:is(.piece, .piece-line):is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+.piece-lines {
+	padding: 0;
+	margin: var(--space-2xl) 0 0;
+	list-style: none;
+	border-bottom: 1px solid var(--rule);
+}
+
+.piece-line {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto;
+	gap: var(--space-xs) var(--space-lg);
+	align-items: baseline;
+	padding-block: var(--space-lg);
+	color: var(--ink);
+	text-decoration: none;
+	border-top: 1px solid var(--rule);
+}
+
+.piece-line .desc {
+	max-width: 58ch;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+	.trove-head {
+		justify-items: start;
+		padding-top: var(--space-xl);
+		text-align: start;
+	}
+
+	.trove-head-tag {
+		justify-content: start;
+	}
+
+	.pieces {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-xl) var(--space-md);
+	}
+
+	.pieces > :is([data-shape="half"], [data-shape="third"]) {
+		grid-column: span 1;
+	}
+
+	.pieces > [data-shape="half"]:nth-child(4) {
+		grid-column: span 1;
+	}
+
+	.pieces > :is([data-shape="tall"], [data-shape="wide"], :last-child) {
+		grid-row: auto;
+		grid-column: 1 / -1;
+	}
+
+	.pieces > [data-shape="tall"] .piece-still {
+		aspect-ratio: 1;
+	}
+
+	.pieces > :is([data-shape="half"], [data-shape="third"]) .piece-still {
+		min-height: 0;
+		aspect-ratio: 1;
+	}
+
+	.pieces > :last-child .piece-still {
+		aspect-ratio: 5 / 2;
+	}
+
+	/* two to a row, there's room for one thing on a line */
+	.piece-file {
+		grid-column: 1 / -1;
+		margin-top: calc(-1 * var(--space-xs));
+	}
+
+	.piece-line {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ───────── home: sections that set their own measure ───────── */
+.home-section {
+	padding-block: var(--space-3xl);
+	border-top: 1px solid var(--rule);
+}
+
+.band + .home-section {
+	border-top: 0;
+}
+
+.home-tag {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 1 / -1;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+}
+
+.home-tag .note {
+	max-width: none;
+}
+
+/* the work opens on its line, as large as a page's own title */
+.home-lead {
+	display: grid;
+	gap: var(--space-lg);
+	margin-bottom: var(--space-2xl);
+}
+
+.roll-more {
+	margin: var(--space-lg) 0 0;
+	font-size: var(--text-small);
+}
+
+/* the projects are a shelf: one line, then the three */
+.shelf-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+	margin-bottom: var(--space-lg);
+}
+
+.shelf-head .area-title {
+	margin: 0;
+}
+
+.shelf-head .note {
+	max-width: none;
+}
+
+.shelf-head .ln {
+	margin-left: auto;
+	font-size: var(--text-small);
+}
+
+.home-shelf.home-section {
+	padding-block: var(--space-2xl);
+}
+
+/* the apps on one mat, a named pair a team, all cut by its foot */
+.shipped {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-2xl);
+	height: 400px;
+	padding: var(--space-lg) var(--space-2xl) 0;
+	margin: 0 0 var(--space-xl);
+	overflow: hidden;
+	list-style: none;
+	background: var(--mat);
+	border-radius: 14px;
+}
+
+.shipped > li {
+	display: grid;
+	grid-template-rows: auto auto;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-md) var(--space-lg);
+	align-content: start;
+	align-items: start;
+}
+
+.shipped-name {
+	grid-column: 1 / -1;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-2);
+}
+
+.shipped .plate + .plate {
+	margin-top: var(--space-xl);
+}
+
+@media (max-width: 900px) {
+	/* two in view and the third a swipe away, its edge showing */
+	.shipped {
+		grid-template-columns: repeat(3, 43%);
+		gap: var(--space-md);
+		height: 320px;
+		padding: var(--space-md) var(--space-md) 0;
+		overflow: auto hidden;
+		scrollbar-width: none;
+	}
+
+	.shipped > li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.shipped .plate + .plate {
+		display: none;
+	}
+}
+
+/* a team's mark, the height of its name's capitals and a little over */
+.team-mark {
+	display: inline-grid;
+	place-items: center;
+	width: 0.95em;
+	height: 0.95em;
+	margin-right: 0.28em;
+	overflow: hidden;
+	vertical-align: -0.12em;
+	background: var(--paper-2);
+	border-radius: 22%;
+}
+
+.team-mark img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* the teams, a line each across the page */
+.roll {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	border-bottom: 1px solid var(--rule);
+}
+
+.roll-row {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: var(--space-md) var(--space-lg);
+	align-items: center;
+	padding-block: var(--space-lg);
+	color: var(--ink);
+	text-decoration: none;
+	border-top: 1px solid var(--rule);
+}
+
+.roll-name {
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
+.roll-name .ln {
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.14em;
+}
+
+.roll-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.roll-row:is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+}
+
+/* the screens stand at the end of the name's column, clear of both */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+	.roll-row .row-preview {
+		right: calc(5 / 12 * 100% + var(--space-lg));
+	}
+
+	a.roll-row:is(:hover, :focus-visible) .row-preview {
+		display: flex;
+		opacity: 1;
+		transform: translate(0, -50%);
+	}
+
+	.roll:has(a.roll-row:hover)
+		a.roll-row:focus-visible:not(:hover)
+		.row-preview {
+		display: none;
+	}
+}
+
+/* the posts: their heading stands beside them, at a page title's size */
+.home-blog {
+	row-gap: var(--space-lg);
+	align-items: start;
+}
+
+.home-blog-head {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+}
+
+.home-blog-head .ln {
+	margin-top: var(--space-md);
+	font-size: var(--text-small);
+}
+
+.home-blog .post-line {
+	padding-block: var(--space-md);
+}
+
+.home-blog .post-line .t {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.012em;
+}
+
+@media (min-width: 901px) {
+	.home-blog-head {
+		grid-column: 1 / span 4;
+	}
+
+	.home-blog-posts {
+		grid-column: 5 / -1;
+	}
+}
+
+/* the paper: two halves on the edges the sections around it use */
+.band .home-section {
+	border-top: 0;
+}
+
+.home-paper .pub {
+	margin-top: var(--space-xl);
+}
+
+@media (max-width: 900px) {
+	.home-paper .numeral:not(.numeral-quiet) .numeral-n {
+		font-size: var(--text-figure-2x);
+	}
+}
+
+@media (min-width: 901px) {
+	.home-paper .pub {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-lg);
+	}
+
+	.home-paper .numeral:not(.numeral-quiet) .numeral-n {
+		font-size: var(--text-figure-2x);
+	}
+}
+
+/* the page's last section */
+.home-about.home-section {
+	padding-bottom: var(--space-2xl);
+}
+
+.home-about {
+	row-gap: var(--space-xl);
+	align-items: start;
+}
+
+.home-about-year .year {
+	margin-top: 0;
+}
+
+.home-about-year {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 901px) {
+	.home-about > .page-title {
+		grid-column: 1 / span 6;
+	}
+
+	.home-about-text {
+		grid-column: 7 / span 6;
+	}
+}
+
+@media (max-width: 900px) {
+	.home-section {
+		padding-block: var(--space-2xl);
+	}
+
+	.roll-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ───────── blog, the index: a front page, then the years ───────── */
+.front {
+	padding-block: var(--space-2xl);
+}
+
+/* the page's own name stays small: the newest post is what's set large */
+.front-head {
+	display: grid;
+	gap: var(--space-xs) var(--space-lg);
+	align-items: baseline;
+	padding-bottom: var(--space-md);
+	border-bottom: 1px solid var(--rule-2);
+}
+
+.front-head .home-tag {
+	grid-column: auto;
+}
+
+.front-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.front-lede {
+	margin: 0;
+	font-size: var(--text-small);
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+@media (min-width: 901px) {
+	.front-head {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+	}
+
+	/* the name and its line share the posts' own column */
+	.front-lede {
+		grid-column: 2;
+	}
+}
+
+.headline {
+	display: grid;
+	gap: var(--space-lg);
+	padding-block: var(--space-2xl) var(--space-3xl);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.headline-title {
+	max-width: 19ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	text-decoration-line: underline;
+	text-decoration-thickness: 2px;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.14em;
+	transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.headline:is(:hover, :focus-visible) .headline-title {
+	text-decoration-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+}
+
+.headline:is(:hover, :focus-visible) .go-arrow {
+	transform: translateX(var(--space-2xs));
+}
+
+/* a post with a drawing sets it beside its title */
+@media (min-width: 901px) {
+	.headline[data-drawn] {
+		grid-template-rows: auto auto 1fr;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		column-gap: var(--space-2xl);
+	}
+
+	:where(.headline[data-drawn]) > :where(:not(.lead-figure)) {
+		grid-column: 1;
+	}
+
+	:where(.headline[data-drawn]) > .lead-figure {
+		grid-row: 1 / span 3;
+		grid-column: 2;
+	}
+}
+
+.lead-figure {
+	display: grid;
+	gap: var(--space-lg);
+	align-content: center;
+	padding: var(--space-lg);
+	background: var(--mat);
+	border-radius: 14px;
+}
+
+.lead-figure .label {
+	color: var(--ink-2);
+}
+
+.lead-figure-cap {
+	padding-top: var(--space-xs);
+	border-top: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+}
+
+.stream {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+}
+
+.stream-name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+}
+
+/* one stroke a reading, spaced as they come */
+.stream-ticks {
+	grid-column: 1 / -1;
+	height: var(--space-xl);
+	background-image: linear-gradient(to right, var(--ink) 3px, transparent 3px);
+	background-size: calc(100% / var(--ticks)) 100%;
+}
+
+.headline-line {
+	max-width: 54ch;
+	margin: 0;
+	font-size: var(--text-lede);
+	line-height: 1.5;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+.headline-meta {
+	margin: 0;
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.post-year {
+	display: grid;
+	gap: var(--space-xs) var(--space-lg);
+	align-items: baseline;
+	padding-block: var(--space-md);
+	border-top: 1px solid var(--rule-2);
+}
+
+/* the year marks the margin; the titles are what's read */
+.post-year-n {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
+	line-height: 1;
+	color: var(--ink-3);
+	letter-spacing: -0.03em;
+}
+
+.post-year .post-lines > li:first-child {
+	border-top: 0;
+}
+
+.post-year .post-lines > li:last-child {
+	border-bottom: 0;
+}
+
+.post-year .post-line {
+	padding-block: var(--space-md);
+}
+
+.post-year .post-line .t {
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+@media (min-width: 901px) {
+	.post-year {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+	}
+}
+
+.post-head > .lead-figure {
+	padding: var(--space-xl);
+}
+
+/* what's looked at runs on past what's read, to the page's right edge: the
+   two columns the words leave, as a share of the seven they take */
+@media (min-width: 1101px) {
+	.post:not(:has(.post-notes))
+		.prose-hl
+		> :is(.diagram, figure.shiki, .not-prose),
+	.post:not(:has(.post-notes)) .post-head > .lead-figure {
+		width: 129.565%;
+		max-width: none;
+	}
+}
+
+:is(.post, .case, .me) {
+	padding-bottom: var(--space-2xl);
+}
+
+/* ───────── watch: the reels in a dark room, the rest outside ───────── */
+.screening {
+	--ink: var(--on-plate);
+	--ink-2: var(--on-plate);
+	--ink-3: var(--on-plate-2);
+	--focus: var(--on-plate);
+
+	color: var(--ink);
+	background: var(--plate);
+}
+
+.screening-in {
+	display: grid;
+	/* the row of reels scrolls in its own width, and never widens the page */
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-xl);
+	padding-block: var(--space-2xl);
+}
+
+.screening-head {
+	display: grid;
+	gap: var(--space-lg);
+}
+
+.watch-group {
+	padding-block: var(--space-2xl);
+}
+
+.watch-group + .watch-group {
+	border-top: 1px solid var(--rule);
+}
+
+.watch-group-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-md);
+	align-items: baseline;
+	justify-content: space-between;
+	margin-bottom: var(--space-lg);
+	font-size: var(--text-small);
+}
+
+.watch-group-head .area-title,
+.screening .area-title {
+	margin: 0;
+}
+
+/* all of them side by side, newest first */
+.watch-reels {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: var(--space-lg) var(--space-md);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.watch-reels > li,
+.watch-films > li {
+	scroll-margin-top: calc(var(--header-h) + var(--space-lg));
+}
+
+.watch-reel,
+.watch-film {
+	/* what only a screen reader hears stays inside the row that scrolls */
+	position: relative;
+	display: grid;
+	gap: var(--space-2xs);
+	align-content: start;
+	width: 100%;
+	padding: 0;
+	font: inherit;
+	color: var(--ink);
+	text-align: start;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.watch-reel .plate {
+	margin-bottom: var(--space-2xs);
+}
+
+.watch-film .plate {
+	aspect-ratio: 16 / 9;
+}
+
+:is(.watch-reel, .watch-film) .plate img {
+	transition: transform var(--dur-long) var(--ease-out);
+}
+
+:is(.watch-reel, .watch-film):hover .plate img {
+	transform: scale(1.02);
+}
+
+.watch-name {
+	font-size: var(--text-small);
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+
+.watch-films {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-xl) var(--space-lg);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.watch-film-text {
+	display: flex;
+	gap: var(--space-md);
+	align-items: baseline;
+	justify-content: space-between;
+	margin: var(--space-sm) 0 0;
+}
+
+.watch-film-name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+}
+
+/* the talks are older and sit smaller, five across */
+.watch-group .films {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: var(--space-lg);
+}
+
+.watch-group .film .name {
+	font-size: var(--text-body);
+}
+
+@media (max-width: 1100px) {
+	.watch-reels {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.watch-group .films {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	/* two in view and the third a swipe away, its edge showing */
+	.watch-reels {
+		grid-template-columns: none;
+		grid-auto-columns: 42%;
+		grid-auto-flow: column;
+		padding-inline: var(--gutter);
+		margin-inline: calc(-1 * var(--gutter));
+		overflow: auto hidden;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--gutter);
+		scrollbar-width: none;
+	}
+
+	.watch-reels > li {
+		scroll-snap-align: start;
+	}
+
+	.watch-films {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.watch-group .films {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ───────── the player: a reel or a film, big, with its sound ───────── */
+.player {
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	padding: 0;
+	margin: 0;
+	color: var(--on-plate);
+	background: transparent;
+	border: 0;
+}
+
+.player::backdrop {
+	background: color-mix(in oklab, var(--plate) 98%, transparent);
+}
+
+.player-body {
+	display: flex;
+	gap: 3rem;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: 2rem var(--gutter);
+}
+
+.player-frame {
+	position: relative;
+	height: min(86vh, 900px);
+	aspect-ratio: 9 / 16;
+	overflow: hidden;
+	background: color-mix(in oklab, var(--on-plate) 7%, var(--plate));
+	border-radius: 18px;
+}
+
+.player-frame video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.player-side {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	align-items: flex-start;
+	width: 16rem;
+	font-size: 0.875rem;
+}
+
+.player-count,
+.player-date {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--on-plate-2);
+}
+
+.player-frame[data-wide] {
+	width: min(100% - 19rem, 86vh * 16 / 9);
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
+
+.player-title {
+	font-family: var(--font-display);
+	font-size: 2.25rem;
+	line-height: 1;
+}
+
+.player-steps {
+	display: flex;
+	gap: 1.25rem;
+	margin-top: 1rem;
+}
+
+.player-side a,
+.player-steps button {
+	color: var(--on-plate-2);
+}
+
+.player-side a:hover,
+.player-steps button:hover {
+	color: var(--on-plate);
+}
+
+.player-close,
+.player-steps button {
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.player-close {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin-top: 1.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--on-plate-2);
+}
+
+.player-close kbd {
+	padding: 0.1rem 0.4rem;
+	font-family: inherit;
+	border: 1px solid color-mix(in oklab, var(--paper) 30%, transparent);
+	border-radius: 4px;
+}
+
+.player :focus-visible {
+	outline-color: var(--on-plate);
+}
+
+@media (max-width: 767px) {
+	.player-body {
+		flex-direction: column;
+		gap: 1.25rem;
+		padding: 1.25rem;
+	}
+
+	.player-frame {
+		height: min(68vh, 640px);
+	}
+
+	.player-frame[data-wide] {
+		width: 100%;
+	}
+
+	.player-side {
+		width: 100%;
+	}
+
+	.player-title {
+		font-size: 1.5rem;
+	}
+}
+
+.player-toggles {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.player video::cue {
+	font-family: var(--font-body);
+	font-size: 0.9rem;
+	background: color-mix(in oklab, var(--plate) 75%, transparent);
+}
+
+.sound {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	white-space: nowrap;
+	cursor: pointer;
+	background: none;
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-control);
+	transition:
+		background-color 200ms var(--ease-out),
+		border-color 200ms var(--ease-out),
+		color 200ms var(--ease-out);
+}
+
+.sound[aria-pressed="true"] {
+	color: var(--on-mark);
+	background: var(--ink-work);
+	border-color: color-mix(in oklab, var(--ink-work) 55%, var(--ink));
+}
+
+.sound[data-tone="paper"] {
+	color: var(--on-plate);
+	border-color: color-mix(in oklab, var(--on-plate) 30%, transparent);
+}
+
+.sound[data-tone="paper"][aria-pressed="true"] {
+	color: var(--on-mark);
+	background: var(--ink-work);
+	border-color: var(--ink-work);
+}
+
+.sound-bars {
+	display: inline-flex;
+	gap: 2px;
+	align-items: flex-end;
+	height: 10px;
+}
+
+.sound-bars > * {
+	width: 2px;
+	height: 3px;
+	background: currentColor;
+	border-radius: 1px;
+}
+
+.sound-bars[data-on="true"] span {
+	animation: sound-bar 900ms ease-in-out infinite alternate;
+}
+
+.sound-bars[data-on="true"] span:nth-child(2) {
+	animation-delay: -300ms;
+}
+
+.sound-bars[data-on="true"] span:nth-child(3) {
+	animation-delay: -600ms;
+}
+
+.sound-bars[data-on="true"] span:nth-child(4) {
+	animation-delay: -150ms;
+}
+
+@keyframes sound-bar {
+	from {
+		height: 3px;
+	}
+
+	to {
+		height: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sound-bars[data-on="true"] span {
+		height: 8px;
+		animation: none;
+	}
+}
+
+/* ───────── publications: a paper as a poster ───────── */
+.posters {
+	padding-block: var(--space-2xl);
+}
+
+.posters-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-xl);
+	align-items: baseline;
+}
+
+.poster {
+	display: grid;
+	gap: var(--space-2xl);
+	padding-top: var(--space-xl);
+}
+
+.poster-figure {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-md) var(--space-xl);
+	align-items: end;
+	justify-content: space-between;
+	margin: 0;
+}
+
+.poster-figure .numeral-n {
+	font-size: var(--text-poster);
+	line-height: 0.8;
+	letter-spacing: -0.05em;
+}
+
+.poster-figure .numeral-cap {
+	max-width: 18ch;
+	margin: 0;
+	text-wrap: balance;
+}
+
+.poster-lead {
+	max-width: 24ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+:is(.poster-lead, .poster .pub-title) a {
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+:is(.poster-lead, .poster .pub-title) a:is(:hover, :focus-visible) {
+	text-decoration-color: var(--ink);
+}
+
+.poster-text {
+	display: grid;
+	gap: var(--space-xl) var(--space-2xl);
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--rule-2);
+}
+
+.poster-line {
+	margin: 0;
+	font-size: var(--text-lede);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.poster .post-facts > :first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+@media (max-width: 900px) {
+	.poster .post-facts,
+	.me-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.poster .post-facts > * {
+		padding-top: 0;
+		border-top: 0;
+	}
+}
+
+@media (min-width: 901px) {
+	.poster-text {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+	}
+}
+
+/* ───────── about: a letter with photos ───────── */
+.me {
+	display: grid;
+	gap: var(--space-3xl);
+	padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.me-head {
+	row-gap: var(--space-xl);
+	align-items: end;
+}
+
+.me-open {
+	display: grid;
+	gap: var(--space-lg);
+}
+
+.me-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.me-line {
+	max-width: 30ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	line-height: 1.3;
+	color: var(--ink-2);
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+
+.me-facts {
+	gap: var(--space-lg);
+	margin-top: var(--space-xl);
+}
+
+/* as wide as a phone and no wider: on a tablet it would fill the screen */
+.me-photo,
+.me-photos {
+	width: 100%;
+	max-width: 26rem;
+	margin: 0;
+}
+
+.me-photo figcaption {
+	margin-top: var(--space-xs);
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.me-body {
+	row-gap: var(--space-xl);
+	align-items: start;
+}
+
+.me-photos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-md);
+	align-items: end;
+}
+
+.me-letter.prose-hl {
+	padding-top: 0;
+	margin-top: 0;
+	border-top: 0;
+}
+
+.me .year {
+	margin-top: 0;
+}
+
+.me .post-end {
+	padding-top: 0;
+	border-top: 0;
+}
+
+@media (min-width: 901px) {
+	.me-open {
+		grid-column: 1 / span 7;
+	}
+
+	.me-first {
+		grid-column: 9 / span 4;
+	}
+
+	.me-facts {
+		grid-template-columns: auto auto minmax(0, 1fr);
+	}
+
+	/* the photos step down the side of the letter, the second further in */
+	.me-photos {
+		position: sticky;
+		top: calc(var(--header-h) + var(--space-lg));
+		grid-template-columns: minmax(0, 1fr);
+		grid-column: 1 / span 4;
+		gap: var(--space-lg);
+	}
+
+	.me-second {
+		width: 58%;
+	}
+
+	.me-third {
+		width: 72%;
+		margin-left: 28%;
+	}
+
+	.me-letter.prose-hl {
+		grid-column: 6 / -1;
+	}
+}
+
+/* ───────── gear: the desk as a grid of parts ───────── */
+.desk {
+	padding-block: var(--space-2xl);
+}
+
+.desk-head .home-tag {
+	flex-wrap: nowrap;
+}
+
+.desk-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-md) var(--space-xl);
+	align-items: end;
+	justify-content: space-between;
+	margin-bottom: var(--space-xl);
+}
+
+/* the lines between the parts are the grid showing through */
+.desk-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1px;
+	margin: 0;
+	overflow: hidden;
+	background: var(--rule-2);
+	border: 1px solid var(--rule-2);
+	border-radius: var(--radius-plate);
+}
+
+.desk-grid > div {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2xl);
+	justify-content: space-between;
+	min-height: 11rem;
+	padding: var(--space-md) var(--space-lg) var(--space-lg);
+	background: var(--paper);
+	transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.desk-grid > div:hover {
+	background: var(--paper-2);
+}
+
+/* the machine it all plugs into, and the hands on it, take two places */
+.desk-grid > :is(:first-child, :last-child) {
+	grid-column: span 2;
+}
+
+.desk-grid dt {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.desk-grid dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+	overflow-wrap: anywhere;
+}
+
+.desk-grid > :first-child dd {
+	font-size: var(--text-h1);
+	line-height: 1.05;
+	letter-spacing: -0.028em;
+}
+
+.desk-grid > :last-child dd {
+	font-size: var(--text-figure);
+	font-variant-numeric: lining-nums;
+	line-height: 0.9;
+	letter-spacing: -0.04em;
+}
+
+@media (max-width: 900px) {
+	.desk-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.desk-grid > div {
+		gap: var(--space-xl);
+		min-height: 8rem;
+		padding: var(--space-md);
+	}
+}
+
+/* ───────── projects, the index: a sentence, three mats, a directory ───────── */
+.made-head {
+	padding-block: var(--space-2xl);
+}
+
+/* the title and what follows it are one running line at one size, told
+   apart by their ink alone */
+.made-line {
+	max-width: 40ch;
+	margin-top: var(--space-lg);
+	font-family: var(--font-display);
+	font-size: var(--text-h1);
+	line-height: 1.12;
+	color: var(--ink-3);
+	letter-spacing: -0.028em;
+	text-wrap: pretty;
+}
+
+.made-line :is(h1, p) {
+	display: inline;
+	margin: 0;
+	font: inherit;
+}
+
+.made-line h1 {
+	color: var(--ink);
+}
+
+.made-rest {
+	row-gap: var(--space-2xl);
+	padding-block: var(--space-3xl) var(--space-2xl);
+}
+
+.made-rest h2 {
+	max-width: none;
+	padding-bottom: var(--space-sm);
+	font-weight: 400;
+	border-bottom: 1px solid var(--rule-2);
+}
+
+/* a register: a project to a line, name, what it does, what it is */
+.project-index {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.project-index > li {
+	border-bottom: 1px solid var(--rule);
+}
+
+.project-entry {
+	display: grid;
+	gap: var(--space-2xs);
+	align-items: baseline;
+	padding-block: var(--space-sm);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.project-entry .name {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+}
+
+.project-entry .desc {
+	font-size: var(--text-small);
+	color: var(--ink-2);
+}
+
+.project-entry:is(:hover, :focus-visible) .ln {
+	text-decoration-color: var(--ink);
+	text-underline-offset: 0.16em;
+}
+
+.made-rest > section {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 641px) {
+	.project-entry {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+		column-gap: var(--space-lg);
+	}
+
+	.project-entry .label {
+		text-align: right;
+	}
+}
+
+/* a ledger of label and value: brand's specs and files */
 .ledger {
 	margin: 0;
 	border-top: 1px solid var(--rule);
@@ -3778,16 +6700,6 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-.papers {
-	display: grid;
-	gap: var(--space-2xl);
-}
-
-.page-section .pub {
-	grid-template-columns: minmax(0, 1fr);
-	align-items: start;
-}
-
 .legal-part h2 {
 	scroll-margin-top: calc(var(--header-h) + var(--space-lg));
 }
@@ -3828,7 +6740,8 @@ a.outcome:focus-visible .ln {
 
 .copy-file-head {
 	display: flex;
-	gap: var(--space-sm);
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-sm);
 	align-items: center;
 	padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
 }
@@ -3840,6 +6753,10 @@ a.outcome:focus-visible .ln {
 	font-family: var(--font-mono);
 	font-size: var(--text-label);
 	color: var(--ink);
+	white-space: nowrap;
+}
+
+.copy-file-head .label {
 	white-space: nowrap;
 }
 

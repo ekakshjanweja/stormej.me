@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Image, type ImageProps } from "@/components/site/image";
 import images from "@/lib/strip/strip-images.json";
 
@@ -31,6 +31,16 @@ export function ProgressiveImage({
 	const [loadedSource, setLoadedSource] = useState<string | null>(null);
 	const onLoad = useCallback(() => setLoadedSource(src), [src]);
 	const onError = useCallback(() => setLoadedSource(null), []);
+	const fullRef = useRef<HTMLSpanElement>(null);
+	/* a picture the browser finished before react took over never fires
+	   onLoad, and would stay behind its blurred preview for good */
+	useEffect(() => {
+		const full =
+			fullRef.current?.querySelector<HTMLImageElement>(".progressive-full");
+		if (full?.complete && full.naturalWidth > 0) {
+			setLoadedSource(src);
+		}
+	}, [src]);
 	const asset = assets[src];
 
 	if (!asset) {
@@ -46,6 +56,7 @@ export function ProgressiveImage({
 			className="progressive-image"
 			data-fill={fill ? "" : undefined}
 			data-loaded={loadedSource === src ? "" : undefined}
+			ref={fullRef}
 		>
 			<Image
 				alt=""

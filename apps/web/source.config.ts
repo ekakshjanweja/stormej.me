@@ -9,6 +9,7 @@ import {
 	frontmatterSchema,
 } from "fumadocs-mdx/config";
 import { z } from "zod";
+import { rehypeSteps } from "./lib/rehype-steps";
 
 export const docs = defineDocs({
 	dir: "content/blogs",
@@ -203,6 +204,7 @@ export default defineConfig({
 				"diff",
 			],
 		},
+		rehypePlugins: (plugins) => [...plugins, rehypeSteps],
 		remarkPlugins: [remarkMdxMermaid, remarkMdxFiles],
 	},
 });

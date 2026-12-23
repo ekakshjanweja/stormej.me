@@ -25,21 +25,21 @@ export interface FaceCard {
 /** a photo for a face, and the card it opens, where the page gives one */
 export type FacePhoto = Portrait & { card?: FaceCard };
 
-/** somewhere a face may land, against the nearest positioned box */
+/** somewhere a face may land, from the corner of the list, in rem */
 export interface Spot {
-	bottom?: string;
-	left?: string;
-	right?: string;
-	/** diameter, in rem */
+	/** diameter */
 	size: number;
 	/** degrees */
 	tilt: number;
-	top?: string;
+	x: number;
+	y: number;
 }
 
 /* a card is this wide (rem, see .face-card), and needs this much room */
 const CARD_REM = 18;
 const CARD_ROOM_PX = CARD_REM * 16 + 32;
+/* a card with no room on either side keeps this far from the screen's edge */
+const CARD_EDGE_PX = 16;
 /* below this far down the screen, a card opens upward */
 const LOWER_HALF = 0.55;
 
@@ -112,15 +112,28 @@ function Face({
 	const movedRef = useMovable(spotRef);
 	const { card } = photo;
 
-	/* open toward the side with room, and upward low on the screen */
+	/* open toward the side with room, and upward low on the screen. with no
+	   room on either side the card goes above or below the face instead, as
+	   near to centred on it as the screen allows */
 	const place = useCallback(() => {
 		const element = spotRef.current;
 		if (!element) {
 			return;
 		}
 		const rect = element.getBoundingClientRect();
-		element.dataset.side =
-			rect.right + CARD_ROOM_PX > window.innerWidth ? "left" : "right";
+		const screen = document.documentElement.clientWidth;
+		const cardWidth = CARD_REM * 16;
+		if (rect.right + CARD_ROOM_PX <= screen) {
+			element.dataset.side = "right";
+		} else if (rect.left >= CARD_ROOM_PX) {
+			element.dataset.side = "left";
+		} else {
+			const centred = rect.left + (rect.width - cardWidth) / 2;
+			const furthest = screen - cardWidth - CARD_EDGE_PX;
+			const left = Math.max(CARD_EDGE_PX, Math.min(centred, furthest));
+			element.dataset.side = "none";
+			element.style.setProperty("--card-left", `${left - rect.left}px`);
+		}
 		element.dataset.lift =
 			rect.top > window.innerHeight * LOWER_HALF ? "up" : "down";
 	}, []);
@@ -166,10 +179,8 @@ function Face({
 				{
 					"--size": `${spot.size}rem`,
 					"--tilt": `${spot.tilt}deg`,
-					bottom: spot.bottom,
-					left: spot.left,
-					right: spot.right,
-					top: spot.top,
+					left: `${spot.x}rem`,
+					top: `${spot.y}rem`,
 				} as CSSProperties
 			}
 		>

@@ -13,6 +13,7 @@ import {
 import { PageHead } from "@/components/site/page-head";
 import { Skeleton } from "@/components/site/skeleton";
 import { StatePage } from "@/components/site/state-page";
+import { ProjectFilms, Reels } from "@/components/site/watch";
 import { listPublications } from "@/lib/publication";
 
 /* production 404s, unless a capture's own server opts in to show it with
@@ -53,6 +54,8 @@ function StatesPage() {
 				<Pieces items={[]} />
 			</AreaSection>
 			<AreaSection area="watch" label="watch" note="no videos">
+				<Reels items={[]} />
+				<ProjectFilms items={[]} />
 				<Films items={[]} />
 			</AreaSection>
 			{paper ? (
