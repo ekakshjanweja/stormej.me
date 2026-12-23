@@ -623,6 +623,40 @@ const checks = [
 			return `${deals.size} deals in 5 visits, thrown ${moved}px`;
 		},
 	],
+	...[
+		["/watch", "classic", "h1", "videos"],
+		["/publications", "classic", "h1", "publications"],
+		["/trove", "classic", "h1", "flutter components"],
+		["/gear", "classic", "h1", "gear"],
+		["/work", "classic", "h1", "where i've worked"],
+		["/", "classic", "#work-h", "where i've worked"],
+		["/", "classic", "#projects-h", "projects"],
+		["/", "strip", "#expert-title", "what i do"],
+		["/", "strip", "#builds-title", "projects"],
+	].map(([path, layout, selector, words]) => [
+		`${path} (${layout}) says "${words}" once, plainly`,
+		path,
+		{ layout },
+		async (page) => {
+			const heading = page.locator(`main ${selector}`);
+			must((await heading.count()) === 1, "not one heading");
+			const said = (await heading.innerText()).trim();
+			must(said === words, `it says "${said}"`);
+			/* the tag beside a heading may not repeat it, in one or in many */
+			const tags = await heading.evaluate((title) =>
+				[
+					...title
+						.closest("section, header")
+						.querySelectorAll(".mark, .note, .home-tag p"),
+				].map((tag) => tag.textContent.trim())
+			);
+			const again = tags.find((tag) =>
+				tag.split(" ").some((word) => `${word}s` === words || word === words)
+			);
+			must(!again, `"${again}" stands beside it`);
+			return tags.join(" / ") || "no tag";
+		},
+	]),
 	...["/", "/work"].map((path) => [
 		`the tab index never covers a role's name, ${path}`,
 		path,
