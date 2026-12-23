@@ -3450,7 +3450,8 @@ a.outcome:focus-visible .ln {
 
 /* a name this large is set tight: its stroke reaches past the line for the
    descenders, which off it are dark on black */
-:is(.case-title, .now-role-name) .hl::before {
+:is(.case-title, .now-role-name, .page-title, .area-title, .front-title)
+	.hl::before {
 	inset-block: 0.04em -0.1em;
 }
 

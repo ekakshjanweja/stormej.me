@@ -466,6 +466,11 @@ dialog.film:not([open]) {
 	margin-top: var(--space-sm);
 }
 
+/* no tag, so nothing stands in the margin: the body has the whole width */
+.s-area[data-untagged] > .area-body {
+	grid-column: 1 / -1;
+}
+
 .s-slogan {
 	max-width: 18ch;
 }
@@ -832,6 +837,10 @@ dialog.film:not([open]) {
 	.sw-track > .s-area > .area-side,
 	.sw-track > .s-area > .area-body {
 		grid-column: auto;
+	}
+
+	.sw-track > .s-area[data-untagged] {
+		grid-template-columns: auto;
 	}
 
 	.sw-track .area-side-in {

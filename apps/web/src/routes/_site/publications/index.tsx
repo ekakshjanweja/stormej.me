@@ -106,13 +106,14 @@ function Publications() {
 		<div className="wrap posters a-publication">
 			<PublicationsViewed />
 			<header className="posters-head">
-				<div className="home-tag draw">
-					<span className="mark">publication</span>
+				<div className="home-tag">
+					<h1 className="front-title">
+						<span className="hl">publications</span>
+					</h1>
 					<p className="note">
 						{papers.length === 1 ? "1 paper" : `${papers.length} papers`}
 					</p>
 				</div>
-				<h1 className="front-title">research, written up</h1>
 				<p className="front-lede">{description}.</p>
 			</header>
 			{papers.length === 0 ? (

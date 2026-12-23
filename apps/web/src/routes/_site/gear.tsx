@@ -8,13 +8,12 @@ function Gear() {
 	return (
 		<div className="wrap desk a-pencil">
 			<header className="desk-head">
-				<h1 className="page-title">what's on the desk</h1>
-				<div className="home-tag draw">
-					<span className="mark">gear</span>
-					<p className="note">
-						{GEAR.length} things on the desk. the hardware i use day to day.
-					</p>
-				</div>
+				<h1 className="page-title">
+					<span className="hl">gear</span>
+				</h1>
+				<p className="note">
+					{GEAR.length} things on the desk. the hardware i use day to day.
+				</p>
 			</header>
 			<dl className="desk-grid">
 				{GEAR.map(({ label, value }) => (

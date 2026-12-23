@@ -15,9 +15,9 @@ function Watch() {
 					<header className="screening-head">
 						<div className="home-tag draw">
 							<span className="mark">watch</span>
-							<p className="note">{videos.length} videos</p>
+							<p className="note">{videos.length} in total</p>
 						</div>
-						<h1 className="page-title">if you'd rather watch than read</h1>
+						<h1 className="page-title">videos</h1>
 						<p className="post-lede">
 							{description}. the whole{" "}
 							<a

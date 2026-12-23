@@ -14,10 +14,9 @@ export function HomeBuilds() {
 			area="projects"
 			aria-labelledby="builds-title"
 			className="s-builds"
-			label="projects"
 		>
 			<h2 className="area-title" id="builds-title">
-				side projects, shipped
+				<span className="hl">projects</span>
 			</h2>
 			<div className="s-builds-body">
 				<ProjectTabs />

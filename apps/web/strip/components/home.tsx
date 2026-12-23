@@ -304,12 +304,11 @@ export function Home({
 					area="pencil"
 					aria-labelledby="expert-title"
 					className="s-expert"
-					label="what i do"
 				>
 					<h2 className="area-title" id="expert-title">
-						i build the product, and the plumbing behind it
+						<span className="hl">what i do</span>
 					</h2>
-					<ul aria-label="what i do" className="s-words">
+					<ul className="s-words">
 						{SKILLS.map(({ area, shown, word }) => (
 							<li className={`s-word a-${area}`} key={word}>
 								<span className="s-word-mask">

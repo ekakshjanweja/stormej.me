@@ -198,11 +198,9 @@ function ProjectsArea({ features }: { features: Feature[] }) {
 			id="projects"
 		>
 			<header className="shelf-head draw">
-				<span className="mark">projects</span>
 				<h2 className="area-title" id="projects-h">
-					made on my own
+					<span className="hl">projects</span>
 				</h2>
-				<p className="note">three here, the rest on the projects page</p>
 				<Link className="ln" href="/projects">
 					every project
 				</Link>
