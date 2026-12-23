@@ -4,8 +4,8 @@ import { Link } from "@/components/site/link";
 import { Plate, PlateClip, PlateImage } from "@/components/site/plate";
 import type { Feature } from "@/lib/showcase";
 
-/* a few projects, each given room: one film or one still, large, on a mat
-   tinted with the projects' ink, and under it the name, one line, the
+/* a few projects, each given room: one film or one still, large, on a mat,
+   and under it the name, one line, the
    year and kind, and the way in. the first runs the column's width, the
    next two share a row. every frame has one shape, so a project's cover
    can be swapped in its content file without the layout moving. on the

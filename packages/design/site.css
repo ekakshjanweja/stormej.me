@@ -1623,7 +1623,8 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 /* a hairline over the media, so light screenshots keep an edge on paper */
-.plate::after {
+.plate::after,
+.close-up::after {
 	position: absolute;
 	inset: 0;
 	z-index: 2;
@@ -1646,12 +1647,11 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 /* ───────── projects: three features ─────────
    few things, each given room (after the three sites ekaksh named): one
-   film or still per project, large, on a mat tinted with an ink of its
-   own, the words kept to a name, one line, year and kind, and the way in.
+   film or still per project, large, on the site's one mat, the
+   words kept to a name, one line, year and kind, and the way in.
    the first runs the column, the next two share a row. the frame has one
    shape (16:9, a film's), so a cover swapped in the content file never moves the
-   layout; the media fills it. in dark the mat is the ink deep on black,
-   still a step off the page so a dark app screen keeps its edge */
+   layout; the media fills it */
 .features {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1674,12 +1674,10 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 }
 
 .feature-mat {
-	--m: var(--ink-projects);
-
 	display: grid;
 	place-items: center;
 	padding: clamp(var(--space-md), 7%, var(--space-3xl));
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
 	transition: background-color var(--dur-short) var(--ease-out);
 }
@@ -1688,16 +1686,8 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	padding: clamp(var(--space-md), 8%, var(--space-4xl));
 }
 
-.dark .feature-mat {
-	background: oklch(from var(--m) 0.28 0.05 h);
-}
-
 .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: color-mix(in oklab, var(--m) 34%, var(--paper));
-}
-
-.dark .feature-link:is(:hover, :focus-visible) .feature-mat {
-	background: oklch(from var(--m) 0.33 0.06 h);
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
 }
 
 .feature-frame {
@@ -1709,19 +1699,15 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 		color-mix(in oklab, var(--night, var(--ink)) 55%, transparent);
 }
 
-/* until the media arrives the frame shows its mat's ink, deeper, not a
+/* until the media arrives the frame is a step deeper than its mat, not a
    black hole in a pale card */
 .feature-frame {
-	background: color-mix(in oklab, var(--m) 46%, var(--paper));
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
 }
 
 /* a shadow is darker than its mat in dark too */
 .dark :is(.feature-frame, .features-compact .feature-frame) {
 	box-shadow: 0 24px 48px -24px var(--paper);
-}
-
-.dark .feature-frame {
-	background: oklch(from var(--m) 0.36 0.06 h);
 }
 
 .feature-frame > :is(img, video) {
@@ -2946,12 +2932,8 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 @media (min-width: 641px) {
 	.demo-stage {
 		padding: var(--space-lg);
-		background: color-mix(in oklab, var(--c) 26%, var(--paper));
+		background: var(--mat);
 		border-radius: 14px;
-	}
-
-	.dark .demo-stage {
-		background: oklch(from var(--c) 0.28 0.05 h);
 	}
 }
 
@@ -3413,10 +3395,8 @@ a.outcome:focus-visible .ln {
 
 /* ───────── case studies: the page ─────────
    a role or a project opens across the whole measure and keeps its screens
-   on mats in its area's ink, so it never reads like a blog post */
+   on mats, so it never reads like a blog post */
 .case {
-	--m: var(--c);
-
 	display: grid;
 	gap: var(--space-2xl);
 	padding-top: var(--space-2xl);
@@ -3482,12 +3462,8 @@ a.outcome:focus-visible .ln {
 
 .case-stage,
 .case .shots {
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
-}
-
-.dark :is(.case-stage, .case .shots) {
-	background: oklch(from var(--m) 0.28 0.05 h);
 }
 
 .case-stage {
@@ -3579,18 +3555,14 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* parts of a screen up close, on a mat in the area's ink */
+/* parts of a screen up close, on a mat */
 .close-ups {
 	display: grid;
 	gap: var(--space-lg);
 	align-items: center;
 	padding: clamp(var(--space-md), 4%, var(--space-xl));
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
-}
-
-.dark .close-ups {
-	background: oklch(from var(--m) 0.28 0.05 h);
 }
 
 .close-up {
@@ -3857,12 +3829,8 @@ a.outcome:focus-visible .ln {
 	padding: var(--space-2xl) var(--space-lg);
 	margin: 0;
 	text-align: center;
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
-}
-
-.dark .chapter-number {
-	background: oklch(from var(--m) 0.28 0.05 h);
 }
 
 .chapter-number .numeral-cap {
@@ -4109,13 +4077,9 @@ a.outcome:focus-visible .ln {
 	.case .chapter:is([data-shape="under"], [data-shape="beside"]) {
 		grid-template-rows: 1fr auto;
 		padding: var(--space-xl);
-		background: color-mix(in oklab, var(--m) 26%, var(--paper));
+		background: var(--mat);
 		border-top: 0;
 		border-radius: 14px;
-	}
-
-	.dark .case .chapter:is([data-shape="under"], [data-shape="beside"]) {
-		background: oklch(from var(--m) 0.28 0.05 h);
 	}
 
 	.case
@@ -4390,10 +4354,8 @@ a.outcome:focus-visible .ln {
 	}
 }
 
-/* the role held now: a mat in the work ink, the screens cut by its foot */
+/* the role held now: a mat, the screens cut by its foot */
 .now-role {
-	--m: var(--ink-work);
-
 	display: grid;
 	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 	gap: var(--space-2xl);
@@ -4401,21 +4363,13 @@ a.outcome:focus-visible .ln {
 	overflow: hidden;
 	color: var(--ink);
 	text-decoration: none;
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
 	transition: background-color var(--dur-short) var(--ease-out);
 }
 
-.dark .now-role {
-	background: oklch(from var(--m) 0.28 0.05 h);
-}
-
 .now-role:is(:hover, :focus-visible) {
-	background: color-mix(in oklab, var(--m) 34%, var(--paper));
-}
-
-.dark .now-role:is(:hover, :focus-visible) {
-	background: oklch(from var(--m) 0.33 0.06 h);
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
 }
 
 .now-role p {
@@ -4831,32 +4785,22 @@ a.outcome:focus-visible .ln {
 	border-radius: var(--radius-plate);
 }
 
-/* each piece stands whole on a mat in the trove's ink, at a size that keeps
+/* each piece stands whole on a mat, at a size that keeps
    the set in proportion */
 .piece-still {
-	--m: var(--c);
-
 	display: grid;
 	grid-column: 1 / -1;
 	place-items: center;
 	align-self: stretch;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
-	background: color-mix(in oklab, var(--m) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
 	transition: background-color var(--dur-short) var(--ease-out);
 }
 
-.dark .piece-still {
-	background: oklch(from var(--m) 0.28 0.05 h);
-}
-
 .piece:is(:hover, :focus-visible) .piece-still {
-	background: color-mix(in oklab, var(--m) 40%, var(--paper));
-}
-
-.dark .piece:is(:hover, :focus-visible) .piece-still {
-	background: oklch(from var(--m) 0.34 0.06 h);
+	background: color-mix(in oklab, var(--ink) 6%, var(--mat));
 }
 
 .piece-still > img {
@@ -5074,12 +5018,8 @@ a.outcome:focus-visible .ln {
 	margin: 0 0 var(--space-xl);
 	overflow: hidden;
 	list-style: none;
-	background: color-mix(in oklab, var(--ink-work) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
-}
-
-.dark .shipped {
-	background: oklch(from var(--ink-work) 0.28 0.05 h);
 }
 
 .shipped > li {
@@ -5406,12 +5346,8 @@ a.outcome:focus-visible .ln {
 	gap: var(--space-lg);
 	align-content: center;
 	padding: var(--space-lg);
-	background: color-mix(in oklab, var(--c) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
-}
-
-.dark .lead-figure {
-	background: oklch(from var(--c) 0.28 0.05 h);
 }
 
 .lead-figure .label {

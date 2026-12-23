@@ -40,8 +40,8 @@ export function StageScreens({
 }
 
 /** a role or a project, told at length. it opens across the whole page: the
-    name large, the facts in one row, then the thing itself on a mat in the
-    area's ink. its contents are a line of their own under that, so the story
+    name large, the facts in one row, then the thing itself on a mat.
+    its contents are a line of their own under that, so the story
     has the page's full width for its numbers and screens */
 export function CaseLayout({
 	area,

@@ -702,12 +702,11 @@ dialog.film:not([open]) {
 
 /* the picked project's picture on the projects' mat, as on its own page */
 .s-builds .hm-feature-media {
-	background: color-mix(in oklab, var(--c) 26%, var(--paper));
+	background: var(--mat);
 	border-radius: 14px;
 }
 
 .dark .s-builds .hm-feature-media {
-	background: oklch(from var(--c) 0.28 0.05 h);
 	box-shadow: none;
 }
 
@@ -1038,11 +1037,7 @@ dialog.film:not([open]) {
 		width: 54vw;
 		aspect-ratio: auto;
 		margin: 0;
-		background: color-mix(in oklab, var(--c) 26%, var(--paper));
-	}
-
-	.dark .sw-track .s-shots {
-		background: oklch(from var(--c) 0.28 0.05 h);
+		background: var(--mat);
 	}
 
 	.sw-track .s-team-phones {
@@ -1186,11 +1181,6 @@ dialog.film:not([open]) {
    floods its own ink stroke instead, so it keeps the pull but no fill */
 .magnetic .ln .magnetic-fill {
 	display: none;
-}
-
-/* in dark the tiles go deep sky instead of glaring light */
-.dark .s-logo {
-	background: color-mix(in oklab, var(--ink-work) 36%, var(--paper));
 }
 
 /* a dark film on pitch black keeps its edge */

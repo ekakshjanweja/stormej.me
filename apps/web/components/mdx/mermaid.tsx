@@ -43,7 +43,7 @@ function toRgb(colour: string, context: CanvasRenderingContext2D | null) {
 }
 
 /** the diagram's colours come from the site's own tokens, light or dark */
-function siteThemeVariables(area: string) {
+function siteThemeVariables() {
 	const tokens = getComputedStyle(document.documentElement);
 	const canvas = document.createElement("canvas");
 	canvas.width = 1;
@@ -52,11 +52,8 @@ function siteThemeVariables(area: string) {
 	const token = (name: string) =>
 		toRgb(tokens.getPropertyValue(name).trim(), context);
 	const background = token("--background");
-	/* the boxes are the area's mat, so a diagram belongs to its page */
-	const card = toRgb(
-		`color-mix(in oklab, ${area || token("--card")} 26%, ${background})`,
-		context
-	);
+	/* the boxes are the mat pictures stand on */
+	const card = token("--mat");
 	const foreground = token("--foreground");
 	const muted = token("--muted-foreground");
 	return {
@@ -145,11 +142,7 @@ export function Mermaid({ chart }: { chart: string }) {
 				startOnLoad: false,
 				theme: "base",
 				themeCSS: DIAGRAM_CSS,
-				themeVariables: siteThemeVariables(
-					rootRef.current
-						? getComputedStyle(rootRef.current).getPropertyValue("--c").trim()
-						: ""
-				),
+				themeVariables: siteThemeVariables(),
 			});
 			const result = await mermaid.render(
 				renderId,

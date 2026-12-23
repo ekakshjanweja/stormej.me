@@ -11,8 +11,8 @@
 	list-style: none;
 }
 
-/* an app icon on a tile of the work tab's sky: a thin ring of colour
-   round each icon, the corners curving like a phone's home screen. the
+/* an app icon on a tile of the mat's grey: a thin ring round each icon,
+   the corners curving like a phone's home screen. the
    icon is clipped a ring's width in, on a radius that keeps the two
    curves the same distance apart */
 .s-logo {
@@ -22,7 +22,7 @@
 	display: block;
 	width: 4.5rem;
 	height: 4.5rem;
-	background: color-mix(in oklab, var(--ink-work) 45%, var(--paper));
+	background: var(--mat);
 	border-radius: var(--logo-radius);
 	transition: opacity 300ms var(--ease-out);
 }

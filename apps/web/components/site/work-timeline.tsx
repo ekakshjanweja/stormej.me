@@ -13,8 +13,7 @@ const PHONE = 1170 / 2532;
 /* the work index: the role that's running now as a spread, then every role
    as a bar on one axis of years, each placed by its own dates */
 
-/** the role held now, large: what it is on the left of a mat in the work
-    ink, its app's two screens running off the mat's foot on the right */
+/** the role held now, large: what it is on the left of a mat, its app's two screens running off the mat's foot on the right */
 function CurrentRole({ item }: { item: WorkListItem }) {
 	return (
 		<Link className="now-role" href={item.url}>
