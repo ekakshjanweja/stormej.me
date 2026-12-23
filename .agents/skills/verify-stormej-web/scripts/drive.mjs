@@ -767,6 +767,29 @@ const checks = [
 			return `${panels.length} panels`;
 		},
 	]),
+	[
+		"two steps side by side reach both edges of the page",
+		"/projects/umber",
+		{},
+		async (page) => {
+			const { left, right, widths } = await page.evaluate(() => {
+				const story = document
+					.querySelector(".case-story")
+					.getBoundingClientRect();
+				const shown = [...document.querySelectorAll(".step-shown")].map(
+					(step) => step.getBoundingClientRect()
+				);
+				return {
+					left: Math.round(shown[0].left - story.left),
+					right: Math.round(story.right - shown.at(-1).right),
+					widths: shown.map((step) => Math.round(step.width)),
+				};
+			});
+			must(left === 0 && right === 0, `${left}px and ${right}px short`);
+			must(new Set(widths).size === 1, `${widths.join(" and ")}px wide`);
+			return `${widths.length} steps, ${widths[0]}px each`;
+		},
+	],
 	...["PageDown", "Space"].map((key) => [
 		`${key} turns strip one panel at a time`,
 		"/",
