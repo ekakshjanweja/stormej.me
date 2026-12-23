@@ -839,6 +839,56 @@ const checks = [
 		},
 	],
 	[
+		"a diagram's group titles are clear of its boxes on a phone",
+		"/projects/aarthiqai",
+		{ viewport: PHONE },
+		async (page) => {
+			await page.waitForSelector(".mermaid-diagram .cluster-label");
+			await page.waitForTimeout(500);
+			const covered = await page.evaluate(() => {
+				const boxes = (selector) =>
+					[...document.querySelectorAll(`.mermaid-diagram ${selector}`)]
+						.map((item) => item.getBoundingClientRect())
+						.filter((box) => box.width > 0);
+				const nodes = boxes(".node");
+				return boxes(".cluster-label").filter((title) =>
+					nodes.some(
+						(node) =>
+							title.left < node.right &&
+							title.right > node.left &&
+							title.top < node.bottom - 1 &&
+							title.bottom > node.top + 1
+					)
+				).length;
+			});
+			must(covered === 0, `${covered} covered`);
+			return "none covered";
+		},
+	],
+	[
+		"headings go down one level at a time",
+		"/",
+		{},
+		async (page) => {
+			const paths = ["/", "/work", "/projects", "/blog", "/trove", "/watch"];
+			paths.push("/publications", "/about", "/gear");
+			for (const path of paths) {
+				await page.goto(ORIGIN + path);
+				const levels = await page
+					.locator("main :is(h1, h2, h3, h4)")
+					.evaluateAll((all) => all.map((item) => Number(item.tagName[1])));
+				const jump = levels.findIndex(
+					(level, index) => level > (levels[index - 1] ?? 0) + 1
+				);
+				must(
+					jump === -1,
+					`${path} goes h${levels[jump - 1]} to h${levels[jump]}`
+				);
+			}
+			return `${paths.length} of ${paths.length} pages`;
+		},
+	],
+	[
 		"github's error state is designed",
 		"/dev/states",
 		{},
