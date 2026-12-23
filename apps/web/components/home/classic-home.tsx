@@ -114,7 +114,7 @@ function Shipped({ rows }: { rows: WorkListItem[] }) {
 		<ul aria-label="screens from these apps" className="shipped">
 			{teams.map((item) => (
 				<li key={item.slug}>
-					<span className="shipped-name">{shortWorkName(item.title)}</span>
+					<span className="sr-only">{shortWorkName(item.title)}</span>
 					{workScreens(item.slug).map((screen) => (
 						<Plate aspect={PHONE} key={screen.caption}>
 							<PlateImage

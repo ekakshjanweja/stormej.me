@@ -146,11 +146,6 @@ const reveals = (along: Along) => {
 				"[data-process-shot] img",
 				{ duration: 1.5, ease: "expo.out", scale: 1.14 },
 				0
-			)
-			.from(
-				"[data-process-title] > span",
-				{ duration: 1.1, ease: "expo.out", stagger: 0.06, yPercent: 110 },
-				0.75
 			);
 	}
 
