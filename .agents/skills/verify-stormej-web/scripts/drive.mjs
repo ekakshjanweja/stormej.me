@@ -1001,6 +1001,29 @@ const checks = [
 			return `${count} screens, darkest ${darkest} of 255`;
 		},
 	],
+	...[390, 1440].map((width) => [
+		`brand's specs and files are ruled rows at ${width}`,
+		"/brand",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const rows = await page.locator(".ledger > div").evaluateAll((all) =>
+				all.map((row) => {
+					const label = row.querySelector("dt").getBoundingClientRect();
+					const value = row.querySelector("dd").getBoundingClientRect();
+					return {
+						apart: value.left - label.left > 80 || value.top - label.top > 16,
+						ruled: getComputedStyle(row).borderBottomWidth !== "0px",
+					};
+				})
+			);
+			must(rows.length > 0, "no rows");
+			must(
+				rows.every((row) => row.apart && row.ruled),
+				"labels and values run together"
+			);
+			return `${rows.length} rows`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
