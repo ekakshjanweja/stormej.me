@@ -13,6 +13,7 @@ const ORIGIN = process.env.WEB_URL ?? "http://localhost:3201";
 const [, , SHOTS] = process.argv;
 const RESUME = "https://www.stormej.me/files/resume.pdf";
 const ANY_URL = /.*/;
+const PRINTED_TAG = /<\/?[a-z][^>]*>/i;
 const DESKTOP = { height: 900, width: 1440 };
 const PHONE = { height: 844, width: 390 };
 const results = [];
@@ -189,6 +190,40 @@ const checks = [
 			return `${found} results for umber`;
 		},
 	],
+	...["/blog", "/work"].map((path) => [
+		`search results read as text with the match marked, ${path}`,
+		path,
+		{},
+		async (page) => {
+			await page.keyboard.press("s");
+			const input = page.locator('input[aria-label="search"]');
+			const list = page.locator('[aria-label="results"]');
+			for (const query of ["upload", "flutter", "dark", "portfolio", "sync"]) {
+				await input.fill(query);
+				await list.locator("mark").first().waitFor({ timeout: 4000 });
+				await page.waitForTimeout(400);
+				const text = await list.innerText();
+				must(
+					!PRINTED_TAG.test(text),
+					`${query} prints a tag: ${text.match(PRINTED_TAG)?.[0]}`
+				);
+				const marked = await list.locator("mark").allInnerTexts();
+				must(
+					marked.every((word) => word.toLowerCase() === query),
+					`${query} marks ${marked.join(", ")}`
+				);
+			}
+			await input.fill("upload");
+			await page.waitForTimeout(700);
+			const titles = await list.locator(".finder-title").allInnerTexts();
+			const wanted =
+				"large uploads in flutter are a state problem, not a network problem";
+			must(titles.includes(wanted), titles.join(" / "));
+			const all = await list.innerText();
+			must(!all.includes("upload s"), "a word is split where it was marked");
+			return "5 searches";
+		},
+	]),
 	...["/", "/work"].map((path) => [
 		`work rows show images on hover, ${path}`,
 		path,
