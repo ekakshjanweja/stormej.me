@@ -8,6 +8,29 @@ const REDUCE = "(prefers-reduced-motion: reduce)";
 /* keyboard focus lands this far in from the left edge */
 const FOCUS_INSET = 0.25;
 
+/* a press of space on one of these is meant for it, not for the page */
+const TAKES_SPACE =
+	"a, button, input, textarea, select, summary, video, [contenteditable], [role=tab], [tabindex]";
+/* this close to a panel's edge counts as being on it */
+const ON_EDGE_PX = 4;
+
+/** which way a key turns the page, if it does: 1 on, -1 back */
+const turnOf = (event: KeyboardEvent): number => {
+	if (event.altKey || event.ctrlKey || event.metaKey) {
+		return 0;
+	}
+	if (event.key === "PageDown") {
+		return 1;
+	}
+	if (event.key === "PageUp") {
+		return -1;
+	}
+	if (event.key === " " && !(event.target as Element).closest(TAKES_SPACE)) {
+		return event.shiftKey ? -1 : 1;
+	}
+	return 0;
+};
+
 /** builds a page's scroll reveals. `along` is the sideways tween when the
     page runs sideways, so triggers can hang off it */
 export type Reveal = (along: Along) => void;
@@ -92,6 +115,44 @@ export function Sideways({
 			media.revert();
 		};
 	}, [reveal]);
+
+	/* a page here is a panel: the keys that turn one go to the next panel's
+	   edge, not a screen's height along. past either end they're the
+	   browser's again */
+	useEffect(() => {
+		const onKey = (event: KeyboardEvent) => {
+			const trigger = triggerRef.current;
+			const track = trackRef.current;
+			const turn = turnOf(event);
+			if (!(trigger && track && turn) || event.defaultPrevented) {
+				return;
+			}
+			if (document.querySelector("dialog[open]")) {
+				return;
+			}
+			const along = window.scrollY - trigger.start;
+			const edges = [...track.children]
+				.map((panel) => (panel as HTMLElement).offsetLeft)
+				.filter((edge) => edge <= trigger.end - trigger.start + ON_EDGE_PX);
+			const next =
+				turn > 0
+					? edges.find((edge) => edge > along + ON_EDGE_PX)
+					: edges.findLast((edge) => edge < along - ON_EDGE_PX);
+			if (next === undefined || along > trigger.end - trigger.start) {
+				return;
+			}
+			event.preventDefault();
+			const y = trigger.start + next;
+			const lenis = getLenis();
+			if (lenis) {
+				lenis.scrollTo(y);
+			} else {
+				window.scrollTo({ behavior: "smooth", top: y });
+			}
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, []);
 
 	/* tabbing into a panel that's off to the side scrolls the page to it */
 	const onFocus = useCallback((event: FocusEvent) => {
