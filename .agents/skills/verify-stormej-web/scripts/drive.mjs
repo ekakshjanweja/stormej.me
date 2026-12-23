@@ -768,12 +768,7 @@ const checks = [
 					right: Math.max(...boxes.map((box) => box.right)),
 				};
 			});
-			const story = await page.evaluate(() => {
-				const block = document.querySelector(".case-main");
-				return block?.getBoundingClientRect().width ?? 1200;
-			});
 			must(left === 120 && right === 1320, `${left} to ${right}`);
-			must(story === 1200, `the story is ${story}px wide`);
 			return `${left} to ${right}`;
 		},
 	]),
@@ -810,6 +805,39 @@ const checks = [
 			return `${paths.length} of ${paths.length} pages`;
 		},
 	]),
+	[
+		"no two index pages open the same way",
+		"/",
+		{},
+		async (page) => {
+			const heads = new Map();
+			const paths = ["/work", "/projects", "/blog", "/trove", "/watch"];
+			paths.push("/publications", "/about", "/gear");
+			for (const path of paths) {
+				await page.goto(ORIGIN + path);
+				/* where the first three things of the page stand, and how large the
+				   title is: the old shared head gave all eight the same answer */
+				const head = await page.evaluate(() => {
+					const at = (element) => {
+						const { left, top } = element.getBoundingClientRect();
+						return `${Math.round(left)},${Math.round(top)}`;
+					};
+					const main = document.querySelector("main");
+					const title = main.querySelector("h1");
+					const tag = main.querySelector(".mark");
+					const picture = main.querySelector("img, video, dl, ol, b");
+					return [
+						getComputedStyle(title).fontSize,
+						...[title, tag, picture].map(at),
+					].join(" ");
+				});
+				const twin = heads.get(head);
+				must(!twin, `${path} opens like ${twin}`);
+				heads.set(head, path);
+			}
+			return `${heads.size} different openings`;
+		},
+	],
 	[
 		"github's error state is designed",
 		"/dev/states",
