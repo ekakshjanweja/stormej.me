@@ -275,6 +275,9 @@ export function VideoPlayer({
 		setMuted(false);
 		setEnded(false);
 		setMode("watching");
+		/* the button that was pressed goes away: without this the keyboard would
+		   fall back to the page, and space would scroll it */
+		frame.current?.focus({ preventScroll: true });
 		el.play().catch(() => {
 			// a blocked play leaves the controls showing a play button
 		});
