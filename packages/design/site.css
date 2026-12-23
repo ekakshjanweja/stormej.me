@@ -1550,6 +1550,13 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 	object-fit: cover;
 }
 
+/* under a picture the board is pale: the dark one, there for films and dark
+   screens, showed through the soft edge of every rounded corner */
+.plate:where(:has(> img)) {
+	background: var(--paper-3);
+	box-shadow: none;
+}
+
 /* a hairline over the media, so light screenshots keep an edge on paper */
 .plate::after {
 	position: absolute;
@@ -3142,6 +3149,35 @@ a.outcome:focus-visible .ln {
 	height: auto;
 }
 
+/* a wide film's button stands under it, and keeps its place once pressed:
+   the film's picture is mostly words, so anything laid on it hides some */
+.film-stand {
+	width: 100%;
+}
+
+.film-under {
+	display: flex;
+	justify-content: center;
+	margin-top: var(--space-md);
+}
+
+.film-under[data-gone] {
+	visibility: hidden;
+}
+
+.film-foot {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	justify-content: center;
+	padding: var(--space-sm);
+}
+
+.film-watch-on {
+	color: var(--plate);
+	background: var(--on-plate);
+}
+
 /* the media that opens a project: its film or its first screens */
 .post-film .plate {
 	max-width: 100%;
@@ -3505,32 +3541,43 @@ a.outcome:focus-visible .ln {
 	margin-bottom: var(--space-lg);
 }
 
+/* figure over caption, on two lines the whole row shares: a figure long
+   enough to wrap moves every caption, not just its own */
 .case .outcomes ul {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-	gap: var(--space-xl);
+	gap: var(--space-sm) var(--space-xl);
 	max-width: none;
 	border-top: 0;
 }
 
-.case .outcomes ul > li {
+.case .outcomes ul > li,
+.case .outcome {
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-row: span 2;
 	margin: 0;
 	border-bottom: 0;
 }
 
 .case .outcome {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-sm);
-	height: 100%;
 	padding: var(--space-md) 0 0;
 	border-top: 1px solid var(--rule-2);
 }
 
+/* no room for four beside each other: two and two, never three and one */
+@media (max-width: 1100px) {
+	.case .outcomes ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* sized so the longest one fits a quarter of the page on one line */
 .case .outcome-metric {
-	font-size: var(--text-h1);
-	line-height: 1;
-	letter-spacing: -0.03em;
+	font-size: var(--text-h2);
+	line-height: 1.1;
+	letter-spacing: -0.022em;
 	text-wrap: balance;
 }
 
