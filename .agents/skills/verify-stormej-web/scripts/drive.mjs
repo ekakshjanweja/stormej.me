@@ -1147,12 +1147,21 @@ const checks = [
 				const { text, title } = await page.evaluate((screen) => {
 					const words = [...document.querySelectorAll("main p, main li")];
 					words.sort((a, b) => b.textContent.length - a.textContent.length);
-					const box = document.querySelector("main h1").parentElement;
+					const name = document.querySelector("main h1");
+					/* a name on one line has all the room it needs */
+					const range = document.createRange();
+					range.selectNodeContents(name);
+					const lines = new Set(
+						[...range.getClientRects()].map((line) =>
+							Math.round(line.bottom / 8)
+						)
+					);
+					const box = name.parentElement;
 					/* a line too short to fill a phone says nothing about its room */
 					const long = words[0]?.textContent.length > 120;
 					return {
 						text: long ? words[0].getBoundingClientRect().width : screen,
-						title: box.getBoundingClientRect().width,
+						title: lines.size > 1 ? box.getBoundingClientRect().width : screen,
 					};
 				}, width);
 				const least = Math.min(width - 90, 420);
@@ -1179,9 +1188,11 @@ const checks = [
 						const { left, top } = element.getBoundingClientRect();
 						return `${Math.round(left)},${Math.round(top)}`;
 					};
+					const none = { getBoundingClientRect: () => ({ left: 0, top: 0 }) };
 					const main = document.querySelector("main");
 					const title = main.querySelector("h1");
-					const tag = main.querySelector(".mark");
+					/* gear and publications say their name once, in the title */
+					const tag = main.querySelector(".mark") ?? none;
 					const picture = main.querySelector("img, video, dl, ol, b");
 					return [
 						getComputedStyle(title).fontSize,
