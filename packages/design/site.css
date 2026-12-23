@@ -5316,6 +5316,35 @@ a.outcome:focus-visible .ln {
 	}
 }
 
+/* a ledger of label and value: brand's specs and files */
+.ledger {
+	margin: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.ledger div {
+	display: grid;
+	grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+	gap: var(--space-lg);
+	align-items: baseline;
+	padding: var(--space-md) 0;
+	border-bottom: 1px solid var(--rule);
+}
+
+.ledger dt {
+	font-family: var(--font-label);
+	font-size: var(--text-label);
+	color: var(--ink-3);
+}
+
+.ledger dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
 /* ───────── brand: the mark, its type and colours (/brand) ───────── */
 .brand-svg {
 	display: block;
