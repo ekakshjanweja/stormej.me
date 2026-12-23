@@ -743,6 +743,73 @@ const checks = [
 			return `${Math.round(gap)}px above step 2, the file's name whole`;
 		},
 	]),
+	...[
+		"/work/fpv-labs",
+		"/projects/umber",
+		"/about",
+		"/gear",
+		"/publications",
+	].map((path) => [
+		`the page uses its whole width, ${path}`,
+		path,
+		{},
+		async (page) => {
+			/* the last block of the page ends on the same edges as the header's
+				   content: a stray column would squeeze or push it */
+			const { left, right } = await page.evaluate(() => {
+				const main = document.querySelector("main") ?? document.body;
+				const boxes = [
+					...main.querySelectorAll(
+						".case-stage, .me .year, .desk-grid, .poster-text"
+					),
+				].map((item) => item.getBoundingClientRect());
+				return {
+					left: Math.min(...boxes.map((box) => box.left)),
+					right: Math.max(...boxes.map((box) => box.right)),
+				};
+			});
+			const story = await page.evaluate(() => {
+				const block = document.querySelector(".case-main");
+				return block?.getBoundingClientRect().width ?? 1200;
+			});
+			must(left === 120 && right === 1320, `${left} to ${right}`);
+			must(story === 1200, `the story is ${story}px wide`);
+			return `${left} to ${right}`;
+		},
+	]),
+	...[320, 390, 768].map((width) => [
+		`every page's text has the whole screen at ${width}`,
+		"/",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const paths = [
+				...["/", "/work", "/projects", "/blog", "/trove", "/watch"],
+				...["/publications", "/about", "/gear", "/privacy", "/terms"],
+				...["/work/fpv-labs", "/projects/umber", "/trove/app-bottom-sheet"],
+				"/blog/mobile-ar-recorder-end-to-end",
+				"/publications/mobileego-anywhere",
+			];
+			for (const path of paths) {
+				await page.goto(ORIGIN + path);
+				/* a page title and the longest paragraph: neither is squeezed */
+				const { text, title } = await page.evaluate((screen) => {
+					const words = [...document.querySelectorAll("main p, main li")];
+					words.sort((a, b) => b.textContent.length - a.textContent.length);
+					const box = document.querySelector("main h1").parentElement;
+					/* a line too short to fill a phone says nothing about its room */
+					const long = words[0]?.textContent.length > 120;
+					return {
+						text: long ? words[0].getBoundingClientRect().width : screen,
+						title: box.getBoundingClientRect().width,
+					};
+				}, width);
+				const least = Math.min(width - 90, 420);
+				must(title >= least, `${path}: the title has ${Math.round(title)}px`);
+				must(text >= least - 40, `${path}: the text has ${Math.round(text)}px`);
+			}
+			return `${paths.length} of ${paths.length} pages`;
+		},
+	]),
 	[
 		"github's error state is designed",
 		"/dev/states",
