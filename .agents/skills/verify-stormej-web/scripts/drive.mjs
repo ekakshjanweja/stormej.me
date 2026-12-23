@@ -888,6 +888,119 @@ const checks = [
 			return `${paths.length} of ${paths.length} pages`;
 		},
 	],
+	...[901, 1024, 1440].map((width) => [
+		`outcomes share their lines at ${width}`,
+		"/work/fpv-labs",
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const outcomes = await page.locator(".outcomes li").evaluateAll((items) =>
+				items.map((item) => {
+					const range = document.createRange();
+					range.selectNodeContents(item.querySelector(".outcome-metric"));
+					const tops = [...range.getClientRects()].map(({ top }) =>
+						Math.round(top)
+					);
+					return {
+						caption: Math.round(
+							item.querySelector(".outcome-label").getBoundingClientRect().top
+						),
+						lines: new Set(tops).size,
+						row: tops[0],
+					};
+				})
+			);
+			must(
+				outcomes.every(({ lines }) => lines === 1),
+				"a figure takes two lines"
+			);
+			const rows = Map.groupBy(outcomes, (outcome) => outcome.row);
+			for (const items of rows.values()) {
+				const captions = new Set(items.map((item) => item.caption));
+				must(captions.size === 1, `captions at ${[...captions].join(", ")}`);
+				must(items.length % 2 === 0, `${items.length} in a row`);
+			}
+			return `${outcomes.length} figures, one line each`;
+		},
+	]),
+	...[
+		["/projects/umber", 390],
+		["/projects/umber", 1440],
+		["/brand", 390],
+	].map(([path, width]) => [
+		`the watch button is off the film, ${path} at ${width}`,
+		path,
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const covered = await page.evaluate(() => {
+				const film = document
+					.querySelector(".video-player video")
+					.getBoundingClientRect();
+				const button = [...document.querySelectorAll("main button")]
+					.find((item) => item.textContent.includes("watch"))
+					.getBoundingClientRect();
+				const across =
+					Math.min(film.right, button.right) - Math.max(film.left, button.left);
+				const down =
+					Math.min(film.bottom, button.bottom) - Math.max(film.top, button.top);
+				return Math.max(0, across) * Math.max(0, down);
+			});
+			must(covered === 0, `it covers ${Math.round(covered)}px of the film`);
+			await page.getByRole("button", { name: "watch" }).first().click();
+			await page.waitForFunction(() => {
+				const film = document.querySelector(".video-player video");
+				return !(film.paused || film.muted);
+			});
+			return "clear, and it plays with sound";
+		},
+	]),
+	[
+		"light screens have clean corners",
+		"/work/fpv-labs",
+		{ colorScheme: "light", deviceScaleFactor: 2, reducedMotion: "reduce" },
+		async (page) => {
+			/* each corner of each light screen, read back from the screen itself:
+			   nothing there may be darker than the screen's own hairline */
+			const plates = page.locator(".case :is(.shots, .stage-screens) .plate");
+			const count = await plates.count();
+			let darkest = 255;
+			for (let index = 0; index < count; index += 1) {
+				await plates.nth(index).scrollIntoViewIfNeeded();
+				await page.waitForTimeout(250);
+				const { height, x, y } = await plates.nth(index).boundingBox();
+				const corner = await page.screenshot({
+					clip: { height: 8, width: 8, x: x - 1, y: y + height - 7 },
+				});
+				const low = await page.evaluate(async (data) => {
+					const image = new Image();
+					image.src = `data:image/png;base64,${data}`;
+					await image.decode();
+					const canvas = document.createElement("canvas");
+					canvas.width = image.width;
+					canvas.height = image.height;
+					const context = canvas.getContext("2d");
+					context.drawImage(image, 0, 0);
+					const pixels = context.getImageData(
+						0,
+						0,
+						image.width,
+						image.height
+					).data;
+					let lowest = 255;
+					for (let at = 0; at < pixels.length; at += 4) {
+						lowest = Math.min(lowest, pixels[at + 1]);
+					}
+					return lowest;
+				}, corner.toString("base64"));
+				/* one screen is a dimmed one, dark in its own right */
+				if (low > 0) {
+					darkest = Math.min(darkest, low);
+				}
+			}
+			must(count > 0, "no screens");
+			must(darkest > 150, `a corner is as dark as ${darkest} of 255`);
+			return `${count} screens, darkest ${darkest} of 255`;
+		},
+	],
 	[
 		"github's error state is designed",
 		"/dev/states",
