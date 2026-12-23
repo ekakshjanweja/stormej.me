@@ -99,6 +99,7 @@ const years = (start: string, end: string | null) => {
 	return from === to ? from : `${from}–${to.slice(-2)}`;
 };
 
+const NOW = WORK.find((job) => job.end === null);
 const FIRST = "bullzeye";
 
 /** a team's logo, as a tab. it can be picked up and flung about; let go
@@ -200,8 +201,7 @@ export function WorkTabs() {
 			note="at a glance"
 		>
 			<h2 className="area-title s-glance-title" id="glance-title">
-				{job.end === null ? "right now: " : null}
-				{job.role} at {job.company}.
+				right now: {NOW?.role ?? "building"} at {NOW?.company ?? "bullzeye"}.
 			</h2>
 			<div className="s-work-grid">
 				<div className="s-glance-col" data-process-index="">
@@ -260,10 +260,14 @@ export function WorkTabs() {
 					<div className="s-process-meta">
 						<p className="s-caption">
 							<span>{years(job.start, job.end)}</span>
-							<span>
+							<span>{job.role}</span>
+						</p>
+						<h3 className="s-process-title" data-process-title="">
+							<span>{job.company}</span>
+							<span className="s-process-sub">
 								{PRODUCT[job.slug] ?? job.tech.slice(0, 2).join(" · ")}
 							</span>
-						</p>
+						</h3>
 						<p className="s-process-text">{WORK_LINES[job.slug]}</p>
 						<PageLink
 							className="ln a-work s-detail"

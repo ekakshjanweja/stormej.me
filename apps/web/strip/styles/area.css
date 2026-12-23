@@ -400,6 +400,29 @@ dialog.film:not([open]) {
 	color: var(--ink-3);
 }
 
+.s-process-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+}
+
+.s-process-title > span {
+	display: block;
+}
+
+.s-process-title .s-process-sub {
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.5;
+	color: var(--ink-2);
+	/* the tracking the rest of the site's text inherits from body (-0.006em
+	   at body size), not the title's it sits in */
+	letter-spacing: calc(var(--text-body) * -0.006);
+}
+
 .s-process-text {
 	max-width: 44ch;
 	font-size: var(--text-small);
@@ -884,13 +907,13 @@ dialog.film:not([open]) {
 		font-size: min(var(--text-figure), 13vh);
 	}
 
-	/* the heading and the way to the rest on one line, then the posts across
-	   the whole panel, a quarter of what's left each */
+	/* the heading at one side, top to foot, and the posts at the other, a
+	   quarter of the height each */
 	.sw-track .s-blog .area-body {
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr);
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: end;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		column-gap: var(--space-xl);
 	}
 
 	.sw-track .s-blog .area-title {
@@ -899,29 +922,26 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-blog .area-more {
-		grid-row: 1;
-		grid-column: 2;
-		margin: 0 0 var(--space-lg);
+		align-self: end;
+		justify-self: start;
+		margin: 0;
 	}
 
 	.sw-track .s-blog .post-lines {
 		display: grid;
-		grid-column: 1 / -1;
+		grid-row: 1 / span 2;
+		grid-column: 2;
 		grid-auto-rows: minmax(0, 1fr);
-		align-self: stretch;
 	}
 
 	.sw-track .s-blog .post-line {
-		align-items: center;
-		height: 100%;
-		padding-block: 0;
+		padding-block: 2vh;
 	}
 
 	.sw-track .s-blog .post-line .t {
-		max-width: 36ch;
-		font-size: min(var(--text-h1), 5vh);
-		line-height: 1.12;
-		letter-spacing: -0.028em;
+		font-size: var(--text-h2);
+		line-height: 1.2;
+		letter-spacing: -0.022em;
 	}
 
 	/* the figure as large as the panel takes it, what it counts along the foot */
@@ -982,12 +1002,6 @@ dialog.film:not([open]) {
 	.sw-track .s-work .area-body {
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr);
-	}
-
-	/* the job is the panel's headline, and changes with the team picked */
-	.sw-track .s-glance-title {
-		font-size: var(--text-h1);
-		line-height: 1.05;
 	}
 
 	.sw-track .s-work-grid {
@@ -1118,8 +1132,6 @@ dialog.film:not([open]) {
 	}
 
 	.sw-track .s-contact .statement {
-		/* level with the faces, under the tag's line */
-		margin-top: 5vh;
 		font-size: min(var(--text-figure), 12vh);
 		line-height: 0.98;
 		letter-spacing: -0.04em;
@@ -1212,8 +1224,12 @@ dialog.film:not([open]) {
 		width: calc(64vh * min(0.9, var(--clip-ratio)));
 	}
 
+	.sw-track .s-blog .post-line .t {
+		font-size: var(--text-h3);
+	}
+
 	.sw-track .s-glance-title {
-		font-size: var(--text-h2);
+		font-size: var(--text-h3);
 	}
 
 	.sw-track .s-glance-col {
