@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Link } from "@/components/site/link";
 import type { WorkListItem } from "@/lib/work";
 import { shortWorkName, workMonths, workYears } from "@/lib/work-format";
+import { WORK_LINES } from "@/lib/work-lines";
 import { workScreens } from "@/lib/work-screens";
 import { RoleScreens, WorkRows } from "./lists";
 import { Plate, PlateImage } from "./plate";
@@ -25,7 +26,7 @@ function CurrentRole({ item }: { item: WorkListItem }) {
 					<span className="hl">{shortWorkName(item.title)}</span>
 				</h2>
 				<p className="now-role-role">{item.role}</p>
-				<p className="now-role-desc">{item.description}</p>
+				<p className="now-role-desc">{WORK_LINES[item.slug]}</p>
 				<p className="now-role-go">
 					the case study{" "}
 					<span aria-hidden="true" className="go-arrow">
@@ -145,9 +146,6 @@ export function WorkTimeline({
 											<span className="axis-years-said">
 												, {workYears(item.startDate, item.endDate)}
 											</span>
-										</span>
-										<span className="axis-desc">
-											{item === current ? item.subtitle : item.description}
 										</span>
 									</span>
 									<span aria-hidden="true" className="axis-track">

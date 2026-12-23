@@ -4521,7 +4521,7 @@ a.outcome:focus-visible .ln {
 .axis-text {
 	display: grid;
 	gap: var(--space-2xs);
-	padding-block: var(--space-md) var(--space-lg);
+	padding-block: var(--space-md);
 }
 
 .axis-name {
@@ -4534,14 +4534,6 @@ a.outcome:focus-visible .ln {
 .axis-meta {
 	font-size: var(--text-small);
 	color: var(--ink);
-}
-
-.axis-desc {
-	max-width: 52ch;
-	margin-top: var(--space-2xs);
-	font-size: var(--text-small);
-	color: var(--ink-2);
-	text-wrap: pretty;
 }
 
 /* the years are ruled down the track, one line at the start of each */
@@ -4632,6 +4624,13 @@ a.outcome:focus-visible .ln {
 		display: flex;
 		opacity: 1;
 		transform: translate(0, -50%);
+	}
+
+	/* a narrow track: the screens give way to the dates beside them */
+	@media (max-width: 1280px) {
+		.axis-role .row-peek {
+			width: 48px;
+		}
 	}
 
 	/* the first row is short: its screens hang down from it, clear of the
@@ -5167,23 +5166,12 @@ a.outcome:focus-visible .ln {
 	text-underline-offset: 0.14em;
 }
 
-.roll-text {
-	display: grid;
-	gap: var(--space-xs);
-}
-
 .roll-meta {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-2xs) var(--space-md);
 	align-items: baseline;
 	justify-content: space-between;
-}
-
-.roll-desc {
-	font-size: var(--text-small);
-	color: var(--ink-2);
-	text-wrap: pretty;
 }
 
 .roll-row:is(:hover, :focus-visible) .ln {

@@ -164,14 +164,11 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 									<TeamMark logo={item.logo} />
 									<span className="ln">{shortWorkName(item.title)}</span>
 								</span>
-								<span className="roll-text">
-									<span className="roll-meta">
-										<span>{item.role}</span>
-										<span className="label">
-											{workYears(item.startDate, item.endDate)}
-										</span>
+								<span className="roll-meta">
+									<span>{item.role}</span>
+									<span className="label">
+										{workYears(item.startDate, item.endDate)}
 									</span>
-									<span className="roll-desc">{item.description}</span>
 								</span>
 								<RoleScreens slug={item.slug} />
 							</Link>

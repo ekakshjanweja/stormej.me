@@ -9,6 +9,7 @@ import {
 } from "react";
 import { firstYear, STATS, WORK } from "@/lib/strip/profile";
 import { playSfx } from "@/lib/strip/sfx";
+import { WORK_LINES } from "@/lib/work-lines";
 import { useMovable } from "../lib/movable";
 import { StripArea } from "./area";
 import { PageLink } from "./page-link";
@@ -267,7 +268,7 @@ export function WorkTabs() {
 								{PRODUCT[job.slug] ?? job.tech.slice(0, 2).join(" · ")}
 							</span>
 						</h3>
-						<p className="s-process-text">{job.summary}</p>
+						<p className="s-process-text">{WORK_LINES[job.slug]}</p>
 						<PageLink
 							className="ln a-work s-detail"
 							href={job.href}
