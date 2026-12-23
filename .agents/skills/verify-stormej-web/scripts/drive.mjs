@@ -238,6 +238,62 @@ const checks = [
 			return "hidden, then shown";
 		},
 	]),
+	...[
+		["/", 1440],
+		["/work", 1440],
+		["/", 1120],
+		["/work", 1120],
+		["/", 1024],
+		["/work", 1024],
+	].map(([path, width]) => [
+		`work rows are a name, a role and dates, their pictures clear, ${path} at ${width}`,
+		path,
+		{ viewport: { height: 900, width } },
+		async (page) => {
+			const rows = page.locator(".roll-row, .axis-role");
+			const count = await rows.count();
+			for (let index = 0; index < count; index += 1) {
+				const row = rows.nth(index);
+				await row.evaluate((item) =>
+					item.scrollIntoView({ behavior: "instant", block: "center" })
+				);
+				await row.hover({ position: { x: 20, y: 20 } });
+				await page.waitForTimeout(350);
+				const { height, long, over } = await row.evaluate((item) => {
+					const words = [
+						...document.querySelectorAll(
+							".roll-name .ln, .roll-meta > *, .axis-name .ln, .axis-meta, .axis-when"
+						),
+					].filter((word) => word.offsetWidth > 0);
+					const said = item.textContent.trim();
+					const shown = [...item.querySelectorAll(".row-preview img")]
+						.map((picture) => picture.getBoundingClientRect())
+						.filter((box) => box.width > 0);
+					const hit = words.find((word) => {
+						const range = document.createRange();
+						range.selectNodeContents(word);
+						const text = range.getBoundingClientRect();
+						return shown.some(
+							(box) =>
+								box.left < text.right &&
+								text.left < box.right &&
+								box.top < text.bottom &&
+								text.top < box.bottom
+						);
+					});
+					return {
+						height: item.offsetHeight,
+						long: said.length > 90 ? said : "",
+						over: hit?.textContent,
+					};
+				});
+				must(!long, `a row tells its story: ${long.slice(0, 90)}`);
+				must(!over, `a picture lies on "${over}"`);
+				must(height <= 150, `a row is ${height}px high`);
+			}
+			return `${count} rows`;
+		},
+	]),
 	...["classic", "strip"].map((layout) => [
 		`github year and streaks, ${layout}`,
 		"/",
