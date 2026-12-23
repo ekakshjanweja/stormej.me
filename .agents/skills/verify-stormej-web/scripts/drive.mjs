@@ -551,6 +551,78 @@ const checks = [
 			return `${count} cards`;
 		},
 	]),
+	...[1440, 390].map((width) => [
+		`strip's portraits are small and scattered at ${width}`,
+		"/",
+		{ layout: "strip", viewport: { height: 900, width } },
+		async (page) => {
+			const faces = page.locator(".face-button");
+			await faces.first().waitFor();
+			const boxes = await faces.evaluateAll((buttons) =>
+				buttons.map((button) => {
+					/* a face is dealt a spot in its list, in pixels from its corner */
+					const spot = button.closest(".face-spot");
+					return {
+						size: button.offsetWidth,
+						x: spot.offsetLeft,
+						y: spot.offsetTop,
+					};
+				})
+			);
+			must(boxes.length === 3, `${boxes.length} faces, not 3`);
+			const sizes = boxes.map(({ size }) => size);
+			must(
+				sizes.every((size) => size >= 48 && size <= 64),
+				`${sizes.join(", ")}px across`
+			);
+			const right = Math.max(...boxes.map(({ size, x }) => x + size));
+			const bottom = Math.max(...boxes.map(({ size, y }) => y + size));
+			must(right <= 210 && bottom <= 150, `scattered over ${right}x${bottom}`);
+			return `${sizes.join(", ")}px, within ${right}x${bottom}`;
+		},
+	]),
+	[
+		"strip's portraits open a card, can be thrown, and are dealt anew",
+		"/",
+		{ layout: "strip" },
+		async (page) => {
+			const deals = new Set();
+			const faces = page.locator(".face-button");
+			for (let visit = 0; visit < 5; visit += 1) {
+				await faces.first().waitFor();
+				deals.add(
+					await page
+						.locator(".face-spot")
+						.evaluateAll((spots) =>
+							spots.map((spot) => `${spot.style.left} ${spot.style.top}`).join()
+						)
+				);
+				await page.reload();
+			}
+			must(deals.size > 1, "five visits, one deal");
+			await faces.first().waitFor();
+			await faces.first().focus();
+			await page.waitForTimeout(1500);
+			const before = await faces.first().boundingBox();
+			const x = before.x + before.width / 2;
+			const y = before.y + before.height / 2;
+			await page.mouse.move(x, y);
+			await page.waitForTimeout(500);
+			const card = page.locator(".face-card").first();
+			must(await card.isVisible(), "no card on hover");
+			await page.mouse.down();
+			await page.mouse.move(x + 60, y + 60, { steps: 6 });
+			await page.mouse.move(x + 160, y + 120, { steps: 4 });
+			await page.mouse.up();
+			await page.waitForTimeout(900);
+			const after = await faces.first().boundingBox();
+			const moved = Math.round(
+				Math.hypot(after.x - before.x, after.y - before.y)
+			);
+			must(moved > 60, `it moved ${moved}px`);
+			return `${deals.size} deals in 5 visits, thrown ${moved}px`;
+		},
+	],
 	...["/", "/work"].map((path) => [
 		`the tab index never covers a role's name, ${path}`,
 		path,
