@@ -10,12 +10,15 @@ export function StripArea({
 	className,
 	label,
 	note,
+	side,
 	...rest
 }: Omit<ComponentProps<"section">, "children"> & {
 	area: Area;
 	children: ReactNode;
 	label: string;
 	note?: ReactNode;
+	/** anything else the margin holds under the note, such as faces */
+	side?: ReactNode;
 }) {
 	return (
 		<section
@@ -26,6 +29,7 @@ export function StripArea({
 				<div className="area-side-in">
 					<span className="mark">{label}</span>
 					{note ? <p className="note">{note}</p> : null}
+					{side}
 				</div>
 			</div>
 			<div className="area-body">{children}</div>

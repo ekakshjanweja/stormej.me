@@ -348,7 +348,7 @@ dialog.film:not([open]) {
    the year's days under the line */
 .s-github {
 	padding-top: var(--space-md);
-	margin: 0;
+	margin: var(--space-xl) 0 0;
 	border-top: 1px solid var(--rule);
 }
 
@@ -459,6 +459,12 @@ dialog.film:not([open]) {
 }
 
 /* ─── about ──────────────────────────────────────────────── */
+
+/* stacked, the faces sit in a row in the margin, under the mark and its
+   line, so they never cover the words (reading.css lays them out) */
+.area-side .faces {
+	margin-top: var(--space-sm);
+}
 
 .s-slogan {
 	max-width: 18ch;
@@ -754,6 +760,14 @@ dialog.film:not([open]) {
 }
 
 @media (max-width: 900px) {
+	/* the margin runs as one line over the body here, so the faces take a
+	   line of their own under it, and their cards open from the gutter */
+	.area-side .faces {
+		grid-row: 2;
+		grid-column: 1 / span 2;
+		margin-top: 0;
+	}
+
 	.s-hero-figure {
 		justify-self: start;
 	}
@@ -966,7 +980,12 @@ dialog.film:not([open]) {
 		width: 15rem;
 	}
 
-	/* the slogan and the faces, with the year on github beside them */
+	/* the margin is as wide as the faces scatter in it */
+	.sw-track > .s-contact {
+		grid-template-columns: 12.5rem auto;
+	}
+
+	/* the slogan, with the year on github beside it */
 	.sw-track .s-contact .area-body {
 		display: grid;
 		grid-template-rows: auto 1fr;
@@ -979,10 +998,6 @@ dialog.film:not([open]) {
 		grid-column: 2;
 		align-self: start;
 		margin-top: 0;
-	}
-
-	.sw-track .s-contact .faces {
-		--size: min(15rem, 28vh);
 	}
 
 	.sw-track .s-contact .statement {
@@ -1109,9 +1124,5 @@ dialog.film:not([open]) {
 
 	.sw-track .s-paper .pub-title {
 		margin-top: var(--space-lg);
-	}
-
-	.sw-track .s-contact .faces {
-		--size: min(12rem, 22vh);
 	}
 }

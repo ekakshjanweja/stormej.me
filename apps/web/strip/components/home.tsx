@@ -35,20 +35,23 @@ import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
 import { BlogPanel, PaperPanel, type StripWriting } from "./writing";
 
-/* about's faces: three, under its slogan, in every layout. reached
+/* about's faces: three, scattered under its tag, in every layout. reached
    for, each opens a card of what the about page said */
 const END_FACES: FacePhoto[] = [
 	{ ...PORTRAITS.elevator, card: INTRO_CARD },
 	{ ...PORTRAITS.shimla, card: PRACTICE_CARD },
 	{ ...PORTRAITS.rooftop, card: STACK_CARD },
 ];
-/* the faces stand in a loose row under the slogan (reading.css): three
-   spots a little out of line, and each visit deals the photos to them in
-   a different order */
+/* the faces scatter in a patch under the about tag (reading.css): six
+   spots on a loose three by two grid, never close enough to overlap, and
+   each visit deals three of them with their size and tilt */
 const END_SPOTS: Spot[] = [
-	{ left: "0%", tilt: -5, top: "12%" },
-	{ left: "31%", tilt: 4, top: "0%" },
-	{ left: "62%", tilt: -3, top: "16%" },
+	{ left: "0rem", size: 3.75, tilt: -7, top: "0.4rem" },
+	{ left: "4.4rem", size: 3.5, tilt: 6, top: "0rem" },
+	{ left: "8.6rem", size: 3.6, tilt: -4, top: "0.8rem" },
+	{ left: "0.6rem", size: 3.5, tilt: 5, top: "4.9rem" },
+	{ left: "4.8rem", size: 3.75, tilt: -5, top: "4.3rem" },
+	{ left: "8.9rem", size: 3.4, tilt: 8, top: "5.1rem" },
 ];
 
 /* what i do: four words, each in a tab colour when it's reached for, and
@@ -344,11 +347,17 @@ export function Home({
 					className="s-contact"
 					label="about"
 					note="product, mobile and ai"
+					side={
+						<Faces
+							className="faces-home"
+							photos={END_FACES}
+							spots={END_SPOTS}
+						/>
+					}
 				>
 					<h2 className="statement s-slogan" id="contact-title">
 						turning messy ideas into fast, polished software
 					</h2>
-					<Faces photos={END_FACES} spots={END_SPOTS} />
 					<GithubActivity github={github} />
 				</StripArea>
 
