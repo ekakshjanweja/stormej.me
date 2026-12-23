@@ -118,7 +118,9 @@ export function ProjectIndex({ items }: { items: ProjectListItem[] }) {
 							{project.subtitle ?? project.description}
 						</span>
 						<span className="label">
-							{[project.kind, project.year].filter(Boolean).join(", ")}
+							{[project.kind, project.year ?? "earlier"]
+								.filter(Boolean)
+								.join(", ")}
 						</span>
 					</Link>
 				</li>
