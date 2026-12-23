@@ -3605,6 +3605,12 @@ a.outcome:focus-visible .ln {
 	}
 
 	/* a heading over other headings has no words of its own: it stands clear */
+	/* the framework sets a heading as a centred row: stretched to its text, the
+	   words would sink to the middle of it */
+	.case-story.prose-hl :is(h2, h3) {
+		align-items: flex-start;
+	}
+
 	.case-story.prose-hl > h2 {
 		margin-top: var(--space-2xl);
 	}
