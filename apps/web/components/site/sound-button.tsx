@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { feedback } from "@/lib/feedback";
-import { readSoundOn, SOUND_EVENT, SOUND_KEY, saveSoundOn } from "@/lib/sound";
+import {
+	playSound,
+	readSoundOn,
+	SOUND_EVENT,
+	SOUND_KEY,
+	saveSoundOn,
+} from "@/lib/sound";
 
 /** the site's one sound switch, off until a visitor turns it on. it reads
     and writes the same setting as strip's sfx switch, and follows it when
@@ -28,10 +34,13 @@ export function SoundButton() {
 
 	const toggle = useCallback(() => {
 		const next = !on;
+		/* it says what it did either way: two notes down on the way out, two
+		   up on the way in, and a tick on a device with haptics */
+		if (!next) {
+			playSound("off");
+		}
 		saveSoundOn(next);
 		setOn(next);
-		/* turned on, it answers with a sound, so the switch says what it did;
-		   either way a device with haptics ticks */
 		feedback("switch");
 	}, [on]);
 

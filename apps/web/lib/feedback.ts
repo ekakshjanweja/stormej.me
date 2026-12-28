@@ -36,7 +36,7 @@ const SOUNDS: Partial<Record<Action, Sound>> = {
 	dark: "dark",
 	jump: "jump",
 	light: "light",
-	switch: "tab",
+	switch: "on",
 	tab: "tab",
 };
 

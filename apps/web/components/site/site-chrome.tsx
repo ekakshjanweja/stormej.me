@@ -1,7 +1,7 @@
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
 import { Colophon } from "@/components/site/colophon";
 import { DrawOn } from "@/components/site/draw-on";
-import { HoverSound } from "@/components/site/hover-sound";
+import { InterfaceSound } from "@/components/site/interface-sound";
 import { PressFeedback } from "@/components/site/press-feedback";
 import { SiteHeader } from "@/components/site/site-header";
 import { RealtimeProvider } from "@/lib/providers/realtime-provider";
@@ -27,7 +27,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 						{/* every route's strokes draw on as they arrive */}
 						<DrawOn />
 						<PressFeedback />
-						<HoverSound />
+						<InterfaceSound />
 					</div>
 				</RealtimeProvider>
 			</RootProvider>

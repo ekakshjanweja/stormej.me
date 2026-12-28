@@ -10,6 +10,9 @@ import {
 	type ThemeSwitch,
 } from "@/lib/sound";
 
+/** between the notes of a sound that has several */
+const STEP_MS = 140;
+
 const CANDIDATES: { id: ThemeSwitch; what: string }[] = [
 	{ id: "lamp", what: "a lamp's switch: a dry click, then a low thump" },
 	{ id: "page", what: "a page laid down: a soft hush with a low body" },
@@ -36,11 +39,18 @@ export function SoundBoard() {
 	const [ticked, setTicked] = useState<string | null>(null);
 	/* each button names what it plays in data-*, so one handler serves all */
 	const play = useCallback((event: MouseEvent<HTMLButtonElement>) => {
-		const { candidate, sound } = event.currentTarget.dataset;
-		playSound(sound as Sound, {
-			audition: true,
-			candidate: candidate as ThemeSwitch | undefined,
-		});
+		const { candidate, sound, steps } = event.currentTarget.dataset;
+		for (let step = 0; step < Number(steps ?? 1); step += 1) {
+			window.setTimeout(
+				() =>
+					playSound(sound as Sound, {
+						audition: true,
+						candidate: candidate as ThemeSwitch | undefined,
+						step,
+					}),
+				step * STEP_MS
+			);
+		}
 	}, []);
 	const tick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
 		const action = event.currentTarget.dataset.action as Action;
@@ -58,7 +68,9 @@ export function SoundBoard() {
 						<li key={item.sound}>
 							<button
 								className="btn btn-line btn-sm"
+								data-silent=""
 								data-sound={item.sound}
+								data-steps={item.steps}
 								onClick={play}
 								type="button"
 							>
@@ -82,6 +94,7 @@ export function SoundBoard() {
 								<button
 									className="btn btn-line btn-sm"
 									data-candidate={candidate.id}
+									data-silent=""
 									data-sound="dark"
 									onClick={play}
 									type="button"
@@ -91,6 +104,7 @@ export function SoundBoard() {
 								<button
 									className="btn btn-line btn-sm"
 									data-candidate={candidate.id}
+									data-silent=""
 									data-sound="light"
 									onClick={play}
 									type="button"

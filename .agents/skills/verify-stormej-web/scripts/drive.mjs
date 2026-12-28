@@ -88,6 +88,56 @@ function must(value, message) {
 	}
 }
 
+/** in the page, before its scripts: every voice the site starts, by the
+    pitch it starts on (noise is "noise"), and every audio context made */
+function recordVoices() {
+	window.voices = [];
+	window.contexts = 0;
+	const Context = window.AudioContext;
+	window.AudioContext = class extends Context {
+		constructor(options) {
+			super(options);
+			window.contexts += 1;
+		}
+	};
+	const ramp = AudioParam.prototype.setValueAtTime;
+	AudioParam.prototype.setValueAtTime = function set(value, at) {
+		this.first ??= value;
+		return ramp.call(this, value, at);
+	};
+	const { start: startTone } = OscillatorNode.prototype;
+	OscillatorNode.prototype.start = function start(...at) {
+		window.voices.push(Math.round(this.frequency.first));
+		return startTone.apply(this, at);
+	};
+	const { start: startNoise } = AudioBufferSourceNode.prototype;
+	AudioBufferSourceNode.prototype.start = function start(...at) {
+		window.voices.push("noise");
+		return startNoise.apply(this, at);
+	};
+}
+
+/** the voices one action starts, as a string */
+async function heard(page, act) {
+	await page.waitForTimeout(150);
+	await page.evaluate(() => {
+		window.voices = [];
+	});
+	await act();
+	await page.waitForTimeout(150);
+	return page.evaluate(() => window.voices.join(" "));
+}
+
+/** a page with its voices recorded; the pointer starts on nothing */
+async function listening(page, path = "/") {
+	await page.addInitScript(recordVoices);
+	await page.goto(ORIGIN + path);
+	await page
+		.waitForLoadState("networkidle", { timeout: 2500 })
+		.catch(() => undefined);
+	await page.mouse.move(2, 500);
+}
+
 const isDark = (page) =>
 	page.evaluate(() => document.documentElement.classList.contains("dark"));
 
@@ -345,6 +395,145 @@ const checks = [
 			return `${before} -> ${after}`.replaceAll("\n", " ");
 		},
 	]),
+	[
+		"the standard layout answers presses and pointing with sound, once each",
+		"/",
+		{ reducedMotion: "reduce" },
+		async (page) => {
+			await listening(page);
+			const sound = page.locator('button[aria-label="sound"]');
+			const on = await heard(page, () => sound.click());
+			must(on === "523 1047 784 1568", `turning it on: ${on}`);
+
+			const notes = [];
+			for (const tab of await page.locator(".navlinks a").all()) {
+				notes.push(await heard(page, () => tab.hover()));
+			}
+			must(
+				notes.length === 5 && !notes.includes("") && new Set(notes).size === 5,
+				`the tabs: ${notes.join(", ")}`
+			);
+
+			const theme = await heard(page, () => page.keyboard.press("t"));
+			must(theme.split(" ").length === 3, `the theme key: ${theme}`);
+			await page.locator(".theme-btn").hover();
+			const button = await heard(page, () =>
+				page.locator(".theme-btn").click()
+			);
+			must(button.split(" ").length === 3, `the theme button: ${button}`);
+
+			await page.locator(".search-btn").hover();
+			const said = {
+				open: await heard(page, () => page.locator(".search-btn").click()),
+				type: await heard(page, () => page.keyboard.type("u")),
+			};
+			await page.waitForTimeout(900);
+			said.move = await heard(page, () => page.keyboard.press("ArrowDown"));
+			said.close = await heard(page, () => page.keyboard.press("Escape"));
+			said.keys = await heard(page, () => page.keyboard.press("?"));
+			said.keysClose = await heard(page, () => page.keyboard.press("Escape"));
+			const older = page
+				.locator('.year-pick button[aria-label^="show"]')
+				.first();
+			await older.hover();
+			said.older = await heard(page, () => older.click());
+			said.row = await heard(page, () =>
+				page.locator(".roll-row").first().hover()
+			);
+			said.go = await heard(page, () =>
+				page.locator(".roll-row").first().click()
+			);
+			const expected = {
+				close: "noise 400",
+				go: "noise noise 240",
+				keys: "noise 270",
+				keysClose: "noise 400",
+				move: "noise",
+				older: "587 440",
+				open: "noise 270",
+				row: "noise 330",
+				type: "noise 190",
+			};
+			for (const [name, voices] of Object.entries(expected)) {
+				must(
+					said[name] === voices,
+					`${name}: "${said[name]}", not "${voices}"`
+				);
+			}
+			await page.mouse.move(2, 500);
+			await sound.hover();
+			const off = await heard(page, () => sound.click());
+			must(off === "784 1568 523 1047", `turning it off: ${off}`);
+			const after = await heard(page, () => page.keyboard.press("t"));
+			must(after === "", `still sounding once off: ${after}`);
+			return `${Object.keys(expected).length + 5} actions, ${notes.length} notes`;
+		},
+	],
+	[
+		"with sound off the standard layout makes no audio at all",
+		"/",
+		{ reducedMotion: "reduce" },
+		async (page) => {
+			await listening(page);
+			await page.locator(".navlinks a").first().hover();
+			await page.keyboard.press("t");
+			await page.locator(".search-btn").click();
+			await page.keyboard.type("u");
+			await page.keyboard.press("Escape");
+			await page.locator(".roll-row").first().click();
+			await page.waitForTimeout(400);
+			const made = await page.evaluate(() => [
+				window.contexts,
+				window.voices.length,
+			]);
+			must(made.join() === "0,0", `contexts and voices: ${made.join()}`);
+			return "no context, no voice";
+		},
+	],
+	[
+		"scrolling under a still pointer makes no sound",
+		"/",
+		{},
+		async (page) => {
+			await listening(page);
+			await page.click('button[aria-label="sound"]');
+			await page.mouse.move(500, 450);
+			const passed = await heard(page, async () => {
+				for (let step = 0; step < 16; step += 1) {
+					await page.mouse.wheel(0, 120);
+					await page.waitForTimeout(100);
+				}
+			});
+			const over = await page.evaluate(() => window.scrollY);
+			must(over > 1000, `only scrolled to ${over}`);
+			must(passed === "", `scrolling said: ${passed}`);
+			const moved = await heard(page, () =>
+				page.locator(".post-line").first().hover()
+			);
+			must(moved !== "", "a real move after it says nothing");
+			return `${over}px in silence`;
+		},
+	],
+	[
+		"a busier day on the github graph sounds, and higher",
+		"/",
+		{},
+		async (page) => {
+			await listening(page);
+			await page.click('button[aria-label="sound"]');
+			const graph = page.locator(".year-long");
+			await graph.scrollIntoViewIfNeeded();
+			const said = [];
+			for (const level of [1, 4]) {
+				await page.mouse.move(2, 500);
+				said.push(
+					await heard(page, () => graph.locator(`.yt-${level}`).last().hover())
+				);
+			}
+			must(said[0] && said[1] && said[0] !== said[1], said.join(", "));
+			return said.join(", ");
+		},
+	],
 	[
 		"snake plays",
 		"/work",

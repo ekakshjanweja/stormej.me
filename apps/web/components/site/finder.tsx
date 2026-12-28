@@ -19,6 +19,7 @@ import { askClaude, resume } from "@/lib/constants/links";
 import { feedback } from "@/lib/feedback";
 import type { SearchGroup } from "@/lib/search";
 import { EDITABLE, SHORTCUT_PATHS } from "@/lib/shortcuts";
+import { playSound } from "@/lib/sound";
 import { TROVE_ENABLED } from "@/lib/trove-config";
 
 /** what /api/search answers with (fumadocs' SortedResult) */
@@ -349,10 +350,18 @@ export function Finder() {
 		dialog.showModal();
 		inputRef.current?.focus();
 		inputRef.current?.select();
+		playSound("open");
 		track("search_opened", { source });
 	}, []);
 
-	const close = useCallback(() => dialogRef.current?.close(), []);
+	const close = useCallback(() => {
+		if (dialogRef.current?.open) {
+			playSound("close");
+			dialogRef.current.close();
+		}
+	}, []);
+	// esc closes the dialog without going through close()
+	const onCancel = useCallback(() => playSound("close"), []);
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
@@ -450,17 +459,17 @@ export function Finder() {
 				url: event.currentTarget.dataset.url,
 			});
 			feedback("jump");
-			close();
+			dialogRef.current?.close();
 		},
-		[close, typed.length]
+		[typed.length]
 	);
 
 	const onOpen = useCallback(() => open("button"), [open]);
 
-	const onType = useCallback(
-		(event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value),
-		[]
-	);
+	const onType = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+		playSound("key");
+		setQuery(event.target.value);
+	}, []);
 
 	// the row under the pointer is the active one, as the arrows would make it
 	const onPoint = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
@@ -482,6 +491,7 @@ export function Finder() {
 			if (event.key === "ArrowDown" || event.key === "ArrowUp") {
 				event.preventDefault();
 				const step = event.key === "ArrowDown" ? 1 : -1;
+				playSound("pick");
 				setActive((current) => (current + step + count) % count);
 				return;
 			}
@@ -538,6 +548,7 @@ export function Finder() {
 				aria-label="search the site"
 				className="finder"
 				data-loading={status === "loading" ? "" : undefined}
+				onCancel={onCancel}
 				onClick={onBackdrop}
 				ref={dialogRef}
 			>
