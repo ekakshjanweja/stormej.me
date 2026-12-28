@@ -82,9 +82,6 @@ export function PaperPanel({ paper }: { paper: PublicationListItem | null }) {
 						{paper.huggingface?.[0]?.label ?? "the"} dataset
 					</PageLink>
 				) : null}
-				<PageLink className="ln" href={page} label="publication">
-					the paper, in short
-				</PageLink>
 			</p>
 		</StripArea>
 	);

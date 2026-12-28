@@ -90,9 +90,6 @@ function PaperPoster({ paper }: { paper: PublicationListItem }) {
 								{paper.huggingface?.[0]?.label ?? "the"} dataset
 							</a>
 						) : null}
-						<Link className="ln" href={page}>
-							the paper, in short
-						</Link>
 					</p>
 				</div>
 			</div>

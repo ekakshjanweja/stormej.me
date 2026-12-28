@@ -7,7 +7,6 @@ import { Link } from "@/components/site/link";
 import { Plate } from "@/components/site/plate";
 import { PostEnds } from "@/components/site/post-layout";
 import { mailTo, resume } from "@/lib/constants/links";
-import { ELSEWHERE } from "@/lib/elsewhere";
 import { pageHead } from "@/lib/head";
 import { PORTRAITS, type Portrait } from "@/lib/strip/profile";
 import { TROVE_ENABLED } from "@/lib/trove-config";
@@ -104,16 +103,9 @@ function AboutPage() {
 							</dd>
 						</div>
 						<div>
-							<dt>elsewhere</dt>
+							<dt>resume</dt>
 							<dd>
-								<span className="fact-links">
-									{ELSEWHERE.map((place) => (
-										<Ext href={place.href} key={place.label}>
-											{place.label}
-										</Ext>
-									))}
-									<Ext href={resume}>resume</Ext>
-								</span>
+								<Int href={resume}>read it</Int>
 							</dd>
 						</div>
 					</dl>
@@ -200,11 +192,6 @@ function AboutPage() {
 						href: mailTo,
 						kicker: "the fastest way to reach me",
 						title: "jekaksh@gmail.com",
-					},
-					{
-						href: "/",
-						kicker: "the rest of the site",
-						title: "the front page",
 					},
 				]}
 			/>

@@ -114,10 +114,13 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 			className="wrap home-section a-work"
 			id="work"
 		>
-			<header className="home-lead">
+			<header className="shelf-head home-lead">
 				<h2 className="page-title" id="work-h">
 					<span className="hl">where i've worked</span>
 				</h2>
+				<Link className="ln" href="/work">
+					all {work.count} roles
+				</Link>
 			</header>
 			<Shipped rows={work.rows} />
 			{work.rows.length === 0 ? (
@@ -143,11 +146,6 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 					))}
 				</ol>
 			)}
-			<p className="roll-more">
-				<Link className="ln" href="/work">
-					all {work.count} roles
-				</Link>
-			</p>
 		</section>
 	);
 }

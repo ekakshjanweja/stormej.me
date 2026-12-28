@@ -13,18 +13,16 @@ const PHONE = 1170 / 2532;
 /* the work index: the role that's running now as a spread, then every role
    as a bar on one axis of years, each placed by its own dates */
 
-/** the role held now, large: what it is on the left of a mat, its app's two screens running off the mat's foot on the right */
+/** the role held now, large: what it's about on the left of a mat, its app's
+    two screens running off the mat's foot on the right. its title and dates
+    are in the list right under it */
 function CurrentRole({ item }: { item: WorkListItem }) {
 	return (
 		<Link className="now-role" href={item.url}>
 			<div className="now-role-text">
-				<p className="now-role-when">
-					{workYears(item.startDate, item.endDate)}
-				</p>
 				<h2 className="now-role-name">
 					<span className="hl">{shortWorkName(item.title)}</span>
 				</h2>
-				<p className="now-role-role">{item.role}</p>
 				<p className="now-role-desc">{WORK_LINES[item.slug]}</p>
 				<p className="now-role-go">
 					the case study{" "}

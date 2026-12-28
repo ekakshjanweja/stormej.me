@@ -488,12 +488,8 @@ dialog.film:not([open]) {
    and no taller: a short window needs the room for the buttons */
 @media (min-width: 1200px) {
 	.s-outro .actions {
-		margin-bottom: clamp(
-			0px,
-			100dvh -
-			780px,
-			calc(var(--space-3xl) + var(--space-lg))
-		);
+		/* 780px is the header, this panel and the foot under it */
+		margin-bottom: clamp(0px, calc(100dvh - 780px), 18.75rem);
 	}
 }
 

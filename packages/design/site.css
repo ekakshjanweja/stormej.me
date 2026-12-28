@@ -4171,12 +4171,6 @@ a.outcome:focus-visible .ln {
 	padding-block: var(--space-3xl);
 }
 
-.now-role-when {
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--ink-2);
-}
-
 .now-role-name {
 	margin: 0;
 	font-family: var(--font-display);
@@ -4184,12 +4178,6 @@ a.outcome:focus-visible .ln {
 	font-weight: 400;
 	line-height: 1;
 	letter-spacing: -0.03em;
-}
-
-.now-role-role {
-	font-family: var(--font-display);
-	font-size: var(--text-h3);
-	line-height: 1.2;
 }
 
 .now-role-desc {
@@ -4748,15 +4736,6 @@ a.outcome:focus-visible .ln {
 }
 
 /* the work opens on its line, as large as a page's own title */
-.home-lead {
-	margin-bottom: var(--space-2xl);
-}
-
-.roll-more {
-	margin: var(--space-lg) 0 0;
-	font-size: var(--text-small);
-}
-
 /* the projects are a shelf: one line, then the three */
 .shelf-head {
 	display: flex;
@@ -4781,6 +4760,15 @@ a.outcome:focus-visible .ln {
 
 .home-shelf.home-section {
 	padding-block: var(--space-2xl);
+}
+
+/* the first of them, with a large title */
+.home-lead {
+	margin-bottom: var(--space-2xl);
+}
+
+.home-lead .page-title {
+	margin: 0;
 }
 
 /* the apps on one mat, a pair a team, all cut by its foot */

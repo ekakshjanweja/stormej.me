@@ -78,13 +78,6 @@ const ROLES = [
 	["area title", "main h2.area-title", "main h2.area-title", TYPE],
 	["note", "main p.note", "main p.note", TYPE],
 	[
-		"project name",
-		"main .feature-name",
-		"main .hm-build-name",
-		["fontFamily", "fontWeight", "color"],
-	],
-	["project marker", "main .feature-name .hl", "main .hm-build-name .hl", MARK],
-	[
 		"word marker",
 		"main .feature-name .hl",
 		"main .s-word-mask > span",

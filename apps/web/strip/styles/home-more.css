@@ -144,13 +144,6 @@
 	transition: opacity 300ms var(--ease-out);
 }
 
-.hm-build-name {
-	font-family: var(--font-serif);
-	/* the lead project's name, as the classic home sets it (.feature-lead) */
-	font-size: var(--text-h2);
-	line-height: 1.2;
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 	button.hm-feature-frame:hover {
 		box-shadow: 0 22px 44px -24px

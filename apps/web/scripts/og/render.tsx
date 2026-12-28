@@ -14,35 +14,24 @@ import { SITE_TAGLINE } from "../../lib/schema";
 
 export type OgKind = "home" | "blog" | "projects" | "gear" | "work" | "trove";
 
-const PAPER = "#f8f5f1";
-const INK = "#1c1712";
-const INK_2 = "#4f4943";
-const RULE = "#ddd8d2";
+const PAPER = "#fbfaf7";
+const INK = "#191816";
+const INK_2 = "#4e4c46";
+const RULE = "#e6e3dc";
 
-const INKS: Record<OgKind, string> = {
-	blog: "#feb6d1",
-	gear: "#dcd7cf",
-	home: "#c5f07d",
-	projects: "#87d4fc",
-	trove: "#ffba72",
-	work: "#f8dd53",
+const INKS: Record<Exclude<OgKind, "home">, string> = {
+	blog: "#d2f470",
+	gear: "#c2bfb8",
+	projects: "#dcb8f2",
+	trove: "#f6d53c",
+	work: "#9bd3ff",
 };
 
-/* the seven inks in reading order, for the home card's thumb index */
-const ALL_INKS = [
-	"#f8dd53",
-	"#87d4fc",
-	"#feb6d1",
-	"#cfbbf7",
-	"#ffba72",
-	"#90e9cd",
-	"#c5f07d",
-];
-
-const LABEL: Record<OgKind, string> = {
+/** the home card has none: the wordmark over it already says whose site it is */
+const LABEL: Record<OgKind, string | null> = {
 	blog: "blog",
 	gear: "gear",
-	home: "stormej.me",
+	home: null,
 	projects: "projects",
 	trove: "trove",
 	work: "work",
@@ -168,28 +157,30 @@ export async function renderOg(
 			</div>
 
 			<div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-				<div style={{ display: "flex" }}>
-					<span
-						style={{
-							backgroundColor: INKS[kind],
-							borderRadius: "4px 10px 6px 12px",
-							display: "flex",
-							fontSize: 26,
-							padding: "4px 14px",
-							transform: "rotate(-1.1deg) skewX(-7deg)",
-						}}
-					>
-						{/* the stroke is skewed like a marker swipe; the type stays upright */}
+				{kind === "home" ? null : (
+					<div style={{ display: "flex" }}>
 						<span
 							style={{
+								backgroundColor: INKS[kind],
+								borderRadius: "4px 10px 6px 12px",
 								display: "flex",
-								transform: "skewX(7deg) rotate(1.1deg)",
+								fontSize: 26,
+								padding: "4px 14px",
+								transform: "rotate(-1.1deg) skewX(-7deg)",
 							}}
 						>
-							{label}
+							{/* the stroke is skewed like a marker swipe; the type stays upright */}
+							<span
+								style={{
+									display: "flex",
+									transform: "skewX(7deg) rotate(1.1deg)",
+								}}
+							>
+								{label}
+							</span>
 						</span>
-					</span>
-				</div>
+					</div>
+				)}
 				<div
 					style={{
 						display: "flex",
@@ -216,30 +207,6 @@ export async function renderOg(
 						{line}
 					</div>
 				) : null}
-			</div>
-
-			{/* the thumb index of the site, on the card's right edge */}
-			<div
-				style={{
-					display: "flex",
-					flexDirection: "column",
-					gap: 8,
-					position: "absolute",
-					right: 0,
-					top: 170,
-				}}
-			>
-				{ALL_INKS.map((ink) => (
-					<div
-						key={ink}
-						style={{
-							backgroundColor: ink,
-							borderRadius: "6px 0 0 6px",
-							height: 36,
-							width: ink === INKS[kind] ? 44 : 16,
-						}}
-					/>
-				))}
 			</div>
 		</div>,
 		{

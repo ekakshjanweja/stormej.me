@@ -297,9 +297,6 @@ export function Paper({
 							{paper.huggingface?.[0]?.label ?? "the"} dataset
 						</a>
 					) : null}
-					<Link className="ln" href={`/publications/${paper.slug}`}>
-						the paper, in short
-					</Link>
 				</p>
 			</div>
 		</div>
