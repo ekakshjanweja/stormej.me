@@ -151,14 +151,6 @@
 	line-height: 1.2;
 }
 
-.hm-build-meta {
-	max-width: 34ch;
-	/* a project's line, as the classic home sets it (.feature-line) */
-	font-size: var(--text-small);
-	line-height: 1.5;
-	color: var(--ink-soft);
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 	button.hm-feature-frame:hover {
 		box-shadow: 0 22px 44px -24px

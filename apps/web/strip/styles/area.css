@@ -484,10 +484,16 @@ dialog.film:not([open]) {
 	margin-top: 0;
 }
 
-/* sideways, tall enough that at the foot the panel before it is out of view */
+/* sideways, tall enough that at the foot the panel before it is out of view,
+   and no taller: a short window needs the room for the buttons */
 @media (min-width: 1200px) {
 	.s-outro .actions {
-		margin-bottom: calc(var(--space-3xl) + var(--space-lg));
+		margin-bottom: clamp(
+			0px,
+			100dvh -
+			780px,
+			calc(var(--space-3xl) + var(--space-lg))
+		);
 	}
 }
 

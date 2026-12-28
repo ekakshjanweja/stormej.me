@@ -294,15 +294,14 @@ export function FeatureFilm({ project }: { project: Project }) {
 	);
 }
 
-/** what sits under a project's frame: its name, a line about it, when and
-    with what, and the way to its own page */
+/** what sits under a project's frame: its name, when and with what, and the
+    way to its own page. the line about it is in the list it's picked from */
 export function FeatureCaption({ project }: { project: Project }) {
 	return (
 		<>
 			<p className="hm-build-name">
 				<span className="hl">{project.title}</span>
 			</p>
-			<p className="hm-build-meta">{project.summary}</p>
 			<p className="hm-build-stack">
 				{[String(project.year), ...project.stack].join(" · ")}
 			</p>
