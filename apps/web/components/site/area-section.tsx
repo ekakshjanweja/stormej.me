@@ -15,7 +15,7 @@ export function AreaSection({
 }: {
 	area: Area;
 	children: ReactNode;
-	/** the anchor the contents and the thumb index jump to */
+	/** the section's anchor */
 	id?: string;
 	label: string;
 	note?: ReactNode;
@@ -32,7 +32,6 @@ export function AreaSection({
 			aria-label={title ? undefined : label}
 			aria-labelledby={title ? headingId : undefined}
 			className={className}
-			data-area={id ? "" : undefined}
 			id={id}
 		>
 			<div className="area-side draw">

@@ -6,6 +6,7 @@ import { playSfx } from "@/lib/strip/sfx";
 import { Draggable, gsap, reducedMotion } from "../lib/gsap";
 import { FINE_POINTER } from "../lib/movable";
 import { playingFlags } from "../lib/playing";
+import { PageLink } from "./page-link";
 import { ProgressiveImage } from "./progressive-image";
 import { ReelPlayer, type ReelPlayerHandle } from "./reel-player";
 
@@ -263,6 +264,9 @@ export function HeroReel() {
 						<span className="hr-hint-mouse">click for sound</span>
 						<span className="hr-hint-touch">tap for sound</span>
 					</span>
+					<PageLink className="ln a-watch" href="/watch" label="watch">
+						all videos
+					</PageLink>
 				</div>
 			</div>
 			<ReelPlayer reels={PLAYABLE_REELS} ref={playerRef} />

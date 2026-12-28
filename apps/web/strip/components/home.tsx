@@ -47,16 +47,16 @@ const END_SPOTS: Spot[] = [
 ];
 
 /* what i do: four words, each in a tab colour when it's reached for, and
-   the things on the site that show it */
+   the things on the site that show it, none of them twice */
 const SKILLS = [
 	{
 		area: "work",
 		shown: ["bullzeye", "fpv-labs", "digital-domi"],
 		word: "mobile",
 	},
-	{ area: "projects", shown: ["umber", "aarthiqai"], word: "ai" },
-	{ area: "trove", shown: ["burrow", "umber"], word: "native" },
-	{ area: "blog", shown: ["umber", "aarthiqai"], word: "full stack" },
+	{ area: "projects", shown: ["aarthiqai"], word: "ai" },
+	{ area: "trove", shown: ["burrow"], word: "native" },
+	{ area: "blog", shown: ["umber"], word: "full stack" },
 ] as const;
 
 /** the name and page of a role or a project, and the tab it lives under */

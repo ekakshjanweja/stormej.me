@@ -1,5 +1,6 @@
 import { AREAS } from "@stormej/design/areas";
 import { HOME, LINKS, PERSON, SITE } from "@/lib/strip/profile";
+import { Clock } from "./clock";
 import { TintSwitch } from "./tint-switch";
 
 const index = [
@@ -88,6 +89,10 @@ export function StripFooter() {
 				</ul>
 			</div>
 			<div className="colo-note">
+				{/* strip's only clock: its hero has no facts line */}
+				<p>
+					new delhi, <Clock />
+				</p>
 				<button className="keys-open" popoverTarget={KEYS_ID} type="button">
 					keyboard shortcuts
 				</button>

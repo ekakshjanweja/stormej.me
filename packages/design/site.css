@@ -587,6 +587,10 @@ kbd,
 	align-content: start;
 }
 
+.colo-note p {
+	margin: 0;
+}
+
 .colo-h {
 	margin: 0 0 var(--space-sm);
 	font-size: var(--text-small);
@@ -7180,16 +7184,6 @@ a.outcome:focus-visible .ln {
 	to {
 		opacity: 0;
 		transform: scaleX(1);
-	}
-}
-
-@keyframes count-tick {
-	40% {
-		transform: translateY(-2px);
-	}
-
-	to {
-		transform: none;
 	}
 }
 

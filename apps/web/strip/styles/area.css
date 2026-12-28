@@ -508,6 +508,8 @@ dialog.film:not([open]) {
 
 .s-outro .actions {
 	margin-top: 0;
+	/* tall enough that at the foot the panel before it is out of view */
+	margin-bottom: calc(var(--space-3xl) + var(--space-lg));
 }
 
 /* ─── not found ──────────────────────────────────────────── */

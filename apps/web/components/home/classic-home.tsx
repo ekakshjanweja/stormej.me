@@ -160,7 +160,7 @@ function ProjectsArea({ features }: { features: Feature[] }) {
 			className="wrap home-section home-shelf a-projects"
 			id="projects"
 		>
-			<header className="shelf-head draw">
+			<header className="shelf-head">
 				<h2 className="area-title" id="projects-h">
 					<span className="hl">projects</span>
 				</h2>
@@ -181,7 +181,7 @@ function BlogArea({ posts }: { posts: BlogListItem[] }) {
 			className="wrap cols home-section home-blog a-blog"
 			id="blog"
 		>
-			<header className="home-blog-head draw">
+			<header className="home-blog-head">
 				<h2 className="page-title" id="blog-h">
 					<span className="hl">writing</span>
 				</h2>
@@ -210,7 +210,7 @@ function PublicationArea({ paper }: { paper: PublicationListItem | null }) {
 				className="wrap home-section home-paper a-publication"
 				id="publication"
 			>
-				<div className="home-tag draw">
+				<div className="home-tag">
 					<h2 className="area-title" id="publication-h">
 						<span className="hl">publication</span>
 					</h2>

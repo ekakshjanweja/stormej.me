@@ -20,6 +20,8 @@ read that as: the pages and sections should have different compositions, scale, 
 - the tab colours are used as highlighter strokes on short headings and names, and as area tags where a page has no such heading.
 - signature devices: the filled chips of the nav, the marker strokes, the matted project shots, a github year graph with streaks, a snake game at the foot of the page.
 
+for the repetition the owner pointed at, the side tabs, the hero's contents list and the tag over a heading were taken out: the header is the way in, and a heading carries its area's colour. the owner asked for less repetition, not for this particular answer, so it can be judged.
+
 ## what the owner has already decided
 
 these are fixed. they beat any preference of yours: do not ask for them to change and do not mark the site down for them.
@@ -30,7 +32,7 @@ these are fixed. they beat any preference of yours: do not ask for them to chang
 - the home shows exactly three projects (umber, burrow, aarthiq), and shows them small.
 - the blog rows on the home are simple, all the same size, two lines at most.
 - work rows show images when they are pointed at. a still screenshot cannot show that, and a phone has no hover.
-- an area is named once in a view (2026-12-28: "a lot of things are being repeated again and again"). the side tabs, the hero's contents list and the tag over a heading were removed for it: do not ask for them back.
+- nothing is said again and again (2026-12-28: "do you not think a lot of things are being repeated again and again").
 - projects carry no classification labels.
 - there is one github graph, with a year switcher and the current and highest streaks marked by a fire and a trophy emoji. those two emoji are intended.
 - snake is at the foot of every page of the normal layout. there is one search for the whole site. the resume page draws the pdf in the page.

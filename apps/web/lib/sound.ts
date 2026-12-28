@@ -1,6 +1,6 @@
 /* the site's few sounds: paper and pen, made on the spot with web audio
    (no files, nothing licensed). each answers a real action: the theme
-   turning like a page, a shortcut's pen tap, a thumb tab's click, a copy's
+   turning like a page, a shortcut's pen tap, a marker cap's click, a copy's
    stamp. a hover gets the quietest of them, a pencil grazing the paper,
    as strip's hovers do. never on load.
 

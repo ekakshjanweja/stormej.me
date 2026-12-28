@@ -1,8 +1,7 @@
 import gsap from "gsap";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrambleTextPlugin, SplitText);
+gsap.registerPlugin(SplitText);
 
 interface IntroOptions {
 	/** false when the loader lands the hero heading itself */
@@ -11,8 +10,7 @@ interface IntroOptions {
 
 /**
  * The home page arriving once a loader lets go: the masthead drops in, the
- * contents caption unscrambles, the statement and lede rise word by word and
- * the sections below follow. Build it while the loader still covers the page (every from()
+ * statement and lede rise word by word and the sections below follow. Build it while the loader still covers the page (every from()
  * state applies at once, so nothing flashes), then place it on the loader's
  * timeline where the cover lifts. Splits and states undo themselves when the
  * loader's gsap context reverts.
