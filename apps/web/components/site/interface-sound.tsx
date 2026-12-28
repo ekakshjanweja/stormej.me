@@ -159,6 +159,7 @@ export function InterfaceSound() {
 
 		document.addEventListener("pointerover", over, { passive: true });
 		document.addEventListener("pointermove", move, { passive: true });
+		document.addEventListener("pointerdown", move, { passive: true });
 		document.addEventListener("pointerdown", wakeSound, true);
 		document.addEventListener("keydown", wakeSound, true);
 		document.addEventListener("click", read, true);
@@ -167,6 +168,7 @@ export function InterfaceSound() {
 		return () => {
 			document.removeEventListener("pointerover", over);
 			document.removeEventListener("pointermove", move);
+			document.removeEventListener("pointerdown", move);
 			document.removeEventListener("pointerdown", wakeSound, true);
 			document.removeEventListener("keydown", wakeSound, true);
 			document.removeEventListener("click", read, true);

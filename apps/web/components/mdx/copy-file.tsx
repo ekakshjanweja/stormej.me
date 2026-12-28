@@ -77,7 +77,13 @@ export function CopyFile({
 			<div className="copy-file-head">
 				<span className="copy-file-name">{fileName}</span>
 				{lines ? <span className="label">{lines} lines</span> : null}
-				<button className="btn btn-line btn-sm" onClick={runCopy} type="button">
+				{/* silent: the copy itself sounds, once it's done */}
+				<button
+					className="btn btn-line btn-sm"
+					data-silent=""
+					onClick={runCopy}
+					type="button"
+				>
 					{state === "copied" ? (
 						<Check aria-hidden className="size-3.5" />
 					) : (

@@ -515,6 +515,52 @@ const checks = [
 		},
 	],
 	[
+		"scrolling is silent after a click that never moved the pointer",
+		"/",
+		{},
+		async (page) => {
+			await page.mouse.move(500, 450);
+			await page.evaluate(() =>
+				localStorage.setItem("lab:sfx", '{"enabled":true,"volume":1}')
+			);
+			await page.addInitScript(recordVoices);
+			await page.reload();
+			await page.waitForTimeout(1500);
+			await page.mouse.down();
+			await page.mouse.up();
+			const passed = await heard(page, async () => {
+				for (let step = 0; step < 16; step += 1) {
+					await page.mouse.wheel(0, 120);
+					await page.waitForTimeout(100);
+				}
+			});
+			must(passed === "", `scrolling said: ${passed}`);
+			return "in silence";
+		},
+	],
+	[
+		"copying in trove sounds once",
+		"/trove/app-button",
+		{ permissions: ["clipboard-read", "clipboard-write"] },
+		async (page) => {
+			await listening(page, "/trove/app-button");
+			await page.click('button[aria-label="sound"]');
+			const said = [];
+			for (const button of [
+				page.locator(".agent-setup button"),
+				page.locator(".copy-file-head button").first(),
+			]) {
+				await button.hover();
+				said.push(await heard(page, () => button.click()));
+			}
+			must(
+				said.every((voices) => voices === "220 440 noise"),
+				said.join(" | ")
+			);
+			return said.join(" | ");
+		},
+	],
+	[
 		"a busier day on the github graph sounds, and higher",
 		"/",
 		{},

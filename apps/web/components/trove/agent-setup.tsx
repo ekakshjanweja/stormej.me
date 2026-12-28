@@ -51,7 +51,13 @@ export function AgentSetup({ slug, title }: { slug: string; title: string }) {
 
 	return (
 		<div className="agent-setup">
-			<button className="btn btn-solid" onClick={runCopy} type="button">
+			{/* silent: the copy itself sounds, once it's done */}
+			<button
+				className="btn btn-solid"
+				data-silent=""
+				onClick={runCopy}
+				type="button"
+			>
 				{copied ? (
 					<Check aria-hidden className="size-4" />
 				) : (
