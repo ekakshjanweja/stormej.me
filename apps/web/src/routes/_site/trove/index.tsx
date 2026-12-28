@@ -14,11 +14,9 @@ function Trove() {
 	return (
 		<>
 			<header className="wrap trove-head a-trove">
-				<h1 className="page-title trove-title">flutter components</h1>
-				<div className="trove-head-tag draw">
-					<span className="mark">trove</span>
-					<p className="note">copy them, no package to install</p>
-				</div>
+				<h1 className="page-title trove-title">
+					<span className="hl">flutter components</span>
+				</h1>
 				<p className="post-lede">{description}</p>
 			</header>
 			<section aria-label="pieces" className="wrap trove-wall a-trove">

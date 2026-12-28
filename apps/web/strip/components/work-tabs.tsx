@@ -276,11 +276,9 @@ export function WorkTabs() {
 			aria-labelledby="glance-title"
 			className="s-process s-work"
 			data-process=""
-			label="work"
-			note="at a glance"
 		>
 			<h2 className="area-title s-glance-title" id="glance-title">
-				where i've worked
+				<span className="hl">where i've worked</span>
 			</h2>
 			<div className="s-work-grid">
 				<div className="s-glance-col" data-process-index="">

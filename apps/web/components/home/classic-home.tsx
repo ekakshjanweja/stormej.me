@@ -13,7 +13,6 @@ import { TeamMark } from "@/components/site/team-mark";
 import { TrackedLink } from "@/components/site/tracked-link";
 import type { BlogListItem } from "@/lib/blog";
 import { cal, resume } from "@/lib/constants/links";
-import { type ContentsLine, padCount } from "@/lib/home";
 import type { PublicationListItem } from "@/lib/publication";
 import { buildProfilePageSchema, jsonLd } from "@/lib/schema";
 import type { Feature } from "@/lib/showcase";
@@ -22,11 +21,10 @@ import { shortWorkName, workYears } from "@/lib/work-format";
 import { workScreens } from "@/lib/work-screens";
 
 export interface ClassicHomeData {
-	contents: ContentsLine[];
 	features: Feature[];
 	paper: PublicationListItem | null;
 	posts: BlogListItem[];
-	work: { count: number; firstYear: number; rows: WorkListItem[] };
+	work: { count: number; rows: WorkListItem[] };
 	year: YearGraphData | null;
 }
 
@@ -36,13 +34,13 @@ const STATEMENT =
 const LEDE =
 	"i work across product and engineering, turning messy ideas into fast, polished software that people actually use.";
 
-function Hero({ contents }: { contents: ContentsLine[] }) {
+function Hero() {
 	return (
 		<section aria-labelledby="statement" className="wrap cols hero">
+			<h1 className="statement" id="statement">
+				{STATEMENT}
+			</h1>
 			<div className="hero-copy">
-				<h1 className="statement" id="statement">
-					{STATEMENT}
-				</h1>
 				<p className="lede">{LEDE}</p>
 				<div className="actions a-about">
 					<TrackedLink
@@ -62,49 +60,26 @@ function Hero({ contents }: { contents: ContentsLine[] }) {
 						resume
 					</TrackedLink>
 				</div>
-				<dl className="facts">
-					<div>
-						<dt>based in</dt>
-						<dd>new delhi</dd>
-					</div>
-					<div>
-						<dt>local time</dt>
-						<dd>
-							<Clock className="clock" />
-						</dd>
-					</div>
-					<div>
-						<dt>works on</dt>
-						<dd>product / mobile / ai</dd>
-					</div>
-				</dl>
 			</div>
-			<nav aria-labelledby="contents-cap" className="book">
-				<h2 className="book-cap" id="contents-cap">
-					contents
-				</h2>
-				<ol>
-					{contents.map((line) => (
-						<li key={line.area}>
-							<a className={`a-${line.area}`} href={line.href}>
-								<span className="mark">{line.label}</span>
-								<span className="what">{line.what}</span>
-								<span aria-hidden="true" className="leader" />
-								<span className="n">
-									<span className="sr-only">, </span>
-									{padCount(line.count)}
-								</span>
-							</a>
-						</li>
-					))}
-				</ol>
-			</nav>
+			<dl className="facts">
+				<div>
+					<dt>based in</dt>
+					<dd>new delhi</dd>
+				</div>
+				<div>
+					<dt>local time</dt>
+					<dd>
+						<Clock className="clock" />
+					</dd>
+				</div>
+			</dl>
 		</section>
 	);
 }
 
-/** the apps the roll below is about, on one mat cut by its foot: the first
-    pictures of the page. a team with no screens adds none */
+/** the apps the roll below is about, in its order, on one mat cut by its
+    foot. the roll names them, so the mat doesn't. a team with no screens
+    adds none */
 function Shipped({ rows }: { rows: WorkListItem[] }) {
 	const teams = rows.filter((item) => workScreens(item.slug).length > 0);
 	if (teams.length === 0) {
@@ -114,7 +89,6 @@ function Shipped({ rows }: { rows: WorkListItem[] }) {
 		<ul aria-label="screens from these apps" className="shipped">
 			{teams.map((item) => (
 				<li key={item.slug}>
-					<span className="shipped-name">{shortWorkName(item.title)}</span>
 					{workScreens(item.slug).map((screen) => (
 						<Plate aspect={PHONE} key={screen.caption}>
 							<PlateImage
@@ -138,18 +112,11 @@ function WorkArea({ work }: { work: ClassicHomeData["work"] }) {
 		<section
 			aria-labelledby="work-h"
 			className="wrap home-section a-work"
-			data-area=""
 			id="work"
 		>
 			<header className="home-lead">
-				<div className="home-tag draw">
-					<span className="mark">work</span>
-					<p className="note">
-						{work.count} roles, {work.firstYear} to now
-					</p>
-				</div>
 				<h2 className="page-title" id="work-h">
-					where i've worked
+					<span className="hl">where i've worked</span>
 				</h2>
 			</header>
 			<Shipped rows={work.rows} />
@@ -191,7 +158,6 @@ function ProjectsArea({ features }: { features: Feature[] }) {
 		<section
 			aria-labelledby="projects-h"
 			className="wrap home-section home-shelf a-projects"
-			data-area=""
 			id="projects"
 		>
 			<header className="shelf-head draw">
@@ -213,13 +179,11 @@ function BlogArea({ posts }: { posts: BlogListItem[] }) {
 		<section
 			aria-labelledby="blog-h"
 			className="wrap cols home-section home-blog a-blog"
-			data-area=""
 			id="blog"
 		>
 			<header className="home-blog-head draw">
-				<span className="mark">blog</span>
 				<h2 className="page-title" id="blog-h">
-					writing
+					<span className="hl">writing</span>
 				</h2>
 				<p className="note">what broke, and what fixed it</p>
 				<Link className="ln" href="/blog">
@@ -242,18 +206,19 @@ function PublicationArea({ paper }: { paper: PublicationListItem | null }) {
 	return (
 		<div className="band">
 			<section
-				aria-label="publication"
+				aria-labelledby="publication-h"
 				className="wrap home-section home-paper a-publication"
-				data-area=""
 				id="publication"
 			>
 				<div className="home-tag draw">
-					<span className="mark">publication</span>
+					<h2 className="area-title" id="publication-h">
+						<span className="hl">publication</span>
+					</h2>
 					<p className="note">
 						{[paper.venue, paper.year].filter(Boolean).join(", ").toLowerCase()}
 					</p>
 				</div>
-				<Paper paper={paper} />
+				<Paper headingLevel={3} paper={paper} />
 			</section>
 		</div>
 	);
@@ -266,28 +231,28 @@ function AboutArea({ year }: { year: YearGraphData | null }) {
 		<section
 			aria-labelledby="about-h"
 			className="wrap cols home-section home-about a-about"
-			data-area=""
 			id="about"
 		>
-			<div className="home-tag draw">
-				<span className="mark">about</span>
-				<p className="note">new delhi, ist</p>
-			</div>
 			<h2 className="page-title" id="about-h">
-				ekaksh janweja, stormej most places
+				<span className="hl">ekaksh janweja</span>
+				<br />
+				stormej most places
 			</h2>
 			<div className="home-about-text">
 				<p className="about-text">
-					i work across product, mobile and ai: consumer apps, developer tools,
-					and the odd thing that probably doesn't need to exist but was fun to
-					build.
+					mostly mobile and ai: consumer apps, developer tools, and the odd
+					thing that probably doesn't need to exist but was fun to build.
 				</p>
 				<p className="about-text">
 					the{" "}
 					<Link className="ln" href="/about">
 						longer version
 					</Link>{" "}
-					is on its own page.
+					is on its own page, and so are the{" "}
+					<Link className="ln" href="/watch">
+						videos
+					</Link>
+					.
 				</p>
 			</div>
 			<div className="home-about-year">
@@ -305,7 +270,7 @@ export function ClassicHome({ data }: { data: ClassicHomeData }) {
 				dangerouslySetInnerHTML={{ __html: jsonLd(buildProfilePageSchema()) }}
 				type="application/ld+json"
 			/>
-			<Hero contents={data.contents} />
+			<Hero />
 			<WorkArea work={data.work} />
 			<ProjectsArea features={data.features} />
 			<BlogArea posts={data.posts} />

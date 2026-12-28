@@ -730,32 +730,6 @@ dialog.film:not([open]) {
 	border-radius: 34%;
 }
 
-/* ─── the sign-off: the five tabs, drawn across ─────── */
-.s-sign-off {
-	display: flex;
-	gap: var(--space-2xs);
-	margin: var(--space-2xl) 0 var(--space-lg);
-}
-
-/* each stroke can be plucked (home.tsx), and opens its tab */
-.s-sign-off > span {
-	position: relative;
-	display: block;
-	background: var(--c);
-	border-radius: var(--radius-swipe);
-	transform: rotate(-1.1deg) skewX(-7deg);
-}
-
-/* five across a phone: as wide as the words and no wider */
-.s-sign-off a {
-	display: block;
-	padding: var(--space-xs) var(--space-sm);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	line-height: 1.5;
-	color: var(--on-mark);
-}
-
 /* ─── narrower ───────────────────────────────────────────── */
 
 @media (max-width: 1100px) {
@@ -983,17 +957,6 @@ dialog.film:not([open]) {
 		justify-items: start;
 	}
 
-	/* the tabs ride over moving panels here, so they get a gutter of paper
-	   for the words to pass behind */
-	.thumbs::before {
-		position: absolute;
-		inset: -100vh auto -100vh 0;
-		z-index: -1;
-		width: var(--space-lg);
-		content: "";
-		background: var(--paper);
-	}
-
 	/* the job at the left, the teams to pick from at its foot; the app on a
 	   mat that takes the other half, edge to edge */
 	.sw-track > .s-work {
@@ -1153,8 +1116,7 @@ dialog.film:not([open]) {
 	}
 }
 
-/* stacked, strip is a page like any other and the site's thumb index tells
-   where you are; its own vertical progress rule would only be a stray line
+/* stacked, strip is a page like any other: its own vertical progress rule would only be a stray line
    beside the text. sideways, the horizontal progress stays */
 .progress[data-axis="y"] {
 	display: none;

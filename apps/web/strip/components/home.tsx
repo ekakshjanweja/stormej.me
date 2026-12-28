@@ -1,6 +1,6 @@
 "use client";
 
-import { type PointerEvent, useCallback, useRef } from "react";
+import { useCallback, useRef } from "react";
 import type { YearGraphData } from "@/components/home/year-graph";
 import {
 	LINKS,
@@ -10,15 +10,7 @@ import {
 	SITE,
 	WORK,
 } from "@/lib/strip/profile";
-import { playPluck, playSfx } from "@/lib/strip/sfx";
-import {
-	gsap,
-	reducedMotion,
-	ScrollTrigger,
-	SplitText,
-	scrollToY,
-	useEntrance,
-} from "../lib/gsap";
+import { gsap, SplitText, scrollToY, useEntrance } from "../lib/gsap";
 import { type Along, at } from "../lib/reveals";
 import { INTRO_CARD, PRACTICE_CARD, STACK_CARD } from "./about-cards";
 import { StripArea } from "./area";
@@ -163,94 +155,7 @@ const reveals = (along: Along) => {
 			y: 30,
 		});
 	}
-
-	signOff();
 };
-
-/* arriving at "let's have a chat" signs the page off: the five tab
-   draw across under it as marker strokes in their colours, one after the
-   other, with a quiet paper sweep (when sound is on). no tick: it comes
-   from scrolling, and haptics only follow a tap. it fires arriving from
-   either direction, and never under reduced motion (reveals don't run
-   then), where the strokes are simply there */
-const SIGN_OFF_COOLDOWN_MS = 4000;
-/* it sits below the sideways ride in both layouts, so it fires once its
-   top is a little above the middle */
-const SIGN_OFF_AT = "55%";
-
-const signOff = () => {
-	const strokes = gsap.utils.toArray<HTMLElement>("[data-sign-off] > span");
-	const panel = strokes[0]?.closest("section");
-	if (!panel) {
-		return;
-	}
-	let last = Number.NEGATIVE_INFINITY;
-	const fire = () => {
-		const now = performance.now();
-		if (now - last < SIGN_OFF_COOLDOWN_MS) {
-			return;
-		}
-		last = now;
-		playSfx("slide");
-		gsap.fromTo(
-			strokes,
-			{ scaleX: 0 },
-			{
-				duration: 0.22,
-				ease: "power2.out",
-				scaleX: 1,
-				stagger: 0.07,
-				transformOrigin: "left center",
-			}
-		);
-	};
-	ScrollTrigger.create({
-		onEnter: fire,
-		onEnterBack: fire,
-		trigger: panel,
-		...at(undefined, SIGN_OFF_AT),
-	});
-};
-
-const SIGN_OFF = ["work", "projects", "blog", "trove", "about"] as const;
-
-/* the strokes wobble like a plucked string: translate and rotate, so they
-   ride on top of the transform the sign-off draws them in with */
-const WOBBLE: Keyframe[] = [
-	{ rotate: "0deg", translate: "0 0" },
-	{ rotate: "-4deg", translate: "0 -3px" },
-	{ rotate: "3deg", translate: "0 2px" },
-	{ rotate: "-1.5deg", translate: "0 -1px" },
-	{ rotate: "0deg", translate: "0 0" },
-];
-
-/** one stroke of the sign-off: reach for it and it's plucked, a note of
-    its own and a wobble */
-function SignOffStroke({
-	area,
-	step,
-}: {
-	area: (typeof SIGN_OFF)[number];
-	step: number;
-}) {
-	const pluck = useCallback(
-		(event: PointerEvent<HTMLSpanElement>) => {
-			if (!reducedMotion()) {
-				event.currentTarget.animate(WOBBLE, {
-					duration: 520,
-					easing: "cubic-bezier(0.2, 0.7, 0.3, 1)",
-				});
-			}
-			playPluck(step);
-		},
-		[step]
-	);
-	return (
-		<span className={`a-${area}`} onPointerEnter={pluck}>
-			<a href={`${SITE}/${area}`}>{area}</a>
-		</span>
-	);
-}
 
 export function Home({
 	github,
@@ -369,7 +274,6 @@ export function Home({
 				area="pencil"
 				aria-labelledby="outro-title"
 				className="s-outro"
-				label="contact"
 			>
 				<h2 className="statement" id="outro-title">
 					let's have a chat
@@ -395,11 +299,6 @@ export function Home({
 						</button>
 					</Magnetic>
 				</div>
-				<nav aria-label="the five tabs" className="s-sign-off" data-sign-off="">
-					{SIGN_OFF.map((area, step) => (
-						<SignOffStroke area={area} key={area} step={step} />
-					))}
-				</nav>
 			</StripArea>
 		</div>
 	);

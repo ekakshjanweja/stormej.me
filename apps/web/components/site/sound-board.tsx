@@ -19,7 +19,7 @@ const CANDIDATES: { id: ThemeSwitch; what: string }[] = [
 const TICKS: { action: Action; where: string }[] = [
 	{ action: "dark", where: "the theme switch, going dark" },
 	{ action: "light", where: "the theme switch, going light" },
-	{ action: "tab", where: "a thumb index tab" },
+	{ action: "tab", where: "the paper tint changing" },
 	{ action: "switch", where: "the sound switch" },
 	{ action: "press", where: "a primary button" },
 	{ action: "copy", where: "a copy in trove (done)" },

@@ -84,11 +84,9 @@ function AboutPage() {
 		<div className="wrap me a-about">
 			<header className="cols me-head">
 				<div className="me-open">
-					<div className="home-tag draw">
-						<span className="mark">about</span>
-						<p className="note">new delhi, ist</p>
-					</div>
-					<h1 className="me-name">ekaksh janweja</h1>
+					<h1 className="me-name">
+						<span className="hl">ekaksh janweja</span>
+					</h1>
 					<p className="me-line">
 						founding engineer. i take products from idea to production and try
 						to keep them simple and fast. right now i'm at{" "}

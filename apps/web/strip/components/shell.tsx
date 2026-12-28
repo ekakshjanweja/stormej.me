@@ -11,7 +11,6 @@ import {
 	useState,
 } from "react";
 import { StripFooter } from "@/components/strip/strip-footer";
-import { StripThumbs } from "@/components/strip/strip-thumbs";
 import { playSfx } from "@/lib/strip/sfx";
 import { DARK_GATE } from "@/lib/strip/theme";
 import {
@@ -172,8 +171,6 @@ export function Shell({ children }: { children: ReactNode }) {
 					skip to content
 				</a>
 				<Nav />
-				{/* the site's page-edge tabs, as on every other route */}
-				<StripThumbs />
 				<main id="strip-main" tabIndex={-1}>
 					{children}
 				</main>

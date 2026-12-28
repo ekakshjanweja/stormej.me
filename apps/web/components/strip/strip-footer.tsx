@@ -1,6 +1,5 @@
 import { AREAS } from "@stormej/design/areas";
 import { HOME, LINKS, PERSON, SITE } from "@/lib/strip/profile";
-import { Clock } from "./clock";
 import { TintSwitch } from "./tint-switch";
 
 const index = [
@@ -34,6 +33,8 @@ const KEYS = [
 	{ key: "r", label: "resume" },
 ];
 
+const KEYS_ID = "keys";
+
 /* the site launches in 2027, so the fine print never says less */
 const LAUNCH_YEAR = 2027;
 
@@ -47,7 +48,6 @@ export function StripFooter() {
 					<span aria-hidden="true" className="brand-mark" />
 					<span className="wordmark">stormej</span>
 				</a>
-				<p>founding engineer, building products from idea to production.</p>
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">
@@ -88,10 +88,21 @@ export function StripFooter() {
 				</ul>
 			</div>
 			<div className="colo-note">
-				<p>
-					new delhi, <Clock />
-				</p>
-				<ul aria-label="keyboard shortcuts" className="keys">
+				<button className="keys-open" popoverTarget={KEYS_ID} type="button">
+					keyboard shortcuts
+				</button>
+			</div>
+			<div
+				aria-labelledby="keys-h"
+				className="keys-sheet"
+				id={KEYS_ID}
+				popover="auto"
+				role="dialog"
+			>
+				<h2 className="colo-h" id="keys-h">
+					keyboard shortcuts
+				</h2>
+				<ul className="keys">
 					{KEYS.map((item) => (
 						<li key={item.key}>
 							<kbd>{item.key}</kbd> {item.label}

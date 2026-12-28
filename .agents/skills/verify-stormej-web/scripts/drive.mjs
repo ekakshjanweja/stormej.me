@@ -143,7 +143,7 @@ const checks = [
 			await page.click('[title="switch to the sideways layout"]');
 			await page.waitForSelector(".hr");
 			await page.click('[title="switch to the stacked layout"]');
-			await page.waitForSelector(".book");
+			await page.waitForSelector(".roll");
 			return "classic, strip, classic";
 		},
 	],
@@ -474,16 +474,48 @@ const checks = [
 			return lines.map((line) => line.lines).join(", ");
 		},
 	],
-	[
-		"thumb index is on the left",
-		"/work",
-		{},
+	/* ekaksh, 2026-12-28: "a lot of things are being repeated again and
+	   again": the header, side tabs, a contents list and a tag over each
+	   heading all named the same areas */
+	...[
+		["/", "classic", DESKTOP],
+		["/", "classic", PHONE],
+		["/", "strip", DESKTOP],
+		["/work", "classic", DESKTOP],
+		["/projects", "classic", DESKTOP],
+		["/blog", "classic", DESKTOP],
+		["/trove", "classic", DESKTOP],
+		["/about", "classic", DESKTOP],
+	].map(([path, layout, viewport]) => [
+		`the first screen names each area once, ${path} (${layout}, ${viewport.width})`,
+		path,
+		{ layout, viewport },
 		async (page) => {
-			const box = await page.locator(".thumbs").boundingBox();
-			must(box.x < 10, `x is ${box.x}`);
-			return `x ${box.x}`;
+			const areas = await page
+				.locator(".navlinks a")
+				.evaluateAll((links) => links.map((link) => link.textContent.trim()));
+			must(areas.length === 5, `${areas.length} areas in the header`);
+			const said = await page.evaluate(() =>
+				[...document.querySelectorAll("a, h1, h2, .mark")]
+					.filter((item) => {
+						const box = item.getBoundingClientRect();
+						return (
+							box.width > 1 &&
+							box.right > 0 &&
+							box.left < window.innerWidth &&
+							box.bottom > 0 &&
+							box.top < window.innerHeight
+						);
+					})
+					.map((item) => item.textContent.trim())
+			);
+			const again = areas.filter(
+				(area) => said.filter((words) => words === area).length !== 1
+			);
+			must(again.length === 0, `not once: ${again.join(", ")}`);
+			return areas.join(", ");
 		},
-	],
+	]),
 	[
 		"no marker on text that wraps",
 		"/",
@@ -825,9 +857,6 @@ const checks = [
 			const total = 8 + films.length + sessions;
 			const note = await page.locator("main .note").first().innerText();
 			must(note === `${total} in total`, note);
-			await page.goto(`${ORIGIN}/`);
-			const line = await page.locator(".book .a-watch .n").innerText();
-			must(Number.parseInt(line.replace(/\D/g, ""), 10) === total, line);
 			return `8 reels, ${films.length} films, ${sessions} sessions`;
 		},
 	],
@@ -1351,7 +1380,7 @@ const checks = [
 		},
 	]),
 	...["/", "/work"].map((path) => [
-		`the tab index never covers a role's name, ${path}`,
+		`a role's name opens it from its first letter, ${path}`,
 		path,
 		{ viewport: { height: 800, width: 1280 } },
 		async (page) => {
@@ -1365,24 +1394,6 @@ const checks = [
 			return "opened the role";
 		},
 	]),
-	[
-		"the tab index opens and answers at the edge",
-		"/work",
-		{ viewport: { height: 800, width: 1280 } },
-		async (page) => {
-			const tab = page.locator(".thumbs a").nth(1);
-			const { height, y } = await tab.boundingBox();
-			await page.mouse.move(24, y + height / 2);
-			await page.waitForFunction(
-				() =>
-					document.querySelectorAll(".thumbs a")[1].getBoundingClientRect()
-						.left === 0
-			);
-			await page.mouse.click(110, y + height / 2);
-			await page.waitForURL("**/projects", { timeout: 5000 });
-			return "opened projects";
-		},
-	],
 	[
 		"strip's four words fit a 320 phone",
 		"/",

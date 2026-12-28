@@ -19,11 +19,10 @@ function Watch() {
 			<div className="screening">
 				<div className="wrap screening-in">
 					<header className="screening-head">
-						<div className="home-tag draw">
-							<span className="mark">watch</span>
-							<p className="note">{count} in total</p>
-						</div>
-						<h1 className="page-title">videos</h1>
+						<h1 className="page-title">
+							<span className="hl">videos</span>
+						</h1>
+						<p className="note">{count} in total</p>
 					</header>
 					<section aria-labelledby="reels-h">
 						<div className="watch-group-head">

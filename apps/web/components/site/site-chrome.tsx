@@ -4,7 +4,6 @@ import { DrawOn } from "@/components/site/draw-on";
 import { HoverSound } from "@/components/site/hover-sound";
 import { PressFeedback } from "@/components/site/press-feedback";
 import { SiteHeader } from "@/components/site/site-header";
-import { ThumbIndex } from "@/components/site/thumb-index";
 import { RealtimeProvider } from "@/lib/providers/realtime-provider";
 
 /** the classic layout's frame: header and footer. its stylesheet
@@ -21,8 +20,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 				<RealtimeProvider>
 					<div className="site">
 						<SiteHeader />
-						{/* fixed to the page edge; after the header in tab order */}
-						<ThumbIndex />
 						<main className="site-main" id="main-content" tabIndex={-1}>
 							{children}
 						</main>

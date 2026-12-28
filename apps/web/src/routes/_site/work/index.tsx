@@ -19,15 +19,12 @@ function WorkPage() {
 	return (
 		<>
 			<header className="wrap cols work-head a-work">
-				<div className="work-head-tag draw">
-					<span className="mark">work</span>
-					<p className="note">
-						{items.length} roles, {first} to now
-					</p>
-				</div>
-				<h1 className="page-title work-title">where i've worked</h1>
+				<h1 className="page-title work-title">
+					<span className="hl">where i've worked</span>
+				</h1>
 				<p className="post-lede">
-					the teams i've built for. each one opens into what i did there.
+					{items.length} roles, {first} to now. each one opens into what i did
+					there.
 				</p>
 			</header>
 			<WorkTimeline items={items} now={now} />

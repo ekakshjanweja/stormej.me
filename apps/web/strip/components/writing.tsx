@@ -19,15 +19,9 @@ export function BlogPanel({ posts }: { posts: BlogListItem[] }) {
 		return null;
 	}
 	return (
-		<StripArea
-			area="blog"
-			aria-labelledby="writing-title"
-			className="s-blog"
-			label="blog"
-			note="what broke, and what fixed it"
-		>
+		<StripArea area="blog" aria-labelledby="writing-title" className="s-blog">
 			<h2 className="area-title" id="writing-title">
-				writing
+				<span className="hl">writing</span>
 			</h2>
 			<ol className="post-lines">
 				{posts.map((post) => (

@@ -4,8 +4,6 @@ import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(ScrambleTextPlugin, SplitText);
 
-const SCRAMBLE_CHARS = "abcdefghijklmnopqrstuvwxyz·";
-
 interface IntroOptions {
 	/** false when the loader lands the hero heading itself */
 	heading?: boolean;
@@ -30,31 +28,16 @@ export function pageIntro({
 		...document.querySelectorAll<HTMLElement>(selector),
 	];
 	const nav = document.querySelector<HTMLElement>(".masthead");
-	const eyebrow = document.querySelector<HTMLElement>(".book-cap");
 	const ledes = all(".hero .statement, .hero .lede").filter(
 		(el) => heading || el.id !== "statement"
 	);
-	const actions = all(".hero .actions, .hero .facts, .hero .book ol");
+	const actions = all(".hero .actions, .hero .facts");
 	const sections = all(".site-main > :not(.hero)");
 
 	if (nav) {
 		tl.from(
 			nav,
 			{ duration: 1, ease: "expo.out", opacity: 0, yPercent: -100 },
-			0
-		);
-	}
-
-	if (eyebrow) {
-		const text = eyebrow.textContent ?? "";
-		tl.fromTo(eyebrow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0);
-		tl.to(
-			eyebrow,
-			{
-				duration: 1.1,
-				ease: "none",
-				scrambleText: { chars: SCRAMBLE_CHARS, revealDelay: 0.35, text },
-			},
 			0
 		);
 	}

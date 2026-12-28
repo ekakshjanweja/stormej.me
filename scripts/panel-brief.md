@@ -17,8 +17,8 @@ read that as: the pages and sections should have different compositions, scale, 
 - a well-set book on neutral paper. three tints of the paper (warm, the default, neutral and cool), switched at the foot of every page. dark mode is pitch black (#000000) in every tint.
 - type: Erode, a serif, for statements and headings; Stormej Sans for text; Fragment Mono for labels and figures.
 - colour comes only from five tab colours, one for each tab in the nav: work sky, projects lilac, blog lime, trove sun, about tangerine. they are the same in light and dark with dark text on them. areas without a tab (publications, watch) take a neutral grey.
-- the tab colours are used as highlighter strokes on short headings and names, as area tags, and as the thumb index of tabs on the left edge.
-- signature devices: the filled chips of the nav, the contents list with dotted leaders and counts in the hero, the marker strokes, the matted project shots, a github year graph with streaks, a snake game at the foot of the page.
+- the tab colours are used as highlighter strokes on short headings and names, and as area tags where a page has no such heading.
+- signature devices: the filled chips of the nav, the marker strokes, the matted project shots, a github year graph with streaks, a snake game at the foot of the page.
 
 ## what the owner has already decided
 
@@ -30,7 +30,7 @@ these are fixed. they beat any preference of yours: do not ask for them to chang
 - the home shows exactly three projects (umber, burrow, aarthiq), and shows them small.
 - the blog rows on the home are simple, all the same size, two lines at most.
 - work rows show images when they are pointed at. a still screenshot cannot show that, and a phone has no hover.
-- the thumb index sits on the left edge, not the right.
+- an area is named once in a view (2026-12-28: "a lot of things are being repeated again and again"). the side tabs, the hero's contents list and the tag over a heading were removed for it: do not ask for them back.
 - projects carry no classification labels.
 - there is one github graph, with a year switcher and the current and highest streaks marked by a fire and a trophy emoji. those two emoji are intended.
 - snake is at the foot of every page of the normal layout. there is one search for the whole site. the resume page draws the pdf in the page.

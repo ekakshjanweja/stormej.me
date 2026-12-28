@@ -12,11 +12,12 @@ function Blog() {
 	return (
 		<div className="wrap front a-blog">
 			<header className="front-head">
-				<div className="home-tag draw">
-					<span className="mark">blog</span>
+				<div className="home-tag">
+					<h1 className="front-title">
+						<span className="hl">writing</span>
+					</h1>
 					<p className="note">{blogs.length} posts</p>
 				</div>
-				<h1 className="front-title">writing</h1>
 				<p className="front-lede">
 					long posts on mobile, uploads, ar capture and the occasional
 					internship story. what broke, and what fixed it.

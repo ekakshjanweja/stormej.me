@@ -50,7 +50,7 @@ export const SOUNDS: { sound: Sound; name: string; where: string }[] = [
 	{
 		name: "marker cap",
 		sound: "tab",
-		where: "a thumb index tab; the sound switch turned on",
+		where: "the paper tint changing; the sound switch turned on",
 	},
 	{
 		name: "stamp",

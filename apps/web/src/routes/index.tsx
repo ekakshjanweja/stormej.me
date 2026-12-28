@@ -12,7 +12,6 @@ import {
 import { SiteChrome } from "@/components/site/site-chrome";
 import { listBlogs } from "@/lib/blog";
 import { pageHead } from "@/lib/head";
-import { homeContents } from "@/lib/home";
 import { LAYOUT_COOKIE, STRIP_VALUE } from "@/lib/layout";
 import { listPublications, withHuggingFaceDownloads } from "@/lib/publication";
 import { SITE_TAGLINE } from "@/lib/schema";
@@ -50,13 +49,11 @@ const loadClassic = createServerFn({ method: "GET" }).handler(
 			loadYearGraph(),
 		]);
 		return {
-			contents: homeContents(),
 			features: listFeatures(),
 			paper: paper ?? null,
 			posts: listBlogs().slice(0, HOME_POSTS),
 			work: {
 				count: all.length,
-				firstYear: Math.min(...all.map((item) => item.startDate.getFullYear())),
 				rows: listWorkForHome(),
 			},
 			year,

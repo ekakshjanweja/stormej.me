@@ -18,7 +18,7 @@ The home comes in two layouts with the same content: the normal one, which scrol
 Preconditions: the server is up and the browser context is new.
 
 - Click `[title="switch to the sideways layout"]`: `.hr`, the film, appears.
-- Click `[title="switch to the stacked layout"]`: `.book`, the contents list, appears.
+- Click `[title="switch to the stacked layout"]`: `.roll`, the teams, appears.
 - Reload strip four times: `.hr-title` shows more than one title.
 - Abort `**/api/spotify` and reload: no `.ab-spin` is visible.
 

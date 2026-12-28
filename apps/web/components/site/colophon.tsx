@@ -8,7 +8,6 @@ import {
 	xDotCom,
 } from "@/lib/constants/links";
 import { TROVE_ENABLED } from "@/lib/trove-config";
-import { Clock } from "./clock";
 import { Snake } from "./snake";
 import { TintSwitch } from "./tint-switch";
 
@@ -55,7 +54,7 @@ export const KEYS_ID = "keys";
 const LAUNCH_YEAR = 2027;
 
 /** the footer, set like a book's colophon: the mark, an index of every
-    part, where else to find me and new delhi time. the keys open as a
+    part and where else to find me. the keys open as a
     sheet from a button here or from `?` anywhere (site-header.tsx). the
     fine print sits on a quiet last line */
 export function Colophon() {
@@ -66,7 +65,6 @@ export function Colophon() {
 					<span aria-hidden="true" className="brand-mark" />
 					<span className="wordmark">stormej</span>
 				</Link>
-				<p>founding engineer, building products from idea to production.</p>
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">
@@ -107,9 +105,6 @@ export function Colophon() {
 				</ul>
 			</div>
 			<div className="colo-note">
-				<p>
-					new delhi, <Clock />
-				</p>
 				<button className="keys-open" popoverTarget={KEYS_ID} type="button">
 					<kbd>?</kbd> keyboard shortcuts
 				</button>

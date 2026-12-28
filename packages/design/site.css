@@ -1,8 +1,8 @@
 /* stormej.me, the highlighter language: the shared pieces. plain classes,
    no framework, read by apps/web and apps/lab. tokens live in tokens.css.
 
-   reading order of this file: base, the marker, chrome (header, thumb
-   index, colophon), the home (hero, contents, areas and their forms, the
+   reading order of this file: base, the marker, chrome (header,
+   colophon), the home (hero, areas and their forms, the
    work wall), pages (head, post, prose), states. */
 
 /* ───────── base ───────── */
@@ -178,7 +178,8 @@ a:focus-visible > .ln {
 /* the marker on a heading: only short text, a word or a few, that can't
    wrap (ekaksh: "try not to highlight long lines of text"). it goes on an
    element marked .hl, which never wraps; long titles and the section
-   statements carry none, and their area shows through their tag. laid
+   statements carry none. a heading that carries it has no tag over it: an
+   area is named once. laid
    behind the lower half of the words, in the area's ink, drawn on as it
    arrives; with less motion, or before scripts, it is simply there.
    scripts/check-design.mjs fails a stroke on anything that may wrap */
@@ -492,88 +493,6 @@ kbd,
 	display: block;
 }
 
-/* ───────── thumb index: the book's coloured page-edge tabs ───────── */
-.thumbs {
-	position: fixed;
-	top: 50%;
-	left: 0;
-	z-index: 250;
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2xs);
-	padding: 0;
-	margin: 0;
-	/* the list is as wide as an open tab and lies over the page: only the
-	   tabs themselves answer to the pointer, never the room they open into */
-	pointer-events: none;
-	list-style: none;
-	transform: translateY(-50%);
-}
-
-.thumbs a {
-	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	width: 132px;
-	height: 38px;
-	padding-right: var(--space-md);
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--on-mark);
-	text-decoration: none;
-	pointer-events: auto;
-	background: var(--c);
-	border-radius: 0 5px 5px 0;
-	transform: translateX(calc(-100% + 8px));
-	transition: transform var(--dur-short) var(--ease-out);
-}
-
-/* a tucked tab shows only a sliver, too thin to find with a pointer. this
-   widens what answers to it: further in from the edge, and half the gap
-   above and below, so running down the tabs never falls between two */
-.thumbs a::before {
-	position: absolute;
-	inset: calc(var(--space-2xs) / -2) calc(-1 * var(--space-lg))
-		calc(var(--space-2xs) / -2) 0;
-	content: "";
-}
-
-.thumbs a span {
-	opacity: 0;
-	transition: opacity var(--dur-micro) var(--ease-out);
-}
-
-.thumbs a[aria-current] {
-	transform: translateX(calc(-100% + 20px));
-}
-
-.thumbs a:hover,
-.thumbs a:focus-visible {
-	transform: translateX(0);
-}
-
-.thumbs a:hover span,
-.thumbs a:focus-visible span {
-	opacity: 1;
-}
-
-.thumbs a:focus-visible {
-	outline-offset: -4px;
-}
-
-/* only a screen with a margin wider than the tab names the current one;
-   narrower, the tab shows a sliver so it never covers the content */
-@media (min-width: 1600px) {
-	.thumbs a[aria-current] {
-		transform: translateX(0);
-	}
-
-	.thumbs a[aria-current] span {
-		opacity: 1;
-	}
-}
-
 /* ───────── colophon ───────── */
 .colophon {
 	row-gap: var(--space-xl);
@@ -596,11 +515,6 @@ kbd,
 
 .colo-mark .brand {
 	margin-right: 0;
-}
-
-.colo-mark p {
-	max-width: 24ch;
-	margin: 0;
 }
 
 .colo-index {
@@ -671,10 +585,6 @@ kbd,
 	grid-column: 10 / span 3;
 	gap: var(--space-xs);
 	align-content: start;
-}
-
-.colo-note p {
-	margin: 0;
 }
 
 .colo-h {
@@ -931,48 +841,6 @@ kbd,
 		gap: var(--space-xs) var(--space-lg);
 	}
 
-	/* the thumb index folds into a ribbon of inks along the top edge */
-	.thumbs {
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 350;
-		flex-direction: row;
-		gap: var(--space-3xs);
-		transform: none;
-	}
-
-	.thumbs li {
-		flex: 1;
-	}
-
-	.thumbs a {
-		width: auto;
-		height: 5px;
-		padding: 0;
-		border-radius: 0;
-		transform: scaleY(0.6);
-		transform-origin: top;
-	}
-
-	.thumbs a::before {
-		display: none;
-	}
-
-	.thumbs a span {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-
-	.thumbs a[aria-current],
-	.thumbs a:hover,
-	.thumbs a:focus-visible {
-		transform: scaleY(1.4);
-	}
-
 	.masthead-in {
 		padding-top: var(--space-2xs);
 	}
@@ -1116,13 +984,13 @@ kbd,
 /* ───────── hero ───────── */
 .hero {
 	row-gap: var(--space-2xl);
-	align-items: end;
+	align-items: last baseline;
 	padding-top: var(--space-3xl);
 	padding-bottom: var(--space-3xl);
 }
 
 .hero-copy {
-	grid-column: 1 / span 8;
+	grid-column: 1 / span 7;
 	min-width: 0;
 }
 
@@ -1160,11 +1028,25 @@ kbd,
 	font-weight: 500;
 }
 
+/* on the home it runs the page's width, and nothing stands beside it */
+.hero > .statement {
+	grid-column: 1 / -1;
+	max-width: none;
+}
+
+/* the row under the statement, which is as far from it as the row's gap */
+.statement + .hero-copy .lede {
+	margin-top: 0;
+}
+
+/* where and when, at the statement's far edge, on the buttons' line */
 .facts {
 	display: flex;
 	flex-wrap: wrap;
+	grid-column: 8 / -1;
 	gap: var(--space-xs) var(--space-xl);
-	margin: var(--space-xl) 0 0;
+	justify-content: flex-end;
+	margin: 0;
 	font-size: var(--text-small);
 }
 
@@ -1180,102 +1062,6 @@ kbd,
 .facts dd {
 	margin: 0;
 	color: var(--ink);
-}
-
-/* contents, set like the front of a book */
-.book {
-	grid-column: 9 / span 4;
-	min-width: 0;
-}
-
-.book-cap {
-	padding-bottom: var(--space-xs);
-	margin: 0;
-	font-size: var(--text-small);
-	font-weight: 400;
-	color: var(--ink-3);
-	border-bottom: 1px solid var(--rule);
-}
-
-.book ol {
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-
-.book a {
-	display: flex;
-	gap: var(--space-sm);
-	align-items: baseline;
-	padding: var(--space-xs) 0;
-	color: var(--ink);
-	text-decoration: none;
-	border-bottom: 1px solid var(--rule);
-}
-
-.book .mark {
-	flex-shrink: 0;
-	min-width: 104px;
-}
-
-.book .mark::before {
-	transition: transform var(--dur-short) var(--ease-out);
-}
-
-.book .what {
-	min-width: 0;
-	font-size: var(--text-small);
-	color: var(--ink-2);
-	transition: color var(--dur-micro) var(--ease-out);
-}
-
-.book .leader {
-	position: relative;
-	flex: 1;
-	min-width: var(--space-md);
-	border-bottom: 1px dotted var(--rule-2);
-	transform: translateY(-4px);
-}
-
-/* pointed at, the dotted leader fills with the area's ink toward the count */
-.book .leader::after {
-	position: absolute;
-	right: 0;
-	bottom: -1px;
-	left: 0;
-	content: "";
-	border-bottom: 1px solid color-mix(in oklab, var(--c) 72%, var(--ink));
-	transform: scaleX(0);
-	transform-origin: left center;
-	transition: transform var(--dur-short) var(--ease-out);
-}
-
-.book a:is(:hover, :focus-visible) .leader::after {
-	transform: scaleX(1);
-}
-
-.book .n {
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	font-variant-numeric: tabular-nums;
-	color: var(--ink-3);
-}
-
-/* the count ticks as its leader fills */
-@media (prefers-reduced-motion: no-preference) {
-	.book a:is(:hover, :focus-visible) .n {
-		animation: count-tick 180ms var(--ease-out);
-	}
-}
-
-.book a:hover .what,
-.book a:focus-visible .what {
-	color: var(--ink);
-}
-
-.book a:hover .mark::before,
-.book a:focus-visible .mark::before {
-	transform: rotate(-1.1deg) skewX(-7deg) scaleY(1.3);
 }
 
 /* ───────── areas ───────── */
@@ -2254,8 +2040,18 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 /* ───────── home, narrow ───────── */
 @media (max-width: 900px) {
 	.hero {
+		row-gap: var(--space-xl);
 		padding-top: var(--space-2xl);
 		padding-bottom: var(--space-2xl);
+	}
+
+	.hero-copy,
+	.facts {
+		grid-column: 1 / -1;
+	}
+
+	.facts {
+		justify-content: flex-start;
 	}
 
 	.area {
@@ -2323,10 +2119,6 @@ a.post-line:is(:hover, :focus-visible) .post-go {
 
 	.feature-go {
 		justify-self: start;
-	}
-
-	.book .mark {
-		min-width: 104px;
 	}
 }
 
@@ -4323,17 +4115,6 @@ a.outcome:focus-visible .ln {
 	padding-bottom: var(--space-2xl);
 }
 
-.work-head-tag {
-	display: flex;
-	grid-column: 1 / -1;
-	gap: var(--space-md);
-	align-items: baseline;
-}
-
-.work-head-tag .note {
-	max-width: none;
-}
-
 .work-title {
 	max-width: 15ch;
 	font-size: var(--text-display);
@@ -4723,19 +4504,6 @@ a.outcome:focus-visible .ln {
 	line-height: 1;
 }
 
-.trove-head-tag {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-2xs) var(--space-md);
-	align-items: baseline;
-	justify-content: center;
-	order: -1;
-}
-
-.trove-head-tag .note {
-	max-width: none;
-}
-
 .trove-head .post-lede {
 	margin: 0;
 }
@@ -4895,15 +4663,18 @@ a.outcome:focus-visible .ln {
 	color: var(--ink-2);
 }
 
+/* its one long word pair can't wrap under the stroke, so it gives a little */
+@media (max-width: 360px) {
+	.trove-title {
+		font-size: var(--text-h1);
+	}
+}
+
 @media (max-width: 900px) {
 	.trove-head {
 		justify-items: start;
 		padding-top: var(--space-xl);
 		text-align: start;
-	}
-
-	.trove-head-tag {
-		justify-content: start;
 	}
 
 	.pieces {
@@ -4972,8 +4743,6 @@ a.outcome:focus-visible .ln {
 
 /* the work opens on its line, as large as a page's own title */
 .home-lead {
-	display: grid;
-	gap: var(--space-lg);
 	margin-bottom: var(--space-2xl);
 }
 
@@ -5008,12 +4777,12 @@ a.outcome:focus-visible .ln {
 	padding-block: var(--space-2xl);
 }
 
-/* the apps on one mat, a named pair a team, all cut by its foot */
+/* the apps on one mat, a pair a team, all cut by its foot */
 .shipped {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--space-2xl);
-	height: 400px;
+	height: 360px;
 	padding: var(--space-lg) var(--space-2xl) 0;
 	margin: 0 0 var(--space-xl);
 	overflow: hidden;
@@ -5029,13 +4798,6 @@ a.outcome:focus-visible .ln {
 	gap: var(--space-md) var(--space-lg);
 	align-content: start;
 	align-items: start;
-}
-
-.shipped-name {
-	grid-column: 1 / -1;
-	font-family: var(--font-label);
-	font-size: var(--text-label);
-	color: var(--ink-2);
 }
 
 .shipped .plate + .plate {
@@ -6182,7 +5944,6 @@ a.outcome:focus-visible .ln {
    apart by their ink alone */
 .made-line {
 	max-width: 40ch;
-	margin-top: var(--space-lg);
 	font-family: var(--font-display);
 	font-size: var(--text-h1);
 	line-height: 1.12;
@@ -6908,8 +6669,7 @@ a.outcome:focus-visible .ln {
 /* ───────── small physical answers ─────────
    paper and pen: a button presses in, a link's line lifts (see .ln), a
    project's frame rises to the pointer, the theme switch turns its sun or
-   moon in, a thumb tab gives a little as it's pulled, a contents row nudges
-   toward its count. none of it runs with less motion asked for */
+   moon in. none of it runs with less motion asked for */
 @media (prefers-reduced-motion: no-preference) {
 	.btn {
 		transition:
@@ -6955,13 +6715,6 @@ a.outcome:focus-visible .ln {
 	/* whichever of sun and moon shows fades in as it arrives */
 	.theme-btn :is(.sun, .moon) {
 		animation: icon-in var(--dur-long) var(--ease-out);
-	}
-
-	@media (hover: hover) and (min-width: 901px) {
-		.thumbs a:active {
-			transform: translateX(4px);
-			transition-duration: var(--dur-micro);
-		}
 	}
 
 	/* the logo tile presses in */

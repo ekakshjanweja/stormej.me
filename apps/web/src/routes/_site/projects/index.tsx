@@ -12,7 +12,6 @@ const loadProjects = createServerFn({ method: "GET" }).handler(() => {
 	const projects = listProjects().filter((project) => !project.hidden);
 	const active = projects.filter((project) => !project.archived);
 	return {
-		activeCount: active.length,
 		archived: projects.filter((project) => project.archived),
 		features: listFeatures(),
 		rest: active.filter((project) => !FEATURED_SLUGS.has(project.slug)),
@@ -20,18 +19,14 @@ const loadProjects = createServerFn({ method: "GET" }).handler(() => {
 });
 
 function Projects() {
-	const { activeCount, archived, features, rest } = Route.useLoaderData();
+	const { archived, features, rest } = Route.useLoaderData();
 	return (
 		<>
 			<header className="wrap made-head a-projects">
-				<div className="home-tag draw">
-					<span className="mark">projects</span>
-					<p className="note">
-						{activeCount} live, {archived.length} archived
-					</p>
-				</div>
 				<div className="made-line">
-					<h1>things i made.</h1>{" "}
+					<h1>
+						<span className="hl">things i made</span>.
+					</h1>{" "}
 					<p>
 						built and shipped on my own: apps, packages and the odd experiment.
 						the three i'd show first, then the rest.
