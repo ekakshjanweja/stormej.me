@@ -11,7 +11,7 @@ The roles, on the home and on their own page, where they sit on an axis of years
 ## How to get to it (user POV)
 
 - the work section of the home
-- `/work`, from the header, the footer or the `w` key
+- `/work`, from the header or the `w` key
 - `/work/<slug>`, from any row
 
 ## Driving it with playwright

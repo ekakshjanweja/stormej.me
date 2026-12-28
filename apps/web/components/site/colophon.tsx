@@ -1,4 +1,4 @@
-import { AREAS } from "@stormej/design/areas";
+import { AREAS, NAV_AREAS } from "@stormej/design/areas";
 import { Link } from "@/components/site/link";
 import {
 	github,
@@ -11,14 +11,13 @@ import { TROVE_ENABLED } from "@/lib/trove-config";
 import { Snake } from "./snake";
 import { TintSwitch } from "./tint-switch";
 
+/** what the header, on screen beside it, doesn't already offer */
 const index = [
-	...AREAS.filter((area) => TROVE_ENABLED || area.id !== "trove").map(
-		(area) => ({
-			className: `a-${area.id}`,
-			href: area.href,
-			label: area.id === "publication" ? "publications" : area.label,
-		})
-	),
+	...AREAS.filter((area) => !NAV_AREAS.includes(area.id)).map((area) => ({
+		className: `a-${area.id}`,
+		href: area.href,
+		label: area.id === "publication" ? "publications" : area.label,
+	})),
 	{ className: "a-pencil", href: "/gear", label: "gear" },
 	{ className: "a-pencil", href: "/brand", label: "brand" },
 ];
@@ -53,8 +52,8 @@ export const KEYS_ID = "keys";
 /* the site launches in 2027, so the fine print never says less */
 const LAUNCH_YEAR = 2027;
 
-/** the footer, set like a book's colophon: the mark, an index of every
-    part and where else to find me. the keys open as a
+/** the footer, set like a book's colophon: the mark, what the header
+    leaves out and where else to find me. the keys open as a
     sheet from a button here or from `?` anywhere (site-header.tsx). the
     fine print sits on a quiet last line */
 export function Colophon() {
@@ -68,7 +67,7 @@ export function Colophon() {
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">
-					index
+					more
 				</h2>
 				<ul>
 					{index.map((item) => (

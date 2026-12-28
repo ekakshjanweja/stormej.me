@@ -2,14 +2,7 @@
 
 import { useCallback, useRef } from "react";
 import type { YearGraphData } from "@/components/home/year-graph";
-import {
-	LINKS,
-	PERSON,
-	PORTRAITS,
-	PROJECTS,
-	SITE,
-	WORK,
-} from "@/lib/strip/profile";
+import { LINKS, PERSON, PORTRAITS, SITE } from "@/lib/strip/profile";
 import { gsap, SplitText, scrollToY, useEntrance } from "../lib/gsap";
 import { type Along, at } from "../lib/reveals";
 import { INTRO_CARD, PRACTICE_CARD, STACK_CARD } from "./about-cards";
@@ -22,7 +15,6 @@ import { HeroReel } from "./hero-reel";
 import { HomeBuilds, HomeMore } from "./home-more";
 import { LiquidButton } from "./liquid-button";
 import { Magnetic, MagneticFace } from "./magnetic";
-import { PageLink } from "./page-link";
 import { Sideways } from "./sideways";
 import { WorkTabs } from "./work-tabs";
 import { BlogPanel, PaperPanel, type StripWriting } from "./writing";
@@ -46,30 +38,14 @@ const END_SPOTS: Spot[] = [
 	{ size: 3.4, tilt: 8, x: 8.9, y: 5.1 },
 ];
 
-/* what i do: four words, each in a tab colour when it's reached for, and
-   the things on the site that show it, none of them twice */
+/* what i do: four words, each in a tab colour when it's reached for. the
+   work and the projects have the next two panels, so they aren't named here */
 const SKILLS = [
-	{
-		area: "work",
-		shown: ["bullzeye", "fpv-labs", "digital-domi"],
-		word: "mobile",
-	},
-	{ area: "projects", shown: ["aarthiqai"], word: "ai" },
-	{ area: "trove", shown: ["burrow"], word: "native" },
-	{ area: "blog", shown: ["umber"], word: "full stack" },
+	{ area: "work", word: "mobile" },
+	{ area: "projects", word: "ai" },
+	{ area: "trove", word: "native" },
+	{ area: "blog", word: "full stack" },
 ] as const;
-
-/** the name and page of a role or a project, and the tab it lives under */
-const shownBy = (slug: string) => {
-	const job = WORK.find((item) => item.slug === slug);
-	if (job) {
-		return { area: "work", href: job.href, name: job.company };
-	}
-	const project = PROJECTS.find((item) => item.slug === slug);
-	return project
-		? { area: "projects", href: project.href, name: project.title }
-		: null;
-};
 
 /* the hero, once the curtain lifts: masked lines rise and
    un-squash, the clip springs up */
@@ -214,24 +190,10 @@ export function Home({
 						<span className="hl">what i do</span>
 					</h2>
 					<ul className="s-words">
-						{SKILLS.map(({ area, shown, word }) => (
+						{SKILLS.map(({ area, word }) => (
 							<li className={`s-word a-${area}`} key={word}>
 								<span className="s-word-mask">
 									<span data-strip-word="">{word}</span>
-								</span>
-								<span className="s-word-shown">
-									{shown.map(shownBy).map((item) =>
-										item ? (
-											<PageLink
-												className={`ln a-${item.area}`}
-												href={item.href}
-												key={item.name}
-												label={item.name}
-											>
-												{item.name}
-											</PageLink>
-										) : null
-									)}
 								</span>
 							</li>
 						))}
@@ -250,7 +212,6 @@ export function Home({
 					aria-labelledby="contact-title"
 					className="s-contact"
 					label="about"
-					note="product, mobile and ai"
 					side={
 						<Faces
 							className="faces-home"

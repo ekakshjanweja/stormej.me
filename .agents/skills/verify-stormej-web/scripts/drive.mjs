@@ -487,7 +487,7 @@ const checks = [
 		["/trove", "classic", DESKTOP],
 		["/about", "classic", DESKTOP],
 	].map(([path, layout, viewport]) => [
-		`the first screen names each area once, ${path} (${layout}, ${viewport.width})`,
+		`the first and last screens name each area once, ${path} (${layout}, ${viewport.width})`,
 		path,
 		{ layout, viewport },
 		async (page) => {
@@ -495,24 +495,35 @@ const checks = [
 				.locator(".navlinks a")
 				.evaluateAll((links) => links.map((link) => link.textContent.trim()));
 			must(areas.length === 5, `${areas.length} areas in the header`);
-			const said = await page.evaluate(() =>
-				[...document.querySelectorAll("a, h1, h2, .mark")]
-					.filter((item) => {
-						const box = item.getBoundingClientRect();
-						return (
-							box.width > 1 &&
-							box.right > 0 &&
-							box.left < window.innerWidth &&
-							box.bottom > 0 &&
-							box.top < window.innerHeight
-						);
-					})
-					.map((item) => item.textContent.trim())
-			);
-			const again = areas.filter(
-				(area) => said.filter((words) => words === area).length !== 1
-			);
-			must(again.length === 0, `not once: ${again.join(", ")}`);
+			for (const end of ["top", "foot"]) {
+				await page.evaluate(
+					(where) =>
+						window.scrollTo({
+							behavior: "instant",
+							top: where === "top" ? 0 : document.body.scrollHeight,
+						}),
+					end
+				);
+				await page.waitForTimeout(end === "top" ? 0 : 1800);
+				const said = await page.evaluate(() =>
+					[...document.querySelectorAll("a, h1, h2, .mark")]
+						.filter((item) => {
+							const box = item.getBoundingClientRect();
+							return (
+								box.width > 1 &&
+								box.right > 0 &&
+								box.left < window.innerWidth &&
+								box.bottom > 0 &&
+								box.top < window.innerHeight
+							);
+						})
+						.map((item) => item.textContent.trim())
+				);
+				const again = areas.filter(
+					(area) => said.filter((words) => words === area).length !== 1
+				);
+				must(again.length === 0, `not once at the ${end}: ${again.join(", ")}`);
+			}
 			return areas.join(", ");
 		},
 	]),

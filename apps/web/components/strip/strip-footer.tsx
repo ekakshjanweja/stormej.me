@@ -1,15 +1,17 @@
-import { AREAS } from "@stormej/design/areas";
+import { AREAS, NAV_AREAS } from "@stormej/design/areas";
 import { HOME, LINKS, PERSON, SITE } from "@/lib/strip/profile";
 import { Clock } from "./clock";
 import { TintSwitch } from "./tint-switch";
 
+/** what the header, on screen beside it, doesn't already offer */
 const index = [
-	...AREAS.map((area) => ({
+	...AREAS.filter((area) => !NAV_AREAS.includes(area.id)).map((area) => ({
 		className: `a-${area.id}`,
 		href: `${SITE}${area.href}`,
 		label: area.id === "publication" ? "publications" : area.label,
 	})),
 	{ className: "a-pencil", href: `${SITE}/gear`, label: "gear" },
+	{ className: "a-pencil", href: `${SITE}/brand`, label: "brand" },
 ];
 
 /** where else to find me; every one but email opens in a new tab */
@@ -52,7 +54,7 @@ export function StripFooter() {
 			</div>
 			<nav aria-labelledby="colo-index" className="colo-index">
 				<h2 className="colo-h" id="colo-index">
-					index
+					more
 				</h2>
 				<ul>
 					{index.map((item) => (

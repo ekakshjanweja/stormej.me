@@ -19,7 +19,7 @@ export interface AreaLink {
 	label: string;
 }
 
-/** in reading order: the header and the colophon follow it */
+/** in reading order: the header follows it, and the colophon has the rest */
 export const AREAS: readonly AreaLink[] = [
 	{ href: "/work", id: "work", label: "work" },
 	{ href: "/projects", id: "projects", label: "projects" },

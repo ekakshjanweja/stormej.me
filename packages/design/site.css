@@ -856,7 +856,9 @@ kbd,
 	}
 
 	.colo-index ul {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs) var(--space-lg);
 	}
 }
 
